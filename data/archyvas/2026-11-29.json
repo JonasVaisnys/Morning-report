@@ -1,0 +1,340 @@
+{
+ "data": "2026-11-29",
+ "elektros_rinka": {
+  "data": "2026-11-29",
+  "ref_dienų": 35,
+  "galia": {
+   "vėjas": 2507,
+   "saulė": 3018
+  },
+  "vartojimas": {
+   "mw": 1672,
+   "norma": 1548,
+   "intervalas": [
+    1517,
+    1593
+   ],
+   "būsena": "didesnis nei įprasta",
+   "nuokrypis_proc": 8.0,
+   "procentilis": null
+  },
+  "vėjas": {
+   "mw": 675,
+   "norma": 545,
+   "intervalas": [
+    368,
+    664
+   ],
+   "būsena": "didesnė nei įprasta",
+   "procentilis": 66
+  },
+  "saulė": {
+   "mw": 106,
+   "norma": 17,
+   "intervalas": [
+    14,
+    44
+   ],
+   "būsena": "gerokai didesnė nei įprasta",
+   "procentilis": 94
+  },
+  "kita_gamyba": {
+   "mw": 265,
+   "norma": 180,
+   "būsena": "gerokai didesnė nei įprasta",
+   "valandos": "00–06",
+   "vėjas_faktas": 277,
+   "saulė_faktas": 0,
+   "vartojimas_faktas": 1431
+  },
+  "dujos": {
+   "ttf": 83.2,
+   "norma_12mėn": 53.9,
+   "santykis": 1.54,
+   "būsena": "gerokai brangesnės nei įprasta",
+   "prieš_metus": 28.8
+  },
+  "kaina": {
+   "lt": 122.8,
+   "norma": 118.6,
+   "intervalas": [
+    105,
+    150
+   ],
+   "norma_su_šiandienos_dujomis": 168.6,
+   "būsena": "įprasta",
+   "min": 105.6,
+   "max": 152.7,
+   "min_val": 5,
+   "max_val": 15,
+   "modelis": 147.3,
+   "modelis_su_jungtimis": 131.9
+  },
+  "indėliai": {
+   "dujos": 36.5,
+   "vartojimas": 7.3,
+   "vėjas": -8.2,
+   "saulė": -4.5,
+   "pralaidumai": 0.0,
+   "kaimynai": -20.5,
+   "kita": -6.4
+  },
+  "dujų_metodas": "šiandienos sąlygomis",
+  "kaimynų_detalės": {
+   "kainos": -9.6,
+   "jungčių_apkrova": -10.8
+  },
+  "kaimynai": {
+   "LV": 119.9,
+   "SE4": 136.8,
+   "PL": 114.3,
+   "EE": 116.2,
+   "FI": 54.6
+  },
+  "lt_lv_skiriasi_val": 1,
+  "kaimynų_būsena": {
+   "SE4": {
+    "kaina": 136.8,
+    "norma_su_šiandienos_dujomis": 115.9,
+    "būsena": "įprasta",
+    "procentilis": 60
+   },
+   "PL": {
+    "kaina": 114.3,
+    "norma_su_šiandienos_dujomis": 175.6,
+    "būsena": "gerokai mažesnė nei įprasta",
+    "procentilis": 11
+   },
+   "FI": {
+    "kaina": 54.6,
+    "norma_su_šiandienos_dujomis": 98.5,
+    "būsena": "mažesnė nei įprasta",
+    "procentilis": 26
+   }
+  },
+  "mainai": {
+   "SE4": {
+    "mw": 243,
+    "proc_vartojimo": 15
+   },
+   "PL": {
+    "mw": -220,
+    "proc_vartojimo": -13
+   },
+   "LV": {
+    "mw": 702,
+    "proc_vartojimo": 42
+   },
+   "iš_viso": {
+    "mw": 726,
+    "proc_vartojimo": 43
+   },
+   "maks": {
+    "SE4_imp": 692,
+    "SE4_eksp": 631,
+    "PL_imp": 0,
+    "PL_eksp": 241,
+    "LV_imp": 803,
+    "LV_eksp": 0
+   }
+  },
+  "nordpool": {},
+  "pralaidumai": {
+   "LT–SE4 (NordBalt)": {
+    "importas": {
+     "mw": 700,
+     "min": 700,
+     "nominalas": 700,
+     "pask_data": "2026-11-30"
+    },
+    "eksportas": {
+     "mw": 700,
+     "min": 700,
+     "nominalas": 700,
+     "pask_data": "2026-11-30"
+    }
+   },
+   "LT–PL (LitPol)": {
+    "importas": {
+     "mw": 185,
+     "min": 180,
+     "nominalas": 164,
+     "pask_data": "2026-11-30"
+    },
+    "eksportas": {
+     "mw": 225,
+     "min": 198,
+     "nominalas": 194,
+     "pask_data": "2026-11-30"
+    }
+   },
+   "LT–LV": {
+    "importas": {
+     "mw": 869,
+     "min": 710,
+     "nominalas": 836,
+     "pask_data": "2026-11-30"
+    },
+    "eksportas": {
+     "mw": 885,
+     "min": 788,
+     "nominalas": 943,
+     "pask_data": "2026-11-30"
+    }
+   }
+  },
+  "sąlygos": {
+   "srmc": 185.2,
+   "srmc_norma": 130.2,
+   "cap_def": 0
+  },
+  "jungtys_būsena": {
+   "SE4": {
+    "eksportas_pilnas_val": 0,
+    "importas_pilnas_val": 4
+   },
+   "PL": {
+    "eksportas_pilnas_val": 20,
+    "importas_pilnas_val": 0
+   },
+   "LV": {
+    "eksportas_pilnas_val": 0,
+    "importas_pilnas_val": 6
+   }
+  },
+  "lt_lv": {
+   "brangiau_val": 5,
+   "pigiau_val": 0,
+   "skirtumas": 2.9
+  },
+  "kaimynų_valandos": {
+   "SE4": {
+    "min": 116.0,
+    "max": 167.3,
+    "max_val": 18
+   },
+   "PL": {
+    "min": 52.7,
+    "max": 177.6,
+    "max_val": 15
+   },
+   "LV": {
+    "min": 94.0,
+    "max": 150.6,
+    "max_val": 17
+   },
+   "FI": {
+    "min": 45.7,
+    "max": 69.6,
+    "max_val": 15
+   }
+  }
+ },
+ "valandos": [
+  139.81,
+  114.34,
+  107.72,
+  106.8,
+  107.21,
+  105.58,
+  108.97,
+  108.8,
+  108.07,
+  110.05,
+  113.0,
+  113.57,
+  114.19,
+  125.33,
+  138.03,
+  152.72,
+  144.57,
+  150.58,
+  148.38,
+  133.86,
+  130.42,
+  126.2,
+  120.84,
+  117.48
+ ],
+ "naujienos": {
+  "data": "2026-11-29",
+  "sugeneruota": "2026-11-29T05:36:39+02:00",
+  "svarbiausia": 0,
+  "naujienos": [
+   {
+    "regionas": "Kaimynai",
+    "pavadinimas": "„Ignitis“ svarsto dujinę elektrinę Estijoje",
+    "santrauka": "„Ignitis“ domisi galimybėmis netoli Estijos miesto Rakverės pastatyti 200 MW galios dujinę jėgainę. „Ignitis Eesti“ vadovas Timo Tataras teigė, kad planas kyla iš poreikio padidinti valdomų elektrinių dalį Estijoje.",
+    "svarba": "vidutinė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/energetika/2026/11/27/ignitis-dairosi-estijoje-200-mw-galios-dujine-elektrine-statytu-rakvereje-593410",
+    "paskelbta": "2026-11-27 17:55",
+    "pavadinimas_en": "Ignitis considers a gas-fired power plant in Estonia",
+    "santrauka_en": "Ignitis is exploring the possibility of building a 200 MW gas-fired power plant near the Estonian town of Rakvere. The head of Ignitis Eesti, Timo Tataras, said the plan stems from the need to increase the share of dispatchable power plants in Estonia."
+   }
+  ],
+  "kandidatų": 8
+ },
+ "pasaulio_rinkos": {
+  "kotiruotės_laikas": "2026-11-27T21:44+02:00",
+  "rodikliai": [
+   {
+    "pavadinimas": "Nafta (Brent)",
+    "reikšmė": 95.44,
+    "vienetai": "USD/bbl",
+    "per_dieną": 0.88,
+    "per_7d": 3.1,
+    "per_30d": -17.24
+   },
+   {
+    "pavadinimas": "Dujos (TTF)",
+    "reikšmė": 83.196,
+    "vienetai": "€/MWh",
+    "per_dieną": -4.7,
+    "per_7d": -5.94,
+    "per_30d": -17.4
+   },
+   {
+    "pavadinimas": "Taršos leidimai (ATL)",
+    "reikšmė": 84.31,
+    "vienetai": "€/t",
+    "per_dieną": 1.4,
+    "per_7d": 4.6,
+    "per_30d": -4.02
+   }
+  ]
+ },
+ "teisės_aktai": null,
+ "paramos": [
+  {
+   "pavadinimas": "Pramonės dekarbonizacija",
+   "institucija": "APVA",
+   "būsena": "laukiama",
+   "svarba": "didelė",
+   "pabaiga": "",
+   "pokytis": "",
+   "esmė": "Juridiniams asmenims – pramonės dekarbonizacija, 10 mln. Eur; skelbti planuojama 2026 m. IV ketv. – 2027 m. I ketv.",
+   "nuoroda": "https://apva.lrv.lt/lt/aktualus-kvietimai/"
+  },
+  {
+   "pavadinimas": "Skirstomųjų tinklų skaitmeninio valdymo sistemos AEI plėtrai Vidurio ir Vakarų Lietuvoje (Nr. 03-015-T)",
+   "institucija": "ES investicijos",
+   "būsena": "be pokyčių",
+   "svarba": "didelė",
+   "pabaiga": "2026-12-31",
+   "pokytis": "",
+   "esmė": "Pažangiųjų energetikos sistemų skaitmeninio valdymo diegimas skirstomuosiuose tinkluose, 58,5 mln. Eur",
+   "nuoroda": "https://esinvesticijos.lt/kvietimai?activity_scopes[]=67&status[]=45"
+  },
+  {
+   "pavadinimas": "Skirstomųjų tinklų skaitmeninio valdymo sistemos AEI plėtrai visoje Lietuvoje (Nr. 03-024-T)",
+   "institucija": "ES investicijos",
+   "būsena": "be pokyčių",
+   "svarba": "didelė",
+   "pabaiga": "2026-12-31",
+   "pokytis": "",
+   "esmė": "Pažangiųjų energetikos sistemų skaitmeninio valdymo diegimas skirstomuosiuose tinkluose, 24 mln. Eur",
+   "nuoroda": "https://esinvesticijos.lt/kvietimai?activity_scopes[]=67&status[]=45"
+  }
+ ]
+}
