@@ -182,6 +182,17 @@ def kampanija(day: str, list_id: int, public: str = "public", test: bool = False
         excl = list(exclude or []) + ([mir[list_id]] if list_id in mir else [])
     if excl:
         recipients["exclusionListIds"] = excl
+    # 2026-11-30: Brevo atmeta kampaniją be gavėjų (HTTP 400) – pvz. pirmadienį visi dienos sąrašo gavėjai gauna tik savaitės
+    # apžvalgą. Tada laiškas tiesiog nesiunčiamas, o eiga tęsiama.
+    if not test:
+        try:
+            got = {e for e, c in members(recipients["listIds"][0]).items() if not c["blacklisted"]}
+            for x in excl:
+                got -= set(members(x))
+        except RuntimeError:
+            got = None                   # nepavykus patikrinti – bandoma siųsti kaip anksčiau
+        if got is not None and not got:
+            return {"praleista": f"sąraše #{recipients['listIds'][0]} be sąrašų {excl} gavėjų nėra"}
     # ar šios dienos kampanija jau yra
     for status in ("queued", "sent", "draft", "inProcess"):
         st, b = call("GET", "/emailCampaigns", params={"status": status, "limit": 50, "sort": "desc"})

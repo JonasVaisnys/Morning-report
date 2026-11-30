@@ -192,8 +192,9 @@ jobs:
           python scripts/brevo.py kampanija "$DATE" --sarasas "$LIST" --kalba en $BE
 
       # Savaitės apžvalga pirmadieniais 7:00 sąrašui #11 „MR savaitės apžvalga“ (vaizdas patvirtintas 2026-11-23).
+      # Dienos laiško klaida savaitės apžvalgos nebestabdo (2026-11-30 dėl jos apžvalga nebuvo išsiųsta).
       - name: Savaitės apžvalga per Brevo
-        if: env.SKIP != 'true'
+        if: ${{ !cancelled() && env.SKIP != 'true' && steps.issaugoti.outcome == 'success' }}
         env:
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
           SAVAITES_SARASAS: "11"
