@@ -1,0 +1,438 @@
+{
+ "data": "2026-12-01",
+ "elektros_rinka": {
+  "data": "2026-12-01",
+  "ref_dienų": 88,
+  "galia": {
+   "vėjas": 2507,
+   "saulė": 3018
+  },
+  "vartojimas": {
+   "mw": 1883,
+   "norma": 1745,
+   "intervalas": [
+    1710,
+    1797
+   ],
+   "būsena": "didesnis nei įprasta",
+   "nuokrypis_proc": 7.9,
+   "procentilis": null
+  },
+  "vėjas": {
+   "mw": 873,
+   "norma": 557,
+   "intervalas": [
+    360,
+    713
+   ],
+   "būsena": "didesnė nei įprasta",
+   "procentilis": 75
+  },
+  "saulė": {
+   "mw": 75,
+   "norma": 16,
+   "intervalas": [
+    12,
+    23
+   ],
+   "būsena": "gerokai didesnė nei įprasta",
+   "procentilis": 93
+  },
+  "kita_gamyba": {
+   "mw": 283,
+   "norma": 221,
+   "būsena": "didesnė nei įprasta",
+   "valandos": "00–06",
+   "vėjas_faktas": 1146,
+   "saulė_faktas": 0,
+   "vartojimas_faktas": 1541
+  },
+  "dujos": {
+   "ttf": 85.3,
+   "norma_12mėn": 54.2,
+   "santykis": 1.58,
+   "būsena": "gerokai brangesnės nei įprasta",
+   "prieš_metus": 28.8
+  },
+  "kaina": {
+   "lt": 139.4,
+   "norma": 174.2,
+   "intervalas": [
+    162,
+    202
+   ],
+   "norma_su_šiandienos_dujomis": 252.4,
+   "būsena": "mažesnė nei įprasta",
+   "min": 85.2,
+   "max": 188.1,
+   "min_val": 4,
+   "max_val": 19,
+   "modelis": 197.9,
+   "modelis_su_jungtimis": 170.4
+  },
+  "indėliai": {
+   "dujos": 43.2,
+   "vartojimas": 9.3,
+   "vėjas": -18.9,
+   "saulė": -3.8,
+   "pralaidumai": 0.0,
+   "kaimynai": -43.2,
+   "kita": -21.4
+  },
+  "dujų_metodas": "šiandienos sąlygomis",
+  "kaimynų_detalės": {
+   "kainos": -24.2,
+   "jungčių_apkrova": -19.0
+  },
+  "kaimynai": {
+   "LV": 134.3,
+   "SE4": 148.8,
+   "PL": 248.0,
+   "EE": 121.4,
+   "FI": 88.1
+  },
+  "lt_lv_skiriasi_val": 6,
+  "kaimynų_būsena": {
+   "SE4": {
+    "kaina": 148.8,
+    "norma_su_šiandienos_dujomis": 198.7,
+    "būsena": "mažesnė nei įprasta",
+    "procentilis": 28
+   },
+   "PL": {
+    "kaina": 248.0,
+    "norma_su_šiandienos_dujomis": 216.7,
+    "būsena": "įprasta",
+    "procentilis": 64
+   },
+   "FI": {
+    "kaina": 88.1,
+    "norma_su_šiandienos_dujomis": 196.1,
+    "būsena": "mažesnė nei įprasta",
+    "procentilis": 22
+   }
+  },
+  "mainai": {
+   "SE4": {
+    "mw": 261,
+    "proc_vartojimo": 14
+   },
+   "PL": {
+    "mw": -228,
+    "proc_vartojimo": -12
+   },
+   "LV": {
+    "mw": 794,
+    "proc_vartojimo": 42
+   },
+   "iš_viso": {
+    "mw": 827,
+    "proc_vartojimo": 44
+   },
+   "maks": {
+    "SE4_imp": 686,
+    "SE4_eksp": 340,
+    "PL_imp": 0,
+    "PL_eksp": 234,
+    "LV_imp": 985,
+    "LV_eksp": 0
+   }
+  },
+  "nordpool": {},
+  "pralaidumai": {
+   "LT–SE4 (NordBalt)": {
+    "importas": {
+     "mw": 700,
+     "min": 700,
+     "nominalas": 700,
+     "pask_data": "2026-12-02"
+    },
+    "eksportas": {
+     "mw": 700,
+     "min": 700,
+     "nominalas": 700,
+     "pask_data": "2026-12-02"
+    }
+   },
+   "LT–PL (LitPol)": {
+    "importas": {
+     "mw": 186,
+     "min": 180,
+     "nominalas": 164,
+     "pask_data": "2026-12-02"
+    },
+    "eksportas": {
+     "mw": 228,
+     "min": 221,
+     "nominalas": 194,
+     "pask_data": "2026-12-02"
+    }
+   },
+   "LT–LV": {
+    "importas": {
+     "mw": 911,
+     "min": 861,
+     "nominalas": 836,
+     "pask_data": "2026-12-02"
+    },
+    "eksportas": {
+     "mw": 858,
+     "min": 714,
+     "nominalas": 943,
+     "pask_data": "2026-12-02"
+    }
+   }
+  },
+  "sąlygos": {
+   "srmc": 189.4,
+   "srmc_norma": 130.8,
+   "cap_def": 0
+  },
+  "jungtys_būsena": {
+   "SE4": {
+    "eksportas_pilnas_val": 0,
+    "importas_pilnas_val": 2
+   },
+   "PL": {
+    "eksportas_pilnas_val": 24,
+    "importas_pilnas_val": 0
+   },
+   "LV": {
+    "eksportas_pilnas_val": 0,
+    "importas_pilnas_val": 7
+   }
+  },
+  "lt_lv": {
+   "brangiau_val": 6,
+   "pigiau_val": 0,
+   "skirtumas": 5.1
+  },
+  "kaimynų_valandos": {
+   "SE4": {
+    "min": 95.7,
+    "max": 189.7,
+    "max_val": 19
+   },
+   "PL": {
+    "min": 175.3,
+    "max": 344.0,
+    "max_val": 18
+   },
+   "LV": {
+    "min": 85.2,
+    "max": 181.5,
+    "max_val": 16
+   },
+   "FI": {
+    "min": 42.7,
+    "max": 148.6,
+    "max_val": 17
+   }
+  },
+  "kitos_aiškinimas": {
+   "nuo": 6,
+   "iki": 24,
+   "valandų": 18,
+   "kryptimi_val": 21,
+   "paros_val": 24,
+   "dalis": 1.0,
+   "kaina": 153.3,
+   "modelis": 194.9,
+   "LV": 147.1,
+   "EE": 130.9,
+   "FI": 100.3,
+   "SE4": 161.4,
+   "PL": 265.0,
+   "lt_lygu_lv_val": 13,
+   "x_se4": 0,
+   "i_se4": 2,
+   "x_pl": 18,
+   "i_pl": 0,
+   "x_lv": 0,
+   "i_lv": 6
+  }
+ },
+ "valandos": [
+  111.24,
+  104.41,
+  86.1,
+  100.02,
+  85.24,
+  98.16,
+  104.38,
+  110.97,
+  146.54,
+  169.78,
+  159.54,
+  151.07,
+  142.41,
+  173.18,
+  176.06,
+  176.12,
+  181.54,
+  181.02,
+  179.06,
+  188.12,
+  166.76,
+  128.46,
+  114.8,
+  110.1
+ ],
+ "naujienos": {
+  "data": "2026-12-01",
+  "sugeneruota": "2026-12-01T05:43:18+02:00",
+  "svarbiausia": 0,
+  "naujienos": [
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "VERT didina tinklų ir prijungimo įkainius",
+    "santrauka": "Gaminantys vartotojai nuo sausio mokės didesnę kainą už naudojimąsi elektros tinklais, nusprendė VERT. Nuo 2027 m. sausio didinami ir naujų elektros vartotojų prijungimo prie skirstomųjų tinklų įkainiai.",
+    "svarba": "didelė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/pramone/2026/11/30/nuo-sausio-paaugs-pasaugojimo-mokestis-taip-pat-didinami-nauju-elektros-vartotoju-prijungimo-ikainiai-593487",
+    "paskelbta": "2026-11-30 19:53",
+    "pavadinimas_en": "VERT increases grid and connection tariffs",
+    "santrauka_en": "Prosumers will pay a higher price for the use of electricity grids from January, VERT has decided. From January 2027, tariffs for connecting new electricity consumers to distribution grids will also increase."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "Svarstomas naftos įmonių viršpelnio mokestis",
+    "santrauka": "Valdantieji svarsto naftos gavybos ir perdirbimo įmonių viršpelnį dvejus metus apmokestinti 33 %.",
+    "svarba": "didelė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/finansai/2026/11/30/valdantieji-svarsto-naftos-imoniu-virspelni-apmokestinti-dvejus-metus-33-593494",
+    "paskelbta": "2026-11-30 22:50",
+    "pavadinimas_en": "Windfall tax on oil companies under consideration",
+    "santrauka_en": "The ruling coalition is considering taxing the windfall profits of oil extraction and refining companies at 33% for two years."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "Elektromobilių vairuotojams keisis programėlė",
+    "santrauka": "Nuo gruodžio elektromobilių vairuotojams teks naudotis kita programėle.",
+    "svarba": "maža",
+    "šaltinis": "15min verslas",
+    "nuoroda": "https://www.15min.lt/verslas/naujiena/autorinka/svarbi-zinia-elektromobiliu-vairuotojams-nuo-gruodzio-teks-naudotis-kita-programele-1636-2817754?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed",
+    "paskelbta": "2026-11-30 16:26",
+    "pavadinimas_en": "Electric vehicle drivers to switch to a different app",
+    "santrauka_en": "From December, electric vehicle drivers will have to use a different app."
+   },
+   {
+    "regionas": "Europa",
+    "pavadinimas": "Čekijos atominė elektrinė atsisako rusiško kuro",
+    "santrauka": "Viena iš dviejų Čekijos atominių elektrinių atsisako rusiško kuro.",
+    "svarba": "vidutinė",
+    "šaltinis": "15min verslas",
+    "nuoroda": "https://www.15min.lt/verslas/naujiena/finansai/cekijos-atomine-elektrine-atsisako-rusisko-kuro-662-2817790?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed",
+    "paskelbta": "2026-11-30 16:43",
+    "pavadinimas_en": "Czech nuclear power plant abandons Russian fuel",
+    "santrauka_en": "One of the Czech Republic’s two nuclear power plants is abandoning Russian fuel."
+   },
+   {
+    "regionas": "Europa",
+    "pavadinimas": "Raginama mažinti energijos kainas konkurencingumui išlaikyti",
+    "santrauka": "„BusinessEurope“ prezidentas Maciejus Wituckis teigia, kad vienas svarbiausių sprendimų Europos pramonės konkurencingumui išlaikyti yra energijos kainų mažinimas.",
+    "svarba": "vidutinė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/verslo-aplinka/2026/11/30/businesseurope-vadovas-europos-konkurencingumui-islaikyti-reikia-mazinti-energijos-kainas-593428",
+    "paskelbta": "2026-11-30 10:07",
+    "pavadinimas_en": "Calls to reduce energy prices to maintain competitiveness",
+    "santrauka_en": "BusinessEurope President Maciej Witucki says that reducing energy prices is one of the most important decisions for maintaining the competitiveness of European industry."
+   },
+   {
+    "regionas": "Europa",
+    "pavadinimas": "Rusijos degalų krizė",
+    "santrauka": "Rusija atideda naftos perdirbimo gamyklų techninės priežiūros darbus ir planuoja didinti degalų importą. Degalų krizė verčia ją imtis nepopuliarių priemonių.",
+    "svarba": "vidutinė",
+    "šaltinis": "15min",
+    "nuoroda": "https://www.15min.lt/naujiena/aktualu/pasaulis/degalu-krize-vercia-rusija-imtis-nepopuliariu-priemoniu-57-2818116?utm_source=rssfeed_default&utm_medium=rss&utm_campaign=rssfeed",
+    "paskelbta": "2026-12-01 00:36",
+    "pavadinimas_en": "Russia’s fuel crisis",
+    "santrauka_en": "Russia is postponing maintenance work at oil refineries and plans to increase fuel imports. The fuel crisis is forcing it to take unpopular measures."
+   },
+   {
+    "regionas": "Pasaulis",
+    "pavadinimas": "„Gazprom“ ir Turkija pratęsia dujų tiekimo sutartį",
+    "santrauka": "„Gazprom“ ir Turkijos valstybinė energetikos įmonė BOTAŞ susitarė pratęsti dujų tiekimo sutartį dar trejiems metams.",
+    "svarba": "maža",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/verslo-aplinka/2026/11/30/rusija-pratesia-duju-tiekimo-susitarima-su-turkija-593489",
+    "paskelbta": "2026-11-30 19:42",
+    "pavadinimas_en": "Gazprom and Turkey extend gas supply contract",
+    "santrauka_en": "Gazprom and Turkey’s state-owned energy company BOTAŞ have agreed to extend the gas supply contract for another three years."
+   }
+  ],
+  "kandidatų": 17
+ },
+ "pasaulio_rinkos": {
+  "kotiruotės_laikas": "2026-12-01T05:33+02:00",
+  "rodikliai": [
+   {
+    "pavadinimas": "Nafta (Brent)",
+    "reikšmė": 89.05,
+    "vienetai": "USD/bbl",
+    "per_dieną": -6.7,
+    "per_7d": -0.36,
+    "per_30d": -24.3
+   },
+   {
+    "pavadinimas": "Dujos (TTF)",
+    "reikšmė": 85.315,
+    "vienetai": "€/MWh",
+    "per_dieną": 2.55,
+    "per_7d": -4.93,
+    "per_30d": -17.92
+   },
+   {
+    "pavadinimas": "Taršos leidimai (ATL)",
+    "reikšmė": 85.25,
+    "vienetai": "€/t",
+    "per_dieną": 1.11,
+    "per_7d": 2.64,
+    "per_30d": -4.8
+   }
+  ]
+ },
+ "teisės_aktai": null,
+ "paramos": [
+  {
+   "pavadinimas": "Pramonės dekarbonizacija",
+   "institucija": "APVA",
+   "būsena": "laukiama",
+   "svarba": "didelė",
+   "pabaiga": "",
+   "pokytis": "",
+   "esmė": "Juridiniams asmenims – pramonės dekarbonizacija, 10 mln. Eur; skelbti planuojama 2026 m. IV ketv. – 2027 m. I ketv.",
+   "nuoroda": "https://apva.lrv.lt/lt/aktualus-kvietimai/"
+  },
+  {
+   "pavadinimas": "Skirstomųjų tinklų skaitmeninio valdymo sistemos AEI plėtrai Vidurio ir Vakarų Lietuvoje (Nr. 03-015-T)",
+   "institucija": "ES investicijos",
+   "būsena": "be pokyčių",
+   "svarba": "didelė",
+   "pabaiga": "2026-12-31",
+   "pokytis": "",
+   "esmė": "Pažangiųjų energetikos sistemų skaitmeninio valdymo diegimas skirstomuosiuose tinkluose, 58,5 mln. Eur",
+   "nuoroda": "https://esinvesticijos.lt/kvietimai?activity_scopes[]=67&status[]=45"
+  },
+  {
+   "pavadinimas": "Skirstomųjų tinklų skaitmeninio valdymo sistemos AEI plėtrai visoje Lietuvoje (Nr. 03-024-T)",
+   "institucija": "ES investicijos",
+   "būsena": "be pokyčių",
+   "svarba": "didelė",
+   "pabaiga": "2026-12-31",
+   "pokytis": "",
+   "esmė": "Pažangiųjų energetikos sistemų skaitmeninio valdymo diegimas skirstomuosiuose tinkluose, 24 mln. Eur",
+   "nuoroda": "https://esinvesticijos.lt/kvietimai?activity_scopes[]=67&status[]=45"
+  },
+  {
+   "pavadinimas": "Klaipėdos LEZ Žaliojo pramonės parko plėtra",
+   "institucija": "APVA",
+   "būsena": "nauja",
+   "svarba": "maža",
+   "pabaiga": "",
+   "pokytis": "Naujas planuojamas kvietimas APVA sąraše",
+   "esmė": "Juridiniams asmenims – Klaipėdos LEZ Žaliojo pramonės parko plėtra, 10 mln. Eur; skelbti planuojama 2027 m. I ketv.",
+   "nuoroda": "https://apva.lrv.lt/lt/aktualus-kvietimai/"
+  }
+ ]
+}
