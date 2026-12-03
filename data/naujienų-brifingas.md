@@ -1,20 +1,20 @@
-# Naujienų brifingas — 2026-12-02
+# Naujienų brifingas — 2026-12-03
 
 ## Lietuva
 
-[**Energetikos ministras ir VERT dėl gaminančių vartotojų mokesčių**](https://www.15min.lt/verslas/naujiena/energetika/sprendima-turetu-atsaukti-arba-atideti-ministras-sureagavo-i-gaminantiems-vartotojams-padidintus-pasaugojimo-mokescius-664-2818852?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed)
-Energetikos ministro žingsnis nukreiptas į VERT, kuri padidino mokesčius gaminantiems vartotojams. Tai aktualu saulės elektrinių savininkams ir visai skirstymo tinklo rinkai. _15min verslas, 2026-12-01 18:03_
+[**Siūlomas viršpelnio mokestis naftos sektoriui**](https://www.vz.lt/verslo-aplinka/2026/12/02/siulomas-virspelnio-mokestis-33-2025-ir-2026-2027-metu-pelno-skirtumo-593595)
+Valdantiesiems sutarus apmokestinti naftos sektoriaus įmones, siūloma 2026 ir 2027 metų naftos gavybos ir perdirbimo įmonių neplanuotai gautą pelną apmokestinti 33 % tarifu. _Verslo žinios, 2026-12-02 12:12_
 
-[**22 mln. eurų ES parama energetikos infrastruktūros apsaugai**](https://www.vz.lt/energetika/2026/12/01/lietuvai-22-mln-eur-es-paramos-energetikos-kritines-infrastrukturos-apsaugai-593558)
-Europos Komisija patvirtino 113 mln. eurų finansavimą kritinės energetikos infrastruktūros atsparumo projektams, kuriuos įgyvendina Estijos, Latvijos, Lietuvos ir Lenkijos elektros perdavimo sistemų operatorės. Lietuvai skirta 22 mln. eurų. _Verslo žinios, 2026-12-01 18:36_
+[**VERT: sprendimas dėl „pasaugojimo“ mokesčių nebus keičiamas**](https://www.15min.lt/verslas/naujiena/energetika/vert-vadovas-sprendimas-del-pasaugojimo-mokesciu-objektyvus-nebus-keiciamas-664-2819670?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed)
+VERT vadovas teigia, kad sprendimas dėl „pasaugojimo“ mokesčių yra objektyvus ir nebus keičiamas. _15min verslas, 2026-12-02 17:28_
 
-[**Siūlymas VERT reguliuoti atliekų deginimo jėgainių kainas**](https://www.15min.lt/verslas/naujiena/bendroves/seime-siulymas-vert-reguliuoti-atlieku-deginimo-jegainiu-kainodara-663-2818946?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed)
-Seime pateiktas siūlymas, kad VERT reguliuotų atliekų deginimo jėgainių kainodarą. _15min verslas, 2026-12-01 20:03_
+## Europa
 
-## Pasaulis
+[**ES atsisakys privalomų dujų saugyklų tikslų**](https://www.vz.lt/energetika/2026/12/02/es-atsisakys-duju-saugojimo-tikslu-ir-pereis-prie-rinkos-principais-grindziamos-sistemos-593631)
+Europos Sąjunga po kitų metų atsisakys privalomų dujų atsargų saugyklose tikslų ir grįš prie rinkos principais grindžiamo požiūrio į tiekimo užtikrinimą. _Verslo žinios, 2026-12-02 19:07_
 
-[**JAV skalūnų naftos bumas gali baigtis**](https://www.vz.lt/energetika/2026/11/30/isgrezeme-visus-lengvai-pasiekiamus-grezinius-ar-jav-skalunu-bumas-baigesi-593463)
-Naftos gavyba Permo baseine praranda pagreitį, nes įmonės išeikvoja geriausius gręžinius. Kyla grėsmė, kad baigsis du dešimtmečius trukęs spartus augimas. _Verslo žinios, 2026-12-01 12:39_
+[**Vokietija sutarė dėl degalų kainų „lubų“**](https://www.15min.lt/verslas/naujiena/finansai/vokietijos-valdzia-sutare-del-degalu-kainu-lubu-662-2819718?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed)
+Vokietijos valdžia sutarė dėl degalų kainų „lubų“. _15min verslas, 2026-12-02 18:02_
 
 ---
-_Generuota automatiškai 2026-12-02 · MB Enerconsult_
+_Generuota automatiškai 2026-12-03 · MB Enerconsult_
