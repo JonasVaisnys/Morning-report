@@ -1,0 +1,425 @@
+{
+ "data": "2026-12-05",
+ "elektros_rinka": {
+  "data": "2026-12-05",
+  "ref_dienų": 34,
+  "galia": {
+   "vėjas": 2507,
+   "saulė": 3018
+  },
+  "vartojimas": {
+   "mw": 1626,
+   "norma": 1588,
+   "intervalas": [
+    1557,
+    1636
+   ],
+   "būsena": "įprastas",
+   "nuokrypis_proc": 2.3,
+   "procentilis": null
+  },
+  "vėjas": {
+   "mw": 229,
+   "norma": 589,
+   "intervalas": [
+    444,
+    859
+   ],
+   "būsena": "mažesnė nei įprasta",
+   "procentilis": 18
+  },
+  "saulė": {
+   "mw": 37,
+   "norma": 14,
+   "intervalas": [
+    9,
+    17
+   ],
+   "būsena": "didesnė nei įprasta",
+   "procentilis": 82
+  },
+  "kita_gamyba": {
+   "mw": 338,
+   "norma": 179,
+   "būsena": "gerokai didesnė nei įprasta",
+   "valandos": "00–06",
+   "vėjas_faktas": 188,
+   "saulė_faktas": 0,
+   "vartojimas_faktas": 1400
+  },
+  "dujos": {
+   "ttf": 80.9,
+   "norma_12mėn": 54.8,
+   "santykis": 1.48,
+   "būsena": "gerokai brangesnės nei įprasta",
+   "prieš_metus": 27.1
+  },
+  "kaina": {
+   "lt": 295.9,
+   "norma": 119.5,
+   "intervalas": [
+    95,
+    155
+   ],
+   "norma_su_šiandienos_dujomis": 164.0,
+   "būsena": "gerokai didesnė nei įprasta",
+   "min": 239.5,
+   "max": 397.1,
+   "min_val": 6,
+   "max_val": 14,
+   "modelis": 353.0,
+   "modelis_su_jungtimis": 288.1
+  },
+  "indėliai": {
+   "dujos": 80.2,
+   "vartojimas": 3.5,
+   "vėjas": 34.5,
+   "saulė": -2.6,
+   "pralaidumai": 0.0,
+   "kaimynai": 55.0,
+   "kita": 5.7
+  },
+  "dujų_metodas": "šiandienos sąlygomis",
+  "kaimynų_detalės": {
+   "kainos": 102.3,
+   "jungčių_apkrova": -47.3
+  },
+  "kaimynai": {
+   "LV": 187.1,
+   "SE4": 263.2,
+   "PL": 301.1,
+   "EE": 187.0,
+   "FI": 12.1
+  },
+  "lt_lv_skiriasi_val": 24,
+  "kaimynų_būsena": {
+   "SE4": {
+    "kaina": 263.2,
+    "norma_su_šiandienos_dujomis": 112.3,
+    "būsena": "gerokai didesnė nei įprasta",
+    "procentilis": 100
+   },
+   "PL": {
+    "kaina": 301.1,
+    "norma_su_šiandienos_dujomis": 170.0,
+    "būsena": "gerokai didesnė nei įprasta",
+    "procentilis": 100
+   },
+   "FI": {
+    "kaina": 12.1,
+    "norma_su_šiandienos_dujomis": 85.3,
+    "būsena": "mažesnė nei įprasta",
+    "procentilis": 15
+   }
+  },
+  "mainai": {
+   "SE4": {
+    "mw": 602,
+    "proc_vartojimo": 37
+   },
+   "PL": {
+    "mw": -111,
+    "proc_vartojimo": -7
+   },
+   "LV": {
+    "mw": 696,
+    "proc_vartojimo": 43
+   },
+   "iš_viso": {
+    "mw": 1187,
+    "proc_vartojimo": 73
+   },
+   "maks": {
+    "SE4_imp": 700,
+    "SE4_eksp": 76,
+    "PL_imp": 93,
+    "PL_eksp": 208,
+    "LV_imp": 941,
+    "LV_eksp": 0
+   }
+  },
+  "nordpool": {},
+  "pralaidumai": {
+   "LT–SE4 (NordBalt)": {
+    "importas": {
+     "mw": 700,
+     "min": 700,
+     "nominalas": 700,
+     "pask_data": "2026-12-06"
+    },
+    "eksportas": {
+     "mw": 700,
+     "min": 700,
+     "nominalas": 700,
+     "pask_data": "2026-12-06"
+    }
+   },
+   "LT–PL (LitPol)": {
+    "importas": {
+     "mw": 184,
+     "min": 180,
+     "nominalas": 164,
+     "pask_data": "2026-12-06"
+    },
+    "eksportas": {
+     "mw": 202,
+     "min": 192,
+     "nominalas": 195,
+     "pask_data": "2026-12-06"
+    }
+   },
+   "LT–LV": {
+    "importas": {
+     "mw": 696,
+     "min": 556,
+     "nominalas": 836,
+     "pask_data": "2026-12-06"
+    },
+    "eksportas": {
+     "mw": 796,
+     "min": 688,
+     "nominalas": 943,
+     "pask_data": "2026-12-06"
+    }
+   }
+  },
+  "sąlygos": {
+   "srmc": 180.9,
+   "srmc_norma": 131.9,
+   "cap_def": 0
+  },
+  "jungtys_būsena": {
+   "SE4": {
+    "eksportas_pilnas_val": 0,
+    "importas_pilnas_val": 17
+   },
+   "PL": {
+    "eksportas_pilnas_val": 9,
+    "importas_pilnas_val": 0
+   },
+   "LV": {
+    "eksportas_pilnas_val": 0,
+    "importas_pilnas_val": 24
+   }
+  },
+  "lt_lv": {
+   "brangiau_val": 24,
+   "pigiau_val": 0,
+   "skirtumas": 108.8
+  },
+  "kaimynų_valandos": {
+   "SE4": {
+    "min": 232.1,
+    "max": 302.2,
+    "max_val": 17
+   },
+   "PL": {
+    "min": 185.0,
+    "max": 408.1,
+    "max_val": 14
+   },
+   "LV": {
+    "min": 111.2,
+    "max": 258.0,
+    "max_val": 10
+   },
+   "FI": {
+    "min": 5.1,
+    "max": 15.9,
+    "max_val": 8
+   }
+  }
+ },
+ "valandos": [
+  270.16,
+  245.56,
+  243.38,
+  240.05,
+  243.46,
+  241.44,
+  239.45,
+  258.19,
+  263.01,
+  276.69,
+  300.73,
+  325.02,
+  350.12,
+  368.2,
+  397.09,
+  359.8,
+  364.4,
+  361.86,
+  347.11,
+  309.19,
+  292.57,
+  283.6,
+  264.78,
+  255.84
+ ],
+ "naujienos": {
+  "data": "2026-12-05",
+  "sugeneruota": "2026-12-05T05:37:14+02:00",
+  "svarbiausia": 0,
+  "naujienos": [
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "Lapkritį didmeninė elektros kaina išaugo dvigubai",
+    "santrauka": "Vidutinė didmeninė elektros kaina Lietuvoje lapkritį, palyginti su spaliu, padidėjo 2,02 karto iki 230 Eur/MWh.",
+    "svarba": "didelė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/energetika/2026/12/04/vidutine-didmenine-lapkricio-elektros-kaina-buvo-dukart-didesne-nei-spali-593698",
+    "paskelbta": "2026-12-04 11:50",
+    "pavadinimas_en": "Wholesale electricity price doubled in November",
+    "santrauka_en": "The average wholesale electricity price in Lithuania rose 2.02-fold in November compared with October, to 230 EUR/MWh."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "Klaipėdoje pradėtas statyti 280 MWh kaupiklių parkas",
+    "santrauka": "Klaipėdoje bus statomas 40 mln. eurų vertės elektros kaupiklių parkas. Projektą Tilžės turgaus teritorijoje įgyvendina „Tilžės turgus“ kartu su aštuoniais partneriais, tarp jų – bendrovė „Pinus LT“.",
+    "svarba": "didelė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/energetika/2026/12/04/klaipedos-tilzes-turguje-pradetas-statyti-280-mwh-talpos-kaupikliu-parkas-593705",
+    "paskelbta": "2026-12-04 12:41",
+    "pavadinimas_en": "Construction of a 280 MWh energy storage (battery) park begins in Klaipėda",
+    "santrauka_en": "An energy storage (battery) park worth EUR 40 million will be built in Klaipėda. The project in the Tilžės turgus territory is being implemented by Tilžės turgus together with eight partners, including Pinus LT."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "Svarstoma įšaldyti degalų akcizo CO2 dedamąją",
+    "santrauka": "„Valstiečiams“ siūlant nuo kitų metų sausio įšaldyti degalų akcizo CO2 dedamosios augimą, premjeras sako, kad pasiūlymas intensyviai svarstomas. Sprendimas paaiškės anksčiausiai gruodžio pabaigoje.",
+    "svarba": "vidutinė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/verslo-aplinka/2026/12/04/premjeras-svarstoma-laikinai-isaldyti-degalu-akcizo-co2-dedamaja-sprendimas-metu-sanduroje-593733",
+    "paskelbta": "2026-12-04 17:40",
+    "pavadinimas_en": "Freezing the CO2 component of the fuel excise duty under consideration",
+    "santrauka_en": "As the Farmers (“Valstiečiai”) propose freezing the growth of the CO2 component of the fuel excise duty from January next year, the Prime Minister says the proposal is being intensively considered. A decision will be made at the earliest at the end of December."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "„Kauno stiklas“ prašo restruktūrizavimo dėl energijos kainų",
+    "santrauka": "Aukštos energijos išteklių kainos ir banko reikalavimas skubiai grąžinti kredito linijos lėšas privertė stiklo butelių gamintoją „Kauno stiklas“ prašyti restruktūrizavimo. Skaičiuojama ir kiek kainuotų gamyklą iškelti iš Kauno.",
+    "svarba": "vidutinė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/pramone/2026/12/04/kauno-stiklas-praso-restrukturizavimo-skaudziausia-smugi-sudave-bankas-593658",
+    "paskelbta": "2026-12-04 09:34",
+    "pavadinimas_en": "Kauno stiklas seeks restructuring because of energy prices",
+    "santrauka_en": "High energy resource prices and a bank’s demand for the urgent repayment of credit line funds have forced glass bottle manufacturer Kauno stiklas to seek restructuring. The cost of relocating the plant from Kaunas is also being calculated."
+   },
+   {
+    "regionas": "Europa",
+    "pavadinimas": "Sutarta griežtinti sankcijas Rusijos „šešėliniam laivynui“",
+    "santrauka": "Ukrainos sąjungininkai, vadovaujami Prancūzijos ir Jungtinės Karalystės, sutarė sugriežtinti sankcijas senstantiems tanklaiviams. Maskva juos naudoja siekdama apeiti naftos eksporto apribojimus.",
+    "svarba": "vidutinė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/verslo-aplinka/2026/12/04/derybose-del-rusijos-seselinio-laivyno-sutarta-grieztinti-sankcijas-593749",
+    "paskelbta": "2026-12-04 21:40",
+    "pavadinimas_en": "Agreement reached to tighten sanctions on Russia’s “shadow fleet”",
+    "santrauka_en": "Ukraine’s allies, led by France and the United Kingdom, have agreed to tighten sanctions on ageing tankers. Moscow uses them to circumvent restrictions on oil exports."
+   },
+   {
+    "regionas": "Pasaulis",
+    "pavadinimas": "Hormūzo krizė keičia pasaulio energetikos sistemą",
+    "santrauka": "Hormūzo sąsiaurio krizė sukėlė didžiausią istorijoje energijos tiekimo sukrėtimą ir keičia valstybių požiūrį į energetinį saugumą. Nauja ataskaita aprašo, kas gali laukti toliau.",
+    "svarba": "vidutinė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/izvalgos/2026/12/03/o-alsauskas-nauja-realybe-kaip-precedento-neturintis-sukretimas-keicia-pasaulio-energetikos-sistema-593485",
+    "paskelbta": "2026-12-04 13:13",
+    "pavadinimas_en": "Hormuz crisis is changing the global energy system",
+    "santrauka_en": "The crisis in the Strait of Hormuz has caused the largest energy supply shock in history and is changing states’ approach to energy security. A new report describes what may lie ahead."
+   }
+  ],
+  "kandidatų": 17
+ },
+ "pasaulio_rinkos": {
+  "kotiruotės_laikas": "2026-12-04T23:59+02:00",
+  "rodikliai": [
+   {
+    "pavadinimas": "Nafta (Brent)",
+    "reikšmė": 91.44,
+    "vienetai": "USD/bbl",
+    "per_dieną": -1.61,
+    "per_7d": -4.19,
+    "per_30d": -3.36
+   },
+   {
+    "pavadinimas": "Dujos (TTF)",
+    "reikšmė": 80.88,
+    "vienetai": "€/MWh",
+    "per_dieną": -0.7,
+    "per_7d": -2.78,
+    "per_30d": -8.18
+   },
+   {
+    "pavadinimas": "Taršos leidimai (ATL)",
+    "reikšmė": 84.05,
+    "vienetai": "€/t",
+    "per_dieną": 0.15,
+    "per_7d": -0.31,
+    "per_30d": -6.78
+   }
+  ]
+ },
+ "teisės_aktai": null,
+ "paramos": [
+  {
+   "pavadinimas": "Pramonės dekarbonizacija",
+   "institucija": "APVA",
+   "būsena": "laukiama",
+   "svarba": "didelė",
+   "pabaiga": "",
+   "pokytis": "",
+   "esmė": "Juridiniams asmenims – pramonės dekarbonizacija, 10 mln. Eur; skelbti planuojama 2026 m. IV ketv. – 2027 m. I ketv.",
+   "nuoroda": "https://apva.lrv.lt/lt/aktualus-kvietimai/"
+  },
+  {
+   "pavadinimas": "Skirstomųjų tinklų skaitmeninio valdymo sistemos AEI plėtrai Vidurio ir Vakarų Lietuvoje (Nr. 03-015-T)",
+   "institucija": "ES investicijos",
+   "būsena": "be pokyčių",
+   "svarba": "didelė",
+   "pabaiga": "2026-12-31",
+   "pokytis": "",
+   "esmė": "Pažangiųjų energetikos sistemų skaitmeninio valdymo diegimas skirstomuosiuose tinkluose, 58,5 mln. Eur",
+   "nuoroda": "https://esinvesticijos.lt/kvietimai/pazangiuju-energetikos-sistemu-skaitmeninio-valdymo-sistemu-diegimas-pritaikant-elektros-energijos-skirstomuosius-tinklus-aei-pletrai-vidurio-ir-vakaru-lietuvoje"
+  },
+  {
+   "pavadinimas": "Skirstomųjų tinklų skaitmeninio valdymo sistemos AEI plėtrai visoje Lietuvoje (Nr. 03-024-T)",
+   "institucija": "ES investicijos",
+   "būsena": "be pokyčių",
+   "svarba": "didelė",
+   "pabaiga": "2026-12-31",
+   "pokytis": "",
+   "esmė": "Pažangiųjų energetikos sistemų skaitmeninio valdymo diegimas skirstomuosiuose tinkluose, 24 mln. Eur",
+   "nuoroda": "https://esinvesticijos.lt/kvietimai/pazangiuju-energetikos-sistemu-skaitmeninio-valdymo-sistemu-diegimas-pritaikant-elektros-energijos-skirstomuosius-tinklus-aei-pletrai-visoje-lietuvoje"
+  },
+  {
+   "pavadinimas": "Centralizuoto šildymo modernizavimas, 33 mln. Eur (planuojamas)",
+   "institucija": "Energetikos ministerija",
+   "būsena": "nauja",
+   "svarba": "vidutinė",
+   "pabaiga": "",
+   "pokytis": "Ministerija paskelbė, kad nukreipia 33 mln. Eur šilumos ūkio modernizavimui",
+   "esmė": "Šilumos ūkiui – biokuro katilai ir talpyklos (12,7 mln. Eur, Vidurio ir vakarų Lietuva), šilumos siurbliai ir atliekinė šiluma (9,3 mln. Eur, Sostinės regionas), šilumos tinklai (11 mln. Eur)",
+   "nuoroda": "https://enmin.lrv.lt/lt/naujienos/centralizuoto-sildymo-modernizavimui-33-mln-euru-4zMz/"
+  },
+  {
+   "pavadinimas": "Paskolos šilumos tiekėjams ir gamintojams",
+   "institucija": "ILTE",
+   "būsena": "nauja",
+   "svarba": "vidutinė",
+   "pabaiga": "",
+   "pokytis": "Atnaujintas kvietimas pagal veiklą „CŠT tinklo pritaikymas 4-os kartos šilumos tiekimo sistemai“ Vidurio ir Vakarų Lietuvoje; kitos veiklos laikinai sustabdytos",
+   "esmė": "Šilumos tiekėjams ir nepriklausomiems gamintojams – paskolos su dotacija (iki 20–25 proc.) CŠT atnaujinimui, 2 proc. palūkanos, iš viso 102 mln. Eur",
+   "nuoroda": "https://ilte.lt/visi-finansavimo-sprendimai/paskolos-silumos-tiekejams-ir-gamintojams-221"
+  },
+  {
+   "pavadinimas": "Gatvių apšvietimo infrastruktūros modernizavimas 2026-10 (MF-EM-GA01)",
+   "institucija": "APVA",
+   "būsena": "pasikeitė",
+   "svarba": "vidutinė",
+   "pabaiga": "2027-04-07",
+   "pokytis": "Lėšų likutis 5 707 484 → 5 747 092 Eur",
+   "esmė": "Juridiniams asmenims – gatvių apšvietimo modernizavimas, 10 mln. Eur (likutis 5,75 mln. Eur)",
+   "nuoroda": "https://apvis.apva.lt/"
+  }
+ ]
+}

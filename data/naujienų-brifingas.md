@@ -1,34 +1,28 @@
-# Naujienų brifingas — 2026-12-04
+# Naujienų brifingas — 2026-12-05
 
 ## Lietuva
 
-[**Penktadienį numatomas elektros kainos rekordas**](https://www.15min.lt/verslas/naujiena/energetika/penktadieni-elektros-kainos-rekordas-birzoje-kaina-priartes-prie-1-euro-uz-kilovatvalande-664-2820730?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed)
-Penktadienį biržoje elektros kaina priartės prie 1 euro už kilovatvalandę, o tai bus kainos rekordas. _15min verslas, 2026-12-03 19:31_
+[**Lapkritį didmeninė elektros kaina išaugo dvigubai**](https://www.vz.lt/energetika/2026/12/04/vidutine-didmenine-lapkricio-elektros-kaina-buvo-dukart-didesne-nei-spali-593698)
+Vidutinė didmeninė elektros kaina Lietuvoje lapkritį, palyginti su spaliu, padidėjo 2,02 karto iki 230 Eur/MWh. _Verslo žinios, 2026-12-04 11:50_
 
-[**Elektrai imlioms įmonėms – lengvesnės mokėjimo sąlygos**](https://www.15min.lt/verslas/naujiena/finansai/seimas-nusiteikes-leisti-elektrai-imlioms-imonems-uz-ja-moketi-maziau-o-skola-grazinti-veliau-662-2820598?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed)
-Seimas nusiteikęs leisti elektrai imlioms įmonėms už elektrą mokėti mažiau, o susidariusią skolą grąžinti vėliau. _15min verslas, 2026-12-03 17:23_
+[**Klaipėdoje pradėtas statyti 280 MWh kaupiklių parkas**](https://www.vz.lt/energetika/2026/12/04/klaipedos-tilzes-turguje-pradetas-statyti-280-mwh-talpos-kaupikliu-parkas-593705)
+Klaipėdoje bus statomas 40 mln. eurų vertės elektros kaupiklių parkas. Projektą Tilžės turgaus teritorijoje įgyvendina „Tilžės turgus“ kartu su aštuoniais partneriais, tarp jų – bendrovė „Pinus LT“. _Verslo žinios, 2026-12-04 12:41_
 
-[**Elektros kaina lapkritį išaugo dukart**](https://www.15min.lt/verslas/naujiena/energetika/elektros-kaina-lapkriti-del-atvesusiu-oru-ir-isaugusio-poreikio-lietuvoje-augo-dukart-664-2820624?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed)
-Dėl atvėsusių orų ir išaugusio poreikio elektros kaina Lietuvoje lapkritį augo dukart. _15min verslas, 2026-12-03 17:47_
+[**Svarstoma įšaldyti degalų akcizo CO2 dedamąją**](https://www.vz.lt/verslo-aplinka/2026/12/04/premjeras-svarstoma-laikinai-isaldyti-degalu-akcizo-co2-dedamaja-sprendimas-metu-sanduroje-593733)
+„Valstiečiams“ siūlant nuo kitų metų sausio įšaldyti degalų akcizo CO2 dedamosios augimą, premjeras sako, kad pasiūlymas intensyviai svarstomas. Sprendimas paaiškės anksčiausiai gruodžio pabaigoje. _Verslo žinios, 2026-12-04 17:40_
 
-[**Teisininkai abejoja naftos įmonių viršpelnio mokesčiu**](https://www.vz.lt/finansai/2026/12/03/seimo-teisininkai-virspelnio-mokestis-atgaline-data-priestarautu-istatymams-593656)
-Seimo Teisės departamentas pareiškė, kad valdančiųjų siūlymas 33 % laikinai apmokestinti naftos įmonių 2026–2027 metų viršpelnį būtų neteisėtas. Pasak departamento, mokestis už 2026-uosius būtų renkamas atgaline data, o tai prieštarauja įstatymams. _Verslo žinios, 2026-12-03 13:45_
+[**„Kauno stiklas“ prašo restruktūrizavimo dėl energijos kainų**](https://www.vz.lt/pramone/2026/12/04/kauno-stiklas-praso-restrukturizavimo-skaudziausia-smugi-sudave-bankas-593658)
+Aukštos energijos išteklių kainos ir banko reikalavimas skubiai grąžinti kredito linijos lėšas privertė stiklo butelių gamintoją „Kauno stiklas“ prašyti restruktūrizavimo. Skaičiuojama ir kiek kainuotų gamyklą iškelti iš Kauno. _Verslo žinios, 2026-12-04 09:34_
 
-[**Degalinės skelbs kainas realiu laiku**](https://www.vz.lt/prekyba/2026/12/03/seimas-ipareigojo-degalines-nuo-sausio-skelbti-kuro-kainas-realiu-laiku-593657)
-Seimas įpareigojo šalies degalines nuo 2027 m. sausio skelbti degalų kainas realiu laiku. _Verslo žinios, 2026-12-03 13:56_
+## Europa
 
-[**Naujos geoterminių sistemų įrengimo taisyklės**](https://www.vz.lt/statyba-ir-nt/2026/12/04/ka-naujos-geoterminiu-sistemu-irengimo-taisykles-keicia-nt-ir-energetikos-verslui-593597)
-Lankstesnės gręžinių projektavimo ir įrengimo taisyklės leidžia iš naujo įvertinti šildymo ir vėsinimo sistemų pasirinkimą NT projektuose. Pirmą kartą numatytas ir atskiras šilumos kaupimo geoterminėse sistemose reglamentavimas. _Verslo žinios, 2026-12-04 05:40_
-
-## Kaimynai
-
-[**„Orlen“ aptiko naują dujų telkinį Šiaurės jūroje**](https://www.15min.lt/verslas/naujiena/finansai/orlen-skelbia-siaures-juroje-aptikusi-nauja-duju-ir-kondensato-istekliu-662-2820668?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed)
-„Orlen“ skelbia Šiaurės jūroje aptikusi naują dujų ir kondensato išteklių. _15min verslas, 2026-12-03 18:20_
+[**Sutarta griežtinti sankcijas Rusijos „šešėliniam laivynui“**](https://www.vz.lt/verslo-aplinka/2026/12/04/derybose-del-rusijos-seselinio-laivyno-sutarta-grieztinti-sankcijas-593749)
+Ukrainos sąjungininkai, vadovaujami Prancūzijos ir Jungtinės Karalystės, sutarė sugriežtinti sankcijas senstantiems tanklaiviams. Maskva juos naudoja siekdama apeiti naftos eksporto apribojimus. _Verslo žinios, 2026-12-04 21:40_
 
 ## Pasaulis
 
-[**Naftos perdirbimo maržose nebeliko Irano karo premijos**](https://www.vz.lt/rinkos/2026/12/03/kol-sugalvos-mokesti-neliks-ko-apmokestinti-naftos-perdirbimo-marzose-neliko-irano-karo-premijos-593550)
-Pasaulio naftos rinka atrado trapų balansą: padidėjo naftos srautas Hormuzo sąsiauriu, o nafta, benzinas ir dyzelinas pinga. Naftos perdirbimo maržose nebeliko Irano karo premijos. _Verslo žinios, 2026-12-03 12:43_
+[**Hormūzo krizė keičia pasaulio energetikos sistemą**](https://www.vz.lt/izvalgos/2026/12/03/o-alsauskas-nauja-realybe-kaip-precedento-neturintis-sukretimas-keicia-pasaulio-energetikos-sistema-593485)
+Hormūzo sąsiaurio krizė sukėlė didžiausią istorijoje energijos tiekimo sukrėtimą ir keičia valstybių požiūrį į energetinį saugumą. Nauja ataskaita aprašo, kas gali laukti toliau. _Verslo žinios, 2026-12-04 13:13_
 
 ---
-_Generuota automatiškai 2026-12-04 · MB Enerconsult_
+_Generuota automatiškai 2026-12-05 · MB Enerconsult_
