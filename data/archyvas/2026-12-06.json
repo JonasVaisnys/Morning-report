@@ -1,0 +1,454 @@
+{
+ "data": "2026-12-06",
+ "elektros_rinka": {
+  "data": "2026-12-06",
+  "ref_dienų": 35,
+  "galia": {
+   "vėjas": 2507,
+   "saulė": 3018
+  },
+  "vartojimas": {
+   "mw": 1585,
+   "norma": 1611,
+   "intervalas": [
+    1579,
+    1659
+   ],
+   "būsena": "įprastas",
+   "nuokrypis_proc": -1.6,
+   "procentilis": null
+  },
+  "vėjas": {
+   "mw": 621,
+   "norma": 612,
+   "intervalas": [
+    464,
+    860
+   ],
+   "būsena": "įprasta",
+   "procentilis": 51
+  },
+  "saulė": {
+   "mw": 33,
+   "norma": 14,
+   "intervalas": [
+    9,
+    17
+   ],
+   "būsena": "didesnė nei įprasta",
+   "procentilis": 86
+  },
+  "kita_gamyba": {
+   "mw": 325,
+   "norma": 180,
+   "būsena": "gerokai didesnė nei įprasta",
+   "valandos": "00–06",
+   "vėjas_faktas": 916,
+   "saulė_faktas": 0,
+   "vartojimas_faktas": 1353
+  },
+  "dujos": {
+   "ttf": 80.2,
+   "norma_12mėn": 54.9,
+   "santykis": 1.46,
+   "būsena": "gerokai brangesnės nei įprasta",
+   "prieš_metus": 27.3
+  },
+  "kaina": {
+   "lt": 259.9,
+   "norma": 118.2,
+   "intervalas": [
+    93,
+    156
+   ],
+   "norma_su_šiandienos_dujomis": 160.8,
+   "būsena": "gerokai didesnė nei įprasta",
+   "min": 213.5,
+   "max": 331.8,
+   "min_val": 4,
+   "max_val": 18,
+   "modelis": 277.2,
+   "modelis_su_jungtimis": 247.7
+  },
+  "indėliai": {
+   "dujos": 68.8,
+   "vartojimas": -1.7,
+   "vėjas": 1.8,
+   "saulė": -1.1,
+   "pralaidumai": 0.0,
+   "kaimynai": 64.9,
+   "kita": 9.0
+  },
+  "dujų_metodas": "šiandienos sąlygomis",
+  "kaimynų_detalės": {
+   "kainos": 86.6,
+   "jungčių_apkrova": -21.8
+  },
+  "kaimynai": {
+   "LV": 168.3,
+   "SE4": 257.6,
+   "PL": 242.5,
+   "EE": 144.0,
+   "FI": 5.1
+  },
+  "lt_lv_skiriasi_val": 22,
+  "kaimynų_būsena": {
+   "SE4": {
+    "kaina": 257.6,
+    "norma_su_šiandienos_dujomis": 110.5,
+    "būsena": "gerokai didesnė nei įprasta",
+    "procentilis": 100
+   },
+   "PL": {
+    "kaina": 242.5,
+    "norma_su_šiandienos_dujomis": 170.4,
+    "būsena": "didesnė nei įprasta",
+    "procentilis": 89
+   },
+   "FI": {
+    "kaina": 5.1,
+    "norma_su_šiandienos_dujomis": 72.8,
+    "būsena": "gerokai mažesnė nei įprasta",
+    "procentilis": 3
+   }
+  },
+  "mainai": {
+   "SE4": {
+    "mw": -98,
+    "proc_vartojimo": -6
+   },
+   "PL": {
+    "mw": -164,
+    "proc_vartojimo": -10
+   },
+   "LV": {
+    "mw": 834,
+    "proc_vartojimo": 53
+   },
+   "iš_viso": {
+    "mw": 572,
+    "proc_vartojimo": 36
+   },
+   "maks": {
+    "SE4_imp": 193,
+    "SE4_eksp": 596,
+    "PL_imp": 75,
+    "PL_eksp": 224,
+    "LV_imp": 1021,
+    "LV_eksp": 0
+   }
+  },
+  "nordpool": {},
+  "pralaidumai": {
+   "LT–SE4 (NordBalt)": {
+    "importas": {
+     "mw": 700,
+     "min": 700,
+     "nominalas": 700,
+     "pask_data": "2026-12-07"
+    },
+    "eksportas": {
+     "mw": 700,
+     "min": 700,
+     "nominalas": 700,
+     "pask_data": "2026-12-07"
+    }
+   },
+   "LT–PL (LitPol)": {
+    "importas": {
+     "mw": 184,
+     "min": 182,
+     "nominalas": 164,
+     "pask_data": "2026-12-07"
+    },
+    "eksportas": {
+     "mw": 222,
+     "min": 211,
+     "nominalas": 195,
+     "pask_data": "2026-12-07"
+    }
+   },
+   "LT–LV": {
+    "importas": {
+     "mw": 836,
+     "min": 704,
+     "nominalas": 836,
+     "pask_data": "2026-12-07"
+    },
+    "eksportas": {
+     "mw": 791,
+     "min": 740,
+     "nominalas": 943,
+     "pask_data": "2026-12-07"
+    }
+   }
+  },
+  "sąlygos": {
+   "srmc": 179.7,
+   "srmc_norma": 132.1,
+   "cap_def": 0
+  },
+  "jungtys_būsena": {
+   "SE4": {
+    "eksportas_pilnas_val": 0,
+    "importas_pilnas_val": 0
+   },
+   "PL": {
+    "eksportas_pilnas_val": 9,
+    "importas_pilnas_val": 0
+   },
+   "LV": {
+    "eksportas_pilnas_val": 0,
+    "importas_pilnas_val": 24
+   }
+  },
+  "lt_lv": {
+   "brangiau_val": 22,
+   "pigiau_val": 0,
+   "skirtumas": 91.5
+  },
+  "kaimynų_valandos": {
+   "SE4": {
+    "min": 212.1,
+    "max": 329.2,
+    "max_val": 18
+   },
+   "PL": {
+    "min": 162.8,
+    "max": 334.5,
+    "max_val": 18
+   },
+   "LV": {
+    "min": 111.7,
+    "max": 240.8,
+    "max_val": 9
+   },
+   "FI": {
+    "min": 3.1,
+    "max": 6.6,
+    "max_val": 15
+   }
+  }
+ },
+ "valandos": [
+  236.1,
+  214.78,
+  218.79,
+  220.79,
+  213.45,
+  217.41,
+  221.99,
+  219.61,
+  226.08,
+  240.81,
+  250.46,
+  250.31,
+  251.69,
+  253.3,
+  257.69,
+  264.17,
+  294.11,
+  318.74,
+  331.84,
+  325.73,
+  322.97,
+  318.25,
+  290.08,
+  277.99
+ ],
+ "naujienos": {
+  "data": "2026-12-06",
+  "sugeneruota": "2026-12-06T05:40:30+02:00",
+  "svarbiausia": 0,
+  "naujienos": [
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "Siūloma įšaldyti dyzelino akcizo CO2 dedamąją",
+    "santrauka": "Socialdemokratai ir „valstiečiai“ siūlo įšaldyti dyzelino ir gazolių akcizo CO2 dedamąją. Iniciatyva gali turėti įtakos degalų rinkai ir kuro tiekėjams.",
+    "svarba": "vidutinė",
+    "šaltinis": "15min verslas",
+    "nuoroda": "https://www.15min.lt/verslas/naujiena/finansai/socialdemokratai-ir-valstieciai-siulo-isaldyti-dyzelino-ir-gazoliu-akcizo-co2-dedamaja-662-2821678?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed",
+    "paskelbta": "2026-12-04 19:55",
+    "pavadinimas_en": "Proposal to freeze the CO2 component of the diesel excise duty",
+    "santrauka_en": "The Social Democrats and the “Farmers” propose freezing the CO2 component of the excise duty on diesel and gas oils. The initiative may affect the fuel market and fuel suppliers."
+   },
+   {
+    "regionas": "Europa",
+    "pavadinimas": "Griežtinamos sankcijos Rusijos šešėliniam laivynui",
+    "santrauka": "Ukrainos sąjungininkai, vadovaujami Prancūzijos ir Jungtinės Karalystės, sutarė sugriežtinti sankcijas Rusijos šešėliniam laivynui. Tai senstantys tanklaiviai, kuriuos Maskva naudoja naftos eksporto apribojimams apeiti.",
+    "svarba": "vidutinė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/verslo-aplinka/2026/12/04/derybose-del-rusijos-seselinio-laivyno-sutarta-grieztinti-sankcijas-593749",
+    "paskelbta": "2026-12-04 21:40",
+    "pavadinimas_en": "Sanctions on Russia’s shadow fleet to be tightened",
+    "santrauka_en": "Ukraine’s allies, led by France and the United Kingdom, have agreed to tighten sanctions on Russia’s shadow fleet. These are ageing tankers that Moscow uses to circumvent oil export restrictions."
+   },
+   {
+    "regionas": "Pasaulis",
+    "pavadinimas": "Husiai grasina „Aramco“ būstinei Rijade",
+    "santrauka": "Husiai Saudo Arabijos sostinėje pagrasino smogti dangoraižiui ir „Aramco“ būstinei. Grėsmė liečia didžiausią naftos bendrovę regione.",
+    "svarba": "maža",
+    "šaltinis": "15min",
+    "nuoroda": "https://www.15min.lt/naujiena/aktualu/pasaulis/husiai-saudo-arabijos-sostineje-pagrasino-smogti-dangoraiziui-ir-aramco-bustinei-57-2822008?utm_source=rssfeed_default&utm_medium=rss&utm_campaign=rssfeed",
+    "paskelbta": "2026-12-05 19:04",
+    "pavadinimas_en": "Houthis threaten Aramco headquarters in Riyadh",
+    "santrauka_en": "The Houthis have threatened to strike a skyscraper and the Aramco headquarters in the Saudi Arabian capital. The threat concerns the largest oil company in the region."
+   }
+  ],
+  "kandidatų": 8
+ },
+ "pasaulio_rinkos": {
+  "kotiruotės_laikas": "2026-12-04T23:59+02:00",
+  "rodikliai": [
+   {
+    "pavadinimas": "Nafta (Brent)",
+    "reikšmė": 91.63,
+    "vienetai": "USD/bbl",
+    "per_dieną": -1.41,
+    "per_7d": -3.99,
+    "per_30d": -3.16
+   },
+   {
+    "pavadinimas": "Dujos (TTF)",
+    "reikšmė": 80.203,
+    "vienetai": "€/MWh",
+    "per_dieną": -1.53,
+    "per_7d": -3.6,
+    "per_30d": -8.95
+   },
+   {
+    "pavadinimas": "Taršos leidimai (ATL)",
+    "reikšmė": 84.05,
+    "vienetai": "€/t",
+    "per_dieną": 0.15,
+    "per_7d": -0.31,
+    "per_30d": -6.78
+   }
+  ]
+ },
+ "teisės_aktai": [
+  {
+   "pavadinimas": "Dėl Lietuvos Respublikos elektros energetikos įstatymo Nr. VIII- 1881 72-1 straipsnio pakeitimo įstatymo projekto Nr. XVP-1848",
+   "sritis": "Elektra",
+   "rusis": "Nutarimas",
+   "priimtas": "2026-12-04",
+   "paskelbta_tar": "2026-12-04",
+   "isigalioja": "2026-12-04",
+   "galioj_busena": null,
+   "priemusi_inst": "Lietuvos Respublikos Vyriausybė",
+   "tar_kodas": "2026-19266",
+   "atv_dok_nr": "920",
+   "url": "https://e-tar.lt/portal/lt/legalAct/5040d5c2efc811f1a00ce3714d8fe201"
+  },
+  {
+   "pavadinimas": "Dėl energetikos ministro 2024 m. lapkričio 20 d. įsakymo Nr. 1-195 „Dėl Lietuvos Respublikos energetikos ministerijos energetikos plėtros programos pažangos priemonių Nr. 03-001-06-03-05 „Įgyvendinti AEI panaudojimą šilumos ir vėsumos gamybai didinančias priemones centralizuoto šilumos ir vėsumos tiekimo sektoriuje“ ir Nr. 03-001-06-03-04 „Įgyvendinti centralizuoto šilumos, karšto vandens ir vėsumos tiekimo sistemų energijos vartojimo efektyvumą didinančias priemones“ veiklų valstybės pagalbos teikimo schemos patvirtinimo“ pakeitimo",
+   "sritis": "Šiluma",
+   "rusis": "Įsakymas",
+   "priimtas": "2026-12-04",
+   "paskelbta_tar": "2026-12-04",
+   "isigalioja": "2026-12-05",
+   "galioj_busena": null,
+   "priemusi_inst": "Lietuvos Respublikos energetikos ministerija",
+   "tar_kodas": "2026-19246",
+   "atv_dok_nr": "1-276",
+   "url": "https://e-tar.lt/portal/lt/legalAct/9f6a2081efa911f1a00ce3714d8fe201"
+  },
+  {
+   "pavadinimas": "Dėl energetikos ministro 2022 m. lapkričio 30 d. įsakymo Nr. 420 „Dėl 2021–2030 metų plėtros programos valdytojos Lietuvos Respublikos energetikos ministerijos energetikos plėtros programos pažangos priemonės Nr. 03-001-06-03-04 „Įgyvendinti centralizuoto šilumos, karšto vandens ir vėsumos tiekimo sistemų energijos vartojimo efektyvumą didinančias priemones“ aprašo patvirtinimo“ pakeitimo",
+   "sritis": "Šiluma",
+   "rusis": "Įsakymas",
+   "priimtas": "2026-12-04",
+   "paskelbta_tar": "2026-12-04",
+   "isigalioja": "2026-12-05",
+   "galioj_busena": null,
+   "priemusi_inst": "Lietuvos Respublikos energetikos ministerija",
+   "tar_kodas": "2026-19247",
+   "atv_dok_nr": "1-277",
+   "url": "https://e-tar.lt/portal/lt/legalAct/ca567050efa911f1a00ce3714d8fe201"
+  },
+  {
+   "pavadinimas": "Dėl energetikos ministro 2023 m. liepos 12 d. įsakymo Nr. 1-204 „Dėl 2021–2030 m. energetikos plėtros programos pažangos priemonės Nr. 03-001-06-03-05 „Įgyvendinti AEI panaudojimą šilumos ir vėsumos gamybai didinančias priemones centralizuoto šilumos ir vėsumos tiekimo sektoriuje“ aprašo patvirtinimo“ pakeitimo",
+   "sritis": "Šiluma",
+   "rusis": "Įsakymas",
+   "priimtas": "2026-12-04",
+   "paskelbta_tar": "2026-12-04",
+   "isigalioja": "2026-12-05",
+   "galioj_busena": null,
+   "priemusi_inst": "Lietuvos Respublikos energetikos ministerija",
+   "tar_kodas": "2026-19245",
+   "atv_dok_nr": "1-275",
+   "url": "https://e-tar.lt/portal/lt/legalAct/70b66870efa911f1a00ce3714d8fe201"
+  },
+  {
+   "pavadinimas": "Dėl Lietuvos Respublikos aplinkos ministro 2013 m. lapkričio 6 d. įsakymo Nr. D1-817 „Dėl Sąjungos šiltnamio efektą sukeliančių dujų registro naudojimo taisyklių patvirtinimo“ pakeitimo",
+   "sritis": "Klimatas",
+   "rusis": "Įsakymas",
+   "priimtas": "2026-12-04",
+   "paskelbta_tar": "2026-12-04",
+   "isigalioja": "2026-12-05",
+   "galioj_busena": null,
+   "priemusi_inst": "Lietuvos Respublikos aplinkos ministerija",
+   "tar_kodas": "2026-19259",
+   "atv_dok_nr": "D1-216",
+   "url": "https://e-tar.lt/portal/lt/legalAct/3c3dc871efbf11f1a00ce3714d8fe201"
+  },
+  {
+   "pavadinimas": "Dėl finansavimo skyrimo",
+   "sritis": "Kita energetika",
+   "rusis": "Įsakymas",
+   "priimtas": "2026-12-04",
+   "paskelbta_tar": "2026-12-04",
+   "isigalioja": "2026-12-05",
+   "galioj_busena": null,
+   "priemusi_inst": "Lietuvos Respublikos energetikos ministerija",
+   "tar_kodas": "2026-19271",
+   "atv_dok_nr": "1-281",
+   "url": "https://e-tar.lt/portal/lt/legalAct/efd12650efd511f1a00ce3714d8fe201"
+  },
+  {
+   "pavadinimas": "Dėl finansavimo skyrimo",
+   "sritis": "Kita energetika",
+   "rusis": "Įsakymas",
+   "priimtas": "2026-12-04",
+   "paskelbta_tar": "2026-12-04",
+   "isigalioja": "2026-12-05",
+   "galioj_busena": null,
+   "priemusi_inst": "Lietuvos Respublikos energetikos ministerija",
+   "tar_kodas": "2026-19270",
+   "atv_dok_nr": "1-280",
+   "url": "https://e-tar.lt/portal/lt/legalAct/23305a81efd511f1a00ce3714d8fe201"
+  }
+ ],
+ "paramos": [
+  {
+   "pavadinimas": "Pramonės dekarbonizacija",
+   "institucija": "APVA",
+   "būsena": "laukiama",
+   "svarba": "didelė",
+   "pabaiga": "",
+   "pokytis": "",
+   "esmė": "Juridiniams asmenims – pramonės dekarbonizacija, 10 mln. Eur; skelbti planuojama 2026 m. IV ketv. – 2027 m. I ketv.",
+   "nuoroda": "https://apva.lrv.lt/lt/aktualus-kvietimai/"
+  },
+  {
+   "pavadinimas": "Skirstomųjų tinklų skaitmeninio valdymo sistemos AEI plėtrai Vidurio ir Vakarų Lietuvoje (Nr. 03-015-T)",
+   "institucija": "ES investicijos",
+   "būsena": "be pokyčių",
+   "svarba": "didelė",
+   "pabaiga": "2026-12-31",
+   "pokytis": "",
+   "esmė": "Pažangiųjų energetikos sistemų skaitmeninio valdymo diegimas skirstomuosiuose tinkluose, 58,5 mln. Eur",
+   "nuoroda": "https://esinvesticijos.lt/kvietimai/pazangiuju-energetikos-sistemu-skaitmeninio-valdymo-sistemu-diegimas-pritaikant-elektros-energijos-skirstomuosius-tinklus-aei-pletrai-vidurio-ir-vakaru-lietuvoje"
+  },
+  {
+   "pavadinimas": "Skirstomųjų tinklų skaitmeninio valdymo sistemos AEI plėtrai visoje Lietuvoje (Nr. 03-024-T)",
+   "institucija": "ES investicijos",
+   "būsena": "be pokyčių",
+   "svarba": "didelė",
+   "pabaiga": "2026-12-31",
+   "pokytis": "",
+   "esmė": "Pažangiųjų energetikos sistemų skaitmeninio valdymo diegimas skirstomuosiuose tinkluose, 24 mln. Eur",
+   "nuoroda": "https://esinvesticijos.lt/kvietimai/pazangiuju-energetikos-sistemu-skaitmeninio-valdymo-sistemu-diegimas-pritaikant-elektros-energijos-skirstomuosius-tinklus-aei-pletrai-visoje-lietuvoje"
+  }
+ ]
+}
