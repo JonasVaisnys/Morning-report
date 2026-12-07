@@ -1227,13 +1227,37 @@ def world_chain_svg(pr: dict) -> str | None:
         o.append(f'<text x="0" y="{y + 13}" font-family="Open Sans, sans-serif" font-size="15" font-weight="600" fill="{D_INK}">{name}</text>'
                  f'<text x="0" y="{y + 30}" font-family="IBM Plex Mono, monospace" font-size="13" fill="{D_MUTED}">{sub}</text>'
                  f'<text x="1000" y="{y + 21}" text-anchor="end" font-family="Barlow, sans-serif" font-size="18" font-weight="600" fill="{D_INK}">{num(dd["iš_viso"])}</text>')
-    xm = sx(avg)
-    o.append(f'<line x1="{xm:.1f}" y1="30" x2="{xm:.1f}" y2="148" stroke="{D_INK}" stroke-width="1.5" stroke-dasharray="4 3"/>'
-             f'<text x="{xm - 6:.1f}" y="22" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="500" fill="{D_INK}">{tr("paros vidurkis", "daily average")} {num(avg)}</text>')
+    # Žymeklių užrašai: dedami į išorę nuo linijų, kad nesusidurtų tarpusavyje ir su „iš viso“;
+    # jei vienoje eilutėje netelpa, vakaro piko užrašas keliamas į antrą eilutę virš grafiko.
+    marks = [(sx(avg), f'{tr("paros vidurkis", "daily average")} {num(avg)}', D_INK)]
     if eve is not None:
-        xe = sx(eve)
-        o.append(f'<line x1="{xe:.1f}" y1="30" x2="{xe:.1f}" y2="148" stroke="#F2A93B" stroke-width="1.5" stroke-dasharray="4 3"/>'
-                 f'<text x="{xe + 6:.1f}" y="22" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="500" fill="#F2A93B">{tr("vakaro pikas", "evening peak")} {num(eve)}</text>')
+        marks.append((sx(eve), f'{tr("vakaro pikas", "evening peak")} {num(eve)}', "#F2A93B"))
+    CH, LIM = 8.0, 935.0   # apytikris ženklo plotis (13 px lygiaplotis šriftas) ir dešinė riba iki „iš viso“
+    def span(x, text, anchor):
+        w = len(text) * CH
+        return (x - 6 - w, x - 6) if anchor == "end" else (x + 6, x + 6 + w)
+    def fits(sp):
+        return sp[0] >= 0 and sp[1] <= LIM
+    rows = [22] * len(marks)
+    if len(marks) == 1:
+        anchors = ["end" if fits(span(marks[0][0], marks[0][1], "end")) else "start"]
+    else:
+        lo, hi = (0, 1) if marks[0][0] <= marks[1][0] else (1, 0)
+        anchors = None
+        for a_lo, a_hi in (("end", "start"), ("end", "end"), ("start", "start"), ("start", "end")):
+            s_lo, s_hi = span(marks[lo][0], marks[lo][1], a_lo), span(marks[hi][0], marks[hi][1], a_hi)
+            if fits(s_lo) and fits(s_hi) and (s_lo[1] + 10 <= s_hi[0] or s_hi[1] + 10 <= s_lo[0]):
+                anchors = [None, None]
+                anchors[lo], anchors[hi] = a_lo, a_hi
+                break
+        if anchors is None:
+            anchors = ["end" if fits(span(x, t, "end")) else "start" for x, t, _ in marks]
+            rows[1] = 6
+            o[0] = o[0].replace('viewBox="0 0 1000 190"', 'viewBox="0 -12 1000 202"')
+    for (x, text, col), anchor, row in zip(marks, anchors, rows):
+        tx = x - 6 if anchor == "end" else x + 6
+        o.append(f'<line x1="{x:.1f}" y1="{30 if row == 22 else 12}" x2="{x:.1f}" y2="148" stroke="{col}" stroke-width="1.5" stroke-dasharray="4 3"/>'
+                 f'<text x="{tx:.1f}" y="{row}" text-anchor="{anchor}" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="500" fill="{col}">{text}</text>')
     o.append(f'<g font-family="IBM Plex Mono, monospace" font-size="13" fill="{D_MUTED}">{"".join(labs)}<text x="1000" y="22" text-anchor="end">{tr("iš viso", "total")}</text></g>')
     o.append("</svg>")
     return "\n".join(o)
