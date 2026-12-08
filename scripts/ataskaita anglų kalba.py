@@ -186,6 +186,25 @@ def prices_text(inp, zones: list) -> str:
     return ", ".join(parts)
 
 
+def adverse_sentences(inp) -> list[str]:
+    """Srautai prieš kainų skirtumą – ataskaita.py adverse_sentences() angliškai."""
+    num, out = A.num, []
+    for z, d in ((inp.sit or {}).get("prieš_kainą") or {}).items():
+        if z not in ZONE:
+            continue
+        for kind, x in d.items():
+            n = int(x["val"])
+            when = f" ({int(x['nuo']):02d}:00–{int(x['iki']):02d}:00)" if x.get("nuo") is not None else ""
+            prices = f"electricity costs {num(x['kaimynė'])}{NB}€/MWh on average in {ZONE[z]} and {num(x['lt'])}{NB}€/MWh in Lithuania"
+            if kind == "eksportas":
+                out.append(f"About {num(x['mw'], 0)}{NB}MW is exported to {ZONE[z]} even when it is cheaper there: for {hours(n)}{when} {prices}. "
+                           "Such exports raise the Lithuanian price.")
+            else:
+                out.append(f"About {num(x['mw'], 0)}{NB}MW is imported from {ZONE[z]} even when it is more expensive there: for {hours(n)}{when} {prices}. "
+                           "Such imports lower the Lithuanian price.")
+    return out
+
+
 def trade_sentences(inp, with_number: bool) -> list[str]:
     s, num, sgn = inp.sit, A.num, A.sgn
     m, kn, caps = s.get("mainai") or {}, s.get("kaimynai") or {}, s.get("pralaidumai") or {}
@@ -230,6 +249,7 @@ def trade_sentences(inp, with_number: bool) -> list[str]:
                 sent += (f", so neighbouring markets raise the price ({sgn(v)}{NB}€/MWh)" if v > 0
                          else f"; neighbouring markets lower the price ({sgn(v)}{NB}€/MWh)")
         out.append(sent + ".")
+    out += adverse_sentences(inp)
     ll = s.get("lt_lv") or {}
     n_hi, n_lo, dlt = int(ll.get("brangiau_val") or 0), int(ll.get("pigiau_val") or 0), float(ll.get("skirtumas") or 0)
     net_export = float(((m.get("iš_viso") or {}).get("mw")) or 0) < 0

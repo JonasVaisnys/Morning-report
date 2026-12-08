@@ -473,6 +473,26 @@ def trade_lines(inp: Inputs) -> tuple[list, list]:
     return exp, [z for z in imp if z != "LV"]
 
 
+def adverse_sentences(inp: Inputs) -> list[str]:
+    """Srautai prieš kainų skirtumą (Jono pastaba 2026-12-08): eksportas į pigesnę kaimynę arba importas iš brangesnės."""
+    out = []
+    for z, d in ((inp.sit or {}).get("prieš_kainą") or {}).items():
+        if z not in ZN:
+            continue
+        for kind, x in d.items():
+            n = int(x["val"])
+            when = f" ({x['nuo']}–{x['iki']}{NB}val.)" if x.get("nuo") is not None else ""
+            hrs = f"{n} {plural(n, 'valandą', 'valandas', 'valandų')}{when}"
+            prices = f"{ZN[z][3]} elektra kainavo vid. {num(x['kaimynė'])}, Lietuvoje – {num(x['lt'])}{NB}€/MWh"
+            if kind == "eksportas":
+                out.append(f"Į {ZN[z][2]} apie {num(x['mw'], 0)}{NB}MW eksportuojama ir tada, kai ten pigiau: {hrs} {prices}. "
+                           "Toks eksportas Lietuvos kainą kelia.")
+            else:
+                out.append(f"Iš {ZN[z][1]} apie {num(x['mw'], 0)}{NB}MW importuojama ir tada, kai ten brangiau: {hrs} {prices}. "
+                           "Toks importas Lietuvos kainą mažina.")
+    return out
+
+
 def trade_sentences(inp: Inputs, with_number: bool) -> list[str]:
     """Jungtys ir kaimynai: kur eksportuojama ar importuojama visa jungties galia, kiek tai lemia kainą."""
     s = inp.sit
@@ -516,6 +536,7 @@ def trade_sentences(inp: Inputs, with_number: bool) -> list[str]:
                 sent += (f", todėl kaimynų rinkos kainą kelia ({sgn(v)}{NB}€/MWh)" if v > 0
                          else f"; kaimynų rinkos kainą mažina ({sgn(v)}{NB}€/MWh)")
         out.append(sent + ".")
+    out += adverse_sentences(inp)
     ll = s.get("lt_lv") or {}
     n_hi, n_lo, dlt = int(ll.get("brangiau_val") or 0), int(ll.get("pigiau_val") or 0), float(ll.get("skirtumas") or 0)
     net_export = float(((m.get("iš_viso") or {}).get("mw")) or 0) < 0

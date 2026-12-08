@@ -196,6 +196,29 @@ def spikes(H24, T, jj, caps):
         out.append(e)
     return sorted(out, key=lambda e: -(e["kaina"] - e["aplink"]))[:2]
 
+ADV_COLS = {"PL": ("prekyba_LT_PL", "prekyba_PL_LT"), "SE4": ("prekyba_LT_SE4", "prekyba_SE4_LT"), "LV": ("prekyba_LT_LV", "prekyba_LV_LT")}
+
+def adverse_flows(H24, jj):
+    """Srautai prieš kainų skirtumą (Jono pastaba 2026-12-08): eksportas į kaimynę, kurioje tą valandą pigiau
+    (≥ 5 €/MWh), arba importas iš brangesnės. Nuo 2026 m. vidurio tai dažna LT–PL jungtyje. Rodoma, kai ≥ 3 val."""
+    J = jj.reindex(H24.index)
+    out = {}
+    for z, (ex, im) in ADV_COLS.items():
+        if ex not in J.columns or im not in J.columns or z not in H24.columns:
+            continue
+        net = (J[ex].fillna(0) - J[im].fillna(0)).to_numpy(float)          # + eksportas iš Lietuvos
+        lt, pz = H24.LT.to_numpy(float), H24[z].to_numpy(float)
+        for kind, m in (("eksportas", (net > 20) & (pz < lt - 5)), ("importas", (net < -20) & (pz > lt + 5))):
+            m = m & ~np.isnan(pz) & ~np.isnan(lt)
+            if m.sum() < 3:
+                continue
+            hrs = H24.hour.to_numpy()[m]
+            whole = int(hrs[-1]) - int(hrs[0]) + 1 == len(hrs)
+            out.setdefault(z, {})[kind] = {"val": int(m.sum()), "mw": round(float(np.abs(net[m]).mean())),
+                                           "lt": round(float(lt[m].mean()), 1), "kaimynė": round(float(pz[m].mean()), 1),
+                                           "nuo": int(hrs[0]) if whole else None, "iki": int(hrs[-1]) + 1 if whole else None}
+    return out
+
 def max_window(res, sign):
     """Ištisinis valandų intervalas, kuriame faktinės kainos ir modelio skirtumas (nurodyta kryptimi) didžiausias."""
     best, cur, start = (0.0, 0, -1), 0.0, 0
@@ -480,6 +503,10 @@ class Situation:
         sp = spikes(H24.sort_index(), T, jj, caps)
         if sp:
             out["šuoliai"] = sp
+        # srautai prieš kainų skirtumą (Jono pastaba 2026-12-08)
+        af = adverse_flows(H24.sort_index(), jj)
+        if af:
+            out["prieš_kainą"] = af
         return out
 
 
