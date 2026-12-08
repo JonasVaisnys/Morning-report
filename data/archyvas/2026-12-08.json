@@ -1,0 +1,394 @@
+{
+ "data": "2026-12-08",
+ "elektros_rinka": {
+  "data": "2026-12-08",
+  "ref_dienų": 88,
+  "galia": {
+   "vėjas": 2507,
+   "saulė": 3018
+  },
+  "vartojimas": {
+   "mw": 1781,
+   "norma": 1793,
+   "intervalas": [
+    1757,
+    1846
+   ],
+   "būsena": "įprastas",
+   "nuokrypis_proc": -0.7,
+   "procentilis": null
+  },
+  "vėjas": {
+   "mw": 1464,
+   "norma": 573,
+   "intervalas": [
+    362,
+    801
+   ],
+   "būsena": "gerokai didesnė nei įprasta",
+   "procentilis": 94
+  },
+  "saulė": {
+   "mw": 47,
+   "norma": 14,
+   "intervalas": [
+    9,
+    17
+   ],
+   "būsena": "gerokai didesnė nei įprasta",
+   "procentilis": 94
+  },
+  "kita_gamyba": {
+   "mw": 251,
+   "norma": 217,
+   "būsena": "didesnė nei įprasta",
+   "valandos": "00–06",
+   "vėjas_faktas": 1673,
+   "saulė_faktas": 0,
+   "vartojimas_faktas": 1386
+  },
+  "dujos": {
+   "ttf": 75.6,
+   "norma_12mėn": 55.2,
+   "santykis": 1.37,
+   "būsena": "gerokai brangesnės nei įprasta",
+   "prieš_metus": 27.3
+  },
+  "kaina": {
+   "lt": 177.1,
+   "norma": 169.3,
+   "intervalas": [
+    151,
+    206
+   ],
+   "norma_su_šiandienos_dujomis": 218.7,
+   "būsena": "įprasta",
+   "min": 43.4,
+   "max": 286.5,
+   "min_val": 5,
+   "max_val": 10,
+   "modelis": 156.6,
+   "modelis_su_jungtimis": 137.9
+  },
+  "indėliai": {
+   "dujos": 40.0,
+   "vartojimas": -0.7,
+   "vėjas": -38.1,
+   "saulė": -1.2,
+   "pralaidumai": 0.0,
+   "kaimynai": -22.6,
+   "kita": 30.4
+  },
+  "dujų_metodas": "šiandienos sąlygomis",
+  "kaimynų_detalės": {
+   "kainos": -8.1,
+   "jungčių_apkrova": -14.5
+  },
+  "kaimynai": {
+   "LV": 157.9,
+   "SE4": 224.1,
+   "PL": 128.7,
+   "EE": 157.7,
+   "FI": 11.9
+  },
+  "lt_lv_skiriasi_val": 10,
+  "kaimynų_būsena": {
+   "SE4": {
+    "kaina": 224.1,
+    "norma_su_šiandienos_dujomis": 162.6,
+    "būsena": "didesnė nei įprasta",
+    "procentilis": 74
+   },
+   "PL": {
+    "kaina": 128.7,
+    "norma_su_šiandienos_dujomis": 194.1,
+    "būsena": "mažesnė nei įprasta",
+    "procentilis": 18
+   },
+   "FI": {
+    "kaina": 11.9,
+    "norma_su_šiandienos_dujomis": 159.6,
+    "būsena": "gerokai mažesnė nei įprasta",
+    "procentilis": 8
+   }
+  },
+  "mainai": {
+   "SE4": {
+    "mw": -474,
+    "proc_vartojimo": -27
+   },
+   "PL": {
+    "mw": -217,
+    "proc_vartojimo": -12
+   },
+   "LV": {
+    "mw": 759,
+    "proc_vartojimo": 43
+   },
+   "iš_viso": {
+    "mw": 68,
+    "proc_vartojimo": 4
+   },
+   "maks": {
+    "SE4_imp": 205,
+    "SE4_eksp": 700,
+    "PL_imp": 0,
+    "PL_eksp": 250,
+    "LV_imp": 937,
+    "LV_eksp": 0
+   }
+  },
+  "nordpool": {},
+  "pralaidumai": {
+   "LT–SE4 (NordBalt)": {
+    "importas": {
+     "mw": 700,
+     "min": 700,
+     "nominalas": 700,
+     "pask_data": "2026-12-09"
+    },
+    "eksportas": {
+     "mw": 700,
+     "min": 700,
+     "nominalas": 700,
+     "pask_data": "2026-12-09"
+    }
+   },
+   "LT–PL (LitPol)": {
+    "importas": {
+     "mw": 160,
+     "min": 136,
+     "nominalas": 164,
+     "pask_data": "2026-12-09"
+    },
+    "eksportas": {
+     "mw": 221,
+     "min": 188,
+     "nominalas": 195,
+     "pask_data": "2026-12-09"
+    }
+   },
+   "LT–LV": {
+    "importas": {
+     "mw": 909,
+     "min": 754,
+     "nominalas": 839,
+     "pask_data": "2026-12-09"
+    },
+    "eksportas": {
+     "mw": 843,
+     "min": 641,
+     "nominalas": 943,
+     "pask_data": "2026-12-09"
+    }
+   }
+  },
+  "sąlygos": {
+   "srmc": 171.3,
+   "srmc_norma": 132.6,
+   "cap_def": 0
+  },
+  "jungtys_būsena": {
+   "SE4": {
+    "eksportas_pilnas_val": 14,
+    "importas_pilnas_val": 0
+   },
+   "PL": {
+    "eksportas_pilnas_val": 20,
+    "importas_pilnas_val": 0
+   },
+   "LV": {
+    "eksportas_pilnas_val": 0,
+    "importas_pilnas_val": 9
+   }
+  },
+  "lt_lv": {
+   "brangiau_val": 10,
+   "pigiau_val": 0,
+   "skirtumas": 19.2
+  },
+  "kaimynų_valandos": {
+   "SE4": {
+    "min": 41.1,
+    "max": 338.5,
+    "max_val": 17
+   },
+   "PL": {
+    "min": 89.3,
+    "max": 174.6,
+    "max_val": 23
+   },
+   "LV": {
+    "min": 43.4,
+    "max": 270.4,
+    "max_val": 9
+   },
+   "FI": {
+    "min": 4.1,
+    "max": 52.9,
+    "max_val": 23
+   }
+  },
+  "kitos_aiškinimas": {
+   "nuo": 0,
+   "iki": 21,
+   "valandų": 21,
+   "kryptimi_val": 18,
+   "paros_val": 24,
+   "dalis": 1.05,
+   "kaina": 183.3,
+   "modelis": 136.2,
+   "LV": 161.3,
+   "EE": 161.1,
+   "FI": 8.2,
+   "SE4": 219.5,
+   "PL": 124.9,
+   "lt_lygu_lv_val": 11,
+   "x_se4": 11,
+   "i_se4": 0,
+   "x_pl": 17,
+   "i_pl": 0,
+   "x_lv": 0,
+   "i_lv": 9
+  }
+ },
+ "valandos": [
+  87.6,
+  102.0,
+  81.25,
+  74.4,
+  83.43,
+  43.4,
+  73.41,
+  143.6,
+  212.81,
+  270.36,
+  286.51,
+  220.44,
+  261.69,
+  271.23,
+  247.3,
+  263.7,
+  282.0,
+  267.27,
+  158.03,
+  164.56,
+  254.6,
+  152.8,
+  129.32,
+  118.8
+ ],
+ "naujienos": {
+  "data": "2026-12-08",
+  "sugeneruota": "2026-12-08T05:37:34+02:00",
+  "svarbiausia": 0,
+  "naujienos": [
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "LEA: kitąmet biržoje elektra pigs",
+    "santrauka": "Lietuvos energetikos agentūra prognozuoja, kad kitais metais biržoje elektra pigs 7,6 %. Vidutinės dujų ir naftos kainos taip pat turėtų kiek sumažėti.",
+    "svarba": "didelė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/energetika/2026/12/07/lea-prognozuoja-kad-kitamet-birzoje-elektra-pigs-76-mazes-ir-naftos-bei-duju-kainos-593788",
+    "paskelbta": "2026-12-07 14:56",
+    "pavadinimas_en": "LEA: electricity prices on the exchange to fall next year",
+    "santrauka_en": "The Lithuanian Energy Agency forecasts that electricity prices on the exchange will fall by 7.6% next year. Average gas and oil prices should also decline slightly."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "ESO žiemą atliks būtinus darbus, dėl kurių dings elektra",
+    "santrauka": "ESO teigia negalinti atidėti būtinų darbų, todėl žiemą gyventojai laikinai liks be elektros.",
+    "svarba": "vidutinė",
+    "šaltinis": "15min verslas",
+    "nuoroda": "https://www.15min.lt/verslas/naujiena/energetika/eso-netrukus-laikinai-atjungs-elektra-135-klientams-aiskina-kodel-darbu-negalima-atideti-664-2823066?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed",
+    "paskelbta": "2026-12-07 21:41",
+    "pavadinimas_en": "ESO to carry out necessary works in winter that will cause power outages",
+    "santrauka_en": "ESO says it cannot postpone necessary works, so residents will temporarily be left without electricity in winter."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "„DS1 Service“ tapo „1 Service“",
+    "santrauka": "„DS1“ įmonių grupės energetikos infrastruktūros valdymo ir priežiūros verslas nuo šiol veikia „1 Service“ pavadinimu. Bendrovė atsinaujinančios energetikos investuotojams siūlo turto valdymo ir administravimo paslaugas.",
+    "svarba": "maža",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/energetika/2026/12/07/ds1-service-tampa-1-service-593735",
+    "paskelbta": "2026-12-07 07:40",
+    "pavadinimas_en": "DS1 Service becomes 1 Service",
+    "santrauka_en": "The energy infrastructure management and maintenance business of the DS1 group of companies now operates under the name 1 Service. The company offers asset management and administration services to renewable energy investors."
+   }
+  ],
+  "kandidatų": 15
+ },
+ "pasaulio_rinkos": {
+  "kotiruotės_laikas": "2026-12-08T05:27+02:00",
+  "rodikliai": [
+   {
+    "pavadinimas": "Nafta (Brent)",
+    "reikšmė": 89.62,
+    "vienetai": "USD/bbl",
+    "per_dieną": -2.19,
+    "per_7d": -6.31,
+    "per_30d": -8.85
+   },
+   {
+    "pavadinimas": "Dujos (TTF)",
+    "reikšmė": 75.565,
+    "vienetai": "€/MWh",
+    "per_dieną": -5.78,
+    "per_7d": -11.96,
+    "per_30d": -11.71
+   },
+   {
+    "pavadinimas": "Taršos leidimai (ATL)",
+    "reikšmė": 84.19,
+    "vienetai": "€/t",
+    "per_dieną": 0.17,
+    "per_7d": -1.24,
+    "per_30d": -3.79
+   }
+  ]
+ },
+ "teisės_aktai": null,
+ "paramos": [
+  {
+   "pavadinimas": "Pramonės dekarbonizacija",
+   "institucija": "APVA",
+   "būsena": "laukiama",
+   "svarba": "didelė",
+   "pabaiga": "",
+   "pokytis": "",
+   "esmė": "Juridiniams asmenims – pramonės dekarbonizacija, 10 mln. Eur; skelbti planuojama 2026 m. IV ketv. – 2027 m. I ketv.",
+   "nuoroda": "https://apva.lrv.lt/lt/aktualus-kvietimai/"
+  },
+  {
+   "pavadinimas": "Skirstomųjų tinklų skaitmeninio valdymo sistemos AEI plėtrai Vidurio ir Vakarų Lietuvoje (Nr. 03-015-T)",
+   "institucija": "ES investicijos",
+   "būsena": "be pokyčių",
+   "svarba": "didelė",
+   "pabaiga": "2026-12-31",
+   "pokytis": "",
+   "esmė": "Pažangiųjų energetikos sistemų skaitmeninio valdymo diegimas skirstomuosiuose tinkluose, 58,5 mln. Eur",
+   "nuoroda": "https://esinvesticijos.lt/kvietimai/pazangiuju-energetikos-sistemu-skaitmeninio-valdymo-sistemu-diegimas-pritaikant-elektros-energijos-skirstomuosius-tinklus-aei-pletrai-vidurio-ir-vakaru-lietuvoje"
+  },
+  {
+   "pavadinimas": "Skirstomųjų tinklų skaitmeninio valdymo sistemos AEI plėtrai visoje Lietuvoje (Nr. 03-024-T)",
+   "institucija": "ES investicijos",
+   "būsena": "be pokyčių",
+   "svarba": "didelė",
+   "pabaiga": "2026-12-31",
+   "pokytis": "",
+   "esmė": "Pažangiųjų energetikos sistemų skaitmeninio valdymo diegimas skirstomuosiuose tinkluose, 24 mln. Eur",
+   "nuoroda": "https://esinvesticijos.lt/kvietimai/pazangiuju-energetikos-sistemu-skaitmeninio-valdymo-sistemu-diegimas-pritaikant-elektros-energijos-skirstomuosius-tinklus-aei-pletrai-visoje-lietuvoje"
+  },
+  {
+   "pavadinimas": "Gatvių apšvietimo infrastruktūros modernizavimas 2026-10 (MF-EM-GA01)",
+   "institucija": "APVA",
+   "būsena": "pasikeitė",
+   "svarba": "vidutinė",
+   "pabaiga": "2027-04-07",
+   "pokytis": "Lėšų likutis 5 747 092 → 5 755 460 Eur",
+   "esmė": "Juridiniams asmenims – gatvių apšvietimo modernizavimas, 10 mln. Eur (likutis 5,76 mln. Eur)",
+   "nuoroda": "https://apvis.apva.lt/"
+  }
+ ]
+}

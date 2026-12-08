@@ -1,16 +1,8 @@
 {
   "section": "teises_aktai",
-  "generated": "2026-12-07T03:39:40.170170",
-  "period": {
-    "from": "2026-12-06",
-    "to": "2026-12-07"
-  },
-  "type_filter": null,
+  "data": "2026-12-08",
+  "error": "500 Server Error: Internal Server Error for url: https://get.data.gov.lt/datasets/gov/lrsk/teises_aktai/Dokumentas?paskelbta_tar%3E=%222026-12-07%22&paskelbta_tar%3C%222026-12-08%22&sort(-paskelbta_tar)&limit(2000)",
   "total_count": 0,
-  "energy_relevant_count": 0,
   "energy_relevant": [],
-  "by_type": {},
-  "all_acts": [],
-  "data": "2026-12-07",
-  "šaltinis": "data.gov.lt TAR (surinkta per Chrome)"
+  "all_acts": []
 }
