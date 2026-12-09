@@ -1,8 +1,67 @@
 {
   "section": "teises_aktai",
-  "data": "2026-12-08",
-  "error": "500 Server Error: Internal Server Error for url: https://get.data.gov.lt/datasets/gov/lrsk/teises_aktai/Dokumentas?paskelbta_tar%3E=%222026-12-07%22&paskelbta_tar%3C%222026-12-08%22&sort(-paskelbta_tar)&limit(2000)",
-  "total_count": 0,
-  "energy_relevant": [],
-  "all_acts": []
+  "generated": "2026-12-09T03:37:54.903419",
+  "period": {
+    "from": "2026-12-07",
+    "to": "2026-12-09"
+  },
+  "type_filter": null,
+  "total_count": 43,
+  "energy_relevant_count": 2,
+  "energy_relevant": [
+    {
+      "pavadinimas": "Dėl Lietuvos Respublikos susisiekimo ministro 2022 m. gegužės 30 d. įsakymo Nr. 3-277 „Dėl 2022–2030 metų plėtros programos valdytojos Lietuvos Respublikos susisiekimo ministerijos susisiekimo plėtros programos pažangos priemonės Nr. 10-001-06-01-01 „Skatinti alternatyviųjų degalų naudojimą transporto sektoriuje“ aprašo patvirtinimo“ pakeitimo",
+      "sritis": "Transportas",
+      "rusis": "Įsakymas",
+      "priimtas": "2026-12-07",
+      "paskelbta_tar": "2026-12-07",
+      "isigalioja": "2026-12-08",
+      "galioj_busena": null,
+      "priemusi_inst": "Lietuvos Respublikos susisiekimo ministerija",
+      "tar_kodas": "2026-19320",
+      "atv_dok_nr": "3-502",
+      "url": "https://e-tar.lt/portal/lt/legalAct/83564700f24911f1931cb92cd695db49"
+    },
+    {
+      "pavadinimas": "Dėl Valstybinės energetikos reguliavimo tarybos 2011 m. spalio 28 d. nutarimo Nr. O3-350 „Dėl Viešojo konsultavimosi dėl Valstybinės energetikos reguliavimo tarybos teisės aktų projektų taisyklių patvirtinimo“ pakeitimo",
+      "sritis": "Kita energetika",
+      "rusis": "Nutarimas",
+      "priimtas": "2026-12-07",
+      "paskelbta_tar": "2026-12-07",
+      "isigalioja": "2026-12-08",
+      "galioj_busena": null,
+      "priemusi_inst": "Valstybinė energetikos reguliavimo taryba",
+      "tar_kodas": "2026-19316",
+      "atv_dok_nr": "O3-1646",
+      "url": "https://e-tar.lt/portal/lt/legalAct/49f90761f23d11f1931cb92cd695db49"
+    }
+  ],
+  "by_type": {
+    "Nutarimas": 1,
+    "Įsakymas": 1
+  },
+  "all_acts": [
+    {
+      "pavadinimas": "Dėl Lietuvos Respublikos susisiekimo ministro 2022 m. gegužės 30 d. įsakymo Nr. 3-277 „Dėl 2022–2030 metų plėtros programos valdytojos Lietuvos Respublikos susisiekimo ministerijos susisiekimo plėtros programos pažangos priemonės Nr. 10-001-06-01-01 „Skatinti alternatyviųjų degalų naudojimą transporto sektoriuje“ aprašo patvirtinimo“ pakeitimo",
+      "rusis": "Įsakymas",
+      "priimtas": "2026-12-07",
+      "paskelbta_tar": "2026-12-07",
+      "isigalioja": "2026-12-08",
+      "priemusi_inst": "Lietuvos Respublikos susisiekimo ministerija",
+      "tar_kodas": "2026-19320",
+      "url": "https://e-tar.lt/portal/lt/legalAct/83564700f24911f1931cb92cd695db49"
+    },
+    {
+      "pavadinimas": "Dėl Valstybinės energetikos reguliavimo tarybos 2011 m. spalio 28 d. nutarimo Nr. O3-350 „Dėl Viešojo konsultavimosi dėl Valstybinės energetikos reguliavimo tarybos teisės aktų projektų taisyklių patvirtinimo“ pakeitimo",
+      "rusis": "Nutarimas",
+      "priimtas": "2026-12-07",
+      "paskelbta_tar": "2026-12-07",
+      "isigalioja": "2026-12-08",
+      "priemusi_inst": "Valstybinė energetikos reguliavimo taryba",
+      "tar_kodas": "2026-19316",
+      "url": "https://e-tar.lt/portal/lt/legalAct/49f90761f23d11f1931cb92cd695db49"
+    }
+  ],
+  "data": "2026-12-09",
+  "šaltinis": "data.gov.lt TAR (surinkta per Chrome)"
 }

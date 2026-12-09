@@ -1,0 +1,464 @@
+{
+ "data": "2026-12-09",
+ "elektros_rinka": {
+  "data": "2026-12-09",
+  "ref_dienų": 88,
+  "galia": {
+   "vėjas": 2507,
+   "saulė": 3018
+  },
+  "vartojimas": {
+   "mw": 1800,
+   "norma": 1795,
+   "intervalas": [
+    1759,
+    1848
+   ],
+   "būsena": "įprastas",
+   "nuokrypis_proc": 0.3,
+   "procentilis": null
+  },
+  "vėjas": {
+   "mw": 580,
+   "norma": 563,
+   "intervalas": [
+    359,
+    786
+   ],
+   "būsena": "įprasta",
+   "procentilis": 52
+  },
+  "saulė": {
+   "mw": 61,
+   "norma": 14,
+   "intervalas": [
+    9,
+    17
+   ],
+   "būsena": "gerokai didesnė nei įprasta",
+   "procentilis": 99
+  },
+  "kita_gamyba": {
+   "mw": 226,
+   "norma": 218,
+   "būsena": "įprasta",
+   "valandos": "00–06",
+   "vėjas_faktas": 1464,
+   "saulė_faktas": 0,
+   "vartojimas_faktas": 1436
+  },
+  "dujos": {
+   "ttf": 79.4,
+   "norma_12mėn": 55.3,
+   "santykis": 1.44,
+   "būsena": "gerokai brangesnės nei įprasta",
+   "prieš_metus": 26.9
+  },
+  "kaina": {
+   "lt": 249.2,
+   "norma": 172.4,
+   "intervalas": [
+    153,
+    209
+   ],
+   "norma_su_šiandienos_dujomis": 231.0,
+   "būsena": "didesnė nei įprasta",
+   "min": 107.1,
+   "max": 413.2,
+   "min_val": 0,
+   "max_val": 21,
+   "modelis": 299.9,
+   "modelis_su_jungtimis": 266.2
+  },
+  "indėliai": {
+   "dujos": 63.2,
+   "vartojimas": -0.3,
+   "vėjas": 12.2,
+   "saulė": -3.6,
+   "pralaidumai": 0.0,
+   "kaimynai": 18.0,
+   "kita": -12.7
+  },
+  "dujų_metodas": "šiandienos sąlygomis",
+  "kaimynų_detalės": {
+   "kainos": 43.2,
+   "jungčių_apkrova": -25.1
+  },
+  "kaimynai": {
+   "LV": 216.7,
+   "SE4": 212.6,
+   "PL": 318.1,
+   "EE": 216.7,
+   "FI": 159.8
+  },
+  "lt_lv_skiriasi_val": 15,
+  "kaimynų_būsena": {
+   "SE4": {
+    "kaina": 212.6,
+    "norma_su_šiandienos_dujomis": 169.0,
+    "būsena": "įprasta",
+    "procentilis": 65
+   },
+   "PL": {
+    "kaina": 318.1,
+    "norma_su_šiandienos_dujomis": 201.7,
+    "būsena": "gerokai didesnė nei įprasta",
+    "procentilis": 94
+   },
+   "FI": {
+    "kaina": 159.8,
+    "norma_su_šiandienos_dujomis": 160.0,
+    "būsena": "įprasta",
+    "procentilis": 50
+   }
+  },
+  "mainai": {
+   "SE4": {
+    "mw": 368,
+    "proc_vartojimo": 20
+   },
+   "PL": {
+    "mw": -130,
+    "proc_vartojimo": -7
+   },
+   "LV": {
+    "mw": 643,
+    "proc_vartojimo": 36
+   },
+   "iš_viso": {
+    "mw": 882,
+    "proc_vartojimo": 49
+   },
+   "maks": {
+    "SE4_imp": 700,
+    "SE4_eksp": 700,
+    "PL_imp": 147,
+    "PL_eksp": 238,
+    "LV_imp": 816,
+    "LV_eksp": 0
+   }
+  },
+  "nordpool": {},
+  "pralaidumai": {
+   "LT–SE4 (NordBalt)": {
+    "importas": {
+     "mw": 700,
+     "min": 700,
+     "nominalas": 700,
+     "pask_data": "2026-12-10"
+    },
+    "eksportas": {
+     "mw": 700,
+     "min": 700,
+     "nominalas": 700,
+     "pask_data": "2026-12-10"
+    }
+   },
+   "LT–PL (LitPol)": {
+    "importas": {
+     "mw": 161,
+     "min": 137,
+     "nominalas": 164,
+     "pask_data": "2026-12-10"
+    },
+    "eksportas": {
+     "mw": 195,
+     "min": 153,
+     "nominalas": 195,
+     "pask_data": "2026-12-10"
+    }
+   },
+   "LT–LV": {
+    "importas": {
+     "mw": 710,
+     "min": 471,
+     "nominalas": 840,
+     "pask_data": "2026-12-10"
+    },
+    "eksportas": {
+     "mw": 847,
+     "min": 723,
+     "nominalas": 943,
+     "pask_data": "2026-12-10"
+    }
+   }
+  },
+  "sąlygos": {
+   "srmc": 178.1,
+   "srmc_norma": 132.9,
+   "cap_def": 0
+  },
+  "jungtys_būsena": {
+   "SE4": {
+    "eksportas_pilnas_val": 3,
+    "importas_pilnas_val": 15
+   },
+   "PL": {
+    "eksportas_pilnas_val": 9,
+    "importas_pilnas_val": 0
+   },
+   "LV": {
+    "eksportas_pilnas_val": 0,
+    "importas_pilnas_val": 12
+   }
+  },
+  "lt_lv": {
+   "brangiau_val": 15,
+   "pigiau_val": 0,
+   "skirtumas": 32.4
+  },
+  "kaimynų_valandos": {
+   "SE4": {
+    "min": 150.6,
+    "max": 250.2,
+    "max_val": 18
+   },
+   "PL": {
+    "min": 135.0,
+    "max": 585.6,
+    "max_val": 18
+   },
+   "LV": {
+    "min": 107.1,
+    "max": 295.2,
+    "max_val": 21
+   },
+   "FI": {
+    "min": 34.1,
+    "max": 258.7,
+    "max_val": 11
+   }
+  },
+  "kitos_aiškinimas": {
+   "nuo": 4,
+   "iki": 19,
+   "valandų": 15,
+   "kryptimi_val": 17,
+   "paros_val": 24,
+   "dalis": 1.5,
+   "kaina": 247.8,
+   "modelis": 288.6,
+   "LV": 226.5,
+   "EE": 226.5,
+   "FI": 210.1,
+   "SE4": 221.7,
+   "PL": 330.2,
+   "lt_lygu_lv_val": 7,
+   "x_se4": 0,
+   "i_se4": 11,
+   "x_pl": 4,
+   "i_pl": 0,
+   "x_lv": 0,
+   "i_lv": 7
+  },
+  "prieš_kainą": {
+   "PL": {
+    "eksportas": {
+     "val": 4,
+     "mw": 108,
+     "lt": 165.5,
+     "kaimynė": 149.3,
+     "nuo": null,
+     "iki": null
+    }
+   }
+  }
+ },
+ "valandos": [
+  107.12,
+  146.89,
+  150.82,
+  157.29,
+  149.25,
+  152.64,
+  159.52,
+  192.74,
+  245.5,
+  251.0,
+  256.01,
+  259.1,
+  252.1,
+  325.88,
+  309.49,
+  279.18,
+  328.96,
+  256.21,
+  299.89,
+  391.14,
+  384.67,
+  413.24,
+  317.12,
+  194.17
+ ],
+ "naujienos": {
+  "data": "2026-12-09",
+  "sugeneruota": "2026-12-09T05:37:46+02:00",
+  "svarbiausia": 0,
+  "naujienos": [
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "Prezidentas siūlo E. Purlį į VERT pirmininkus",
+    "santrauka": "Prezidentas Gitanas Nausėda į Valstybinės energetikos reguliavimo tarybos (VERT) pirmininkus siūlo Egidijaus Purlio, Valstybės kontrolės administracijos vadovo, kandidatūrą.",
+    "svarba": "didelė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/energetika/2026/12/08/prezidentas-i-vert-pirmininkus-siulo-e-purli-593864",
+    "paskelbta": "2026-12-08 17:38",
+    "pavadinimas_en": "President proposes E. Purlys as VERT chair",
+    "santrauka_en": "President Gitanas Nausėda is proposing Egidijus Purlys, head of the Administration of the State Audit Office, as candidate for chair of the National Energy Regulatory Council (VERT)."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "Klaipėdoje pradedamas statyti kaupiklių parkas",
+    "santrauka": "Bendrovė „Tilžės turgus“ savo teritorijoje Klaipėdoje pradeda įgyvendinti apie 40 mln. eurų vertės energijos kaupiklių parko projektą. Augant atsinaujinančios energijos gamybai elektros energijos kaupimo sprendimai užima vis svarbesnę vietą Lietuvos energetikos infrastruktūroje.",
+    "svarba": "didelė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/energetika/2026/12/08/klaipedoje-kuriama-ateities-energetikos-infrastruktura-i-kaupikliu-parka-investuos-40-mln-euru-593884",
+    "paskelbta": "2026-12-09 07:10",
+    "pavadinimas_en": "Construction of an energy storage park begins in Klaipėda",
+    "santrauka_en": "Tilžės turgus is starting to implement an energy storage park project worth about EUR 40 million on its territory in Klaipėda. As renewable energy generation grows, electricity storage solutions are taking an increasingly important place in Lithuania’s energy infrastructure."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "LAT: elektros sutarties sąlygų negalima keisti be vartotojo valios",
+    "santrauka": "LAT konstatavo, kad elektros vartojimo sutarties sąlygos negali būti pakeistos be elektros vartotojo valios.",
+    "svarba": "vidutinė",
+    "šaltinis": "15min verslas",
+    "nuoroda": "https://www.15min.lt/verslas/naujiena/energetika/lat-elektros-vartojimo-sutarties-salygos-negali-buti-pakeistos-be-elektros-vartotojo-valios-664-2823984?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed",
+    "paskelbta": "2026-12-08 17:27",
+    "pavadinimas_en": "Supreme Court: the terms of an electricity contract cannot be changed without the consumer’s consent",
+    "santrauka_en": "The Supreme Court of Lithuania found that the terms of an electricity supply contract cannot be changed without the electricity consumer’s consent."
+   },
+   {
+    "regionas": "Europa",
+    "pavadinimas": "Ar Europa pasirengusi artėjančiai žiemai",
+    "santrauka": "Europa į žiemą žengia su daugiau atsinaujinančios energetikos, nauja infrastruktūra ir energetinės krizės patirtimi. Šalta ir nevėjuota žiema gali priminti, kad sistema vis dar priklauso nuo dujų, oro sąlygų ir gebėjimo subalansuoti tinklą.",
+    "svarba": "vidutinė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/energetika/2026/12/08/ar-europa-pasirengusi-artejanciai-ziemai-593833",
+    "paskelbta": "2026-12-08 11:35",
+    "pavadinimas_en": "Is Europe prepared for the approaching winter",
+    "santrauka_en": "Europe is entering winter with more renewable energy, new infrastructure and the experience of the energy crisis. A cold, windless winter could serve as a reminder that the system still depends on gas, weather conditions and the ability to balance the grid."
+   }
+  ],
+  "kandidatų": 8
+ },
+ "pasaulio_rinkos": {
+  "kotiruotės_laikas": "2026-12-09T05:23+02:00",
+  "rodikliai": [
+   {
+    "pavadinimas": "Nafta (Brent)",
+    "reikšmė": 88.15,
+    "vienetai": "USD/bbl",
+    "per_dieną": -1.94,
+    "per_7d": -7.0,
+    "per_30d": -10.34
+   },
+   {
+    "pavadinimas": "Dujos (TTF)",
+    "reikšmė": 79.44,
+    "vienetai": "€/MWh",
+    "per_dieną": 6.62,
+    "per_7d": -5.13,
+    "per_30d": -7.18
+   },
+   {
+    "pavadinimas": "Taršos leidimai (ATL)",
+    "reikšmė": 83.37,
+    "vienetai": "€/t",
+    "per_dieną": -0.97,
+    "per_7d": 0.43,
+    "per_30d": -4.73
+   }
+  ]
+ },
+ "teisės_aktai": [
+  {
+   "pavadinimas": "Dėl Lietuvos Respublikos susisiekimo ministro 2022 m. gegužės 30 d. įsakymo Nr. 3-277 „Dėl 2022–2030 metų plėtros programos valdytojos Lietuvos Respublikos susisiekimo ministerijos susisiekimo plėtros programos pažangos priemonės Nr. 10-001-06-01-01 „Skatinti alternatyviųjų degalų naudojimą transporto sektoriuje“ aprašo patvirtinimo“ pakeitimo",
+   "sritis": "Transportas",
+   "rusis": "Įsakymas",
+   "priimtas": "2026-12-07",
+   "paskelbta_tar": "2026-12-07",
+   "isigalioja": "2026-12-08",
+   "galioj_busena": null,
+   "priemusi_inst": "Lietuvos Respublikos susisiekimo ministerija",
+   "tar_kodas": "2026-19320",
+   "atv_dok_nr": "3-502",
+   "url": "https://e-tar.lt/portal/lt/legalAct/83564700f24911f1931cb92cd695db49"
+  },
+  {
+   "pavadinimas": "Dėl Valstybinės energetikos reguliavimo tarybos 2011 m. spalio 28 d. nutarimo Nr. O3-350 „Dėl Viešojo konsultavimosi dėl Valstybinės energetikos reguliavimo tarybos teisės aktų projektų taisyklių patvirtinimo“ pakeitimo",
+   "sritis": "Kita energetika",
+   "rusis": "Nutarimas",
+   "priimtas": "2026-12-07",
+   "paskelbta_tar": "2026-12-07",
+   "isigalioja": "2026-12-08",
+   "galioj_busena": null,
+   "priemusi_inst": "Valstybinė energetikos reguliavimo taryba",
+   "tar_kodas": "2026-19316",
+   "atv_dok_nr": "O3-1646",
+   "url": "https://e-tar.lt/portal/lt/legalAct/49f90761f23d11f1931cb92cd695db49"
+  }
+ ],
+ "paramos": [
+  {
+   "pavadinimas": "Pramonės dekarbonizacija",
+   "institucija": "APVA",
+   "būsena": "laukiama",
+   "svarba": "didelė",
+   "pabaiga": "",
+   "pokytis": "",
+   "esmė": "Juridiniams asmenims – pramonės dekarbonizacija, 10 mln. Eur; skelbti planuojama 2026 m. IV ketv. – 2027 m. I ketv.",
+   "nuoroda": "https://apva.lrv.lt/lt/aktualus-kvietimai/"
+  },
+  {
+   "pavadinimas": "Skirstomųjų tinklų skaitmeninio valdymo sistemos AEI plėtrai Vidurio ir Vakarų Lietuvoje (Nr. 03-015-T)",
+   "institucija": "ES investicijos",
+   "būsena": "be pokyčių",
+   "svarba": "didelė",
+   "pabaiga": "2026-12-31",
+   "pokytis": "",
+   "esmė": "Pažangiųjų energetikos sistemų skaitmeninio valdymo diegimas skirstomuosiuose tinkluose, 58,5 mln. Eur",
+   "nuoroda": "https://esinvesticijos.lt/kvietimai/pazangiuju-energetikos-sistemu-skaitmeninio-valdymo-sistemu-diegimas-pritaikant-elektros-energijos-skirstomuosius-tinklus-aei-pletrai-vidurio-ir-vakaru-lietuvoje"
+  },
+  {
+   "pavadinimas": "Skirstomųjų tinklų skaitmeninio valdymo sistemos AEI plėtrai visoje Lietuvoje (Nr. 03-024-T)",
+   "institucija": "ES investicijos",
+   "būsena": "be pokyčių",
+   "svarba": "didelė",
+   "pabaiga": "2026-12-31",
+   "pokytis": "",
+   "esmė": "Pažangiųjų energetikos sistemų skaitmeninio valdymo diegimas skirstomuosiuose tinkluose, 24 mln. Eur",
+   "nuoroda": "https://esinvesticijos.lt/kvietimai/pazangiuju-energetikos-sistemu-skaitmeninio-valdymo-sistemu-diegimas-pritaikant-elektros-energijos-skirstomuosius-tinklus-aei-pletrai-visoje-lietuvoje"
+  },
+  {
+   "pavadinimas": "Centrinės valdžios viešųjų įstaigų pastatų atnaujinimas (konkursas)",
+   "institucija": "APVA",
+   "būsena": "nauja",
+   "svarba": "vidutinė",
+   "pabaiga": "",
+   "pokytis": "Naujas planuojamas kvietimas",
+   "esmė": "Valstybės valdomoms viešosioms įstaigoms (gydymo įstaigos, aukštosios mokyklos ir kt.) – pastatų atnaujinimas, 84,5 mln. Eur; skelbti planuojama 2027 m. kovą–balandį",
+   "nuoroda": "https://apva.lrv.lt/lt/naujienos-24316/centrines-valdzios-viesiesiems-pastatams-atnaujinti-siuloma-skirti-845-mln-euru-7hc"
+  },
+  {
+   "pavadinimas": "Vieno ar dviejų butų namų kompleksinis atnaujinimas (Socialinis klimato fondas)",
+   "institucija": "APVA",
+   "būsena": "nauja",
+   "svarba": "maža",
+   "pabaiga": "",
+   "pokytis": "Naujas planuojamas kvietimas",
+   "esmė": "Fiziniams asmenims – individualių gyvenamųjų namų kompleksinis atnaujinimas, 84 mln. Eur; skelbti planuojama 2027 m. balandį",
+   "nuoroda": "https://apva.lrv.lt/lt/aktualus-kvietimai/"
+  },
+  {
+   "pavadinimas": "Vieno ar dviejų butų namų dalinis atnaujinimas (Socialinis klimato fondas)",
+   "institucija": "APVA",
+   "būsena": "nauja",
+   "svarba": "maža",
+   "pabaiga": "",
+   "pokytis": "Naujas planuojamas kvietimas",
+   "esmė": "Fiziniams asmenims – individualių gyvenamųjų namų dalinis atnaujinimas, 19 mln. Eur; skelbti planuojama 2027 m. gegužę",
+   "nuoroda": "https://apva.lrv.lt/lt/aktualus-kvietimai/"
+  }
+ ]
+}
