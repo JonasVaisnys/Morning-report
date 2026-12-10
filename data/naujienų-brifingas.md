@@ -1,20 +1,23 @@
-# Naujienų brifingas — 2026-12-09
+# Naujienų brifingas — 2026-12-10
 
 ## Lietuva
 
-[**Prezidentas siūlo E. Purlį į VERT pirmininkus**](https://www.vz.lt/energetika/2026/12/08/prezidentas-i-vert-pirmininkus-siulo-e-purli-593864)
-Prezidentas Gitanas Nausėda į Valstybinės energetikos reguliavimo tarybos (VERT) pirmininkus siūlo Egidijaus Purlio, Valstybės kontrolės administracijos vadovo, kandidatūrą. _Verslo žinios, 2026-12-08 17:38_
+[**„Orlen Lietuva“ perspėja dėl viršpelnio mokesčio pasekmių**](https://www.vz.lt/finansai/2026/12/09/orlen-lietuvos-vadovas-virspelnio-mokescio-pasekmes-laikinas-nemokumas-darbuotoju-atleidimai-593895)
+„Orlen Lietuvos“ vadovas teigia, kad Seime svarstomas viršpelnio mokestis lemtų laikiną bendrovės nemokumą ir maždaug 150 darbuotojų atleidimą. Investicijos į Mažeikių naftos perdirbimo gamyklą Lenkijos koncernui „Orlen“ per 20 metų atnešė 3,69 mlrd. Eur nuostolių. _Verslo žinios, 2026-12-09 09:57_
 
-[**Klaipėdoje pradedamas statyti kaupiklių parkas**](https://www.vz.lt/energetika/2026/12/08/klaipedoje-kuriama-ateities-energetikos-infrastruktura-i-kaupikliu-parka-investuos-40-mln-euru-593884)
-Bendrovė „Tilžės turgus“ savo teritorijoje Klaipėdoje pradeda įgyvendinti apie 40 mln. eurų vertės energijos kaupiklių parko projektą. Augant atsinaujinančios energijos gamybai elektros energijos kaupimo sprendimai užima vis svarbesnę vietą Lietuvos energetikos infrastruktūroje. _Verslo žinios, 2026-12-09 07:10_
+[**Ministras: atsinaujinanti energetika leido sutaupyti 700 mln. Eur**](https://www.vz.lt/pramone/2026/12/09/l-savickas-del-atsinaujinancios-energetikos-lietuva-siemet-sutaupe-700-mln-eur-593914)
+Energetikos ministras Lukas Savickas teigia, kad dėl atsinaujinančios energetikos 2026 m. Lietuva sutaupė apie 700 mln. Eur, kuriuos būtų tekę išleisti importuojamai energijai pirkti. _Verslo žinios, 2026-12-09 15:02_
 
-[**LAT: elektros sutarties sąlygų negalima keisti be vartotojo valios**](https://www.15min.lt/verslas/naujiena/energetika/lat-elektros-vartojimo-sutarties-salygos-negali-buti-pakeistos-be-elektros-vartotojo-valios-664-2823984?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed)
-LAT konstatavo, kad elektros vartojimo sutarties sąlygos negali būti pakeistos be elektros vartotojo valios. _15min verslas, 2026-12-08 17:27_
+[**Geopolitika šokdina elektros kainas, verslas gali apsisaugoti**](https://www.vz.lt/tvarus-verslas/2026/12/10/geopolitika-sokdina-elektros-kainas-bet-verslas-gali-apsisaugoti-593950)
+Išplėtota atsinaujinanti energetika didina Lietuvos energetinę nepriklausomybę ir atsparumą, tačiau dar negarantuoja vartotojų ramybės. Geopolitiniai įvykiai gali be įspėjimo perrašyti rinkos taisykles, o 2027-ieji tikėtina taip pat nebus ramūs. _Verslo žinios, 2026-12-10 06:40_
 
-## Europa
+[**Dalyje Vilniaus dingo elektra**](https://www.15min.lt/verslas/naujiena/energetika/elektros-neturi-dalis-vilniaus-gyventoju-664-2825080?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed)
+Trečiadienio vakarą dalyje Vilniaus dingo elektra. _15min verslas, 2026-12-09 19:28_
 
-[**Ar Europa pasirengusi artėjančiai žiemai**](https://www.vz.lt/energetika/2026/12/08/ar-europa-pasirengusi-artejanciai-ziemai-593833)
-Europa į žiemą žengia su daugiau atsinaujinančios energetikos, nauja infrastruktūra ir energetinės krizės patirtimi. Šalta ir nevėjuota žiema gali priminti, kad sistema vis dar priklauso nuo dujų, oro sąlygų ir gebėjimo subalansuoti tinklą. _Verslo žinios, 2026-12-08 11:35_
+## Kaimynai
+
+[**Suomijos pramonės atstovė: klimato tikslai mažina priklausomybę**](https://www.vz.lt/pramone/2026/12/04/suomijos-pramones-atstove-turime-siekti-uzsibreztu-klimato-tikslu-nes-per-ilgai-buvome-naivus-ir-priklausomi-593738)
+Suomijos pramonės konfederacijos vadovė Minna Helle teigia, kad iškastinio kuro atsisakymas Europai yra galimybė pritraukti investicijų ir mažinti energetinę priklausomybę. Suomijoje potencialių žaliosios transformacijos projektų vertė siekia apie šimtus milijardų eurų. _Verslo žinios, 2026-12-09 10:30_
 
 ---
-_Generuota automatiškai 2026-12-09 · MB Enerconsult_
+_Generuota automatiškai 2026-12-10 · MB Enerconsult_

@@ -1,0 +1,514 @@
+{
+ "data": "2026-12-10",
+ "elektros_rinka": {
+  "data": "2026-12-10",
+  "ref_dienų": 88,
+  "galia": {
+   "vėjas": 2507,
+   "saulė": 3018
+  },
+  "vartojimas": {
+   "mw": 1836,
+   "norma": 1796,
+   "intervalas": [
+    1760,
+    1849
+   ],
+   "būsena": "įprastas",
+   "nuokrypis_proc": 2.3,
+   "procentilis": null
+  },
+  "vėjas": {
+   "mw": 978,
+   "norma": 581,
+   "intervalas": [
+    382,
+    803
+   ],
+   "būsena": "didesnė nei įprasta",
+   "procentilis": 75
+  },
+  "saulė": {
+   "mw": 34,
+   "norma": 13,
+   "intervalas": [
+    9,
+    16
+   ],
+   "būsena": "gerokai didesnė nei įprasta",
+   "procentilis": 90
+  },
+  "kita_gamyba": {
+   "mw": 269,
+   "norma": 221,
+   "būsena": "didesnė nei įprasta",
+   "valandos": "00–06",
+   "vėjas_faktas": 130,
+   "saulė_faktas": 0,
+   "vartojimas_faktas": 1480
+  },
+  "dujos": {
+   "ttf": 76.6,
+   "norma_12mėn": 55.5,
+   "santykis": 1.38,
+   "būsena": "gerokai brangesnės nei įprasta",
+   "prieš_metus": 27.5
+  },
+  "kaina": {
+   "lt": 201.1,
+   "norma": 166.9,
+   "intervalas": [
+    148,
+    206
+   ],
+   "norma_su_šiandienos_dujomis": 216.0,
+   "būsena": "įprasta",
+   "min": 163.4,
+   "max": 237.0,
+   "min_val": 4,
+   "max_val": 10,
+   "modelis": 204.7,
+   "modelis_su_jungtimis": 195.9
+  },
+  "indėliai": {
+   "dujos": 45.7,
+   "vartojimas": 2.7,
+   "vėjas": -20.1,
+   "saulė": -1.1,
+   "pralaidumai": 0.0,
+   "kaimynai": 3.0,
+   "kita": 4.0
+  },
+  "dujų_metodas": "šiandienos sąlygomis",
+  "kaimynų_detalės": {
+   "kainos": 9.8,
+   "jungčių_apkrova": -6.8
+  },
+  "kaimynai": {
+   "LV": 188.4,
+   "SE4": 195.1,
+   "PL": 239.1,
+   "EE": 171.0,
+   "FI": 47.3
+  },
+  "lt_lv_skiriasi_val": 7,
+  "kaimynų_būsena": {
+   "SE4": {
+    "kaina": 195.1,
+    "norma_su_šiandienos_dujomis": 158.5,
+    "būsena": "įprasta",
+    "procentilis": 60
+   },
+   "PL": {
+    "kaina": 239.1,
+    "norma_su_šiandienos_dujomis": 195.2,
+    "būsena": "didesnė nei įprasta",
+    "procentilis": 77
+   },
+   "FI": {
+    "kaina": 47.3,
+    "norma_su_šiandienos_dujomis": 148.4,
+    "būsena": "mažesnė nei įprasta",
+    "procentilis": 22
+   }
+  },
+  "mainai": {
+   "SE4": {
+    "mw": 201,
+    "proc_vartojimo": 11
+   },
+   "PL": {
+    "mw": -189,
+    "proc_vartojimo": -10
+   },
+   "LV": {
+    "mw": 710,
+    "proc_vartojimo": 39
+   },
+   "iš_viso": {
+    "mw": 722,
+    "proc_vartojimo": 39
+   },
+   "maks": {
+    "SE4_imp": 700,
+    "SE4_eksp": 306,
+    "PL_imp": 123,
+    "PL_eksp": 250,
+    "LV_imp": 911,
+    "LV_eksp": 0
+   }
+  },
+  "nordpool": {},
+  "pralaidumai": {
+   "LT–SE4 (NordBalt)": {
+    "importas": {
+     "mw": 700,
+     "min": 700,
+     "nominalas": 700,
+     "pask_data": "2026-12-11"
+    },
+    "eksportas": {
+     "mw": 700,
+     "min": 700,
+     "nominalas": 700,
+     "pask_data": "2026-12-11"
+    }
+   },
+   "LT–PL (LitPol)": {
+    "importas": {
+     "mw": 185,
+     "min": 180,
+     "nominalas": 164,
+     "pask_data": "2026-12-11"
+    },
+    "eksportas": {
+     "mw": 231,
+     "min": 193,
+     "nominalas": 195,
+     "pask_data": "2026-12-11"
+    }
+   },
+   "LT–LV": {
+    "importas": {
+     "mw": 913,
+     "min": 682,
+     "nominalas": 840,
+     "pask_data": "2026-12-11"
+    },
+    "eksportas": {
+     "mw": 857,
+     "min": 794,
+     "nominalas": 944,
+     "pask_data": "2026-12-11"
+    }
+   }
+  },
+  "sąlygos": {
+   "srmc": 172.3,
+   "srmc_norma": 133.1,
+   "cap_def": 0
+  },
+  "jungtys_būsena": {
+   "SE4": {
+    "eksportas_pilnas_val": 0,
+    "importas_pilnas_val": 6
+   },
+   "PL": {
+    "eksportas_pilnas_val": 18,
+    "importas_pilnas_val": 0
+   },
+   "LV": {
+    "eksportas_pilnas_val": 0,
+    "importas_pilnas_val": 8
+   }
+  },
+  "lt_lv": {
+   "brangiau_val": 7,
+   "pigiau_val": 0,
+   "skirtumas": 12.7
+  },
+  "kaimynų_valandos": {
+   "SE4": {
+    "min": 146.3,
+    "max": 236.1,
+    "max_val": 10
+   },
+   "PL": {
+    "min": 166.8,
+    "max": 422.8,
+    "max_val": 15
+   },
+   "LV": {
+    "min": 98.3,
+    "max": 227.6,
+    "max_val": 18
+   },
+   "FI": {
+    "min": 31.0,
+    "max": 60.4,
+    "max_val": 16
+   }
+  },
+  "prieš_kainą": {
+   "PL": {
+    "eksportas": {
+     "val": 4,
+     "mw": 241,
+     "lt": 209.9,
+     "kaimynė": 179.0,
+     "nuo": null,
+     "iki": null
+    }
+   }
+  }
+ },
+ "valandos": [
+  170.16,
+  208.18,
+  180.45,
+  165.75,
+  163.44,
+  184.88,
+  172.37,
+  191.5,
+  211.49,
+  230.27,
+  236.99,
+  220.87,
+  216.51,
+  210.71,
+  205.46,
+  202.43,
+  205.64,
+  220.67,
+  227.62,
+  225.61,
+  211.54,
+  200.19,
+  189.78,
+  173.75
+ ],
+ "naujienos": {
+  "data": "2026-12-10",
+  "sugeneruota": "2026-12-10T05:38:46+02:00",
+  "svarbiausia": 0,
+  "naujienos": [
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "„Orlen Lietuva“ perspėja dėl viršpelnio mokesčio pasekmių",
+    "santrauka": "„Orlen Lietuvos“ vadovas teigia, kad Seime svarstomas viršpelnio mokestis lemtų laikiną bendrovės nemokumą ir maždaug 150 darbuotojų atleidimą. Investicijos į Mažeikių naftos perdirbimo gamyklą Lenkijos koncernui „Orlen“ per 20 metų atnešė 3,69 mlrd. Eur nuostolių.",
+    "svarba": "didelė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/finansai/2026/12/09/orlen-lietuvos-vadovas-virspelnio-mokescio-pasekmes-laikinas-nemokumas-darbuotoju-atleidimai-593895",
+    "paskelbta": "2026-12-09 09:57",
+    "pavadinimas_en": "Orlen Lietuva warns of consequences of windfall tax",
+    "santrauka_en": "The head of Orlen Lietuva says that the windfall tax under consideration in the Seimas would lead to the company’s temporary insolvency and the dismissal of around 150 employees. Over 20 years, investment in the Mažeikiai oil refinery has brought the Polish group Orlen losses of EUR 3.69 billion."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "Ministras: atsinaujinanti energetika leido sutaupyti 700 mln. Eur",
+    "santrauka": "Energetikos ministras Lukas Savickas teigia, kad dėl atsinaujinančios energetikos 2026 m. Lietuva sutaupė apie 700 mln. Eur, kuriuos būtų tekę išleisti importuojamai energijai pirkti.",
+    "svarba": "didelė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/pramone/2026/12/09/l-savickas-del-atsinaujinancios-energetikos-lietuva-siemet-sutaupe-700-mln-eur-593914",
+    "paskelbta": "2026-12-09 15:02",
+    "pavadinimas_en": "Minister: renewable energy has saved EUR 700 million",
+    "santrauka_en": "Energy Minister Lukas Savickas says that, thanks to renewable energy, Lithuania saved about EUR 700 million in 2026, which would otherwise have been spent on imported energy."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "Geopolitika šokdina elektros kainas, verslas gali apsisaugoti",
+    "santrauka": "Išplėtota atsinaujinanti energetika didina Lietuvos energetinę nepriklausomybę ir atsparumą, tačiau dar negarantuoja vartotojų ramybės. Geopolitiniai įvykiai gali be įspėjimo perrašyti rinkos taisykles, o 2027-ieji tikėtina taip pat nebus ramūs.",
+    "svarba": "vidutinė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/tvarus-verslas/2026/12/10/geopolitika-sokdina-elektros-kainas-bet-verslas-gali-apsisaugoti-593950",
+    "paskelbta": "2026-12-10 06:40",
+    "pavadinimas_en": "Geopolitics pushes up electricity prices, businesses can protect themselves",
+    "santrauka_en": "Developed renewable energy increases Lithuania’s energy independence and resilience, but does not yet guarantee peace of mind for consumers. Geopolitical events can rewrite market rules without warning, and 2027 is likely not to be calm either."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "Dalyje Vilniaus dingo elektra",
+    "santrauka": "Trečiadienio vakarą dalyje Vilniaus dingo elektra.",
+    "svarba": "maža",
+    "šaltinis": "15min verslas",
+    "nuoroda": "https://www.15min.lt/verslas/naujiena/energetika/elektros-neturi-dalis-vilniaus-gyventoju-664-2825080?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed",
+    "paskelbta": "2026-12-09 19:28",
+    "pavadinimas_en": "Power outage in part of Vilnius",
+    "santrauka_en": "On Wednesday evening, a part of Vilnius lost electricity."
+   },
+   {
+    "regionas": "Kaimynai",
+    "pavadinimas": "Suomijos pramonės atstovė: klimato tikslai mažina priklausomybę",
+    "santrauka": "Suomijos pramonės konfederacijos vadovė Minna Helle teigia, kad iškastinio kuro atsisakymas Europai yra galimybė pritraukti investicijų ir mažinti energetinę priklausomybę. Suomijoje potencialių žaliosios transformacijos projektų vertė siekia apie šimtus milijardų eurų.",
+    "svarba": "maža",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/pramone/2026/12/04/suomijos-pramones-atstove-turime-siekti-uzsibreztu-klimato-tikslu-nes-per-ilgai-buvome-naivus-ir-priklausomi-593738",
+    "paskelbta": "2026-12-09 10:30",
+    "pavadinimas_en": "Finnish industry representative: climate goals reduce dependence",
+    "santrauka_en": "Minna Helle, head of the Confederation of Finnish Industries, says that phasing out fossil fuels is an opportunity for Europe to attract investment and reduce energy dependence. In Finland, the value of potential green transformation projects amounts to hundreds of billions of euros."
+   }
+  ],
+  "kandidatų": 11
+ },
+ "pasaulio_rinkos": {
+  "kotiruotės_laikas": "2026-12-10T05:23+02:00",
+  "rodikliai": [
+   {
+    "pavadinimas": "Nafta (Brent)",
+    "reikšmė": 87.58,
+    "vienetai": "USD/bbl",
+    "per_dieną": -3.49,
+    "per_7d": -8.13,
+    "per_30d": -5.39
+   },
+   {
+    "pavadinimas": "Dujos (TTF)",
+    "reikšmė": 76.61,
+    "vienetai": "€/MWh",
+    "per_dieną": -3.56,
+    "per_7d": -12.47,
+    "per_30d": -7.14
+   },
+   {
+    "pavadinimas": "Taršos leidimai (ATL)",
+    "reikšmė": 81.72,
+    "vienetai": "€/t",
+    "per_dieną": -1.98,
+    "per_7d": -1.55,
+    "per_30d": -5.97
+   }
+  ]
+ },
+ "teisės_aktai": [
+  {
+   "pavadinimas": "Dėl palyginamojo šilumos pajamų lygio 2027 metams nustatymo UAB Gren Klaipėda",
+   "sritis": "Šiluma",
+   "rusis": "Nutarimas",
+   "priimtas": "2026-12-08",
+   "paskelbta_tar": "2026-12-08",
+   "isigalioja": "2026-12-09",
+   "galioj_busena": null,
+   "priemusi_inst": "Valstybinė energetikos reguliavimo taryba",
+   "tar_kodas": "2026-19435",
+   "atv_dok_nr": "O3-1650",
+   "url": "https://e-tar.lt/portal/lt/legalAct/2b05b031f31211f1931cb92cd695db49"
+  },
+  {
+   "pavadinimas": "Dėl uždarosios akcinės bendrovės „Baisogalos bioenergija“ koreguoto šilumos gamybos ir tiekimo pajamų bazinio lygio ketvirtiesiems šilumos gamybos ir tiekimo pajamų bazinio lygio galiojimo metams nustatymo",
+   "sritis": "Šiluma",
+   "rusis": "Sprendimas",
+   "priimtas": "2026-11-26",
+   "paskelbta_tar": "2026-12-08",
+   "isigalioja": "2026-12-09",
+   "galioj_busena": null,
+   "priemusi_inst": "Radviliškio rajono savivaldybės taryba",
+   "tar_kodas": "2026-19406",
+   "atv_dok_nr": "T-1082",
+   "url": "https://e-tar.lt/portal/lt/legalAct/e2717c31f2fa11f1931cb92cd695db49"
+  },
+  {
+   "pavadinimas": "Dėl Valstybinės energetikos reguliavimo tarybos 2010 m. spalio 4 d. nutarimo Nr. O3-202 „Dėl Šilumos gamybos ir (ar) supirkimo tvarkos ir sąlygų aprašo patvirtinimo“ pakeitimo",
+   "sritis": "Šiluma",
+   "rusis": "Nutarimas",
+   "priimtas": "2026-12-08",
+   "paskelbta_tar": "2026-12-08",
+   "isigalioja": "2026-12-09",
+   "galioj_busena": null,
+   "priemusi_inst": "Valstybinė energetikos reguliavimo taryba",
+   "tar_kodas": "2026-19433",
+   "atv_dok_nr": "O3-1649",
+   "url": "https://e-tar.lt/portal/lt/legalAct/d6fda751f31011f1931cb92cd695db49"
+  },
+  {
+   "pavadinimas": "Dėl teikimo Lietuvos Respublikos Seimui atleisti Renatą Pocių iš Valstybinės energetikos reguliavimo tarybos pirmininko pareigų",
+   "sritis": "Kita energetika",
+   "rusis": "Dekretas",
+   "priimtas": "2026-12-08",
+   "paskelbta_tar": "2026-12-08",
+   "isigalioja": "2026-12-08",
+   "galioj_busena": null,
+   "priemusi_inst": "Lietuvos Respublikos Prezidentas",
+   "tar_kodas": "2026-19397",
+   "atv_dok_nr": "1K-879",
+   "url": "https://e-tar.lt/portal/lt/legalAct/0e81d340f2f311f1931cb92cd695db49"
+  },
+  {
+   "pavadinimas": "Dėl teikimo Lietuvos Respublikos Seimui skirti Virgilijų Poderį Valstybinės energetikos reguliavimo tarybos nariu",
+   "sritis": "Kita energetika",
+   "rusis": "Dekretas",
+   "priimtas": "2026-12-08",
+   "paskelbta_tar": "2026-12-08",
+   "isigalioja": "2026-12-08",
+   "galioj_busena": null,
+   "priemusi_inst": "Lietuvos Respublikos Prezidentas",
+   "tar_kodas": "2026-19401",
+   "atv_dok_nr": "1K-882",
+   "url": "https://e-tar.lt/portal/lt/legalAct/3be3d6a0f2f611f1931cb92cd695db49"
+  },
+  {
+   "pavadinimas": "Dėl teikimo Lietuvos Respublikos Seimui atleisti Matą Taparauską iš Valstybinės energetikos reguliavimo tarybos nario pareigų",
+   "sritis": "Kita energetika",
+   "rusis": "Dekretas",
+   "priimtas": "2026-12-08",
+   "paskelbta_tar": "2026-12-08",
+   "isigalioja": "2026-12-08",
+   "galioj_busena": null,
+   "priemusi_inst": "Lietuvos Respublikos Prezidentas",
+   "tar_kodas": "2026-19398",
+   "atv_dok_nr": "1K-880",
+   "url": "https://e-tar.lt/portal/lt/legalAct/74deb351f2f411f1931cb92cd695db49"
+  },
+  {
+   "pavadinimas": "Dėl teikimo Lietuvos Respublikos Seimui skirti Egidijų Purlį Valstybinės energetikos reguliavimo tarybos pirmininku",
+   "sritis": "Kita energetika",
+   "rusis": "Dekretas",
+   "priimtas": "2026-12-08",
+   "paskelbta_tar": "2026-12-08",
+   "isigalioja": "2026-12-08",
+   "galioj_busena": null,
+   "priemusi_inst": "Lietuvos Respublikos Prezidentas",
+   "tar_kodas": "2026-19400",
+   "atv_dok_nr": "1K-881",
+   "url": "https://e-tar.lt/portal/lt/legalAct/4c39c600f2f511f1931cb92cd695db49"
+  },
+  {
+   "pavadinimas": "Dėl teikimo Lietuvos Respublikos Seimui skirti Mindaugą Macijauską Valstybinės energetikos reguliavimo tarybos nariu",
+   "sritis": "Kita energetika",
+   "rusis": "Dekretas",
+   "priimtas": "2026-12-08",
+   "paskelbta_tar": "2026-12-08",
+   "isigalioja": "2026-12-08",
+   "galioj_busena": null,
+   "priemusi_inst": "Lietuvos Respublikos Prezidentas",
+   "tar_kodas": "2026-19402",
+   "atv_dok_nr": "1K-883",
+   "url": "https://e-tar.lt/portal/lt/legalAct/ff9138e0f2f611f1931cb92cd695db49"
+  },
+  {
+   "pavadinimas": "Dėl Valstybinės energetikos reguliavimo tarybos 2013 m. gruodžio 27 d. nutarimo Nr. O3-759 „Dėl Vidutinės biokuro kainos nustatymo tvarkos ir sąlygų aprašo patvirtinimo“ pakeitimo",
+   "sritis": "Kita energetika",
+   "rusis": "Nutarimas",
+   "priimtas": "2026-12-08",
+   "paskelbta_tar": "2026-12-08",
+   "isigalioja": "2026-12-09",
+   "galioj_busena": null,
+   "priemusi_inst": "Valstybinė energetikos reguliavimo taryba",
+   "tar_kodas": "2026-19432",
+   "atv_dok_nr": "O3-1648",
+   "url": "https://e-tar.lt/portal/lt/legalAct/80a417e1f31011f1931cb92cd695db49"
+  }
+ ],
+ "paramos": [
+  {
+   "pavadinimas": "Pramonės dekarbonizacija",
+   "institucija": "APVA",
+   "būsena": "laukiama",
+   "svarba": "didelė",
+   "pabaiga": "",
+   "pokytis": "",
+   "esmė": "Juridiniams asmenims – pramonės dekarbonizacija, 10 mln. Eur; skelbti planuojama 2026 m. IV ketv. – 2027 m. I ketv.",
+   "nuoroda": "https://apva.lrv.lt/lt/aktualus-kvietimai/"
+  },
+  {
+   "pavadinimas": "Skirstomųjų tinklų skaitmeninio valdymo sistemos AEI plėtrai Vidurio ir Vakarų Lietuvoje (Nr. 03-015-T)",
+   "institucija": "ES investicijos",
+   "būsena": "be pokyčių",
+   "svarba": "didelė",
+   "pabaiga": "2026-12-31",
+   "pokytis": "",
+   "esmė": "Pažangiųjų energetikos sistemų skaitmeninio valdymo diegimas skirstomuosiuose tinkluose, 58,5 mln. Eur",
+   "nuoroda": "https://esinvesticijos.lt/kvietimai/pazangiuju-energetikos-sistemu-skaitmeninio-valdymo-sistemu-diegimas-pritaikant-elektros-energijos-skirstomuosius-tinklus-aei-pletrai-vidurio-ir-vakaru-lietuvoje"
+  },
+  {
+   "pavadinimas": "Skirstomųjų tinklų skaitmeninio valdymo sistemos AEI plėtrai visoje Lietuvoje (Nr. 03-024-T)",
+   "institucija": "ES investicijos",
+   "būsena": "be pokyčių",
+   "svarba": "didelė",
+   "pabaiga": "2026-12-31",
+   "pokytis": "",
+   "esmė": "Pažangiųjų energetikos sistemų skaitmeninio valdymo diegimas skirstomuosiuose tinkluose, 24 mln. Eur",
+   "nuoroda": "https://esinvesticijos.lt/kvietimai/pazangiuju-energetikos-sistemu-skaitmeninio-valdymo-sistemu-diegimas-pritaikant-elektros-energijos-skirstomuosius-tinklus-aei-pletrai-visoje-lietuvoje"
+  }
+ ]
+}
