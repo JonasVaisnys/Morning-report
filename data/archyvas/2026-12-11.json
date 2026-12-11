@@ -1,0 +1,451 @@
+{
+ "data": "2026-12-11",
+ "elektros_rinka": {
+  "data": "2026-12-11",
+  "ref_dienų": 89,
+  "galia": {
+   "vėjas": 2507,
+   "saulė": 3018
+  },
+  "vartojimas": {
+   "mw": 1793,
+   "norma": 1795,
+   "intervalas": [
+    1760,
+    1848
+   ],
+   "būsena": "įprastas",
+   "nuokrypis_proc": -0.1,
+   "procentilis": null
+  },
+  "vėjas": {
+   "mw": 388,
+   "norma": 596,
+   "intervalas": [
+    429,
+    830
+   ],
+   "būsena": "mažesnė nei įprasta",
+   "procentilis": 31
+  },
+  "saulė": {
+   "mw": 32,
+   "norma": 12,
+   "intervalas": [
+    9,
+    16
+   ],
+   "būsena": "didesnė nei įprasta",
+   "procentilis": 89
+  },
+  "kita_gamyba": {
+   "mw": 285,
+   "norma": 217,
+   "būsena": "didesnė nei įprasta",
+   "valandos": "00–06",
+   "vėjas_faktas": 344,
+   "saulė_faktas": 0,
+   "vartojimas_faktas": 1484
+  },
+  "dujos": {
+   "ttf": 78.1,
+   "norma_12mėn": 55.6,
+   "santykis": 1.41,
+   "būsena": "gerokai brangesnės nei įprasta",
+   "prieš_metus": 26.6
+  },
+  "kaina": {
+   "lt": 243.4,
+   "norma": 162.1,
+   "intervalas": [
+    138,
+    202
+   ],
+   "norma_su_šiandienos_dujomis": 212.8,
+   "būsena": "gerokai didesnė nei įprasta",
+   "min": 157.5,
+   "max": 498.9,
+   "min_val": 3,
+   "max_val": 7,
+   "modelis": 241.3,
+   "modelis_su_jungtimis": 217.1
+  },
+  "indėliai": {
+   "dujos": 58.0,
+   "vartojimas": -0.0,
+   "vėjas": 21.4,
+   "saulė": -0.6,
+   "pralaidumai": 0.0,
+   "kaimynai": -17.4,
+   "kita": 20.0
+  },
+  "dujų_metodas": "šiandienos sąlygomis",
+  "kaimynų_detalės": {
+   "kainos": 1.0,
+   "jungčių_apkrova": -18.4
+  },
+  "kaimynai": {
+   "LV": 173.7,
+   "SE4": 186.8,
+   "PL": 174.5,
+   "EE": 140.0,
+   "FI": 111.9
+  },
+  "lt_lv_skiriasi_val": 22,
+  "kaimynų_būsena": {
+   "SE4": {
+    "kaina": 186.8,
+    "norma_su_šiandienos_dujomis": 153.2,
+    "būsena": "įprasta",
+    "procentilis": 61
+   },
+   "PL": {
+    "kaina": 174.5,
+    "norma_su_šiandienos_dujomis": 197.6,
+    "būsena": "įprasta",
+    "procentilis": 38
+   },
+   "FI": {
+    "kaina": 111.9,
+    "norma_su_šiandienos_dujomis": 134.6,
+    "būsena": "įprasta",
+    "procentilis": 47
+   }
+  },
+  "mainai": {
+   "SE4": {
+    "mw": 620,
+    "proc_vartojimo": 35
+   },
+   "PL": {
+    "mw": -20,
+    "proc_vartojimo": -1
+   },
+   "LV": {
+    "mw": 724,
+    "proc_vartojimo": 40
+   },
+   "iš_viso": {
+    "mw": 1324,
+    "proc_vartojimo": 74
+   },
+   "maks": {
+    "SE4_imp": 700,
+    "SE4_eksp": 0,
+    "PL_imp": 183,
+    "PL_eksp": 233,
+    "LV_imp": 907,
+    "LV_eksp": 0
+   }
+  },
+  "nordpool": {},
+  "pralaidumai": {
+   "LT–SE4 (NordBalt)": {
+    "importas": {
+     "mw": 700,
+     "min": 700,
+     "nominalas": 700,
+     "pask_data": "2026-12-12"
+    },
+    "eksportas": {
+     "mw": 700,
+     "min": 700,
+     "nominalas": 700,
+     "pask_data": "2026-12-12"
+    }
+   },
+   "LT–PL (LitPol)": {
+    "importas": {
+     "mw": 174,
+     "min": 164,
+     "nominalas": 164,
+     "pask_data": "2026-12-12"
+    },
+    "eksportas": {
+     "mw": 199,
+     "min": 181,
+     "nominalas": 195,
+     "pask_data": "2026-12-12"
+    }
+   },
+   "LT–LV": {
+    "importas": {
+     "mw": 728,
+     "min": 544,
+     "nominalas": 841,
+     "pask_data": "2026-12-12"
+    },
+    "eksportas": {
+     "mw": 880,
+     "min": 838,
+     "nominalas": 944,
+     "pask_data": "2026-12-12"
+    }
+   }
+  },
+  "sąlygos": {
+   "srmc": 175.1,
+   "srmc_norma": 133.4,
+   "cap_def": 0
+  },
+  "jungtys_būsena": {
+   "SE4": {
+    "eksportas_pilnas_val": 0,
+    "importas_pilnas_val": 15
+   },
+   "PL": {
+    "eksportas_pilnas_val": 6,
+    "importas_pilnas_val": 6
+   },
+   "LV": {
+    "eksportas_pilnas_val": 0,
+    "importas_pilnas_val": 23
+   }
+  },
+  "lt_lv": {
+   "brangiau_val": 22,
+   "pigiau_val": 0,
+   "skirtumas": 69.7
+  },
+  "kaimynų_valandos": {
+   "SE4": {
+    "min": 150.0,
+    "max": 217.9,
+    "max_val": 9
+   },
+   "PL": {
+    "min": 108.6,
+    "max": 309.4,
+    "max_val": 17
+   },
+   "LV": {
+    "min": 83.6,
+    "max": 254.6,
+    "max_val": 13
+   },
+   "FI": {
+    "min": 60.5,
+    "max": 145.0,
+    "max_val": 18
+   }
+  },
+  "kitos_aiškinimas": {
+   "nuo": 0,
+   "iki": 24,
+   "valandų": 24,
+   "kryptimi_val": 20,
+   "paros_val": 24,
+   "dalis": 1.0,
+   "kaina": 243.4,
+   "modelis": 217.1,
+   "LV": 173.7,
+   "EE": 140.0,
+   "FI": 111.9,
+   "SE4": 186.8,
+   "PL": 174.5,
+   "lt_lygu_lv_val": 2,
+   "x_se4": 0,
+   "i_se4": 15,
+   "x_pl": 6,
+   "i_pl": 6,
+   "x_lv": 0,
+   "i_lv": 23
+  },
+  "šuoliai": [
+   {
+    "nuo": 7,
+    "iki": 9,
+    "val": 7,
+    "kaina": 498.9,
+    "aplink": 242.5,
+    "kartai": 2.06,
+    "kaimynai": {
+     "LV": 133.4,
+     "EE": 124.5,
+     "FI": 124.5,
+     "SE4": 170.8,
+     "PL": 116.7
+    },
+    "kaimynų_šuoliai": [],
+    "importas": {
+     "SE4": {
+      "srautas": 700,
+      "pralaidumas": 700,
+      "pilna": true,
+      "aplink": 700,
+      "paros_min": true,
+      "nominalas": 700
+     },
+     "PL": {
+      "srautas": 35,
+      "pralaidumas": 187,
+      "pilna": false,
+      "aplink": 174,
+      "paros_min": false,
+      "nominalas": 164
+     },
+     "LV": {
+      "srautas": 598,
+      "pralaidumas": 598,
+      "pilna": true,
+      "aplink": 645,
+      "paros_min": false,
+      "nominalas": 841
+     }
+    },
+    "vartojimas": {
+     "mw": 1889,
+     "aplink": 1853
+    },
+    "vėjas": {
+     "mw": 263,
+     "aplink": 267
+    },
+    "saulė": {
+     "mw": 1,
+     "aplink": 2
+    }
+   }
+  ],
+  "prieš_kainą": {
+   "PL": {
+    "eksportas": {
+     "val": 8,
+     "mw": 154,
+     "lt": 235.1,
+     "kaimynė": 156.1,
+     "nuo": null,
+     "iki": null
+    }
+   }
+  }
+ },
+ "valandos": [
+  166.22,
+  171.81,
+  173.97,
+  157.53,
+  165.11,
+  162.32,
+  237.26,
+  498.86,
+  377.3,
+  242.53,
+  222.05,
+  219.16,
+  289.24,
+  315.33,
+  256.26,
+  228.22,
+  282.44,
+  284.92,
+  270.05,
+  254.4,
+  239.42,
+  209.01,
+  207.47,
+  211.47
+ ],
+ "naujienos": {
+  "data": "2026-12-11",
+  "sugeneruota": "2026-12-11T05:38:00+02:00",
+  "svarbiausia": 0,
+  "naujienos": [
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "„Ignitis grupė“ mokės tarpinius dividendus",
+    "santrauka": "„Ignitis grupė“ išmokės dar 29 mln. eurų tarpinių dividendų.",
+    "svarba": "vidutinė",
+    "šaltinis": "15min verslas",
+    "nuoroda": "https://www.15min.lt/verslas/naujiena/finansai/ignitis-grupe-ismokes-dar-29-mln-euru-tarpiniu-dividendu-662-2826132?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed",
+    "paskelbta": "2026-12-10 18:42",
+    "pavadinimas_en": "Ignitis Group to pay interim dividends",
+    "santrauka_en": "Ignitis Group will pay a further EUR 29 million in interim dividends."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "Seime stumiamos vandenilio rinkai svarbios sąlygos",
+    "santrauka": "Seime kelią skinasi vandenilio rinkai svarbios sąlygos.",
+    "svarba": "vidutinė",
+    "šaltinis": "15min verslas",
+    "nuoroda": "https://www.15min.lt/verslas/naujiena/finansai/seime-kelia-skinasi-vandenilio-rinkai-svarbios-salygos-662-2825992?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed",
+    "paskelbta": "2026-12-10 17:05",
+    "pavadinimas_en": "Conditions important for the hydrogen market advanced in the Seimas",
+    "santrauka_en": "Conditions important for the hydrogen market are making their way through the Seimas."
+   }
+  ],
+  "kandidatų": 12
+ },
+ "pasaulio_rinkos": {
+  "kotiruotės_laikas": "2026-12-11T05:27+02:00",
+  "rodikliai": [
+   {
+    "pavadinimas": "Nafta (Brent)",
+    "reikšmė": 88.45,
+    "vienetai": "USD/bbl",
+    "per_dieną": -1.39,
+    "per_7d": -4.83,
+    "per_30d": -3.32
+   },
+   {
+    "pavadinimas": "Dujos (TTF)",
+    "reikšmė": 78.141,
+    "vienetai": "€/MWh",
+    "per_dieną": 2.88,
+    "per_7d": -4.06,
+    "per_30d": -7.78
+   },
+   {
+    "pavadinimas": "Taršos leidimai (ATL)",
+    "reikšmė": 81.81,
+    "vienetai": "€/t",
+    "per_dieną": 0.11,
+    "per_7d": -2.51,
+    "per_30d": -6.88
+   }
+  ]
+ },
+ "teisės_aktai": null,
+ "paramos": [
+  {
+   "pavadinimas": "Pramonės dekarbonizacija",
+   "institucija": "APVA",
+   "būsena": "laukiama",
+   "svarba": "didelė",
+   "pabaiga": "",
+   "pokytis": "",
+   "esmė": "Juridiniams asmenims – pramonės dekarbonizacija, 10 mln. Eur; skelbti planuojama 2026 m. IV ketv. – 2027 m. I ketv.",
+   "nuoroda": "https://apva.lrv.lt/lt/aktualus-kvietimai/"
+  },
+  {
+   "pavadinimas": "Skirstomųjų tinklų skaitmeninio valdymo sistemos AEI plėtrai Vidurio ir Vakarų Lietuvoje (Nr. 03-015-T)",
+   "institucija": "ES investicijos",
+   "būsena": "be pokyčių",
+   "svarba": "didelė",
+   "pabaiga": "2026-12-31",
+   "pokytis": "",
+   "esmė": "Pažangiųjų energetikos sistemų skaitmeninio valdymo diegimas skirstomuosiuose tinkluose, 58,5 mln. Eur",
+   "nuoroda": "https://esinvesticijos.lt/kvietimai/pazangiuju-energetikos-sistemu-skaitmeninio-valdymo-sistemu-diegimas-pritaikant-elektros-energijos-skirstomuosius-tinklus-aei-pletrai-vidurio-ir-vakaru-lietuvoje"
+  },
+  {
+   "pavadinimas": "Skirstomųjų tinklų skaitmeninio valdymo sistemos AEI plėtrai visoje Lietuvoje (Nr. 03-024-T)",
+   "institucija": "ES investicijos",
+   "būsena": "be pokyčių",
+   "svarba": "didelė",
+   "pabaiga": "2026-12-31",
+   "pokytis": "",
+   "esmė": "Pažangiųjų energetikos sistemų skaitmeninio valdymo diegimas skirstomuosiuose tinkluose, 24 mln. Eur",
+   "nuoroda": "https://esinvesticijos.lt/kvietimai/pazangiuju-energetikos-sistemu-skaitmeninio-valdymo-sistemu-diegimas-pritaikant-elektros-energijos-skirstomuosius-tinklus-aei-pletrai-visoje-lietuvoje"
+  },
+  {
+   "pavadinimas": "Daugiabučių namų modernizavimo fondas II – lengvatinės paskolos",
+   "institucija": "ILTE",
+   "būsena": "nauja",
+   "svarba": "vidutinė",
+   "pabaiga": "2026-12-31",
+   "pokytis": "",
+   "esmė": "Daugiabučių projektų administratoriams – lengvatinės paskolos daugiabučių atnaujinimo statybos darbams; paraiškos iki 12-31",
+   "nuoroda": "https://ilte.lt/naujienos/47/paraiskos-daugiabuciu-modernizavimo-paskoloms-priimamos-iki-gruodzio-31-d.:2197"
+  }
+ ]
+}
