@@ -1,12 +1,17 @@
-# Naujienų brifingas — 2026-12-11
+# Naujienų brifingas — 2026-12-12
 
 ## Lietuva
 
-[**„Ignitis grupė“ mokės tarpinius dividendus**](https://www.15min.lt/verslas/naujiena/finansai/ignitis-grupe-ismokes-dar-29-mln-euru-tarpiniu-dividendu-662-2826132?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed)
-„Ignitis grupė“ išmokės dar 29 mln. eurų tarpinių dividendų. _15min verslas, 2026-12-10 18:42_
+[**Prie tinklo prijungti nauji kaupiklių parkai**](https://www.vz.lt/energetika/2026/12/11/lapkriti-prie-tinklo-lietuvoje-prijungti-du-272-mw-bendros-galios-kaupikliu-parkai-594052)
+„Litgrid“ lapkritį prie perdavimo tinklo prijungė du naujus kaupiklių parkus, kurių bendra galia 272 MW. Jų leistina generuoti galia siekia 210 MW, o bendra talpa – 543 MWh. _Verslo žinios, 2026-12-11 14:56_
 
-[**Seime stumiamos vandenilio rinkai svarbios sąlygos**](https://www.15min.lt/verslas/naujiena/finansai/seime-kelia-skinasi-vandenilio-rinkai-svarbios-salygos-662-2825992?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed)
-Seime kelią skinasi vandenilio rinkai svarbios sąlygos. _15min verslas, 2026-12-10 17:05_
+[**Naftos įmonių viršpelnio mokestis – tik už 2027 metus**](https://www.15min.lt/verslas/naujiena/finansai/ministerija-naftos-imoniu-virspelnio-mokesti-siulo-taikyti-tik-uz-2027-metus-662-2827128?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed)
+Ministerija siūlo naftos įmonių viršpelnio mokestį taikyti tik už 2027 metus. Pasiūlymas skirtas Seimui. _15min verslas, 2026-12-11 19:27_
+
+## Pasaulis
+
+[**Naftos kainos smarkiai krito**](https://www.vz.lt/rinkos/2026/12/11/nerimas-del-su-di-susijusios-korekcijos-ir-karo-su-iranu-viltys-naftos-kainas-nusmukde-5-594051)
+Pasaulinės naftos kainos penktadienį smarkiai krito, nes rinkose auga baimė dėl su dirbtiniu intelektu susijusių įmonių akcijų korekcijos. Kainas spaudė ir viltys dėl karo su Iranu. _Verslo žinios, 2026-12-11 13:38_
 
 ---
-_Generuota automatiškai 2026-12-11 · MB Enerconsult_
+_Generuota automatiškai 2026-12-12 · MB Enerconsult_

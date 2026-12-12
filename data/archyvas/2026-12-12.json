@@ -1,0 +1,396 @@
+{
+ "data": "2026-12-12",
+ "elektros_rinka": {
+  "data": "2026-12-12",
+  "ref_dienų": 34,
+  "galia": {
+   "vėjas": 2507,
+   "saulė": 3018
+  },
+  "vartojimas": {
+   "mw": 1637,
+   "norma": 1616,
+   "intervalas": [
+    1584,
+    1663
+   ],
+   "būsena": "įprastas",
+   "nuokrypis_proc": 1.3,
+   "procentilis": null
+  },
+  "vėjas": {
+   "mw": 460,
+   "norma": 728,
+   "intervalas": [
+    513,
+    863
+   ],
+   "būsena": "mažesnė nei įprasta",
+   "procentilis": 29
+  },
+  "saulė": {
+   "mw": 35,
+   "norma": 13,
+   "intervalas": [
+    9,
+    15
+   ],
+   "būsena": "gerokai didesnė nei įprasta",
+   "procentilis": 94
+  },
+  "kita_gamyba": {
+   "mw": 260,
+   "norma": 185,
+   "būsena": "gerokai didesnė nei įprasta",
+   "valandos": "00–06",
+   "vėjas_faktas": 321,
+   "saulė_faktas": 0,
+   "vartojimas_faktas": 1434
+  },
+  "dujos": {
+   "ttf": 73.6,
+   "norma_12mėn": 55.7,
+   "santykis": 1.32,
+   "būsena": "brangesnės nei įprasta",
+   "prieš_metus": 26.8
+  },
+  "kaina": {
+   "lt": 184.8,
+   "norma": 107.5,
+   "intervalas": [
+    78,
+    137
+   ],
+   "norma_su_šiandienos_dujomis": 134.0,
+   "būsena": "didesnė nei įprasta",
+   "min": 140.1,
+   "max": 213.8,
+   "min_val": 1,
+   "max_val": 18,
+   "modelis": 210.7,
+   "modelis_su_jungtimis": 197.6
+  },
+  "indėliai": {
+   "dujos": 36.5,
+   "vartojimas": 1.6,
+   "vėjas": 16.4,
+   "saulė": -1.8,
+   "pralaidumai": 0.0,
+   "kaimynai": 34.7,
+   "kita": -10.2
+  },
+  "dujų_metodas": "šiandienos sąlygomis",
+  "kaimynų_detalės": {
+   "kainos": 45.3,
+   "jungčių_apkrova": -10.6
+  },
+  "kaimynai": {
+   "LV": 171.7,
+   "SE4": 182.9,
+   "PL": 199.6,
+   "EE": 170.1,
+   "FI": 51.9
+  },
+  "lt_lv_skiriasi_val": 16,
+  "kaimynų_būsena": {
+   "SE4": {
+    "kaina": 182.9,
+    "norma_su_šiandienos_dujomis": 85.4,
+    "būsena": "gerokai didesnė nei įprasta",
+    "procentilis": 94
+   },
+   "PL": {
+    "kaina": 199.6,
+    "norma_su_šiandienos_dujomis": 156.5,
+    "būsena": "didesnė nei įprasta",
+    "procentilis": 79
+   },
+   "FI": {
+    "kaina": 51.9,
+    "norma_su_šiandienos_dujomis": 65.1,
+    "būsena": "įprasta",
+    "procentilis": 35
+   }
+  },
+  "mainai": {
+   "SE4": {
+    "mw": 331,
+    "proc_vartojimo": 20
+   },
+   "PL": {
+    "mw": -93,
+    "proc_vartojimo": -6
+   },
+   "LV": {
+    "mw": 819,
+    "proc_vartojimo": 50
+   },
+   "iš_viso": {
+    "mw": 1057,
+    "proc_vartojimo": 65
+   },
+   "maks": {
+    "SE4_imp": 700,
+    "SE4_eksp": 112,
+    "PL_imp": 157,
+    "PL_eksp": 209,
+    "LV_imp": 928,
+    "LV_eksp": 0
+   }
+  },
+  "nordpool": {},
+  "pralaidumai": {
+   "LT–SE4 (NordBalt)": {
+    "importas": {
+     "mw": 700,
+     "min": 700,
+     "nominalas": 700,
+     "pask_data": "2026-12-13"
+    },
+    "eksportas": {
+     "mw": 700,
+     "min": 700,
+     "nominalas": 700,
+     "pask_data": "2026-12-13"
+    }
+   },
+   "LT–PL (LitPol)": {
+    "importas": {
+     "mw": 184,
+     "min": 179,
+     "nominalas": 164,
+     "pask_data": "2026-12-13"
+    },
+    "eksportas": {
+     "mw": 206,
+     "min": 201,
+     "nominalas": 195,
+     "pask_data": "2026-12-13"
+    }
+   },
+   "LT–LV": {
+    "importas": {
+     "mw": 865,
+     "min": 823,
+     "nominalas": 841,
+     "pask_data": "2026-12-13"
+    },
+    "eksportas": {
+     "mw": 768,
+     "min": 707,
+     "nominalas": 944,
+     "pask_data": "2026-12-13"
+    }
+   }
+  },
+  "sąlygos": {
+   "srmc": 166.5,
+   "srmc_norma": 133.6,
+   "cap_def": 0
+  },
+  "jungtys_būsena": {
+   "SE4": {
+    "eksportas_pilnas_val": 0,
+    "importas_pilnas_val": 3
+   },
+   "PL": {
+    "eksportas_pilnas_val": 9,
+    "importas_pilnas_val": 0
+   },
+   "LV": {
+    "eksportas_pilnas_val": 0,
+    "importas_pilnas_val": 17
+   }
+  },
+  "lt_lv": {
+   "brangiau_val": 15,
+   "pigiau_val": 0,
+   "skirtumas": 13.1
+  },
+  "kaimynų_valandos": {
+   "SE4": {
+    "min": 136.8,
+    "max": 213.3,
+    "max_val": 18
+   },
+   "PL": {
+    "min": 106.6,
+    "max": 296.9,
+    "max_val": 14
+   },
+   "LV": {
+    "min": 138.0,
+    "max": 200.6,
+    "max_val": 16
+   },
+   "FI": {
+    "min": 45.8,
+    "max": 65.2,
+    "max_val": 1
+   }
+  },
+  "kitos_aiškinimas": {
+   "nuo": 1,
+   "iki": 18,
+   "valandų": 17,
+   "kryptimi_val": 17,
+   "paros_val": 24,
+   "dalis": 1.3,
+   "kaina": 180.8,
+   "modelis": 204.2,
+   "LV": 173.3,
+   "EE": 172.1,
+   "FI": 51.2,
+   "SE4": 178.2,
+   "PL": 198.9,
+   "lt_lygu_lv_val": 9,
+   "x_se4": 0,
+   "i_se4": 3,
+   "x_pl": 2,
+   "i_pl": 0,
+   "x_lv": 0,
+   "i_lv": 10
+  },
+  "prieš_kainą": {
+   "PL": {
+    "eksportas": {
+     "val": 3,
+     "mw": 142,
+     "lt": 206.5,
+     "kaimynė": 151.3,
+     "nuo": null,
+     "iki": null
+    }
+   }
+  }
+ },
+ "valandos": [
+  196.55,
+  140.06,
+  184.32,
+  173.34,
+  163.72,
+  156.38,
+  152.34,
+  157.34,
+  172.83,
+  211.54,
+  211.41,
+  196.68,
+  183.74,
+  181.23,
+  176.97,
+  193.3,
+  205.03,
+  213.52,
+  213.83,
+  212.83,
+  199.84,
+  185.1,
+  178.5,
+  175.1
+ ],
+ "naujienos": {
+  "data": "2026-12-12",
+  "sugeneruota": "2026-12-12T05:40:26+02:00",
+  "svarbiausia": 0,
+  "naujienos": [
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "Prie tinklo prijungti nauji kaupiklių parkai",
+    "santrauka": "„Litgrid“ lapkritį prie perdavimo tinklo prijungė du naujus kaupiklių parkus, kurių bendra galia 272 MW. Jų leistina generuoti galia siekia 210 MW, o bendra talpa – 543 MWh.",
+    "svarba": "didelė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/energetika/2026/12/11/lapkriti-prie-tinklo-lietuvoje-prijungti-du-272-mw-bendros-galios-kaupikliu-parkai-594052",
+    "paskelbta": "2026-12-11 14:56",
+    "pavadinimas_en": "New energy storage parks connected to the grid",
+    "santrauka_en": "In November, Litgrid connected two new energy storage parks with a combined capacity of 272 MW to the transmission grid. Their permitted generation capacity is 210 MW and their total storage capacity is 543 MWh."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "Naftos įmonių viršpelnio mokestis – tik už 2027 metus",
+    "santrauka": "Ministerija siūlo naftos įmonių viršpelnio mokestį taikyti tik už 2027 metus. Pasiūlymas skirtas Seimui.",
+    "svarba": "didelė",
+    "šaltinis": "15min verslas",
+    "nuoroda": "https://www.15min.lt/verslas/naujiena/finansai/ministerija-naftos-imoniu-virspelnio-mokesti-siulo-taikyti-tik-uz-2027-metus-662-2827128?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed",
+    "paskelbta": "2026-12-11 19:27",
+    "pavadinimas_en": "Windfall tax on oil companies – for 2027 only",
+    "santrauka_en": "The Ministry proposes applying the windfall tax on oil companies for 2027 only. The proposal is intended for the Seimas."
+   },
+   {
+    "regionas": "Pasaulis",
+    "pavadinimas": "Naftos kainos smarkiai krito",
+    "santrauka": "Pasaulinės naftos kainos penktadienį smarkiai krito, nes rinkose auga baimė dėl su dirbtiniu intelektu susijusių įmonių akcijų korekcijos. Kainas spaudė ir viltys dėl karo su Iranu.",
+    "svarba": "vidutinė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/rinkos/2026/12/11/nerimas-del-su-di-susijusios-korekcijos-ir-karo-su-iranu-viltys-naftos-kainas-nusmukde-5-594051",
+    "paskelbta": "2026-12-11 13:38",
+    "pavadinimas_en": "Oil prices fell sharply",
+    "santrauka_en": "Global oil prices fell sharply on Friday as fears grow in the markets of a correction in the shares of companies linked to artificial intelligence. Prices were also pressured by hopes regarding the war with Iran."
+   }
+  ],
+  "kandidatų": 18
+ },
+ "pasaulio_rinkos": {
+  "kotiruotės_laikas": "2026-12-11T23:59+02:00",
+  "rodikliai": [
+   {
+    "pavadinimas": "Nafta (Brent)",
+    "reikšmė": 82.74,
+    "vienetai": "USD/bbl",
+    "per_dieną": -8.25,
+    "per_7d": -9.7,
+    "per_30d": -10.8
+   },
+   {
+    "pavadinimas": "Dujos (TTF)",
+    "reikšmė": 73.575,
+    "vienetai": "€/MWh",
+    "per_dieną": -5.84,
+    "per_7d": -8.26,
+    "per_30d": -15.09
+   },
+   {
+    "pavadinimas": "Taršos leidimai (ATL)",
+    "reikšmė": 81.04,
+    "vienetai": "€/t",
+    "per_dieną": -0.94,
+    "per_7d": -3.58,
+    "per_30d": -8.53
+   }
+  ]
+ },
+ "teisės_aktai": null,
+ "paramos": [
+  {
+   "pavadinimas": "Pramonės dekarbonizacija",
+   "institucija": "APVA",
+   "būsena": "laukiama",
+   "svarba": "didelė",
+   "pabaiga": "",
+   "pokytis": "",
+   "esmė": "Juridiniams asmenims – pramonės dekarbonizacija, 10 mln. Eur; skelbti planuojama 2026 m. IV ketv. – 2027 m. I ketv.",
+   "nuoroda": "https://apva.lrv.lt/lt/aktualus-kvietimai/"
+  },
+  {
+   "pavadinimas": "Skirstomųjų tinklų skaitmeninio valdymo sistemos AEI plėtrai Vidurio ir Vakarų Lietuvoje (Nr. 03-015-T)",
+   "institucija": "ES investicijos",
+   "būsena": "be pokyčių",
+   "svarba": "didelė",
+   "pabaiga": "2026-12-31",
+   "pokytis": "",
+   "esmė": "Pažangiųjų energetikos sistemų skaitmeninio valdymo diegimas skirstomuosiuose tinkluose, 58,5 mln. Eur",
+   "nuoroda": "https://esinvesticijos.lt/kvietimai/pazangiuju-energetikos-sistemu-skaitmeninio-valdymo-sistemu-diegimas-pritaikant-elektros-energijos-skirstomuosius-tinklus-aei-pletrai-vidurio-ir-vakaru-lietuvoje"
+  },
+  {
+   "pavadinimas": "Skirstomųjų tinklų skaitmeninio valdymo sistemos AEI plėtrai visoje Lietuvoje (Nr. 03-024-T)",
+   "institucija": "ES investicijos",
+   "būsena": "be pokyčių",
+   "svarba": "didelė",
+   "pabaiga": "2026-12-31",
+   "pokytis": "",
+   "esmė": "Pažangiųjų energetikos sistemų skaitmeninio valdymo diegimas skirstomuosiuose tinkluose, 24 mln. Eur",
+   "nuoroda": "https://esinvesticijos.lt/kvietimai/pazangiuju-energetikos-sistemu-skaitmeninio-valdymo-sistemu-diegimas-pritaikant-elektros-energijos-skirstomuosius-tinklus-aei-pletrai-visoje-lietuvoje"
+  }
+ ]
+}
