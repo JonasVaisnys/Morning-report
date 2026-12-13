@@ -1,17 +1,17 @@
-# Naujienų brifingas — 2026-12-12
+# Naujienų brifingas — 2026-12-13
 
 ## Lietuva
 
-[**Prie tinklo prijungti nauji kaupiklių parkai**](https://www.vz.lt/energetika/2026/12/11/lapkriti-prie-tinklo-lietuvoje-prijungti-du-272-mw-bendros-galios-kaupikliu-parkai-594052)
-„Litgrid“ lapkritį prie perdavimo tinklo prijungė du naujus kaupiklių parkus, kurių bendra galia 272 MW. Jų leistina generuoti galia siekia 210 MW, o bendra talpa – 543 MWh. _Verslo žinios, 2026-12-11 14:56_
+[**Sniegas vėl didina be elektros likusių gyventojų skaičių**](https://www.15min.lt/verslas/naujiena/finansai/elektros-lietuvoje-neturi-apie-17-tukst-vartotoju-rodo-eso-zemelapis-662-2827440?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed)
+Sniegui tebekrintant, elektros neturinčių gyventojų Lietuvoje vėl daugėja. _15min verslas, 2026-12-12 17:30_
 
-[**Naftos įmonių viršpelnio mokestis – tik už 2027 metus**](https://www.15min.lt/verslas/naujiena/finansai/ministerija-naftos-imoniu-virspelnio-mokesti-siulo-taikyti-tik-uz-2027-metus-662-2827128?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed)
-Ministerija siūlo naftos įmonių viršpelnio mokestį taikyti tik už 2027 metus. Pasiūlymas skirtas Seimui. _15min verslas, 2026-12-11 19:27_
+[**Brangstantys „pasaugojimo“ mokesčiai saulės elektrinių savininkams**](https://www.15min.lt/verslas/naujiena/energetika/ar-saules-elektriniu-era-baigiasi-nuo-sausio-brangstant-pasaugojimo-mokesciams-paskaiciavo-kiek-isleis-elektrai-664-2827510?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed)
+Klausiama, ar saulės elektrinių era baigiasi nuo sausio, brangstant „pasaugojimo“ mokesčiams. Paskaičiuota, kiek elektrai išleis saulės elektrinių savininkai. _15min verslas, 2026-12-12 21:09_
 
 ## Pasaulis
 
-[**Naftos kainos smarkiai krito**](https://www.vz.lt/rinkos/2026/12/11/nerimas-del-su-di-susijusios-korekcijos-ir-karo-su-iranu-viltys-naftos-kainas-nusmukde-5-594051)
-Pasaulinės naftos kainos penktadienį smarkiai krito, nes rinkose auga baimė dėl su dirbtiniu intelektu susijusių įmonių akcijų korekcijos. Kainas spaudė ir viltys dėl karo su Iranu. _Verslo žinios, 2026-12-11 13:38_
+[**Naftos kainos smarkiai krito**](https://www.vz.lt/mano-pinigai/2026/12/11/pasaulio-birzos-sp-500-atsidure-ant-korekcijos-slenkscio-investuotojai-traukiasi-is-jav-akciju-fondu-594079)
+Pasaulio akcijų biržose pigstant akcijoms nafta pinga daugiau kaip 7 %. _Verslo žinios, 2026-12-11 20:11_
 
 ---
-_Generuota automatiškai 2026-12-12 · MB Enerconsult_
+_Generuota automatiškai 2026-12-13 · MB Enerconsult_
