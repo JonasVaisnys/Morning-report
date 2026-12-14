@@ -1,17 +1,15 @@
-# Naujienų brifingas — 2026-12-13
+# Naujienų brifingas — 2026-12-14
 
 ## Lietuva
 
-[**Sniegas vėl didina be elektros likusių gyventojų skaičių**](https://www.15min.lt/verslas/naujiena/finansai/elektros-lietuvoje-neturi-apie-17-tukst-vartotoju-rodo-eso-zemelapis-662-2827440?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed)
-Sniegui tebekrintant, elektros neturinčių gyventojų Lietuvoje vėl daugėja. _15min verslas, 2026-12-12 17:30_
+[**Premjero susitikimas su „Orlen“ dėl viršpelnio mokesčio**](https://www.15min.lt/verslas/naujiena/finansai/pries-vyriausybei-svarstant-naftos-imoniu-virspelnio-mokesti-premjero-susitikimas-su-orlen-662-2827950?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed)
+Vyriausybei svarstant naftos įmonių viršpelnio mokestį, numatytas premjero susitikimas su „Orlen“. _15min verslas, 2026-12-14 01:05_
 
-[**Brangstantys „pasaugojimo“ mokesčiai saulės elektrinių savininkams**](https://www.15min.lt/verslas/naujiena/energetika/ar-saules-elektriniu-era-baigiasi-nuo-sausio-brangstant-pasaugojimo-mokesciams-paskaiciavo-kiek-isleis-elektrai-664-2827510?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed)
-Klausiama, ar saulės elektrinių era baigiasi nuo sausio, brangstant „pasaugojimo“ mokesčiams. Paskaičiuota, kiek elektrai išleis saulės elektrinių savininkai. _15min verslas, 2026-12-12 21:09_
+[**Elektros tiekimo sutrikimai: be elektros apie 11 tūkst. vartotojų**](https://www.15min.lt/verslas/naujiena/finansai/elektros-lietuvoje-neturi-apie-11-tukst-vartotoju-rodo-eso-zemelapis-662-2827842?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed)
+Remiantis ESO žemėlapiu, elektros Lietuvoje neturi apie 11 tūkst. vartotojų. _15min verslas, 2026-12-13 18:52_
 
-## Pasaulis
-
-[**Naftos kainos smarkiai krito**](https://www.vz.lt/mano-pinigai/2026/12/11/pasaulio-birzos-sp-500-atsidure-ant-korekcijos-slenkscio-investuotojai-traukiasi-is-jav-akciju-fondu-594079)
-Pasaulio akcijų biržose pigstant akcijoms nafta pinga daugiau kaip 7 %. _Verslo žinios, 2026-12-11 20:11_
+[**Elektros kainų Lietuvoje ir Lenkijoje palyginimas**](https://www.15min.lt/verslas/naujiena/energetika/vel-lygina-elektros-kainas-ar-tikrai-mokame-astuoniskart-daugiau-nei-lenkijoje-664-2825596?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed)
+Vėl lyginamos elektros kainos Lietuvoje ir Lenkijoje, klausiama, ar tikrai Lietuvoje mokama aštuoniskart daugiau. _15min verslas, 2026-12-13 18:54_
 
 ---
-_Generuota automatiškai 2026-12-13 · MB Enerconsult_
+_Generuota automatiškai 2026-12-14 · MB Enerconsult_
