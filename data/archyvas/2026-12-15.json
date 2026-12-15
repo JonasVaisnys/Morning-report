@@ -1,0 +1,396 @@
+{
+ "data": "2026-12-15",
+ "elektros_rinka": {
+  "data": "2026-12-15",
+  "ref_dienų": 88,
+  "galia": {
+   "vėjas": 2507,
+   "saulė": 3018
+  },
+  "vartojimas": {
+   "mw": 1845,
+   "norma": 1775,
+   "intervalas": [
+    1740,
+    1828
+   ],
+   "būsena": "didesnis nei įprasta",
+   "nuokrypis_proc": 4.0,
+   "procentilis": null
+  },
+  "vėjas": {
+   "mw": 690,
+   "norma": 750,
+   "intervalas": [
+    495,
+    992
+   ],
+   "būsena": "įprasta",
+   "procentilis": 45
+  },
+  "saulė": {
+   "mw": 38,
+   "norma": 11,
+   "intervalas": [
+    8,
+    15
+   ],
+   "būsena": "gerokai didesnė nei įprasta",
+   "procentilis": 94
+  },
+  "kita_gamyba": {
+   "mw": 286,
+   "norma": 209,
+   "būsena": "didesnė nei įprasta",
+   "valandos": "00–06",
+   "vėjas_faktas": 521,
+   "saulė_faktas": 0,
+   "vartojimas_faktas": 1506
+  },
+  "dujos": {
+   "ttf": 69.9,
+   "norma_12mėn": 56.1,
+   "santykis": 1.25,
+   "būsena": "brangesnės nei įprasta",
+   "prieš_metus": 27.7
+  },
+  "kaina": {
+   "lt": 211.4,
+   "norma": 148.4,
+   "intervalas": [
+    108,
+    194
+   ],
+   "norma_su_šiandienos_dujomis": 176.6,
+   "būsena": "didesnė nei įprasta",
+   "min": 156.5,
+   "max": 322.0,
+   "min_val": 23,
+   "max_val": 14,
+   "modelis": 222.1,
+   "modelis_su_jungtimis": 215.5
+  },
+  "indėliai": {
+   "dujos": 33.8,
+   "vartojimas": 4.6,
+   "vėjas": 8.4,
+   "saulė": -2.2,
+   "pralaidumai": 0.0,
+   "kaimynai": 21.8,
+   "kita": -3.4
+  },
+  "dujų_metodas": "šiandienos sąlygomis",
+  "kaimynų_detalės": {
+   "kainos": 27.4,
+   "jungčių_apkrova": -5.6
+  },
+  "kaimynai": {
+   "LV": 210.9,
+   "SE4": 168.6,
+   "PL": 230.3,
+   "EE": 176.1,
+   "FI": 90.5
+  },
+  "lt_lv_skiriasi_val": 4,
+  "kaimynų_būsena": {
+   "SE4": {
+    "kaina": 168.6,
+    "norma_su_šiandienos_dujomis": 124.7,
+    "būsena": "įprasta",
+    "procentilis": 62
+   },
+   "PL": {
+    "kaina": 230.3,
+    "norma_su_šiandienos_dujomis": 168.0,
+    "būsena": "didesnė nei įprasta",
+    "procentilis": 85
+   },
+   "FI": {
+    "kaina": 90.5,
+    "norma_su_šiandienos_dujomis": 94.2,
+    "būsena": "įprasta",
+    "procentilis": 50
+   }
+  },
+  "mainai": {
+   "SE4": {
+    "mw": 479,
+    "proc_vartojimo": 26
+   },
+   "PL": {
+    "mw": -144,
+    "proc_vartojimo": -8
+   },
+   "LV": {
+    "mw": 681,
+    "proc_vartojimo": 37
+   },
+   "iš_viso": {
+    "mw": 1017,
+    "proc_vartojimo": 55
+   },
+   "maks": {
+    "SE4_imp": 700,
+    "SE4_eksp": 413,
+    "PL_imp": 186,
+    "PL_eksp": 241,
+    "LV_imp": 943,
+    "LV_eksp": 0
+   }
+  },
+  "nordpool": {},
+  "pralaidumai": {
+   "LT–SE4 (NordBalt)": {
+    "importas": {
+     "mw": 700,
+     "min": 700,
+     "nominalas": 700,
+     "pask_data": "2026-12-16"
+    },
+    "eksportas": {
+     "mw": 700,
+     "min": 700,
+     "nominalas": 700,
+     "pask_data": "2026-12-16"
+    }
+   },
+   "LT–PL (LitPol)": {
+    "importas": {
+     "mw": 187,
+     "min": 181,
+     "nominalas": 164,
+     "pask_data": "2026-12-16"
+    },
+    "eksportas": {
+     "mw": 219,
+     "min": 200,
+     "nominalas": 196,
+     "pask_data": "2026-12-16"
+    }
+   },
+   "LT–LV": {
+    "importas": {
+     "mw": 855,
+     "min": 717,
+     "nominalas": 841,
+     "pask_data": "2026-12-16"
+    },
+    "eksportas": {
+     "mw": 881,
+     "min": 793,
+     "nominalas": 944,
+     "pask_data": "2026-12-16"
+    }
+   }
+  },
+  "sąlygos": {
+   "srmc": 159.8,
+   "srmc_norma": 134.3,
+   "cap_def": 0
+  },
+  "jungtys_būsena": {
+   "SE4": {
+    "eksportas_pilnas_val": 0,
+    "importas_pilnas_val": 17
+   },
+   "PL": {
+    "eksportas_pilnas_val": 13,
+    "importas_pilnas_val": 1
+   },
+   "LV": {
+    "eksportas_pilnas_val": 0,
+    "importas_pilnas_val": 4
+   }
+  },
+  "lt_lv": {
+   "brangiau_val": 4,
+   "pigiau_val": 0,
+   "skirtumas": 0.5
+  },
+  "kaimynų_valandos": {
+   "SE4": {
+    "min": 132.3,
+    "max": 201.5,
+    "max_val": 17
+   },
+   "PL": {
+    "min": 121.1,
+    "max": 407.4,
+    "max_val": 8
+   },
+   "LV": {
+    "min": 156.5,
+    "max": 322.0,
+    "max_val": 14
+   },
+   "FI": {
+    "min": 48.6,
+    "max": 151.6,
+    "max_val": 1
+   }
+  },
+  "prieš_kainą": {
+   "PL": {
+    "eksportas": {
+     "val": 4,
+     "mw": 240,
+     "lt": 177.0,
+     "kaimynė": 132.8,
+     "nuo": 19,
+     "iki": 23
+    }
+   }
+  }
+ },
+ "valandos": [
+  178.27,
+  162.76,
+  170.78,
+  168.53,
+  161.12,
+  162.9,
+  187.63,
+  274.15,
+  252.58,
+  232.37,
+  306.02,
+  256.29,
+  254.86,
+  246.66,
+  321.97,
+  257.0,
+  220.28,
+  201.92,
+  193.76,
+  190.94,
+  180.6,
+  173.28,
+  163.36,
+  156.47
+ ],
+ "naujienos": {
+  "data": "2026-12-15",
+  "sugeneruota": "2026-12-15T05:40:17+02:00",
+  "svarbiausia": 0,
+  "naujienos": [
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "Naftos įmonių viršpelnio mokestis ir „Orlen Lietuva“ įmoka",
+    "santrauka": "Naftos įmonių viršpelnio mokestis bus taikomas nuo 2027 metų. „Orlen Lietuva“ už 2026 metus į biudžetą sumokės 150 mln. Eur.",
+    "svarba": "didelė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/pramone/2026/12/14/m-sinkevicius-orlen-lietuva-uz-siuos-metus-i-biudzeta-sumokes-150-mln-eur-594100",
+    "paskelbta": "2026-12-14 10:34",
+    "pavadinimas_en": "Windfall tax on oil companies and Orlen Lietuva payment",
+    "santrauka_en": "The windfall tax on oil companies will apply from 2027. Orlen Lietuva will pay EUR 150 million into the budget for 2026."
+   },
+   {
+    "regionas": "Europa",
+    "pavadinimas": "ES ministrai nesutarė dėl apyvartinių taršos leidimų",
+    "santrauka": "ES ministrams nesutarus dėl apyvartinių taršos leidimų, kompromiso ieškos Lietuva.",
+    "svarba": "vidutinė",
+    "šaltinis": "15min verslas",
+    "nuoroda": "https://www.15min.lt/verslas/naujiena/finansai/es-ministrams-nesutarus-del-apyvartiniu-tarsos-leidimu-kompromiso-ieskos-lietuva-662-2828726?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed",
+    "paskelbta": "2026-12-14 19:43",
+    "pavadinimas_en": "EU ministers fail to agree on tradable pollution permits",
+    "santrauka_en": "After EU ministers failed to agree on tradable pollution permits, Lithuania will seek a compromise."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "EIB skolins „Miesto gijoms“ šilumos plėtrai",
+    "santrauka": "Europos investicijų bankas didžiausiai centralizuotos šilumos tiekėjai šalyje „Miesto gijos“ skolins iki 50 mln. Eur. Lėšos skirtos šilumos tiekimo plėtrai ir žaliajai šilumos gamybai.",
+    "svarba": "vidutinė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/energetika/2026/12/14/eib-miesto-gijoms-skolina-iki-50-mln-eur-594132",
+    "paskelbta": "2026-12-14 14:31",
+    "pavadinimas_en": "EIB to lend to Miesto gijos for heat expansion",
+    "santrauka_en": "The European Investment Bank will lend up to EUR 50 million to Miesto gijos, the largest centralised heat supplier in the country. The funds are intended for heat supply expansion and green heat production."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "Elektros išlaidų valdymas verslui",
+    "santrauka": "Įmonės elektros kainų klausimą neretai prisimena tik artėjant sutarties pabaigai. „Enefit“ praktika rodo, kad verslas, laiku planuodamas elektros išlaidas, laimi.",
+    "svarba": "maža",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/tvarus-verslas/2026/12/15/elektros-islaidu-valdymas-laimi-tie-kas-planuoja-594154",
+    "paskelbta": "2026-12-15 06:55",
+    "pavadinimas_en": "Electricity cost management for business",
+    "santrauka_en": "Companies often think about electricity prices only as their contract nears its end. Enefit's experience shows that businesses that plan their electricity costs in good time come out ahead."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "Daugiabučių renovacija ir šilumos poreikis",
+    "santrauka": "Valstybė ir savivaldybės ragina renovuoti daugiabučius, nes apšiltinus reikia mažiau šilumos. Renovacijos pradžią dažnai stabdo gyventojų nesutarimai.",
+    "svarba": "maža",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/statyba-ir-nt/2026/12/14/daugiabuciu-renovacija-prasideda-ne-nuo-siltinimo-o-nuo-gebejimo-susitarti-594114",
+    "paskelbta": "2026-12-14 19:40",
+    "pavadinimas_en": "Apartment building renovation and heat demand",
+    "santrauka_en": "The state and municipalities are urging the renovation of apartment buildings, as less heat is needed once they are insulated. The start of renovation is often held up by disagreements among residents."
+   }
+  ],
+  "kandidatų": 12
+ },
+ "pasaulio_rinkos": {
+  "kotiruotės_laikas": "2026-12-15T05:28+02:00",
+  "rodikliai": [
+   {
+    "pavadinimas": "Nafta (Brent)",
+    "reikšmė": 84.49,
+    "vienetai": "USD/bbl",
+    "per_dieną": -0.33,
+    "per_7d": -6.01,
+    "per_30d": -11.84
+   },
+   {
+    "pavadinimas": "Dujos (TTF)",
+    "reikšmė": 69.925,
+    "vienetai": "€/MWh",
+    "per_dieną": -6.35,
+    "per_7d": -6.15,
+    "per_30d": -23.12
+   },
+   {
+    "pavadinimas": "Taršos leidimai (ATL)",
+    "reikšmė": 80.86,
+    "vienetai": "€/t",
+    "per_dieną": -0.22,
+    "per_7d": -3.96,
+    "per_30d": -9.56
+   }
+  ]
+ },
+ "teisės_aktai": null,
+ "paramos": [
+  {
+   "pavadinimas": "Pramonės dekarbonizacija",
+   "institucija": "APVA",
+   "būsena": "laukiama",
+   "svarba": "didelė",
+   "pabaiga": "",
+   "pokytis": "",
+   "esmė": "Juridiniams asmenims – pramonės dekarbonizacija, 10 mln. Eur; skelbti planuojama 2026 m. IV ketv. – 2027 m. I ketv.",
+   "nuoroda": "https://apva.lrv.lt/lt/aktualus-kvietimai/"
+  },
+  {
+   "pavadinimas": "Skirstomųjų tinklų skaitmeninio valdymo sistemos AEI plėtrai Vidurio ir Vakarų Lietuvoje (Nr. 03-015-T)",
+   "institucija": "ES investicijos",
+   "būsena": "be pokyčių",
+   "svarba": "didelė",
+   "pabaiga": "2026-12-31",
+   "pokytis": "",
+   "esmė": "Pažangiųjų energetikos sistemų skaitmeninio valdymo diegimas skirstomuosiuose tinkluose, 58,5 mln. Eur",
+   "nuoroda": "https://esinvesticijos.lt/kvietimai/pazangiuju-energetikos-sistemu-skaitmeninio-valdymo-sistemu-diegimas-pritaikant-elektros-energijos-skirstomuosius-tinklus-aei-pletrai-vidurio-ir-vakaru-lietuvoje"
+  },
+  {
+   "pavadinimas": "Skirstomųjų tinklų skaitmeninio valdymo sistemos AEI plėtrai visoje Lietuvoje (Nr. 03-024-T)",
+   "institucija": "ES investicijos",
+   "būsena": "be pokyčių",
+   "svarba": "didelė",
+   "pabaiga": "2026-12-31",
+   "pokytis": "",
+   "esmė": "Pažangiųjų energetikos sistemų skaitmeninio valdymo diegimas skirstomuosiuose tinkluose, 24 mln. Eur",
+   "nuoroda": "https://esinvesticijos.lt/kvietimai/pazangiuju-energetikos-sistemu-skaitmeninio-valdymo-sistemu-diegimas-pritaikant-elektros-energijos-skirstomuosius-tinklus-aei-pletrai-visoje-lietuvoje"
+  }
+ ]
+}
