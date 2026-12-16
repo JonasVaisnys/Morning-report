@@ -1,0 +1,387 @@
+{
+ "data": "2026-12-16",
+ "elektros_rinka": {
+  "data": "2026-12-16",
+  "ref_dienų": 88,
+  "galia": {
+   "vėjas": 2507,
+   "saulė": 3018
+  },
+  "vartojimas": {
+   "mw": 1788,
+   "norma": 1768,
+   "intervalas": [
+    1733,
+    1820
+   ],
+   "būsena": "įprastas",
+   "nuokrypis_proc": 1.2,
+   "procentilis": null
+  },
+  "vėjas": {
+   "mw": 986,
+   "norma": 757,
+   "intervalas": [
+    502,
+    992
+   ],
+   "būsena": "įprasta",
+   "procentilis": 66
+  },
+  "saulė": {
+   "mw": 26,
+   "norma": 11,
+   "intervalas": [
+    8,
+    15
+   ],
+   "būsena": "didesnė nei įprasta",
+   "procentilis": 84
+  },
+  "kita_gamyba": {
+   "mw": 240,
+   "norma": 214,
+   "būsena": "didesnė nei įprasta",
+   "valandos": "00–06",
+   "vėjas_faktas": 956,
+   "saulė_faktas": 0,
+   "vartojimas_faktas": 1463
+  },
+  "dujos": {
+   "ttf": 71.0,
+   "norma_12mėn": 56.2,
+   "santykis": 1.26,
+   "būsena": "brangesnės nei įprasta",
+   "prieš_metus": 27.4
+  },
+  "kaina": {
+   "lt": 151.8,
+   "norma": 145.3,
+   "intervalas": [
+    105,
+    191
+   ],
+   "norma_su_šiandienos_dujomis": 174.8,
+   "būsena": "įprasta",
+   "min": 110.1,
+   "max": 180.2,
+   "min_val": 23,
+   "max_val": 9,
+   "modelis": 154.5,
+   "modelis_su_jungtimis": 143.1
+  },
+  "indėliai": {
+   "dujos": 25.6,
+   "vartojimas": 1.3,
+   "vėjas": -13.0,
+   "saulė": -0.8,
+   "pralaidumai": 0.0,
+   "kaimynai": -13.9,
+   "kita": 7.3
+  },
+  "dujų_metodas": "šiandienos sąlygomis",
+  "kaimynų_detalės": {
+   "kainos": -4.5,
+   "jungčių_apkrova": -9.5
+  },
+  "kaimynai": {
+   "LV": 151.8,
+   "SE4": 148.0,
+   "PL": 160.0,
+   "EE": 141.6,
+   "FI": 77.2
+  },
+  "lt_lv_skiriasi_val": 0,
+  "kaimynų_būsena": {
+   "SE4": {
+    "kaina": 148.0,
+    "norma_su_šiandienos_dujomis": 124.2,
+    "būsena": "įprasta",
+    "procentilis": 60
+   },
+   "PL": {
+    "kaina": 160.0,
+    "norma_su_šiandienos_dujomis": 170.1,
+    "būsena": "įprasta",
+    "procentilis": 47
+   },
+   "FI": {
+    "kaina": 77.2,
+    "norma_su_šiandienos_dujomis": 89.4,
+    "būsena": "įprasta",
+    "procentilis": 42
+   }
+  },
+  "mainai": {
+   "SE4": {
+    "mw": 247,
+    "proc_vartojimo": 14
+   },
+   "PL": {
+    "mw": -228,
+    "proc_vartojimo": -13
+   },
+   "LV": {
+    "mw": 658,
+    "proc_vartojimo": 37
+   },
+   "iš_viso": {
+    "mw": 678,
+    "proc_vartojimo": 38
+   },
+   "maks": {
+    "SE4_imp": 700,
+    "SE4_eksp": 498,
+    "PL_imp": 0,
+    "PL_eksp": 244,
+    "LV_imp": 858,
+    "LV_eksp": 0
+   }
+  },
+  "nordpool": {},
+  "pralaidumai": {
+   "LT–SE4 (NordBalt)": {
+    "importas": {
+     "mw": 700,
+     "min": 700,
+     "nominalas": 700,
+     "pask_data": "2026-12-17"
+    },
+    "eksportas": {
+     "mw": 700,
+     "min": 700,
+     "nominalas": 700,
+     "pask_data": "2026-12-17"
+    }
+   },
+   "LT–PL (LitPol)": {
+    "importas": {
+     "mw": 186,
+     "min": 182,
+     "nominalas": 164,
+     "pask_data": "2026-12-17"
+    },
+    "eksportas": {
+     "mw": 233,
+     "min": 215,
+     "nominalas": 196,
+     "pask_data": "2026-12-17"
+    }
+   },
+   "LT–LV": {
+    "importas": {
+     "mw": 966,
+     "min": 650,
+     "nominalas": 842,
+     "pask_data": "2026-12-17"
+    },
+    "eksportas": {
+     "mw": 832,
+     "min": 688,
+     "nominalas": 944,
+     "pask_data": "2026-12-17"
+    }
+   }
+  },
+  "sąlygos": {
+   "srmc": 161.8,
+   "srmc_norma": 134.5,
+   "cap_def": 0
+  },
+  "jungtys_būsena": {
+   "SE4": {
+    "eksportas_pilnas_val": 0,
+    "importas_pilnas_val": 6
+   },
+   "PL": {
+    "eksportas_pilnas_val": 21,
+    "importas_pilnas_val": 0
+   },
+   "LV": {
+    "eksportas_pilnas_val": 0,
+    "importas_pilnas_val": 1
+   }
+  },
+  "lt_lv": {
+   "brangiau_val": 0,
+   "pigiau_val": 0,
+   "skirtumas": 0.0
+  },
+  "kaimynų_valandos": {
+   "SE4": {
+    "min": 110.8,
+    "max": 180.5,
+    "max_val": 9
+   },
+   "PL": {
+    "min": 134.3,
+    "max": 193.9,
+    "max_val": 17
+   },
+   "LV": {
+    "min": 110.1,
+    "max": 180.2,
+    "max_val": 9
+   },
+   "FI": {
+    "min": 49.1,
+    "max": 111.1,
+    "max_val": 12
+   }
+  },
+  "prieš_kainą": {
+   "PL": {
+    "eksportas": {
+     "val": 7,
+     "mw": 228,
+     "lt": 168.7,
+     "kaimynė": 157.0,
+     "nuo": null,
+     "iki": null
+    }
+   }
+  }
+ },
+ "valandos": [
+  144.48,
+  144.9,
+  133.91,
+  126.45,
+  116.92,
+  127.69,
+  131.93,
+  157.45,
+  166.74,
+  180.2,
+  172.52,
+  162.22,
+  152.67,
+  171.66,
+  150.93,
+  162.95,
+  172.79,
+  179.69,
+  179.43,
+  174.91,
+  159.42,
+  134.47,
+  129.16,
+  110.09
+ ],
+ "naujienos": {
+  "data": "2026-12-16",
+  "sugeneruota": "2026-12-16T05:39:14+02:00",
+  "svarbiausia": 0,
+  "naujienos": [
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "A. Sysas siūlo susiaurinti naftos viršpelnio mokesčio bazę",
+    "santrauka": "Seimui svarstant naftos įmonių viršpelnio mokestį, Biudžeto ir finansų komiteto pirmininkas Algirdas Sysas siūlo 39 % tarifą. Jis siūlo į mokesčio bazę įtraukti tik pajamas ir išlaidas už Lietuvoje parduotus naftos produktus.",
+    "svarba": "didelė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/finansai/2026/12/15/a-sysas-siulo-39-virspelnio-mokesti-ji-skaiciuoti-uz-lietuvoje-parduotus-produktus-594247",
+    "paskelbta": "2026-12-15 19:33",
+    "pavadinimas_en": "A. Sysas proposes narrowing the oil windfall tax base",
+    "santrauka_en": "As the Seimas considers the windfall tax on oil companies, Algirdas Sysas, Chair of the Budget and Finance Committee, proposes a 39% rate. He proposes including in the tax base only revenue and expenses relating to oil products sold in Lithuania."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "„Litgrid“ ir „Svenska kraftnat“ siūlo apsidraudimo nuo kainų svyravimų produktą",
+    "santrauka": "Lietuvos ir Švedijos perdavimo sistemų operatorės „Litgrid“ ir „Svenska kraftnat“ pradėjo rengti pirmuosius koordinuotus elektros kainų skirtumo finansinių priemonių (EPAD) aukcionus.",
+    "svarba": "didelė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/energetika/2026/12/15/litgrid-ir-svedijos-svenska-kraftnat-pradejo-siulyti-produkta-skirta-apsidrausti-nuo-elektros-kainu-svyravimu-594243",
+    "paskelbta": "2026-12-15 18:57",
+    "pavadinimas_en": "Litgrid and Svenska kraftnat offer a product for hedging against price fluctuations",
+    "santrauka_en": "The Lithuanian and Swedish transmission system operators Litgrid and Svenska kraftnat have started organising the first coordinated auctions of electricity price difference financial instruments (EPAD)."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "Seimas svarsto pataisas dėl prijungimo prie elektros tinklų kainų",
+    "santrauka": "Parlamentas imasi pataisų, kurios leistų mažiau didinti prijungimo prie elektros tinklų kainas.",
+    "svarba": "didelė",
+    "šaltinis": "15min verslas",
+    "nuoroda": "https://www.15min.lt/verslas/naujiena/finansai/parlamentas-imasi-pataisu-kurios-leis-maziau-didinti-prijungimo-prie-elektros-tinklu-kainas-662-2829578?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed",
+    "paskelbta": "2026-12-15 17:33",
+    "pavadinimas_en": "The Seimas is considering amendments on electricity grid connection prices",
+    "santrauka_en": "Parliament is taking up amendments that would allow electricity grid connection prices to be increased by less."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "Seimas atleido VERT pirmininką R. Pocių ir narį M. Taparauską",
+    "santrauka": "Seimas iš Valstybinės energetikos reguliavimo tarybos pirmininko pareigų atleido Renatą Pocių ir tarybos narį Matą Taparauską. R. Pocių kadencija prasidėjo 2021 m. ir baigtųsi 2027 m. sausio 20 d.",
+    "svarba": "didelė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/energetika/2026/12/15/seimas-atleido-vert-pirmininka-r-pociu-ir-tarybos-nari-m-taparauska-594242",
+    "paskelbta": "2026-12-15 18:55",
+    "pavadinimas_en": "The Seimas dismissed VERT Chair R. Pocius and member M. Taparauskas",
+    "santrauka_en": "The Seimas dismissed Renatas Pocius as Chair of the National Energy Regulatory Council (VERT) and council member Matas Taparauskas. R. Pocius’s term began in 2021 and would have ended on 20 January 2027."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "L. Savickas aptarė su „Rolls-Royce SMR“ branduolinių reaktorių galimybes",
+    "santrauka": "Lukas Savickas su „Rolls-Royce SMR“ aptarė galimybes pritaikyti branduolinių reaktorių technologiją.",
+    "svarba": "vidutinė",
+    "šaltinis": "15min verslas",
+    "nuoroda": "https://www.15min.lt/verslas/naujiena/finansai/lukas-savickas-su-rolls-royce-smr-aptare-galimybes-pritaikyti-branduoliniu-reaktoriu-technologija-662-2829636?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed",
+    "paskelbta": "2026-12-15 18:05",
+    "pavadinimas_en": "L. Savickas discussed the possibilities of nuclear reactors with Rolls-Royce SMR",
+    "santrauka_en": "Lukas Savickas discussed with Rolls-Royce SMR the possibilities of applying nuclear reactor technology."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "Energetikos pažangos nebepamatuosi vien megavatais",
+    "santrauka": "Autorė klausia, kokia nauda iš pagamintos žaliosios elektros, jei jos negalima panaudoti tada, kai reikia. Pažanga esą priklauso ne tik nuo naujų elektrinių ir papildomų megavatų.",
+    "svarba": "maža",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/energetika/2026/12/15/auguste-sinkeviciute-energetikos-pazangos-vien-megavatais-nebepamatuosi-594162",
+    "paskelbta": "2026-12-15 08:25",
+    "pavadinimas_en": "Progress in energy can no longer be measured by megawatts alone",
+    "santrauka_en": "The author asks what the benefit is of green electricity produced if it cannot be used when it is needed. Progress, she argues, depends not only on new power plants and additional megawatts."
+   },
+   {
+    "regionas": "Europa",
+    "pavadinimas": "BP siekia iki 2030 m. sumažinti išlaidas 30 %",
+    "santrauka": "JK naftos milžinė BP siekia iki 2030 metų sumažinti išlaidas 30 %.",
+    "svarba": "maža",
+    "šaltinis": "15min verslas",
+    "nuoroda": "https://www.15min.lt/verslas/naujiena/finansai/jk-naftos-milzine-bp-siekia-iki-2030-metu-islaidas-sumazinti-30-proc-662-2829686?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed",
+    "paskelbta": "2026-12-15 18:45",
+    "pavadinimas_en": "BP aims to cut costs by 30% by 2030",
+    "santrauka_en": "UK oil major BP aims to cut costs by 30% by 2030."
+   }
+  ],
+  "kandidatų": 17
+ },
+ "pasaulio_rinkos": {
+  "kotiruotės_laikas": "2026-12-16T05:28+02:00",
+  "rodikliai": [
+   {
+    "pavadinimas": "Nafta (Brent)",
+    "reikšmė": 82.47,
+    "vienetai": "USD/bbl",
+    "per_dieną": -2.72,
+    "per_7d": -9.12,
+    "per_30d": -13.95
+   },
+   {
+    "pavadinimas": "Dujos (TTF)",
+    "reikšmė": 71.03,
+    "vienetai": "€/MWh",
+    "per_dieną": 0.9,
+    "per_7d": -10.59,
+    "per_30d": -21.9
+   },
+   {
+    "pavadinimas": "Taršos leidimai (ATL)",
+    "reikšmė": 80.86,
+    "vienetai": "€/t",
+    "per_dieną": -0.22,
+    "per_7d": -3.96,
+    "per_30d": -9.56
+   }
+  ]
+ },
+ "teisės_aktai": null,
+ "paramos": null
+}
