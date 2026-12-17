@@ -1,52 +1,52 @@
-# 🌍 Pasaulio energetikos rinkos — 2026-12-16
+# 🌍 Pasaulio energetikos rinkos — 2026-12-17
 
 ## Rodikliai
 
 | Rodiklis | Reikšmė | Per dieną | Per 7 d. | Per metus |
 |---|---|---|---|---|
-| Brent nafta, USD/bbl | 82,47 (76,84 €/bbl) | −2,7 % | −9,1 % | +36,2 % |
-| Brent fizinė (EIA), USD/bbl | 101,36 (+10,61 vs ateities) | +6,5 % | +3,1 % | +60,1 % |
-| TTF dujos, €/MWh | 71,03 | +0,9 % | −10,6 % | +159,0 % |
+| Brent nafta, USD/bbl | 86,27 (80,60 €/bbl) | +3,7 % | −3,8 % | +46,4 % |
+| Brent fizinė (EIA), USD/bbl | 83,33 (+0,16 vs ateities) | −1,1 % | −17,8 % | +35,4 % |
+| TTF dujos, €/MWh | 66,97 | −6,6 % | −11,8 % | +150,2 % |
 | CO2 (EUA aukcionas), €/t | 80,86 | −0,2 % | −4,0 % | – |
-| EUR/USD | 1,0733 | −0,2 % | −1,0 % | −8,7 % |
-| ES dujų saugyklos | 57,2 % | −0,3 pp | – | −12,6 pp |
-| Inčukalnio saugykla (LV) | 47,5 % | +0,0 pp | – | −4,2 pp |
+| EUR/USD | 1,0704 | −0,3 % | −1,6 % | −9,1 % |
+| ES dujų saugyklos | 56,8 % | −0,3 pp | – | −12,5 pp |
+| Inčukalnio saugykla (LV) | 47,5 % | +0,0 pp | – | −4,1 pp |
 
-_Paskutinės rinkos reikšmės: Brent ir TTF – 2026-12-15 (antradienis); fizinė Brent – 2026-12-08 (antradienis); CO2 aukcionas – 2026-12-14 (pirmadienis)._
+_Paskutinės rinkos reikšmės: Brent ir TTF – 2026-12-16 (trečiadienis); fizinė Brent – 2026-12-15 (antradienis); CO2 aukcionas – 2026-12-14 (pirmadienis)._
 
-**LT elektra 2026-12-16:** vidurkis 151,82 €/MWh (7 d. vidurkis 219,46) · vakaro pikas 18–21 val. 162,06 · vidurdienis 10–15 val. 162,16 · vakaro ir vidurdienio skirtumas −0,10 · min–max 101,39–185,26 €/MWh
+**LT elektra 2026-12-17:** vidurkis 163,69 €/MWh (7 d. vidurkis 205,56) · vakaro pikas 18–21 val. 205,72 · vidurdienis 10–15 val. 181,61 · vakaro ir vidurdienio skirtumas 24,10 · min–max 86,33–215,47 €/MWh
 
 ## Grandinė nafta → dujos → elektra LT
 
 | Grandis | Rodiklis | Reikšmė | Ryšys |
 |---|---|---|---|
-| Nafta → dujos | Brent ir TTF dienos pokyčių koreliacija (60 d.) | 0,57 (ilgalaikė 0,58) | vidutinis |
-| Nafta → dujos | TTF pokytis, kai Brent kinta 1 % (β) | 0,77 % | |
-| Dujos → gamybos kaštai | Dujinės elektrinės SRMC, η 55 % / 40 % | 162 / 221 €/MWh | |
-| Dujos → LT kaina | Laiko dalis, kai LT kaina dujinių elektrinių kaštų zonoje (≥ 90 % SRMC; 31 d.; vakare) | 75,3 % (87,1 %) | stiprus |
-| Dujos → LT kaina | TTF +10 €/MWh → LT vidurkis (dujų zonoje) | +13,69 (+18,2) €/MWh | |
-| Šiandien | Vakaro pikas minus SRMC (η 55 %) | +0,3 €/MWh | dujinė elektrinė vakaro pikui atsiperka |
+| Nafta → dujos | Brent ir TTF dienos pokyčių koreliacija (60 d.) | 0,51 (ilgalaikė 0,57) | vidutinis |
+| Nafta → dujos | TTF pokytis, kai Brent kinta 1 % (β) | 0,70 % | |
+| Dujos → gamybos kaštai | Dujinės elektrinės SRMC, η 55 % / 40 % | 154 / 211 €/MWh | |
+| Dujos → LT kaina | Laiko dalis, kai LT kaina dujinių elektrinių kaštų zonoje (≥ 90 % SRMC; 31 d.; vakare) | 76,1 % (87,9 %) | stiprus |
+| Dujos → LT kaina | TTF +10 €/MWh → LT vidurkis (dujų zonoje) | +13,83 (+18,2) €/MWh | |
+| Šiandien | Vakaro pikas minus SRMC (η 55 %) | +51,2 €/MWh | dujinė elektrinė vakaro pikui atsiperka |
 
 ### Santrauka
-Brent ateities sandoris antradienį (12-15) nukrito iki keturių mėnesių žemumos, o TTF tą dieną beveik nepakito po savaitės kritimo. Lietuvoje elektra šiandien pigesnė nei pastarąją savaitę, tačiau vakaro piko kaina beveik sutampa su dujinės elektrinės SRMC, todėl dujos tebelemia kainą. BESS arbitražas tarp vidurdienio ir vakaro šiandien praktiškai neveikia.
+Trečiadienį (12-16) Brent pakilo 3,7 % iki 86,27 USD/bbl dėl atakų prieš tanklaivius Artimuosiuose Rytuose, o TTF tą pačią dieną krito 6,6 % iki 66,97 €/MWh. Ryšys tarp naftos ir dujų šįkart nesuveikė. Lietuvoje dujinės elektrinės išlieka ribinės: šiandienos vakaro piko kaina (205,72 €/MWh) 51,2 €/MWh viršija CCGT SRMC (154,5 €/MWh).
 
 ### 🛢️ Nafta
-Brent artimiausio mėnesio sandoris 12-15 užsidarė ties 82,47 USD/bbl (76,84 €/bbl). Per dieną jis atpigo 2,7 %, per 7 d. – 9,1 %. Rinka labiau baiminasi pasiūlos pertekliaus ir silpnos paklausos nei atakų prieš tanklaivius, nes srautai per Hormuzo sąsiaurį išlieka stabilūs (WSJ; Reuters; Bloomberg). Kita vertus, rizika neišnyko: dronas smogė tanklaiviui prie Basros uosto (Reuters), o Hormuzo sąsiauryje apgadintas jau antras Kataro SGD tanklaivis (Rigzone). Trečiadienio rytą kaina Azijoje šiek tiek kilo. API duomenimis, JAV naftos atsargos sumažėjo 1,432 mln. barelių, nors buvo tikėtasi 0,5 mln. barelių prieaugio (Reuters; OilPrice.com). Fizinė Brent 12-08 kainavo 101,36 USD/bbl, t. y. 10,61 USD/bbl daugiau nei tos dienos ateities sandoris. Toks skirtumas rodo, kad realių krovinių rinkoje tiekimas įtemptas, nors ateities sandoriai įkainoja perteklių.
+Trečiadienį Brent atšoko nuo keturių mėnesių žemumų. Priežastys – netikėtas JAV žaliavinės naftos atsargų sumažėjimas (Reuters; WSJ) ir dronų smūgiai tanklaiviams prie Irako Basros uosto antrą dieną iš eilės (Reuters; OilPrice.com). Iranas praneša apie degančius tanklaivius Hormuzo sąsiauryje ir skelbia naują „valdymo etapą“ (Reuters), FT rašo apie vieną intensyviausių atakų savaičių. Ketvirtadienio rytą kaina kilo jau antrą dieną (Bloomberg). Kita vertus, srautai per Hormuzo sąsiaurį kol kas išlieka atsparūs (Bloomberg), o rinkoje stiprėja 2027 m. pasiūlos pertekliaus lūkesčiai (OilPrice.com; Verslo žinios). Fizinės Brent premija ateities sandoriui (12-15) – tik +0,16 USD/bbl, taigi fizinė rinka didelės įtampos kol kas nerodo.
 
 ### 🔥 Dujos ir SGD
-TTF 12-15 užsidarė ties 71,03 €/MWh: per dieną +0,9 %, per 7 d. −10,6 %, tačiau 159 % brangiau nei prieš metus. ES saugyklos užpildytos 57,2 % (prieš metus – 69,7 %), Inčukalnio saugykla – 47,5 % (prieš metus – 51,8 %). Pasiūlą remia rekordinis mėnesio SGD importas į Europą ir beveik visų nepažeistų Kataro gamybos linijų paleidimas iš naujo (Rigzone). Vis dėlto QatarEnergy gali paskirstyti tiekimo mažinimą tarp pirkėjų (Energy Intelligence). „Elenger“ šiemet iš Norvegijos ir JAV atgabeno 11 SGD krovinių, iš jų tris – į Klaipėdą (TV3; 15min). Naftos ir dujų ryšys vidutinis: Brent pakilus 1 %, TTF vidutiniškai kinta 0,77 %.
+TTF per 7 d. nukrito 11,8 %, per 30 d. – 21,0 %, nors per metus vis dar yra 150,2 % aukščiau. Tiesioginių naujienų apie trečiadienio TTF kritimą nėra. Morgan Stanley tikisi, kad SGD rinka 2027 m. švelnės (EnergyNow), o ilgalaikę pasiūlą didins patvirtintas 13,85 mlrd. USD vertės Papua SGD projektas (Reuters; Bloomberg). Saugyklų atsargos mažesnės nei pernai: ES užpildyta 56,8 % (prieš metus – 69,2 %), Inčukalnio saugykla – 47,5 % (prieš metus – 51,6 %). Lietuvoje VERT tikisi, kad dėl atpigusių dujų jų kaina vartotojams kitąmet augs mažiau – 35–38 % (15min).
 
 ### ⚡ Poveikis Lietuvai
-Šiandienos vidutinė kaina – 151,82 €/MWh, 7 d. vidurkis – 219,46 €/MWh. Vakaro piko kaina – 162,06 €/MWh, 0,3 €/MWh didesnė už CCGT SRMC (161,8 €/MWh, η 55 %), todėl dujinė elektrinė vakare vos atsiperka. Per 31 d. kaina dujų zonoje buvo 75,3 % laiko (vakare – 87,1 %). Pagal jautrumą TTF pabrangus 10 €/MWh, vidutinė LT kaina kiltų ≈13,69 €/MWh. Vidurdienio kaina (162,16 €/MWh) 0,10 €/MWh didesnė už vakaro piko kainą (162,06 €/MWh). Todėl BESS ciklas tarp šių langų šiandien neuždirba, o galimybės lieka paros svyravime tarp 101,39 ir 185,26 €/MWh. Saulės elektrinėms palanku, kad vidurdienio kaina viršija paros vidurkį. Rizikai valdyti „Litgrid“ ir „Svenska kraftnät“ pradeda kainų zonų skirtumo (EPAD) aukcionus (Verslo žinios).
+Per 31 d. LT kaina 76,1 % laiko buvo dujinių elektrinių kaštų zonoje, o vakaro valandomis – 87,9 % laiko. Todėl TTF kritimas turėtų mažinti kainas: TTF pakilus ar nukritus 10 €/MWh, LT vidutinė kaina vidutiniškai kinta ≈13,83 €/MWh, o dujų zonos intervalais – ≈18,2 €/MWh. Šiandienos vidutinė kaina – 163,69 €/MWh, mažesnė už 7 d. vidurkį (205,56 €/MWh). Vakaro piko kaina (205,72 €/MWh) artima mažiau efektyvių dujinių blokų SRMC (211,2 €/MWh). BESS arbitražo galimybės siauros: vakaro pikas – 205,72 €/MWh, vidurdienis – 181,61 €/MWh, skirtumas – 24,10 €/MWh. Aukšta vidurdienio kaina palanki saulės elektrinių užfiksuotai kainai, tačiau gamyba gruodį maža.
 
 ### 👀 Ką stebėti
-- Atakas prieš tanklaivius Hormuzo sąsiauryje ir prie Irako uostų (Rigzone; Reuters).
-- QatarEnergy sprendimą, kaip paskirstyti SGD tiekimo mažinimą (Energy Intelligence).
-- Azijos konkurenciją dėl kuro: anglis brangiausia per trejus metus (Bloomberg), o Pietų Korėja dėl brangių SGD svarsto atsisakymo naudoti anglį planus (OilPrice.com).
-- Pirmuosius LT–SE EPAD aukcionus (Verslo žinios).
+- Atakas prieš tanklaivius ir Irano veiksmus Hormuzo sąsiauryje (Reuters; FT). Jos gali vėl kelti naftos ir dujų kainas.
+- JAV dujų kainas: analitikai neatmeta, kad sausį Henry Hub vėl gali viršyti 8 USD/MMBtu (Rigzone). Dabar kaina siekia 3,97 USD/MMBtu.
+- Katarietiško SGD srautus į Europą: Edison laukia krovinio kitą mėnesį, tai būtų tik antrasis nuo balandžio (LNG Prime).
+- Spartėjantį ES saugyklų atsargų mažėjimą žiemos viduryje, kai atsargos jau dabar mažesnės nei pernai.
 
 ---
 **Duomenys:** Yahoo Finance (Brent, TTF), EIA (fizinė Brent), EEX (CO2 aukcionai), ECB (EUR/USD), GIE AGSI+ (saugyklos), Nord Pool per Elering (LT kaina). TTF – artimiausio mėnesio ateities sandoris; SRMC – apytikris, be dujų transportavimo į Lietuvą.
-**Naujienos:** Bloomberg (15), Reuters (15), Rigzone (13), LNG Prime (9), OilPrice.com (8), Energy Intelligence (6), CNBC (4), 15min (4), Financial Times (3), Delfi (2), Verslo žinios (2), Offshore Energy (2), TV3 (2), EnergyNow (2), Barron's (1), World Oil (1), WSJ (1), Lrytas (1), S&P Global (1), LRT (1).
+**Naujienos:** Bloomberg (15), Reuters (15), Rigzone (11), OilPrice.com (8), LNG Prime (7), Energy Intelligence (4), Financial Times (4), Verslo žinios (3), 15min (3), Delfi (2), EnergyNow (2), LRT (2), Upstream (1), TradeWinds (1), WSJ (1), MarketWatch (1), TV3 (1), Lrytas (1).
 
-_Generuota automatiškai 2026-12-16 · MB Enerconsult_
+_Generuota automatiškai 2026-12-17 · MB Enerconsult_

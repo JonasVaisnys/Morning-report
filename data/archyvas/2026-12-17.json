@@ -1,0 +1,387 @@
+{
+ "data": "2026-12-17",
+ "elektros_rinka": {
+  "data": "2026-12-17",
+  "ref_dienų": 88,
+  "galia": {
+   "vėjas": 2507,
+   "saulė": 3018
+  },
+  "vartojimas": {
+   "mw": 1766,
+   "norma": 1758,
+   "intervalas": [
+    1724,
+    1810
+   ],
+   "būsena": "įprastas",
+   "nuokrypis_proc": 0.5,
+   "procentilis": null
+  },
+  "vėjas": {
+   "mw": 1188,
+   "norma": 794,
+   "intervalas": [
+    573,
+    1018
+   ],
+   "būsena": "didesnė nei įprasta",
+   "procentilis": 77
+  },
+  "saulė": {
+   "mw": 35,
+   "norma": 11,
+   "intervalas": [
+    8,
+    15
+   ],
+   "būsena": "gerokai didesnė nei įprasta",
+   "procentilis": 94
+  },
+  "kita_gamyba": {
+   "mw": 246,
+   "norma": 214,
+   "būsena": "didesnė nei įprasta",
+   "valandos": "00–05",
+   "vėjas_faktas": 1466,
+   "saulė_faktas": 0,
+   "vartojimas_faktas": 1388
+  },
+  "dujos": {
+   "ttf": 67.0,
+   "norma_12mėn": 56.3,
+   "santykis": 1.19,
+   "būsena": "brangesnės nei įprasta",
+   "prieš_metus": 26.8
+  },
+  "kaina": {
+   "lt": 163.7,
+   "norma": 140.0,
+   "intervalas": [
+    99,
+    185
+   ],
+   "norma_su_šiandienos_dujomis": 160.5,
+   "būsena": "įprasta",
+   "min": 97.6,
+   "max": 213.5,
+   "min_val": 0,
+   "max_val": 19,
+   "modelis": 167.4,
+   "modelis_su_jungtimis": 154.0
+  },
+  "indėliai": {
+   "dujos": 20.9,
+   "vartojimas": 0.6,
+   "vėjas": -21.0,
+   "saulė": -1.0,
+   "pralaidumai": 0.0,
+   "kaimynai": 15.7,
+   "kita": 8.5
+  },
+  "dujų_metodas": "šiandienos sąlygomis",
+  "kaimynų_detalės": {
+   "kainos": 27.4,
+   "jungčių_apkrova": -11.7
+  },
+  "kaimynai": {
+   "LV": 162.8,
+   "SE4": 163.9,
+   "PL": 162.1,
+   "EE": 159.8,
+   "FI": 156.8
+  },
+  "lt_lv_skiriasi_val": 5,
+  "kaimynų_būsena": {
+   "SE4": {
+    "kaina": 163.9,
+    "norma_su_šiandienos_dujomis": 116.9,
+    "būsena": "didesnė nei įprasta",
+    "procentilis": 68
+   },
+   "PL": {
+    "kaina": 162.1,
+    "norma_su_šiandienos_dujomis": 156.8,
+    "būsena": "įprasta",
+    "procentilis": 52
+   },
+   "FI": {
+    "kaina": 156.8,
+    "norma_su_šiandienos_dujomis": 81.3,
+    "būsena": "didesnė nei įprasta",
+    "procentilis": 70
+   }
+  },
+  "mainai": {
+   "SE4": {
+    "mw": -38,
+    "proc_vartojimo": -2
+   },
+   "PL": {
+    "mw": -238,
+    "proc_vartojimo": -13
+   },
+   "LV": {
+    "mw": 617,
+    "proc_vartojimo": 35
+   },
+   "iš_viso": {
+    "mw": 341,
+    "proc_vartojimo": 19
+   },
+   "maks": {
+    "SE4_imp": 611,
+    "SE4_eksp": 654,
+    "PL_imp": 0,
+    "PL_eksp": 248,
+    "LV_imp": 830,
+    "LV_eksp": 0
+   }
+  },
+  "nordpool": {},
+  "pralaidumai": {
+   "LT–SE4 (NordBalt)": {
+    "importas": {
+     "mw": 700,
+     "min": 700,
+     "nominalas": 700,
+     "pask_data": "2026-12-18"
+    },
+    "eksportas": {
+     "mw": 700,
+     "min": 700,
+     "nominalas": 700,
+     "pask_data": "2026-12-18"
+    }
+   },
+   "LT–PL (LitPol)": {
+    "importas": {
+     "mw": 186,
+     "min": 182,
+     "nominalas": 164,
+     "pask_data": "2026-12-18"
+    },
+    "eksportas": {
+     "mw": 238,
+     "min": 217,
+     "nominalas": 196,
+     "pask_data": "2026-12-18"
+    }
+   },
+   "LT–LV": {
+    "importas": {
+     "mw": 806,
+     "min": 622,
+     "nominalas": 842,
+     "pask_data": "2026-12-18"
+    },
+    "eksportas": {
+     "mw": 886,
+     "min": 698,
+     "nominalas": 944,
+     "pask_data": "2026-12-18"
+    }
+   }
+  },
+  "sąlygos": {
+   "srmc": 154.5,
+   "srmc_norma": 134.7,
+   "cap_def": 0
+  },
+  "jungtys_būsena": {
+   "SE4": {
+    "eksportas_pilnas_val": 0,
+    "importas_pilnas_val": 0
+   },
+   "PL": {
+    "eksportas_pilnas_val": 24,
+    "importas_pilnas_val": 0
+   },
+   "LV": {
+    "eksportas_pilnas_val": 0,
+    "importas_pilnas_val": 6
+   }
+  },
+  "lt_lv": {
+   "brangiau_val": 4,
+   "pigiau_val": 0,
+   "skirtumas": 0.9
+  },
+  "kaimynų_valandos": {
+   "SE4": {
+    "min": 98.5,
+    "max": 212.5,
+    "max_val": 19
+   },
+   "PL": {
+    "min": 113.5,
+    "max": 225.0,
+    "max_val": 17
+   },
+   "LV": {
+    "min": 97.6,
+    "max": 212.1,
+    "max_val": 19
+   },
+   "FI": {
+    "min": 93.2,
+    "max": 211.8,
+    "max_val": 19
+   }
+  },
+  "prieš_kainą": {
+   "PL": {
+    "eksportas": {
+     "val": 9,
+     "mw": 237,
+     "lt": 181.4,
+     "kaimynė": 153.1,
+     "nuo": null,
+     "iki": null
+    }
+   }
+  }
+ },
+ "valandos": [
+  97.63,
+  99.3,
+  101.99,
+  101.56,
+  103.5,
+  112.58,
+  130.74,
+  144.51,
+  167.12,
+  183.46,
+  181.97,
+  180.94,
+  178.69,
+  177.02,
+  178.74,
+  192.3,
+  204.88,
+  207.74,
+  208.66,
+  213.48,
+  205.74,
+  194.98,
+  184.4,
+  176.59
+ ],
+ "naujienos": {
+  "data": "2026-12-17",
+  "sugeneruota": "2026-12-17T05:42:12+02:00",
+  "svarbiausia": 0,
+  "naujienos": [
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "Kruonio elektrinės 5-ojo agregato statybos beveik baigtos",
+    "santrauka": "„Ignitis gamyba“ yra netoli tikslo užbaigti naująjį 5-ąjį Kruonio hidroakumuliacinės elektrinės agregatą, tačiau neatskleidžia, ar tai bus padaryta iki 2026 m. pabaigos. Vasarą pradėtas 4-ojo agregato remontas truks dviem mėnesiais ilgiau.",
+    "svarba": "didelė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/energetika/2026/12/16/naujasis-kruonio-hae-agregatas-jau-beveik-baigtas-taciau-4-ojo-remontas-pavelintas-dar-dviem-menesiais-594232",
+    "paskelbta": "2026-12-16 11:02",
+    "pavadinimas_en": "Construction of Unit 5 at the Kruonis plant nearly complete",
+    "santrauka_en": "Ignitis gamyba is close to completing the new Unit 5 at the Kruonis Pumped Storage Plant, but it does not disclose whether this will be done by the end of 2026. The repair of Unit 4, which began in the summer, will take two months longer."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "„Orlen Lietuvos“ memorandumas su Vyriausybe dėl mokesčių",
+    "santrauka": "„Orlen Lietuvai“ įsipareigojus už 2026 m. sumokėti bent 150 mln. Eur pelno mokesčio, dalis mokesčių ekspertų įspėja, kad tokios individualios derybos gali mažinti Lietuvos patrauklumą investuotojams. Ekspertai pabrėžia, kad tai yra precedentas.",
+    "svarba": "didelė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/pramone/2026/12/16/mokesciu-ekspertai-apie-orlen-lietuvos-ir-vyriausybes-memoranduma-susitarimai-del-mokesciu-vyksta-bet-tai-precedentas-594183",
+    "paskelbta": "2026-12-16 14:40",
+    "pavadinimas_en": "Orlen Lietuva’s memorandum with the Government on taxes",
+    "santrauka_en": "After Orlen Lietuva committed to pay at least EUR 150 million in corporate income tax for 2026, some tax experts warn that such individual negotiations may reduce Lithuania’s attractiveness to investors. The experts stress that this is a precedent."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "Šlapias sniegas sutrikdė elektros tiekimą šimtams tūkstančių vartotojų",
+    "santrauka": "ESO pranešė, kad nuo šeštadienio dėl šlapio sniego elektros sutrikimų patyrė daugiau negu 260 tūkst. vartotojų.",
+    "svarba": "didelė",
+    "šaltinis": "15min",
+    "nuoroda": "https://www.15min.lt/naujiena/aktualu/lietuva/eso-nuo-sestadienio-del-slapio-sniego-elektros-sutrikimu-patyre-daugiau-negu-260-tukst-vartotoju-56-2830742?utm_source=rssfeed_default&utm_medium=rss&utm_campaign=rssfeed",
+    "paskelbta": "2026-12-16 20:32",
+    "pavadinimas_en": "Wet snow disrupted electricity supply to hundreds of thousands of consumers",
+    "santrauka_en": "ESO reported that since Saturday more than 260,000 consumers have experienced power outages due to wet snow."
+   },
+   {
+    "regionas": "Kaimynai",
+    "pavadinimas": "Baltijos šalys gali pritraukti duomenų centrų investicijų",
+    "santrauka": "Augant dirbtinio intelekto infrastruktūros poreikiui ir senkant laisviems elektros pajėgumams pagrindinėse Europos rinkose, investuotojų dėmesys krypsta į Baltijos šalis. Ekspertų vertinimu, svarbiausia investuotojams yra elektros prieinamumas.",
+    "svarba": "vidutinė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/dirbtinis-intelektas/2026/12/16/baltijos-salys-gali-tapti-nauju-europos-duomenu-centru-traukos-tasku-investuotojams-svarbiausia-elektros-prieinamumas-594280",
+    "paskelbta": "2026-12-16 14:31",
+    "pavadinimas_en": "The Baltic states could attract data centre investment",
+    "santrauka_en": "As demand for artificial intelligence infrastructure grows and available power capacity in the main European markets dwindles, investor attention is turning to the Baltic states. According to experts, the most important factor for investors is electricity availability."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "„Vaizga“ užbaigė „Amic Lietuvos“ įsigijimą",
+    "santrauka": "I. Paleičiko šeimos valdoma „Vaizga“ užbaigė sandorį ir įsigijo „Amic Lietuvą“ (buvusią „Lukoil Baltija“). Bendrovė pervadinta į „Vaizga NT“.",
+    "svarba": "vidutinė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/isigijimai-ir-susijungimai/2026/12/16/i-paleiciko-vaizga-uzbaige-amic-lietuvos-isigijima-pervadino-vaizga-nt-594257",
+    "paskelbta": "2026-12-16 09:44",
+    "pavadinimas_en": "Vaizga completes acquisition of Amic Lietuva",
+    "santrauka_en": "Vaizga, owned by the family of I. Paleičikas, has completed the transaction and acquired Amic Lietuva (formerly Lukoil Baltija). The company has been renamed Vaizga NT."
+   },
+   {
+    "regionas": "Pasaulis",
+    "pavadinimas": "„KN Energies“ pasirašė sutartį dėl SkGD terminalo Brazilijoje",
+    "santrauka": "„KN Energies“ per Brazilijoje veikiančią grupės įmonę pasirašė 10 metų sutartį su bendrove CELBA dėl eksploatavimo ir techninės priežiūros paslaugų Barkarenos suskystintųjų gamtinių dujų terminale. Tai jau antras tokio terminalo projektas grupei Brazilijoje.",
+    "svarba": "vidutinė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/energetika/2026/12/16/kn-energies-pleciasi-brazilijoje-pasirase-10-metu-sutarti-del-antro-skgd-terminalo-594263",
+    "paskelbta": "2026-12-16 11:25",
+    "pavadinimas_en": "KN Energies signs contract for LNG terminal in Brazil",
+    "santrauka_en": "Through a group company operating in Brazil, KN Energies signed a 10-year contract with CELBA for operation and maintenance services at the Barcarena liquefied natural gas terminal. This is already the group’s second such terminal project in Brazil."
+   },
+   {
+    "regionas": "Pasaulis",
+    "pavadinimas": "Prisitaikymas mažina Hormūzo sąsiaurio svarbą naftos rinkai",
+    "santrauka": "Autoriaus nuomone, naftos kainos tikėtinai smarkiai kris, kai rinkos nustos įskaičiuoti karo riziką ir ims vertinti artėjantį pasiūlos perteklių. Aukštos kainos skatina prisitaikymą, todėl Hormūzo sąsiauris tampa vis mažiau svarbus.",
+    "svarba": "maža",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/izvalgos/2026/12/16/k-fisheris-kaip-prisitaikymas-mazina-hormuzo-sasiaurio-svarba-594272",
+    "paskelbta": "2026-12-16 15:20",
+    "pavadinimas_en": "Adaptation reduces the importance of the Strait of Hormuz for the oil market",
+    "santrauka_en": "In the author’s opinion, oil prices are likely to fall sharply once markets stop pricing in war risk and start to assess the approaching supply surplus. High prices encourage adaptation, so the Strait of Hormuz is becoming less and less important."
+   }
+  ],
+  "kandidatų": 14
+ },
+ "pasaulio_rinkos": {
+  "kotiruotės_laikas": "2026-12-17T05:30+02:00",
+  "rodikliai": [
+   {
+    "pavadinimas": "Nafta (Brent)",
+    "reikšmė": 86.27,
+    "vienetai": "USD/bbl",
+    "per_dieną": 3.73,
+    "per_7d": -3.82,
+    "per_30d": -6.67
+   },
+   {
+    "pavadinimas": "Dujos (TTF)",
+    "reikšmė": 66.965,
+    "vienetai": "€/MWh",
+    "per_dieną": -6.58,
+    "per_7d": -11.83,
+    "per_30d": -20.98
+   },
+   {
+    "pavadinimas": "Taršos leidimai (ATL)",
+    "reikšmė": 80.86,
+    "vienetai": "€/t",
+    "per_dieną": -0.22,
+    "per_7d": -3.96,
+    "per_30d": -9.56
+   }
+  ]
+ },
+ "teisės_aktai": null,
+ "paramos": null
+}
