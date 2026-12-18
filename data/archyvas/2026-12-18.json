@@ -1,0 +1,409 @@
+{
+ "data": "2026-12-18",
+ "elektros_rinka": {
+  "data": "2026-12-18",
+  "ref_dienų": 89,
+  "galia": {
+   "vėjas": 2507,
+   "saulė": 3018
+  },
+  "vartojimas": {
+   "mw": 1768,
+   "norma": 1748,
+   "intervalas": [
+    1715,
+    1800
+   ],
+   "būsena": "įprastas",
+   "nuokrypis_proc": 1.1,
+   "procentilis": null
+  },
+  "vėjas": {
+   "mw": 482,
+   "norma": 834,
+   "intervalas": [
+    596,
+    1048
+   ],
+   "būsena": "mažesnė nei įprasta",
+   "procentilis": 22
+  },
+  "saulė": {
+   "mw": 30,
+   "norma": 11,
+   "intervalas": [
+    8,
+    15
+   ],
+   "būsena": "didesnė nei įprasta",
+   "procentilis": 88
+  },
+  "kita_gamyba": {
+   "mw": 273,
+   "norma": 213,
+   "būsena": "didesnė nei įprasta",
+   "valandos": "00–05",
+   "vėjas_faktas": 730,
+   "saulė_faktas": 0,
+   "vartojimas_faktas": 1348
+  },
+  "dujos": {
+   "ttf": 69.3,
+   "norma_12mėn": 56.5,
+   "santykis": 1.23,
+   "būsena": "brangesnės nei įprasta",
+   "prieš_metus": 27.4
+  },
+  "kaina": {
+   "lt": 181.7,
+   "norma": 137.3,
+   "intervalas": [
+    98,
+    181
+   ],
+   "norma_su_šiandienos_dujomis": 161.5,
+   "būsena": "didesnė nei įprasta",
+   "min": 143.9,
+   "max": 217.4,
+   "min_val": 4,
+   "max_val": 13,
+   "modelis": 208.3,
+   "modelis_su_jungtimis": 209.8
+  },
+  "indėliai": {
+   "dujos": 27.2,
+   "vartojimas": 0.6,
+   "vėjas": 23.6,
+   "saulė": -0.4,
+   "pralaidumai": 0.0,
+   "kaimynai": 17.2,
+   "kita": -23.8
+  },
+  "dujų_metodas": "šiandienos sąlygomis",
+  "kaimynų_detalės": {
+   "kainos": 16.0,
+   "jungčių_apkrova": 1.3
+  },
+  "kaimynai": {
+   "LV": 180.5,
+   "SE4": 164.3,
+   "PL": 180.7,
+   "EE": 179.6,
+   "FI": 67.6
+  },
+  "lt_lv_skiriasi_val": 3,
+  "kaimynų_būsena": {
+   "SE4": {
+    "kaina": 164.3,
+    "norma_su_šiandienos_dujomis": 109.7,
+    "būsena": "didesnė nei įprasta",
+    "procentilis": 69
+   },
+   "PL": {
+    "kaina": 180.7,
+    "norma_su_šiandienos_dujomis": 153.9,
+    "būsena": "įprasta",
+    "procentilis": 63
+   },
+   "FI": {
+    "kaina": 67.6,
+    "norma_su_šiandienos_dujomis": 86.2,
+    "būsena": "įprasta",
+    "procentilis": 37
+   }
+  },
+  "mainai": {
+   "SE4": {
+    "mw": 604,
+    "proc_vartojimo": 34
+   },
+   "PL": {
+    "mw": -72,
+    "proc_vartojimo": -4
+   },
+   "LV": {
+    "mw": 388,
+    "proc_vartojimo": 22
+   },
+   "iš_viso": {
+    "mw": 920,
+    "proc_vartojimo": 52
+   },
+   "maks": {
+    "SE4_imp": 700,
+    "SE4_eksp": 5,
+    "PL_imp": 188,
+    "PL_eksp": 216,
+    "LV_imp": 667,
+    "LV_eksp": 0
+   }
+  },
+  "nordpool": {},
+  "pralaidumai": {
+   "LT–SE4 (NordBalt)": {
+    "importas": {
+     "mw": 700,
+     "min": 700,
+     "nominalas": 700,
+     "pask_data": "2026-12-19"
+    },
+    "eksportas": {
+     "mw": 700,
+     "min": 700,
+     "nominalas": 700,
+     "pask_data": "2026-12-19"
+    }
+   },
+   "LT–PL (LitPol)": {
+    "importas": {
+     "mw": 185,
+     "min": 180,
+     "nominalas": 164,
+     "pask_data": "2026-12-19"
+    },
+    "eksportas": {
+     "mw": 211,
+     "min": 205,
+     "nominalas": 196,
+     "pask_data": "2026-12-19"
+    }
+   },
+   "LT–LV": {
+    "importas": {
+     "mw": 759,
+     "min": 493,
+     "nominalas": 842,
+     "pask_data": "2026-12-19"
+    },
+    "eksportas": {
+     "mw": 940,
+     "min": 871,
+     "nominalas": 944,
+     "pask_data": "2026-12-19"
+    }
+   }
+  },
+  "sąlygos": {
+   "srmc": 158.7,
+   "srmc_norma": 134.9,
+   "cap_def": 0
+  },
+  "jungtys_būsena": {
+   "SE4": {
+    "eksportas_pilnas_val": 0,
+    "importas_pilnas_val": 18
+   },
+   "PL": {
+    "eksportas_pilnas_val": 8,
+    "importas_pilnas_val": 3
+   },
+   "LV": {
+    "eksportas_pilnas_val": 0,
+    "importas_pilnas_val": 3
+   }
+  },
+  "lt_lv": {
+   "brangiau_val": 3,
+   "pigiau_val": 0,
+   "skirtumas": 1.2
+  },
+  "kaimynų_valandos": {
+   "SE4": {
+    "min": 133.2,
+    "max": 185.8,
+    "max_val": 17
+   },
+   "PL": {
+    "min": 129.9,
+    "max": 280.7,
+    "max_val": 8
+   },
+   "LV": {
+    "min": 143.9,
+    "max": 217.4,
+    "max_val": 13
+   },
+   "FI": {
+    "min": 26.8,
+    "max": 108.0,
+    "max_val": 9
+   }
+  },
+  "kitos_aiškinimas": {
+   "nuo": 4,
+   "iki": 21,
+   "valandų": 17,
+   "kryptimi_val": 18,
+   "paros_val": 24,
+   "dalis": 1.15,
+   "kaina": 192.1,
+   "modelis": 237.8,
+   "LV": 191.0,
+   "EE": 190.7,
+   "FI": 71.1,
+   "SE4": 167.9,
+   "PL": 193.4,
+   "lt_lygu_lv_val": 15,
+   "x_se4": 0,
+   "i_se4": 17,
+   "x_pl": 2,
+   "i_pl": 3,
+   "x_lv": 0,
+   "i_lv": 2
+  },
+  "prieš_kainą": {
+   "PL": {
+    "eksportas": {
+     "val": 5,
+     "mw": 186,
+     "lt": 170.9,
+     "kaimynė": 148.4,
+     "nuo": null,
+     "iki": null
+    }
+   }
+  }
+ },
+ "valandos": [
+  171.92,
+  156.66,
+  148.97,
+  145.93,
+  143.94,
+  149.9,
+  162.55,
+  211.4,
+  206.5,
+  215.21,
+  216.27,
+  209.84,
+  203.74,
+  217.41,
+  176.32,
+  204.92,
+  197.05,
+  197.56,
+  191.69,
+  186.32,
+  174.74,
+  163.81,
+  157.79,
+  150.72
+ ],
+ "naujienos": {
+  "data": "2026-12-18",
+  "sugeneruota": "2026-12-18T05:38:08+02:00",
+  "svarbiausia": 0,
+  "naujienos": [
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "Seimas pritarė pigesnei elektrai imlioms įmonėms",
+    "santrauka": "Seimas pritarė prezidento siūlymui daug elektros vartojančioms įmonėms penkerius metus leisti už ją mokėti iki 30 % mažiau. Skolą siūloma grąžinti vėliau nuo 2032 m. kai Lietuva visa jai būtina elektra apsirūpins pati.",
+    "svarba": "didelė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/pramone/2026/12/17/seime-pritarta-g-nausedos-planui-elektrai-imlios-imones-galetu-naudotis-pigesne-elektra-o-skirtuma-grazinti-nuo-2032-m-594342",
+    "paskelbta": "2026-12-17 14:22",
+    "pavadinimas_en": "The Seimas backs cheaper electricity for electricity-intensive companies",
+    "santrauka_en": "The Seimas has backed the President’s proposal to allow companies that consume a lot of electricity to pay up to 30% less for it for five years. It is proposed that the debt be repaid later, from 2032, when Lithuania will supply itself with all the electricity it needs."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "Verslas ruošiasi ardyti saulės elektrines dėl ESO tarifų",
+    "santrauka": "Kilus pasipiktinimui dėl naujų ESO tarifų buitiniams gaminantiems vartotojams už elektros „pasaugojimą“ VERT per savaitę peržiūrėjo ir palengvino jiems sąlygas. Verslininkai tokios malonės nesulaukė ir ruošiasi ardyti saulės elektrines.",
+    "svarba": "didelė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/mano-verslas/2026/12/11/uzspeite-i-kampa-verslas-ruosiasi-ardyti-saules-elektrines-594059",
+    "paskelbta": "2026-12-17 12:43",
+    "pavadinimas_en": "Businesses prepare to dismantle solar power plants because of ESO tariffs",
+    "santrauka_en": "Following public outrage over the new ESO tariffs for household prosumers for electricity “storage”, VERT reviewed and eased the conditions for them within a week. Businesses received no such leniency and are preparing to dismantle solar power plants."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "„Orlen Lietuvos“ viršpelnio mokestis gali būti 54 mln. Eur mažesnis",
+    "santrauka": "Nuo 2027 m. viršpelnio mokestį greičiausiai mokėsiančios „Orlen Lietuva“ galutinė suma gali būti 54 mln. Eur mažesnė. Taip valstybė galėtų įvykdyti 2025 m. kovą prisiimtą įsipareigojimą suteikti paramos paketą Mažeikiuose statomam likutinės naftos konversijos projektui.",
+    "svarba": "didelė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/pramone/2026/12/17/lietuva-gali-ivykdyti-54-mln-eur-isipareigojima-sumazindama-busima-orlen-lietuvos-virspelnio-mokesti-594354",
+    "paskelbta": "2026-12-17 16:58",
+    "pavadinimas_en": "Orlen Lietuva’s windfall tax may be EUR 54 million lower",
+    "santrauka_en": "The final amount of the windfall tax, which Orlen Lietuva will most likely pay from 2027, may be EUR 54 million lower. This would allow the state to fulfil the commitment made in March 2025 to provide a support package for the residual oil conversion project under construction in Mažeikiai."
+   },
+   {
+    "regionas": "Kaimynai",
+    "pavadinimas": "Kibernetinė ataka prieš „Orlen“ sustabdė degalinių veiklą Lietuvoje",
+    "santrauka": "Lenkijos bendrovė „Orlen“ patyrė kibernetinę ataką ir sustabdė prekybą dujomis Lenkijos elektros biržoje. Naftos perdirbimo gamyklą Plocke teko atjungti nuo IT sistemų o bendrovės degalinių veikla Lietuvoje sustabdyta.",
+    "svarba": "didelė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/energetika/2026/12/17/kibernetine-ataka-patyrusi-orlen-sustabde-prekyba-dujomis-plocko-gamykla-atjungta-nuo-it-sistemu-594359",
+    "paskelbta": "2026-12-17 16:35",
+    "pavadinimas_en": "Cyberattack on Orlen halts petrol station operations in Lithuania",
+    "santrauka_en": "The Polish company Orlen suffered a cyberattack and suspended gas trading on the Polish power exchange. The refinery in Plock had to be disconnected from IT systems and the company’s petrol station operations in Lithuania have been suspended."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "Lietuvai – 148 mln. Eur iš Modernizavimo fondo",
+    "santrauka": "Per ES Modernizavimo fondą Lietuvai bus išmokėta 148 mln. Eur „žaliesiems“ projektams iš apyvartinių taršos leidimų prekybos sistemos pajamų.",
+    "svarba": "vidutinė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/verslo-aplinka/2026/12/17/lietuvai-148-mln-eur-es-fondo-lesu-zaliesiems-projektams-594376",
+    "paskelbta": "2026-12-17 19:54",
+    "pavadinimas_en": "EUR 148 million from the Modernisation Fund for Lithuania",
+    "santrauka_en": "Through the EU Modernisation Fund, Lithuania will be paid EUR 148 million for “green” projects from the revenue of the emissions allowance trading system."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "A. Smaliukas palieka „Baltpool“ vadovo pareigas",
+    "santrauka": "Andrius Smaliukas nuo 2027 m. sausio 21 d. šalių sutarimu palieka „EPSO-G“ grupės įmonės „Baltpool“ vadovo pareigas.",
+    "svarba": "vidutinė",
+    "šaltinis": "15min verslas",
+    "nuoroda": "https://www.15min.lt/verslas/naujiena/bendroves/andrius-smaliukas-palieka-baltpool-vadovo-pareigas-663-2831588?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed",
+    "paskelbta": "2026-12-17 18:50",
+    "pavadinimas_en": "A. Smaliukas leaves his post as head of Baltpool",
+    "santrauka_en": "By mutual agreement, Andrius Smaliukas will leave his post as head of Baltpool, a company of the EPSO-G group, on 21 January 2027."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "„Elektrum Lietuva“ turės grąžinti krizės kompensacijas",
+    "santrauka": "Nepriklausoma elektros tiekėja „Elektrum Lietuva“ privalės grąžinti daugiau nei 497 000 Eur valstybės kompensacijų. Jos buvo skirtos sumažinti dėl energetikos krizės išaugusią elektros kainą buitiniams vartotojams.",
+    "svarba": "maža",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/energetika/2026/12/17/elektrum-lietuva-tures-grazinti-beveik-05-mln-eur-per-energetikos-krize-ismoketu-kompensaciju-594340",
+    "paskelbta": "2026-12-17 14:03",
+    "pavadinimas_en": "Elektrum Lietuva will have to repay crisis compensation",
+    "santrauka_en": "The independent electricity supplier Elektrum Lietuva will have to repay more than EUR 497,000 in state compensation. The compensation was intended to reduce the electricity price for household consumers, which had risen because of the energy crisis."
+   }
+  ],
+  "kandidatų": 20
+ },
+ "pasaulio_rinkos": {
+  "kotiruotės_laikas": "2026-12-18T05:28+02:00",
+  "rodikliai": [
+   {
+    "pavadinimas": "Nafta (Brent)",
+    "reikšmė": 87.54,
+    "vienetai": "USD/bbl",
+    "per_dieną": 1.58,
+    "per_7d": -2.93,
+    "per_30d": -6.01
+   },
+   {
+    "pavadinimas": "Dujos (TTF)",
+    "reikšmė": 69.3,
+    "vienetai": "€/MWh",
+    "per_dieną": 3.43,
+    "per_7d": -11.31,
+    "per_30d": -18.85
+   },
+   {
+    "pavadinimas": "Taršos leidimai (ATL)",
+    "reikšmė": 80.86,
+    "vienetai": "€/t",
+    "per_dieną": -0.22,
+    "per_7d": -3.96,
+    "per_30d": -9.56
+   }
+  ]
+ },
+ "teisės_aktai": null,
+ "paramos": null
+}

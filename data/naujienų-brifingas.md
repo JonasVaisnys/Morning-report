@@ -1,31 +1,29 @@
-# Naujienų brifingas — 2026-12-17
+# Naujienų brifingas — 2026-12-18
 
 ## Lietuva
 
-[**Kruonio elektrinės 5-ojo agregato statybos beveik baigtos**](https://www.vz.lt/energetika/2026/12/16/naujasis-kruonio-hae-agregatas-jau-beveik-baigtas-taciau-4-ojo-remontas-pavelintas-dar-dviem-menesiais-594232)
-„Ignitis gamyba“ yra netoli tikslo užbaigti naująjį 5-ąjį Kruonio hidroakumuliacinės elektrinės agregatą, tačiau neatskleidžia, ar tai bus padaryta iki 2026 m. pabaigos. Vasarą pradėtas 4-ojo agregato remontas truks dviem mėnesiais ilgiau. _Verslo žinios, 2026-12-16 11:02_
+[**Seimas pritarė pigesnei elektrai imlioms įmonėms**](https://www.vz.lt/pramone/2026/12/17/seime-pritarta-g-nausedos-planui-elektrai-imlios-imones-galetu-naudotis-pigesne-elektra-o-skirtuma-grazinti-nuo-2032-m-594342)
+Seimas pritarė prezidento siūlymui daug elektros vartojančioms įmonėms penkerius metus leisti už ją mokėti iki 30 % mažiau. Skolą siūloma grąžinti vėliau nuo 2032 m. kai Lietuva visa jai būtina elektra apsirūpins pati. _Verslo žinios, 2026-12-17 14:22_
 
-[**„Orlen Lietuvos“ memorandumas su Vyriausybe dėl mokesčių**](https://www.vz.lt/pramone/2026/12/16/mokesciu-ekspertai-apie-orlen-lietuvos-ir-vyriausybes-memoranduma-susitarimai-del-mokesciu-vyksta-bet-tai-precedentas-594183)
-„Orlen Lietuvai“ įsipareigojus už 2026 m. sumokėti bent 150 mln. Eur pelno mokesčio, dalis mokesčių ekspertų įspėja, kad tokios individualios derybos gali mažinti Lietuvos patrauklumą investuotojams. Ekspertai pabrėžia, kad tai yra precedentas. _Verslo žinios, 2026-12-16 14:40_
+[**Verslas ruošiasi ardyti saulės elektrines dėl ESO tarifų**](https://www.vz.lt/mano-verslas/2026/12/11/uzspeite-i-kampa-verslas-ruosiasi-ardyti-saules-elektrines-594059)
+Kilus pasipiktinimui dėl naujų ESO tarifų buitiniams gaminantiems vartotojams už elektros „pasaugojimą“ VERT per savaitę peržiūrėjo ir palengvino jiems sąlygas. Verslininkai tokios malonės nesulaukė ir ruošiasi ardyti saulės elektrines. _Verslo žinios, 2026-12-17 12:43_
 
-[**Šlapias sniegas sutrikdė elektros tiekimą šimtams tūkstančių vartotojų**](https://www.15min.lt/naujiena/aktualu/lietuva/eso-nuo-sestadienio-del-slapio-sniego-elektros-sutrikimu-patyre-daugiau-negu-260-tukst-vartotoju-56-2830742?utm_source=rssfeed_default&utm_medium=rss&utm_campaign=rssfeed)
-ESO pranešė, kad nuo šeštadienio dėl šlapio sniego elektros sutrikimų patyrė daugiau negu 260 tūkst. vartotojų. _15min, 2026-12-16 20:32_
+[**„Orlen Lietuvos“ viršpelnio mokestis gali būti 54 mln. Eur mažesnis**](https://www.vz.lt/pramone/2026/12/17/lietuva-gali-ivykdyti-54-mln-eur-isipareigojima-sumazindama-busima-orlen-lietuvos-virspelnio-mokesti-594354)
+Nuo 2027 m. viršpelnio mokestį greičiausiai mokėsiančios „Orlen Lietuva“ galutinė suma gali būti 54 mln. Eur mažesnė. Taip valstybė galėtų įvykdyti 2025 m. kovą prisiimtą įsipareigojimą suteikti paramos paketą Mažeikiuose statomam likutinės naftos konversijos projektui. _Verslo žinios, 2026-12-17 16:58_
 
-[**„Vaizga“ užbaigė „Amic Lietuvos“ įsigijimą**](https://www.vz.lt/isigijimai-ir-susijungimai/2026/12/16/i-paleiciko-vaizga-uzbaige-amic-lietuvos-isigijima-pervadino-vaizga-nt-594257)
-I. Paleičiko šeimos valdoma „Vaizga“ užbaigė sandorį ir įsigijo „Amic Lietuvą“ (buvusią „Lukoil Baltija“). Bendrovė pervadinta į „Vaizga NT“. _Verslo žinios, 2026-12-16 09:44_
+[**Lietuvai – 148 mln. Eur iš Modernizavimo fondo**](https://www.vz.lt/verslo-aplinka/2026/12/17/lietuvai-148-mln-eur-es-fondo-lesu-zaliesiems-projektams-594376)
+Per ES Modernizavimo fondą Lietuvai bus išmokėta 148 mln. Eur „žaliesiems“ projektams iš apyvartinių taršos leidimų prekybos sistemos pajamų. _Verslo žinios, 2026-12-17 19:54_
+
+[**A. Smaliukas palieka „Baltpool“ vadovo pareigas**](https://www.15min.lt/verslas/naujiena/bendroves/andrius-smaliukas-palieka-baltpool-vadovo-pareigas-663-2831588?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed)
+Andrius Smaliukas nuo 2027 m. sausio 21 d. šalių sutarimu palieka „EPSO-G“ grupės įmonės „Baltpool“ vadovo pareigas. _15min verslas, 2026-12-17 18:50_
+
+[**„Elektrum Lietuva“ turės grąžinti krizės kompensacijas**](https://www.vz.lt/energetika/2026/12/17/elektrum-lietuva-tures-grazinti-beveik-05-mln-eur-per-energetikos-krize-ismoketu-kompensaciju-594340)
+Nepriklausoma elektros tiekėja „Elektrum Lietuva“ privalės grąžinti daugiau nei 497 000 Eur valstybės kompensacijų. Jos buvo skirtos sumažinti dėl energetikos krizės išaugusią elektros kainą buitiniams vartotojams. _Verslo žinios, 2026-12-17 14:03_
 
 ## Kaimynai
 
-[**Baltijos šalys gali pritraukti duomenų centrų investicijų**](https://www.vz.lt/dirbtinis-intelektas/2026/12/16/baltijos-salys-gali-tapti-nauju-europos-duomenu-centru-traukos-tasku-investuotojams-svarbiausia-elektros-prieinamumas-594280)
-Augant dirbtinio intelekto infrastruktūros poreikiui ir senkant laisviems elektros pajėgumams pagrindinėse Europos rinkose, investuotojų dėmesys krypsta į Baltijos šalis. Ekspertų vertinimu, svarbiausia investuotojams yra elektros prieinamumas. _Verslo žinios, 2026-12-16 14:31_
-
-## Pasaulis
-
-[**„KN Energies“ pasirašė sutartį dėl SkGD terminalo Brazilijoje**](https://www.vz.lt/energetika/2026/12/16/kn-energies-pleciasi-brazilijoje-pasirase-10-metu-sutarti-del-antro-skgd-terminalo-594263)
-„KN Energies“ per Brazilijoje veikiančią grupės įmonę pasirašė 10 metų sutartį su bendrove CELBA dėl eksploatavimo ir techninės priežiūros paslaugų Barkarenos suskystintųjų gamtinių dujų terminale. Tai jau antras tokio terminalo projektas grupei Brazilijoje. _Verslo žinios, 2026-12-16 11:25_
-
-[**Prisitaikymas mažina Hormūzo sąsiaurio svarbą naftos rinkai**](https://www.vz.lt/izvalgos/2026/12/16/k-fisheris-kaip-prisitaikymas-mazina-hormuzo-sasiaurio-svarba-594272)
-Autoriaus nuomone, naftos kainos tikėtinai smarkiai kris, kai rinkos nustos įskaičiuoti karo riziką ir ims vertinti artėjantį pasiūlos perteklių. Aukštos kainos skatina prisitaikymą, todėl Hormūzo sąsiauris tampa vis mažiau svarbus. _Verslo žinios, 2026-12-16 15:20_
+[**Kibernetinė ataka prieš „Orlen“ sustabdė degalinių veiklą Lietuvoje**](https://www.vz.lt/energetika/2026/12/17/kibernetine-ataka-patyrusi-orlen-sustabde-prekyba-dujomis-plocko-gamykla-atjungta-nuo-it-sistemu-594359)
+Lenkijos bendrovė „Orlen“ patyrė kibernetinę ataką ir sustabdė prekybą dujomis Lenkijos elektros biržoje. Naftos perdirbimo gamyklą Plocke teko atjungti nuo IT sistemų o bendrovės degalinių veikla Lietuvoje sustabdyta. _Verslo žinios, 2026-12-17 16:35_
 
 ---
-_Generuota automatiškai 2026-12-17 · MB Enerconsult_
+_Generuota automatiškai 2026-12-18 · MB Enerconsult_
