@@ -336,8 +336,13 @@ def build(data_dir: str, monday: date, iki: date | None = None) -> dict:
     x = NP.dropna(subset=["SE4", "DK2", "DE", "SE3"])
     coup = None
     if len(x) >= 24 * MIN_DAYS:
-        coup = dict(žemynas=round(float((near(x.SE4, x.DK2) | near(x.SE4, x.DE)).mean() * 100)), DK2=round(float(near(x.SE4, x.DK2).mean() * 100)),
-                    DE=round(float(near(x.SE4, x.DE).mean() * 100)), SE3=round(float(near(x.SE4, x.SE3).mean() * 100)))
+        cont, mid = near(x.SE4, x.DK2) | near(x.SE4, x.DE), near(x.SE4, x.SE3)
+        coup = dict(žemynas=round(float(cont.mean() * 100)), DK2=round(float(near(x.SE4, x.DK2).mean() * 100)),
+                    DE=round(float(near(x.SE4, x.DE).mean() * 100)), SE3=round(float(mid.mean() * 100)),
+                    tik_SE3=round(float((mid & ~cont).mean() * 100)))
+        # trys dalys be persidengimo: žemynas (ir valandos, kai sutampa viskas), tik SE3, atskira SE4 kaina
+        coup["tik_SE3"] = min(coup["tik_SE3"], 100 - coup["žemynas"])
+        coup["atskira"] = 100 - coup["žemynas"] - coup["tik_SE3"]
     chain = dict(lt=dict(kaina=round(lt_now, 1), ankstesnė=round(lt_prev, 1) if lt_prev is not None else None),
                  kilmė={k: int(share[k]) for k in SOURCES}, kilmė_ankstesnė={k: int(round(v)) for k, v in (op.mean() * 100).items()} if len(op) else None,
                  kainos={z: (round(v, 1) if v is not None else None) for z, v in zp.items()},
@@ -411,12 +416,23 @@ def chain_text(chain: dict, W: pd.DataFrame, lang: str) -> list[str]:
     out = [s1]
     c, kz = chain.get("se4_sutampa"), chain["kainos"]
     if c and kz.get("DK2") is not None and kz.get("DE") is not None and kz.get("SE3") is not None:
+        # dalys nepersidengia: valandos, kai SE4 sutapo ir su žemynu, ir su SE3, priskiriamos žemynui
+        only, own, se3 = c.get("tik_SE3", 0), c.get("atskira", 0), f"{fmt(kz['SE3'], 0, L)}{NB}{eur}"
         if L == "lt":
-            out.append(f"SE4 kaina {c['žemynas']}{NB}% valandų sutapo su Rytų Danijos arba Vokietijos kaina "
-                       f"({fmt(kz['DK2'], 0)} ir {fmt(kz['DE'], 0)}{NB}{eur}), {c['SE3']}{NB}% – su vidurio Švedijos SE3 kaina ({fmt(kz['SE3'], 0)}{NB}{eur}).")
+            s = (f"SE4 kaina {c['žemynas']}{NB}% valandų sutapo su Rytų Danijos arba Vokietijos kaina "
+                 f"({fmt(kz['DK2'], 0)} ir {fmt(kz['DE'], 0)}{NB}{eur})")
+            if only >= 1:
+                s += f", {only}{NB}% – tik su vidurio Švedijos SE3 kaina ({se3})" + (f", {own}{NB}% valandų buvo atskira" if own >= 1 else "")
+            elif own >= 1:
+                s += f", likusias {own}{NB}% valandų buvo atskira – nesutapo nei su jomis, nei su vidurio Švedijos SE3 kaina ({se3})"
         else:
-            out.append(f"The SE4 price matched the eastern Danish or German price for {c['žemynas']}% of hours "
-                       f"({fmt(kz['DK2'], 0, L)} and {fmt(kz['DE'], 0, L)}{NB}{eur}) and the central Swedish SE3 price for {c['SE3']}% ({fmt(kz['SE3'], 0, L)}{NB}{eur}).")
+            s = (f"The SE4 price matched the eastern Danish or German price for {c['žemynas']}% of hours "
+                 f"({fmt(kz['DK2'], 0, L)} and {fmt(kz['DE'], 0, L)}{NB}{eur})")
+            if only >= 1:
+                s += f", the central Swedish SE3 price alone for {only}% ({se3})" + (f" and stood apart for {own}%" if own >= 1 else "")
+            elif own >= 1:
+                s += f" and stood apart for the remaining {own}%, matching neither them nor the central Swedish SE3 price ({se3})"
+        out.append(s + ".")
     return out
 
 
