@@ -1046,7 +1046,7 @@ def block_overview(inp: Inputs) -> str:
 
 def block_energy(inp: Inputs) -> str:
     d = inp.day
-    o = ['<section class="mr-block">', f'<h2 class="mr-h">{tr("Elektros rinka", "Electricity market")}</h2>',
+    o = ['<section class="mr-block" id="mr-elektra">', f'<h2 class="mr-h">{tr("Elektros rinka", "Electricity market")}</h2>',
          f'<p class="mr-sub">{weekday_name(d)}, {day_short(d)} · ' + tr("Lietuvos prekybos zona · kitos paros rinka",
                                                                         "Lithuanian bidding zone · day-ahead market") + '</p>',
          f'<p class="mr-headline">{e(energy_headline(inp))}</p>'] + [f'<p class="mr-text">{e(t)}</p>' for t in energy_paragraphs(inp)]
@@ -1181,7 +1181,7 @@ def block_news(inp: Inputs) -> str:
             srcs.append(n["šaltinis"])
     cnt = len(items)
     count = tr(f"{cnt} {plural(cnt, 'naujiena', 'naujienos', 'naujienų')} per parą", f"{cnt} {'item' if cnt == 1 else 'items'} in the past 24 hours")
-    o = ['<section class="mr-block">', f'<h2 class="mr-h">{tr("Naujienos", "News")}</h2>',
+    o = ['<section class="mr-block" id="mr-naujienos">', f'<h2 class="mr-h">{tr("Naujienos", "News")}</h2>',
          f'<p class="mr-sub">{count} · {e(", ".join(srcs))}</p>',
          '<div class="mr-news-list">']
     for n in items:
@@ -1303,7 +1303,7 @@ def block_world(inp: Inputs) -> str:
     if m:
         dq = date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
         when = f"{tr('kotiruotės', 'quotes as of')} {day_short(dq)} {m.group(4)} · "
-    o = ['<section class="mr-block">', f'<h2 class="mr-h">{tr("Pasaulio rinkos", "Global markets")}</h2>',
+    o = ['<section class="mr-block" id="mr-pasaulio-rinkos">', f'<h2 class="mr-h">{tr("Pasaulio rinkos", "Global markets")}</h2>',
          f'<p class="mr-sub">{when}' + tr("nafta, dujos ir taršos leidimai · poveikis Lietuvos elektros kainai",
                                          "oil, gas and emission allowances · impact on the Lithuanian electricity price") + '</p>', '<div class="mr-kpis">']
     for label, val, unit, d1, d7, d30 in world_kpis(pr):
@@ -1449,7 +1449,7 @@ def block_today(inp: Inputs) -> str:
     # paprastos pastraipos (kaip „Ką stebėti“): mr-sip – apžvalgos dviejų stulpelių išdėstymas,
     # be temos stulpelio tekstas svetainėje suspaudžiamas į siaurą pirmą stulpelį (2026-11-23)
     li = "\n".join(f'<p class="mr-text">{"– " if len(it) > 1 else ""}{e(x)}</p>' for x in it)
-    return (f'<section class="mr-block">\n<h2 class="mr-h">{tr("Šiandien", "Today")}</h2>\n<p class="mr-sub">'
+    return (f'<section class="mr-block" id="mr-siandien">\n<h2 class="mr-h">{tr("Šiandien", "Today")}</h2>\n<p class="mr-sub">'
             + tr("Paramų terminai ir teisės aktų įsigaliojimas", "Grant deadlines and legislation taking effect")
             + f'</p>\n{li}\n</section>')
 
@@ -1464,12 +1464,27 @@ def mail_today(inp: Inputs) -> str:
                                                      "Grant deadlines and legislation taking effect · full weekly review on Mondays"), m_table(rows))
 
 
-def fragment(inp: Inputs, alerts: list[str]) -> str:
+def weekly_part(out_dir: str, day: date) -> str:
+    """Pirmadienį – savaitės apžvalgos svetainės dalis (savaitė/skiltis.html, žr. „savaitės ataskaita.py“),
+    jei ji pagaminta šiai dienai. Laiške – išvados, internete – schema ir detalės (Jono sprendimas 2026-12-19)."""
+    base = os.path.join(out_dir, "savaitė")
+    try:
+        with open(os.path.join(base, "data.txt"), encoding="utf-8") as f:
+            if f.read().strip() != day.isoformat():
+                return ""
+        with open(os.path.join(base, "skiltis.html"), encoding="utf-8") as f:
+            return f.read().strip()
+    except OSError:
+        return ""
+
+
+def fragment(inp: Inputs, alerts: list[str], weekly: str = "") -> str:
     parts = [f'<article class="mr-report" data-date="{inp.day.isoformat()}"' + (' lang="en"' if LANG == "en" else "") + ">"]
     for a in alerts:
         parts.append(f'<p class="mr-alert">{e(a)}</p>')
     for b in (block_overview(inp),
               block_today(inp),
+              weekly,
               block_energy(inp) if inp.price is not None else "",
               block_grants(inp) if inp.grants and DAILY_SLOW else "",
               block_legal(inp) if inp.legal and DAILY_SLOW else "",
@@ -1506,9 +1521,14 @@ def m_p(text: str, size=14, lh=21, color=INK2, extra="") -> str:
     return f'<p style="margin:0; font-family:{FONT}; font-size:{size}px; line-height:{lh}px; color:{color};{extra}">{text}</p>'
 
 
-def mr_day_url(d: date) -> str:
-    """Tos dienos ataskaita svetainėje (archyvo adresas – tinka ir šiandienai)."""
-    return f"{mr_url()}?data={d.isoformat()}"
+def mr_day_url(d: date, anchor: str | None = None) -> str:
+    """Tos dienos ataskaita svetainėje (archyvo adresas – tinka ir šiandienai); anchor – skyriaus id („mr-elektra“)."""
+    return f"{mr_url()}?data={d.isoformat()}" + (f"#{anchor}" if anchor else "")
+
+
+def m_more(url: str, text: str) -> str:
+    """Kvietimas pažiūrėti svetainėje (laiško skyriaus pabaigoje)."""
+    return m_p(m_a(url, e(text) + f"{NB}→", INK), 13, 19, INK2, " padding-top:12px; font-weight:bold;")
 
 
 def m_a(url: str, text: str, color: str = INK, underline: bool = True) -> str:
@@ -1574,11 +1594,16 @@ def m_bar(width_pct: float, color: str, align="left") -> str:
             f'<tr><td height="12" bgcolor="{color}" style="height:12px; background:{color}; font-size:0; line-height:0;">&nbsp;</td></tr></table>')
 
 
+OVERVIEW_ANCHOR = {"Elektra": "mr-elektra", "Electricity": "mr-elektra", "Šiandien": "mr-siandien", "Today": "mr-siandien",
+                   "Naujienos": "mr-naujienos", "News": "mr-naujienos"}
+
+
 def mail_overview(inp: Inputs) -> str:
     rows = overview_rows(inp)
     if not rows:
         return ""
-    rows_html = "".join(f'<tr><td width="28%" valign="top" style="padding:9px 8px 9px 0; border-top:1px solid {LINE}; font-family:{FONT}; font-size:14px; line-height:20px; font-weight:bold; color:{INK};">{t}</td>'
+    lab = lambda t: m_a(mr_day_url(inp.day, OVERVIEW_ANCHOR[t]), t, INK) if t in OVERVIEW_ANCHOR else t
+    rows_html = "".join(f'<tr><td width="28%" valign="top" style="padding:9px 8px 9px 0; border-top:1px solid {LINE}; font-family:{FONT}; font-size:14px; line-height:20px; font-weight:bold; color:{INK};">{lab(t)}</td>'
                         f'<td valign="top" style="padding:9px 0; border-top:1px solid {LINE}; font-family:{FONT}; font-size:14px; line-height:20px; color:{INK2};">{x}</td></tr>' for t, x in rows)
     return m_section(tr("Apžvalga", "Overview"), None, m_table(rows_html), first=True)
 
@@ -1672,10 +1697,7 @@ def mail_energy(inp: Inputs) -> str:
                                                                          "average price by part of the day, €/MWh, Lithuanian time")) + m_table(parts_html) + m_p(txt, 12, 18, INK2, " padding-top:6px;")
     visuals = [name for name, ok in ((tr("rinkos žemėlapis", "the market map"), bool(s)), (tr("valandinių kainų grafikas", "the hourly price chart"), bool(inp.hours))) if ok]
     if visuals:
-        if LANG == "en":
-            inner += m_p(f'See {" and ".join(visuals)} {m_a(mr_day_url(d), "on the website")}.', 13, 19, INK2, " padding-top:12px;")
-        else:
-            inner += m_p(f'{cap(" ir ".join(visuals))} – {m_a(mr_day_url(d), "svetainėje")}.', 13, 19, INK2, " padding-top:12px;")
+        inner += m_more(mr_day_url(d, "mr-elektra"), tr(f'{cap(" ir ".join(visuals))} – svetainėje', f'{cap(" and ".join(visuals))} – on the website'))
     inner += m_p(energy_sources(), 11, 16, INK3, " padding-top:10px;")
     return m_section(tr("Elektros rinka", "Electricity market"), f"{weekday_name(d)}, {day_short(d)} · " + tr("kitos paros rinka", "day-ahead market"), inner)
 
@@ -1698,6 +1720,7 @@ def mail_news(inp: Inputs) -> str:
         for n in rows:
             body += (f'<div style="padding:8px 0; border-bottom:1px solid {LINE};">' + m_p(e(nf(n, "pavadinimas")), 13, 19, INK, " font-weight:bold;")
                      + m_p(e(nf(n, "santrauka")), 13, 19, INK2) + m_p(e(n.get("šaltinis") or ""), 11, 16, INK3, " font-style:italic;") + "</div>")
+    body += m_more(mr_day_url(inp.day, "mr-naujienos"), tr("Naujienos su nuorodomis į šaltinius – svetainėje", "News with links to the sources – on the website"))
     return m_section(tr("Naujienos", "News"), tr("Per parą · šaltinis nurodytas prie kiekvienos naujienos", "Past 24 hours · source given with each item"), lead + body)
 
 
@@ -1738,6 +1761,9 @@ def mail_world(inp: Inputs) -> str:
     R = pr["rodikliai"]
     t = R["brent"].get("kotiruotės_laikas") or ""
     mm = re.match(r"(\d{4})-(\d\d)-(\d\d)T(\d\d:\d\d)", t)
+    inner += m_more(mr_day_url(inp.day, "mr-pasaulio-rinkos"),
+                    tr("Grafikas „Nuo dujų iki elektros kainos“ ir visa analizė – svetainėje", "The “From gas to the electricity price” chart and the full analysis – on the website")
+                    if world_chain_svg(pr) else tr("Visa pasaulio rinkų analizė – svetainėje", "The full global markets analysis – on the website"))
     capt = tr("Nafta, dujos ir taršos leidimai", "Oil, gas and emission allowances")
     if mm:
         capt = f"{tr('Kotiruotės', 'Quotes as of')} {day_short(date(int(mm.group(1)), int(mm.group(2)), int(mm.group(3))))} {mm.group(4)} · " + capt.lower()
@@ -1762,7 +1788,18 @@ def mail_grants(inp: Inputs) -> str:
     return m_section("Paramos", "Kvietimai ir jų pokyčiai", m_table(rows))
 
 
-def email(inp: Inputs, alerts: list[str]) -> str:
+def mail_week_teaser(d: date) -> str:
+    """Pirmadienį kasdienio laiško skaitytojams: savaitės apžvalga – svetainėje (jos laiško jie negauna)."""
+    return m_tr(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr>'
+                f'<td bgcolor="#EEF2F8" style="padding:12px 14px; background:#EEF2F8; border-left:4px solid #F2A93B;">'
+                + m_p(tr("Šiandien svetainėje – savaitės apžvalga", "Today on the website – the weekly review"), 14, 20, INK, " font-weight:bold;")
+                + m_p(e(tr("Kas lėmė kaimynų rinkų kainas praėjusią savaitę: schema, veiksniai, teisės aktai, paramos ir naujienos.",
+                           "What drove neighbouring market prices last week: the map, the drivers, legislation, grants and news.")), 13, 19, INK2, " padding-top:2px;")
+                + m_p(m_a(mr_day_url(d, "mr-savaite"), tr("Skaityti svetainėje", "Read on the website") + f"{NB}→", INK), 13, 19, INK2, " padding-top:6px; font-weight:bold;")
+                + "</td></tr></table>", "20px 36px 0")
+
+
+def email(inp: Inputs, alerts: list[str], weekly: bool = False) -> str:
     d = inp.day
     pre = energy_headline(inp) if inp.price is not None else "Morning Report"
     rows = []
@@ -1781,6 +1818,8 @@ def email(inp: Inputs, alerts: list[str]) -> str:
     ov = mail_overview(inp)
     if ov:
         rows.append(ov)
+    if weekly:
+        rows.append(mail_week_teaser(d))
     td = mail_today(inp)
     if td:
         rows.append(td)
@@ -1794,6 +1833,8 @@ def email(inp: Inputs, alerts: list[str]) -> str:
         rows.append(mail_news(inp))
     if inp.world:
         rows.append(mail_world(inp))
+    rows.append(m_tr(m_button(mr_day_url(d), tr("Visa ataskaita su žemėlapiu ir grafikais – svetainėje →",
+                                                "The full report with the map and charts – on the website →")), "26px 36px 0"))
     if LANG == "en":
         foot = (m_p("See you tomorrow at 7:00.", 16, 22, INK, " font-weight:bold;")
                 + m_p(f'The visual version with the market map, charts and the archive of previous days – {m_a(MR_URL_EN, "enerconsult.lt/en/morning-report")}.', 12, 18, INK2, " padding-top:8px;")
@@ -1888,8 +1929,11 @@ def main() -> None:
               "pasaulio_rinkos": inp.world is not None, "teisės_aktai": inp.legal is not None, "paramos": inp.grants is not None}
     print("Ataskaita", day, LANG, json.dumps(status, ensure_ascii=False), file=sys.stderr)
 
-    frag = fragment(inp, alerts)
-    mail = email(inp, alerts)
+    weekly = weekly_part(out_dir, day) if day.weekday() == 0 else ""
+    if weekly:
+        print(f"Pirmadienis: svetainės puslapyje – savaitės apžvalgos dalis ({len(weekly)} B)", file=sys.stderr)
+    frag = fragment(inp, alerts, weekly)
+    mail = email(inp, alerts, bool(weekly))
     subject = f"Morning Report · {day_short(day)}" + (f" · LT {num(inp.price)}{NB}€/MWh".replace(NB, " ") if inp.price is not None else "")
     akcentas = (energy_headline(inp) if inp.price is not None else "Morning Report").replace(NB, " ")
 

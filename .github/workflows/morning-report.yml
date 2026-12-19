@@ -119,6 +119,25 @@ jobs:
           timeout 300 python scripts/vertimai.py "$DATE" 2> data/vertimai-debug.log || true
           echo "--- vertimai ---"; tail -n 20 data/vertimai-debug.log
 
+      # Pirmadieniais – praėjusios savaitės (pirmadienio–sekmadienio) apžvalga (žr. scripts/savaitės ataskaita.py):
+      # laiškas sąrašui #11 ir svetainės dalis public/savaitė/skiltis.html, kurią kitas žingsnis įterpia į pirmadienio puslapį
+      # (laiške – išvados ir nuorodos, svetainėje – schema ir detalės; Jono sprendimas 2026-12-19). Prieš ją – Skandinavijos
+      # duomenų papildymas ir blokas „Kas lėmė kaimynų kainas“ (scripts/kainos šaknys.py). Nepavykus kasdienė ataskaita vis tiek gaminama.
+      - name: Savaitės apžvalga
+        if: env.SKIP != 'true'
+        env:
+          ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}
+        run: |
+          if [ "$(date -d "$DATE" +%u)" != "1" ]; then echo "Ne pirmadienis – savaitės apžvalga negaminama."; exit 0; fi
+          timeout 420 python "scripts/šiaurės rinkų istorija.py" --papildymas 21 || echo "Skandinavijos duomenų papildyti nepavyko." >&2
+          # viešuose failuose negali likti saugos rakto
+          sed -i -E 's/securityToken=[^& )]+/securityToken=***/g' data/istorija/šiaurė/papildymai/*.txt 2>/dev/null || true
+          python "scripts/kainos šaknys.py" "$DATE" || echo "Kainos šaknų bloko pagaminti nepavyko." >&2
+          python "scripts/savaitės ataskaita.py" "$DATE" || echo "Savaitės apžvalgos pagaminti nepavyko." >&2
+          [ -f public/savaitė/tema.txt ] && cat public/savaitė/tema.txt || true
+          python "scripts/savaitės ataskaita.py" "$DATE" --kalba en || echo "Angliškos savaitės apžvalgos pagaminti nepavyko." >&2
+          [ -f public/en/savaitė/tema.txt ] && cat public/en/savaitė/tema.txt || true
+
       - name: Ataskaita svetainei ir laiškui
         if: env.SKIP != 'true'
         run: |
@@ -127,17 +146,6 @@ jobs:
           # angliška versija (public/en/) – jos klaida lietuviškos nesustabdo
           python scripts/ataskaita.py "$DATE" --kalba en || echo "Angliškos ataskaitos pagaminti nepavyko." >&2
           cat public/en/tema.txt 2>/dev/null || true
-
-      # Pirmadieniais – praėjusios savaitės (pirmadienio–sekmadienio) apžvalga atskiru laišku (žr. scripts/savaitės ataskaita.py).
-      # Nepavykus kasdienis laiškas vis tiek siunčiamas.
-      - name: Savaitės apžvalga
-        if: env.SKIP != 'true'
-        run: |
-          if [ "$(date -d "$DATE" +%u)" != "1" ]; then echo "Ne pirmadienis – savaitės apžvalga negaminama."; exit 0; fi
-          python "scripts/savaitės ataskaita.py" "$DATE" || echo "Savaitės apžvalgos pagaminti nepavyko." >&2
-          [ -f public/savaitė/tema.txt ] && cat public/savaitė/tema.txt || true
-          python "scripts/savaitės ataskaita.py" "$DATE" --kalba en || echo "Angliškos savaitės apžvalgos pagaminti nepavyko." >&2
-          [ -f public/en/savaitė/tema.txt ] && cat public/en/savaitė/tema.txt || true
 
       - name: Išsaugoti rezultatą
         id: issaugoti
