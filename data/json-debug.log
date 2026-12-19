@@ -1,50 +1,23 @@
-Renku duomenis: 2026-12-18 (penktadienis)...
+Renku duomenis: 2026-12-19 (šeštadienis)...
   → Kainos...
-    LT (ENTSO-E)...   ⚠ Klaida (A44 10YLT-1001A0): HTTPSConnectionPool(host='web-api.tp.entsoe.eu', port=443): Read timed out. (read timeout=30)
-  ⚠ Klaida (A44 10YLT-1001A0): HTTPSConnectionPool(host='web-api.tp.entsoe.eu', port=443): Read timed out. (read timeout=30)
+    LT (ENTSO-E)...   ⚠ A44 10YLT-1001A0: HTTP 599
+    Atsakymas: {"uuAppErrorMap":{"uu-gateway-router/connectTimeout":{"id":"7961eba85837449b41b8442f17deee7a","timestamp":"2026-12-19T03:30:34.698Z","type":"error","message":"Unable to access service within time limit."}}}
+  ⚠ A44 10YLT-1001A0: HTTP 599
+    Atsakymas: {"uuAppErrorMap":{"uu-gateway-router/connectTimeout":{"id":"9691a41853c5afdb3ee291a0b000d49d","timestamp":"2026-12-19T03:30:40.135Z","type":"error","message":"Unable to access service within time limit."}}}
 0 val.
-    LV (ENTSO-E)...   ⚠ A44 10YLV-1001A0: HTTP 599
-    Atsakymas: {"uuAppErrorMap":{"uu-gateway-router/connectTimeout":{"id":"69828b88c3b3ea96d941a711708b1bf7","timestamp":"2026-12-18T03:31:39.384Z","type":"error","message":"Unable to access service within time limit."}}}
-  ⚠ A44 10YLV-1001A0: HTTP 599
-    Atsakymas: {"uuAppErrorMap":{"uu-gateway-router/connectTimeout":{"id":"25ba81a5fb5eafa0bfd4acc41db421d7","timestamp":"2026-12-18T03:31:44.798Z","type":"error","message":"Unable to access service within time limit."}}}
-0 val.
-    PL (ENTSO-E)...   ⚠ Klaida (A44 10YPL-AREA--): HTTPSConnectionPool(host='web-api.tp.entsoe.eu', port=443): Read timed out. (read timeout=30)
-  ⚠ A44 10YPL-AREA--: HTTP 599
-    Atsakymas: {"uuAppErrorMap":{"uu-gateway-router/connectTimeout":{"id":"815d67d45fdba868a45ed0e6dab656c1","timestamp":"2026-12-18T03:32:20.525Z","type":"error","message":"Unable to access service within time limit."}}}
-0 val.
-    SE4 (ENTSO-E)...   ⚠ A44 10Y1001A1001: HTTP 599
-    Atsakymas: {"uuAppErrorMap":{"uu-gateway-router/connectTimeout":{"id":"6cb9589d1cf71907945053134a025eb7","timestamp":"2026-12-18T03:32:25.947Z","type":"error","message":"Unable to access service within time limit."}}}
-  ⚠ A44 10Y1001A1001: HTTP 599
-    Atsakymas: {"uuAppErrorMap":{"uu-gateway-router/connectTimeout":{"id":"8851632e8085b01df5dfe84c4e96953c","timestamp":"2026-12-18T03:32:31.479Z","type":"error","message":"Unable to access service within time limit."}}}
-0 val.
+    LV (ENTSO-E)... 24 val.
+    PL (ENTSO-E)... 24 val.
+    SE4 (ENTSO-E)... 24 val.
     Elering fallback... LT→24 val., LV→24 val.
-    LT ≠ LV → rodoma atskirai
+    LT/LV kainos vienodos → sujungta
   → Tarpsisteminiai srautai...
-    LT→SE4...   ⚠ Klaida (A11 10Y1001A1001): HTTPSConnectionPool(host='web-api.tp.entsoe.eu', port=443): Read timed out. (read timeout=30)
-  ⚠ A11 10Y1001A1001: HTTP 599
-    Atsakymas: {"uuAppErrorMap":{"uu-gateway-router/connectTimeout":{"id":"50594b5e92d21fab7dd124ef8811798a","timestamp":"2026-12-18T03:33:08.498Z","type":"error","message":"Unable to access service within time limit."}}}
-0 val.
-    SE4→LT...   ⚠ A11 10YLT-1001A0: HTTP 599
-    Atsakymas: {"uuAppErrorMap":{"uu-gateway-router/connectTimeout":{"id":"de51e05efaf90870594687162e8b0497","timestamp":"2026-12-18T03:33:13.883Z","type":"error","message":"Unable to access service within time limit."}}}
-  ⚠ A11 10YLT-1001A0: HTTP 527
-    Atsakymas: {"uuAppErrorMap":{"uu-gateway-router/interruptedConnection":{"id":"3e068411909d49adce50f24ee8fda60d","timestamp":"2026-12-18T03:33:30.931Z","type":"error","message":"Unexpected interruption of server connection."}}}
-0 val.
-    LT→PL...   ⚠ A11 10YPL-AREA--: HTTP 599
-    Atsakymas: {"uuAppErrorMap":{"uu-gateway-router/connectTimeout":{"id":"1136583c697b8bb38e42921703836136","timestamp":"2026-12-18T03:33:36.369Z","type":"error","message":"Unable to access service within time limit."}}}
-  ⚠ A11 10YPL-AREA--: HTTP 599
-    Atsakymas: {"uuAppErrorMap":{"uu-gateway-router/connectTimeout":{"id":"45f6fcf283778508408e46919b3a186b","timestamp":"2026-12-18T03:33:41.911Z","type":"error","message":"Unable to access service within time limit."}}}
-0 val.
-    PL→LT...   ⚠ Klaida (A11 10YLT-1001A0): HTTPSConnectionPool(host='web-api.tp.entsoe.eu', port=443): Read timed out. (read timeout=30)
-  ⚠ A11 10YLT-1001A0: HTTP 599
-    Atsakymas: {"uuAppErrorMap":{"uu-gateway-router/connectTimeout":{"id":"973d203b1c7916801dde5a6cf71e8f47","timestamp":"2026-12-18T03:34:17.655Z","type":"error","message":"Unable to access service within time limit."}}}
-0 val.
-    LT→LV...   ⚠ A11 10YLV-1001A0: HTTP 599
-    Atsakymas: {"uuAppErrorMap":{"uu-gateway-router/connectTimeout":{"id":"0000fcc13db8911990e3cc8abb696b57","timestamp":"2026-12-18T03:34:23.033Z","type":"error","message":"Unable to access service within time limit."}}}
-  ⚠ Klaida (A11 10YLV-1001A0): HTTPSConnectionPool(host='web-api.tp.entsoe.eu', port=443): Read timed out. (read timeout=30)
-0 val.
-    LV→LT...   ⚠ Klaida (A11 10YLT-1001A0): HTTPSConnectionPool(host='web-api.tp.entsoe.eu', port=443): Read timed out. (read timeout=30)
-1 val.
+    LT→SE4... 6 val.
+    SE4→LT... 6 val.
+    LT→PL... 6 val.
+    PL→LT... 6 val.
+    LT→LV... 5 val.
+    LV→LT... 6 val.
   → LT vartojimas/gamyba...
-    Vartojimas... 5 val.
-    Gamyba pagal tipą... 5 val.
+    Vartojimas... 6 val.
+    Gamyba pagal tipą... 6 val.
   → Analizė...

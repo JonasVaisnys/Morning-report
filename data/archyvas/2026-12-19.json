@@ -1,0 +1,376 @@
+{
+ "data": "2026-12-19",
+ "elektros_rinka": {
+  "data": "2026-12-19",
+  "ref_dienų": 34,
+  "galia": {
+   "vėjas": 2507,
+   "saulė": 3018
+  },
+  "vartojimas": {
+   "mw": 1653,
+   "norma": 1563,
+   "intervalas": [
+    1534,
+    1610
+   ],
+   "būsena": "didesnis nei įprasta",
+   "nuokrypis_proc": 5.8,
+   "procentilis": null
+  },
+  "vėjas": {
+   "mw": 1086,
+   "norma": 834,
+   "intervalas": [
+    612,
+    1069
+   ],
+   "būsena": "didesnė nei įprasta",
+   "procentilis": 68
+  },
+  "saulė": {
+   "mw": 29,
+   "norma": 10,
+   "intervalas": [
+    8,
+    14
+   ],
+   "būsena": "gerokai didesnė nei įprasta",
+   "procentilis": 97
+  },
+  "kita_gamyba": {
+   "mw": 232,
+   "norma": 195,
+   "būsena": "didesnė nei įprasta",
+   "valandos": "00–06",
+   "vėjas_faktas": 1110,
+   "saulė_faktas": 0,
+   "vartojimas_faktas": 1329
+  },
+  "dujos": {
+   "ttf": 70.5,
+   "norma_12mėn": 56.6,
+   "santykis": 1.25,
+   "būsena": "brangesnės nei įprasta",
+   "prieš_metus": 27.7
+  },
+  "kaina": {
+   "lt": 128.8,
+   "norma": 89.2,
+   "intervalas": [
+    60,
+    122
+   ],
+   "norma_su_šiandienos_dujomis": 106.1,
+   "būsena": "didesnė nei įprasta",
+   "min": 93.4,
+   "max": 167.2,
+   "min_val": 1,
+   "max_val": 17,
+   "modelis": 112.1,
+   "modelis_su_jungtimis": 105.6
+  },
+  "indėliai": {
+   "dujos": 20.6,
+   "vartojimas": 4.3,
+   "vėjas": -13.2,
+   "saulė": -0.9,
+   "pralaidumai": 0.0,
+   "kaimynai": 9.3,
+   "kita": 19.5
+  },
+  "dujų_metodas": "šiandienos sąlygomis",
+  "kaimynų_detalės": {
+   "kainos": 14.7,
+   "jungčių_apkrova": -5.4
+  },
+  "kaimynai": {
+   "LV": 128.8,
+   "SE4": 127.9,
+   "PL": 148.8,
+   "EE": 99.0,
+   "FI": 36.9
+  },
+  "lt_lv_skiriasi_val": 0,
+  "kaimynų_būsena": {
+   "SE4": {
+    "kaina": 127.9,
+    "norma_su_šiandienos_dujomis": 74.9,
+    "būsena": "didesnė nei įprasta",
+    "procentilis": 82
+   },
+   "PL": {
+    "kaina": 148.8,
+    "norma_su_šiandienos_dujomis": 133.7,
+    "būsena": "įprasta",
+    "procentilis": 56
+   },
+   "FI": {
+    "kaina": 36.9,
+    "norma_su_šiandienos_dujomis": 58.7,
+    "būsena": "įprasta",
+    "procentilis": 35
+   }
+  },
+  "mainai": {
+   "SE4": {
+    "mw": 6,
+    "proc_vartojimo": 0
+   },
+   "PL": {
+    "mw": -233,
+    "proc_vartojimo": -14
+   },
+   "LV": {
+    "mw": 616,
+    "proc_vartojimo": 37
+   },
+   "iš_viso": {
+    "mw": 390,
+    "proc_vartojimo": 24
+   },
+   "maks": {
+    "SE4_imp": 471,
+    "SE4_eksp": 391,
+    "PL_imp": 0,
+    "PL_eksp": 243,
+    "LV_imp": 844,
+    "LV_eksp": 0
+   }
+  },
+  "nordpool": {},
+  "pralaidumai": {
+   "LT–SE4 (NordBalt)": {
+    "importas": {
+     "mw": 700,
+     "min": 700,
+     "nominalas": 700,
+     "pask_data": "2026-12-20"
+    },
+    "eksportas": {
+     "mw": 700,
+     "min": 700,
+     "nominalas": 700,
+     "pask_data": "2026-12-20"
+    }
+   },
+   "LT–PL (LitPol)": {
+    "importas": {
+     "mw": 183,
+     "min": 179,
+     "nominalas": 164,
+     "pask_data": "2026-12-20"
+    },
+    "eksportas": {
+     "mw": 233,
+     "min": 217,
+     "nominalas": 196,
+     "pask_data": "2026-12-20"
+    }
+   },
+   "LT–LV": {
+    "importas": {
+     "mw": 949,
+     "min": 860,
+     "nominalas": 843,
+     "pask_data": "2026-12-20"
+    },
+    "eksportas": {
+     "mw": 919,
+     "min": 786,
+     "nominalas": 944,
+     "pask_data": "2026-12-20"
+    }
+   }
+  },
+  "sąlygos": {
+   "srmc": 160.8,
+   "srmc_norma": 135.1,
+   "cap_def": 0
+  },
+  "jungtys_būsena": {
+   "SE4": {
+    "eksportas_pilnas_val": 0,
+    "importas_pilnas_val": 0
+   },
+   "PL": {
+    "eksportas_pilnas_val": 24,
+    "importas_pilnas_val": 0
+   },
+   "LV": {
+    "eksportas_pilnas_val": 0,
+    "importas_pilnas_val": 1
+   }
+  },
+  "lt_lv": {
+   "brangiau_val": 0,
+   "pigiau_val": 0,
+   "skirtumas": 0.0
+  },
+  "kaimynų_valandos": {
+   "SE4": {
+    "min": 92.1,
+    "max": 168.9,
+    "max_val": 18
+   },
+   "PL": {
+    "min": 121.1,
+    "max": 240.7,
+    "max_val": 16
+   },
+   "LV": {
+    "min": 93.4,
+    "max": 167.2,
+    "max_val": 17
+   },
+   "FI": {
+    "min": 17.0,
+    "max": 63.5,
+    "max_val": 18
+   }
+  },
+  "kitos_aiškinimas": {
+   "nuo": 0,
+   "iki": 24,
+   "valandų": 24,
+   "kryptimi_val": 23,
+   "paros_val": 24,
+   "dalis": 1.0,
+   "kaina": 128.8,
+   "modelis": 105.6,
+   "LV": 128.8,
+   "EE": 99.0,
+   "FI": 36.9,
+   "SE4": 127.9,
+   "PL": 148.8,
+   "lt_lygu_lv_val": 24,
+   "x_se4": 0,
+   "i_se4": 0,
+   "x_pl": 24,
+   "i_pl": 0,
+   "x_lv": 0,
+   "i_lv": 1
+  },
+  "prieš_kainą": {
+   "PL": {
+    "eksportas": {
+     "val": 4,
+     "mw": 225,
+     "lt": 151.5,
+     "kaimynė": 132.9,
+     "nuo": null,
+     "iki": null
+    }
+   }
+  }
+ },
+ "valandos": [
+  101.26,
+  93.39,
+  102.89,
+  96.98,
+  94.07,
+  97.07,
+  96.37,
+  96.21,
+  102.86,
+  109.64,
+  126.14,
+  128.34,
+  126.65,
+  142.01,
+  148.9,
+  151.63,
+  154.76,
+  167.23,
+  167.1,
+  165.55,
+  159.38,
+  155.79,
+  154.76,
+  153.37
+ ],
+ "naujienos": {
+  "data": "2026-12-19",
+  "sugeneruota": "2026-12-19T05:40:05+02:00",
+  "svarbiausia": 0,
+  "naujienos": [
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "„Orlen“ degalinės atsigauna po kibernetinės atakos",
+    "santrauka": "Lenkijos koncernui „Orlen“ patyrus didelę kibernetinę ataką, vėlai vakare atnaujintas degalų skirstymas terminaluose. Lietuvoje penktadienio rytą pradėta atkurti „Orlen“ degalinių veikla.",
+    "svarba": "didelė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/energetika/2026/12/18/lietuvoje-atkurta-septyniu-orlen-degaliniu-veikla-kitas-tikimasi-atidaryti-penktadieni-594388",
+    "paskelbta": "2026-12-18 11:21",
+    "pavadinimas_en": "Orlen petrol stations recover after cyberattack",
+    "santrauka_en": "After the Polish group Orlen suffered a major cyberattack, fuel distribution at terminals was resumed late in the evening. In Lithuania, the operation of Orlen petrol stations began to be restored on Friday morning."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "„Orlen Lietuva“ memorandumas dėl pelno ir viršpelnio mokesčių",
+    "santrauka": "Vyriausybė ir „Orlen Lietuva“ pasirašė memorandumą, pagal kurį įmonė įsipareigojo už 2026 m. sumokėti ne mažiau kaip 150 mln. Eur pelno mokesčio. Mainais Vyriausybė sieks, kad viršpelnio mokestis įmonei būtų taikomas tik nuo 2027 m.",
+    "svarba": "didelė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/vz-nuomone/2026/12/18/sveiki-atvyke-i-turgu-594362",
+    "paskelbta": "2026-12-18 07:30",
+    "pavadinimas_en": "Orlen Lietuva memorandum on profit and windfall taxes",
+    "santrauka_en": "The Government and Orlen Lietuva signed a memorandum under which the company committed to pay at least EUR 150 million in corporate income tax for 2026. In exchange, the Government will seek to ensure that the windfall tax applies to the company only from 2027."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "Vyriausybė siūlo mažiau didinti kuro akcizų anglies dvideginio dedamąją",
+    "santrauka": "Parlamentarai siūlo kitąmet įšaldyti dyzelino ir kai kurių kitų kuro rūšių akcizų anglies dvideginio dedamąją. Vyriausybė siūlo ją didinti, bet mažiau nei suplanuota anksčiau, ir tokia išvada bus teikiama Seimui.",
+    "svarba": "vidutinė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/verslo-aplinka/2026/12/18/ministru-kabinetas-uz-dyzelino-ir-duju-co2-dedamosios-didinima-bet-maziau-nei-suplanuota-594428",
+    "paskelbta": "2026-12-18 17:27",
+    "pavadinimas_en": "The Government proposes a smaller increase in the carbon dioxide component of fuel excise duties",
+    "santrauka_en": "Parliamentarians propose freezing next year the carbon dioxide component of excise duties on diesel and some other types of fuel. The Government proposes increasing it, but by less than previously planned, and this opinion will be submitted to the Seimas."
+   },
+   {
+    "regionas": "Kaimynai",
+    "pavadinimas": "„Estonian Cell“ stabdo plaušienos gamybą Estijoje",
+    "santrauka": "„Estonian Cell“, viena didžiausių Estijos elektros vartotojų, kitų metų pirmąjį ketvirtį neribotam laikui sustabdys medienos plaušienos gamybą Kundos gamykloje. Įmonė jau kelerius metus iš eilės dirba nuostolingai.",
+    "svarba": "maža",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/pramone/2026/12/18/viena-didziausiu-estijos-elektros-vartotoju-estonian-cell-nusprende-stabdyti-veikla-594387",
+    "paskelbta": "2026-12-18 12:22",
+    "pavadinimas_en": "Estonian Cell halts pulp production in Estonia",
+    "santrauka_en": "Estonian Cell, one of the largest electricity consumers in Estonia, will halt wood pulp production at its Kunda mill indefinitely in the first quarter of next year. The company has been operating at a loss for several years in a row."
+   }
+  ],
+  "kandidatų": 14
+ },
+ "pasaulio_rinkos": {
+  "kotiruotės_laikas": "2026-12-18T23:59+02:00",
+  "rodikliai": [
+   {
+    "pavadinimas": "Nafta (Brent)",
+    "reikšmė": 88.23,
+    "vienetai": "USD/bbl",
+    "per_dieną": -1.59,
+    "per_7d": 4.08,
+    "per_30d": -4.05
+   },
+   {
+    "pavadinimas": "Dujos (TTF)",
+    "reikšmė": 70.455,
+    "vienetai": "€/MWh",
+    "per_dieną": 0.95,
+    "per_7d": -5.64,
+    "per_30d": -12.85
+   },
+   {
+    "pavadinimas": "Taršos leidimai (ATL)",
+    "reikšmė": 80.86,
+    "vienetai": "€/t",
+    "per_dieną": -0.22,
+    "per_7d": -3.96,
+    "per_30d": -9.56
+   }
+  ]
+ },
+ "teisės_aktai": null,
+ "paramos": null
+}
