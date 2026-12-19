@@ -15,12 +15,15 @@ Surenka (ENTSO-E, UTC) nuo PRADŽIA iki dabar:
     žemynu, Didžiąja Britanija ir Baltijos šalimis, vidiniai Švedijos ir Norvegijos pjūviai;
   • rezervuarų užpildymas (savaitinis, GWh) nuo 2015 m.: NO1–NO5, SE1–SE4, FI, visa Norvegija ir Švedija.
 
-Išvestis: data/istorija/šiaurė/kainos.csv.gz, paros.csv.gz, rezervuarai.csv, rinkimo-žurnalas.txt
+Išvestis (data/istorija/šiaurė/): kainos.csv.gz, rezervuarai.csv, paros.csv.gz (gamyba ir vartojimas),
+srautai.csv.gz, rinkimo-žurnalas-<dalis>.txt
 
 Naudojimas:
-    python "scripts/šiaurės rinkų istorija.py"              # nuo 2022-01-01
-    python "scripts/šiaurės rinkų istorija.py" 2025-01-01   # nuo nurodytos datos
-    python "scripts/šiaurės rinkų istorija.py" --zondas     # tik patikra: po kelias dienas kiekvienai eilutei
+    python "scripts/šiaurės rinkų istorija.py"                    # visos dalys
+    python "scripts/šiaurės rinkų istorija.py" --dalis kainos     # viena dalis: kainos | rezervuarai | paros | srautai
+    python "scripts/šiaurės rinkų istorija.py" --zondas           # tik patikra: po kelias dienas kiekvienai eilutei
+
+Pradžia: kainos, gamyba ir vartojimas – nuo 2022-01-01, srautai – nuo 2024-01-01, rezervuarai – nuo 2015 m.
 
 Aplinkos kintamasis: ENTSOE_TOKEN
 Užklausų ir atsakymų skaitymo funkcijos – iš „istorijos rinkimas.py“.
@@ -90,10 +93,10 @@ def half_year_chunks(first: datetime, last: datetime) -> list[tuple[datetime, da
 
 
 def build_tasks() -> list[tuple[str, dict, str, str]]:
-    """(žyma, parametrai, skaidymas, kur dėti: 'val' – valandinis failas, 'paros' – paros vidurkiai)."""
+    """(žyma, parametrai, skaidymas, dalis: 'kainos' – valandinės; 'paros' ir 'srautai' – paros vidurkiai)."""
     t: list[tuple[str, dict, str, str]] = []
     for z in PRICE_ZONES:
-        t.append((f"kaina_{z}", {"documentType": "A44", "in_Domain": EIC[z], "out_Domain": EIC[z]}, "none", "val"))
+        t.append((f"kaina_{z}", {"documentType": "A44", "in_Domain": EIC[z], "out_Domain": EIC[z]}, "none", "kainos"))
     for z in LOAD_ZONES:
         t.append((f"apkrova_{z}", {"documentType": "A65", "processType": "A16",
                                    "outBiddingZone_Domain": EIC[z]}, "none", "paros"))
@@ -106,7 +109,7 @@ def build_tasks() -> list[tuple[str, dict, str, str]]:
         for frm, to in ((a, b), (b, a)):
             # ENTSO-E: in_Domain – kur energija įteka, out_Domain – iš kur išteka
             t.append((f"srautas_{frm}_{to}", {"documentType": "A11", "in_Domain": EIC[to],
-                                              "out_Domain": EIC[frm]}, "none", "paros"))
+                                              "out_Domain": EIC[frm]}, "none", "srautai"))
     return t
 
 
@@ -119,7 +122,7 @@ def to_daily(series: dict[datetime, float], min_hours: int = 20) -> dict[date, f
 
 def run_task(label: str, params: dict, chunks, split: str, kind: str):
     res = R.fetch_series(label, params, chunks, split)
-    if kind == "paros":
+    if kind != "kainos":
         return kind, {k: to_daily(v) for k, v in res.items()}
     return kind, res
 
@@ -175,69 +178,85 @@ def write_daily(name: str, series: dict[str, dict[date, float]]) -> None:
     log(f"{name}: {len(cols)} stulp., {days[0]} – {days[-1]}, {os.path.getsize(path) // 1024} kB")
 
 
+START = {"kainos": datetime(2022, 1, 1), "paros": datetime(2022, 1, 1), "srautai": datetime(2024, 1, 1)}
+PARTS = ["kainos", "rezervuarai", "paros", "srautai"]
+
+
+def run_part(part: str, tasks, chunks) -> dict:
+    out: dict[str, dict] = {}
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        futs = {pool.submit(run_task, lbl, prm, chunks, split, kind): lbl
+                for lbl, prm, split, kind in tasks if kind == part}
+        for fut in as_completed(futs):
+            try:
+                _, res = fut.result()
+                for k, v in res.items():
+                    out.setdefault(k, {}).update(v)
+            except Exception as exc:
+                log(f"  ⚠ {futs[fut]}: {type(exc).__name__}: {clean(exc)[:200]}")
+    return out
+
+
+def run_reservoirs(years: list[int], now: datetime) -> dict[str, dict[date, float]]:
+    out: dict[str, dict[date, float]] = {}
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        futs = {pool.submit(fetch_reservoir, z, years, now): z for z in RES_ZONES}
+        for fut in as_completed(futs):
+            try:
+                out[f"rez_{futs[fut]}"] = fut.result()
+            except Exception as exc:
+                log(f"  ⚠ rezervuarai {futs[fut]}: {type(exc).__name__}: {clean(exc)[:200]}")
+    return out
+
+
+def save_log(name: str) -> None:
+    with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
+        f.write("\n".join(R.LOG) + "\n")
+
+
 def main() -> None:
     if not R.TOKEN:
         print("Klaida: nenustatytas ENTSOE_TOKEN.", file=sys.stderr)
         sys.exit(1)
     args = sys.argv[1:]
     probe = "--zondas" in args
-    first = datetime(2022, 1, 1)
-    for arg in args:
-        if not arg.startswith("--"):
-            first = datetime.strptime(arg, "%Y-%m-%d")
+    parts = [args[args.index("--dalis") + 1]] if "--dalis" in args else PARTS
     now = datetime.now(timezone.utc).replace(tzinfo=None, minute=0, second=0, microsecond=0)
     last = (now + timedelta(days=2)).replace(hour=0)
     os.makedirs(OUT, exist_ok=True)
+    tasks = build_tasks()
+    log(f"Paleista {now:%Y-%m-%d %H:%M} UTC; dalys: {', '.join(parts)}; režimas {'zondas' if probe else 'pilnas'}")
 
     if probe:
         a = (now - timedelta(days=5)).replace(hour=0)
         chunks = [(a, a + timedelta(days=2))]
-        res_years = [now.year]
-    else:
-        chunks = half_year_chunks(first, last)
-        res_years = list(range(2015, now.year + 1))
-    log(f"Laikotarpis: {chunks[0][0]:%Y-%m-%d} – {chunks[-1][1]:%Y-%m-%d} UTC, dalių {len(chunks)}; "
-        f"paleista {now:%Y-%m-%d %H:%M} UTC; režimas {'zondas' if probe else 'pilnas'}")
-
-    hourly: dict[str, dict[datetime, float]] = {}
-    daily: dict[str, dict[date, float]] = {}
-    tasks = build_tasks()
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        futs = {pool.submit(run_task, lbl, prm, chunks, split, kind): lbl for lbl, prm, split, kind in tasks}
-        for fut in as_completed(futs):
-            try:
-                kind, res = fut.result()
-                target = hourly if kind == "val" else daily
-                for k, v in res.items():
-                    target.setdefault(k, {}).update(v)
-            except Exception as exc:
-                log(f"  ⚠ {futs[fut]}: {type(exc).__name__}: {clean(exc)[:200]}")
-
-    reservoirs: dict[str, dict[date, float]] = {}
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        futs = {pool.submit(fetch_reservoir, z, res_years, now): z for z in RES_ZONES}
-        for fut in as_completed(futs):
-            try:
-                reservoirs[f"rez_{futs[fut]}"] = fut.result()
-            except Exception as exc:
-                log(f"  ⚠ rezervuarai {futs[fut]}: {type(exc).__name__}: {clean(exc)[:200]}")
-
-    if probe:
-        # tik suvestinė: kurios eilutės turi duomenų
-        empty = sorted(k for k in [t[0] for t in tasks] if not any(
-            s.startswith(k) and v for s, v in list(hourly.items()) + list(daily.items())))
+        found: dict[str, dict] = {}
+        for part in ("kainos", "paros", "srautai"):
+            found.update(run_part(part, tasks, chunks))
+        reservoirs = run_reservoirs([now.year], now)
+        empty = sorted({t[0] for t in tasks if not any(s.startswith(t[0]) and v for s, v in found.items())})
         log("ZONDAS tuščios eilutės: " + (", ".join(empty) or "nėra"))
-        log("ZONDAS gamybos stulpeliai: " + " ".join(sorted(k for k in daily if k.startswith("gamyba_"))))
-        log("ZONDAS rezervuarai: " + ", ".join(f"{k} {len(v)} sav." + (f" (pask. {max(v)}: {v[max(v)]} GWh)" if v else "")
-                                               for k, v in sorted(reservoirs.items())))
-        name = "zondas.txt"
-    else:
-        R.write_wide(f"{SUB}/kainos.csv.gz", hourly)
-        write_daily("paros.csv.gz", daily)
-        write_daily("rezervuarai.csv", reservoirs)
-        name = "rinkimo-žurnalas.txt"
-    with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
-        f.write("\n".join(R.LOG) + "\n")
+        log("ZONDAS gamybos stulpeliai: " + " ".join(sorted(k for k in found if k.startswith("gamyba_"))))
+        log("ZONDAS rezervuarai: " + ", ".join(
+            f"{k} {len(v)} sav." + (f" (pask. {max(v)}: {v[max(v)]} GWh)" if v else "") for k, v in sorted(reservoirs.items())))
+        save_log("zondas.txt")
+        return
+
+    for part in parts:
+        if part == "rezervuarai":
+            write_daily("rezervuarai.csv", run_reservoirs(list(range(2015, now.year + 1)), now))
+        elif part in START:
+            chunks = half_year_chunks(START[part], last)
+            log(f"Dalis „{part}“: {chunks[0][0]:%Y-%m-%d} – {chunks[-1][1]:%Y-%m-%d} UTC, dalių {len(chunks)}")
+            res = run_part(part, tasks, chunks)
+            if part == "kainos":
+                R.write_wide(f"{SUB}/kainos.csv.gz", res)
+            else:
+                write_daily(f"{part}.csv.gz", res)
+        else:
+            log(f"Nežinoma dalis: {part}")
+            continue
+        save_log(f"rinkimo-žurnalas-{part}.txt" if len(parts) == 1 else "rinkimo-žurnalas.txt")
 
 
 if __name__ == "__main__":

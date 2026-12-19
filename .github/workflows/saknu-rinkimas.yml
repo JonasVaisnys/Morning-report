@@ -18,7 +18,7 @@ permissions:
 jobs:
   rinkimas:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 170
     steps:
       - uses: actions/checkout@v4
 
@@ -29,19 +29,18 @@ jobs:
       - name: Priklausomybės
         run: pip install "requests>=2.31"
 
-      - name: Surinkti duomenis
+      - name: Surinkti duomenis (dalimis, po kiekvienos išsaugoma)
         env:
           ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}
         run: |
-          python "scripts/šiaurės rinkų istorija.py" --zondas
-          # žurnale negali likti saugos rakto
-          sed -i -E 's/securityToken=[^& )]+/securityToken=***/g' data/istorija/šiaurė/*.txt || true
-
-      - name: Išsaugoti
-        run: |
           git config user.name "Morning Report Bot"
           git config user.email "bot@enerconsult.lt"
-          git add data/istorija/šiaurė
-          git diff --cached --quiet || git commit -m "Kainos šaknys: Skandinavijos rinkų duomenys"
-          git pull -q --rebase origin ${{ github.ref_name }} || true
-          git push origin HEAD:${{ github.ref_name }}
+          for DALIS in kainos rezervuarai paros srautai; do
+            python "scripts/šiaurės rinkų istorija.py" --dalis "$DALIS" || true
+            # žurnale negali likti saugos rakto
+            sed -i -E 's/securityToken=[^& )]+/securityToken=***/g' data/istorija/šiaurė/*.txt || true
+            git add data/istorija/šiaurė
+            git diff --cached --quiet || git commit -q -m "Kainos šaknys: Skandinavijos rinkų duomenys ($DALIS)"
+            git pull -q --rebase origin ${{ github.ref_name }} || true
+            git push -q origin HEAD:${{ github.ref_name }} || true
+          done
