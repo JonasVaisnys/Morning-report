@@ -1,0 +1,200 @@
+{
+ "data": "2026-12-14",
+ "savaitė": {
+  "nuo": "2026-12-07",
+  "iki": "2026-12-13",
+  "pilna": true
+ },
+ "pavadinimas_lt": "Kas lėmė kaimynų kainas",
+ "pavadinimas_en": "What drove neighbouring prices",
+ "paantraštė_lt": "kainos šaknys: žemynas ir Šiaurės šalys; savaitės vidurkiai, įprasta – šio metų laiko mediana",
+ "paantraštė_en": "price roots: the continent and the Nordics; weekly averages, usual – the median for this time of year",
+ "grandinė": {
+  "lt": {
+   "kaina": 211.2,
+   "ankstesnė": 260.8
+  },
+  "kilmė": {
+   "SE4": 51,
+   "PL": 12,
+   "FI": 2,
+   "Baltija": 12,
+   "LT": 22
+  },
+  "kilmė_ankstesnė": {
+   "SE4": 74,
+   "PL": 14,
+   "FI": 0,
+   "Baltija": 4,
+   "LT": 8
+  },
+  "kainos": {
+   "SE4": 206.1,
+   "SE3": 146.9,
+   "SE2": 55.6,
+   "DK2": 218.3,
+   "DE": 215.3,
+   "NO2": 200.3,
+   "PL": 244.0,
+   "FI": 69.9
+  },
+  "kainos_ankstesnės": {
+   "SE4": 262.2,
+   "SE3": 172.5,
+   "SE2": 26.6,
+   "DK2": 316.5,
+   "DE": 326.6,
+   "NO2": 241.2,
+   "PL": 330.6,
+   "FI": 47.9
+  },
+  "se4_sutampa": {
+   "žemynas": 81,
+   "DK2": 80,
+   "DE": 28,
+   "SE3": 5
+  },
+  "tekstas_lt": [
+   "LT kainą 51 % valandų lėmė Švedijos SE4 kaina (206 €/MWh), 22 % – atskira Lietuvos kaina (visos jungtys pilnos), 12 % – Lenkijos kaina (244 €/MWh), 12 % – bendra Baltijos šalių kaina.",
+   "SE4 kaina 81 % valandų sutapo su Rytų Danijos arba Vokietijos kaina (218 ir 215 €/MWh), 5 % – su vidurio Švedijos SE3 kaina (147 €/MWh)."
+  ],
+  "tekstas_en": [
+   "For 51% of hours the Lithuanian price was set by the Swedish SE4 price (206 €/MWh), 22% – a separate Lithuanian price (all interconnectors full), 12% – the Polish price (244 €/MWh), 12% – the common Baltic price.",
+   "The SE4 price matched the eastern Danish or German price for 81% of hours (218 and 215 €/MWh) and the central Swedish SE3 price for 5% (147 €/MWh)."
+  ]
+ },
+ "šaknys": [
+  {
+   "raktas": "de_res",
+   "pavadinimas_lt": "Vokietijos vėjas ir saulė",
+   "pavadinimas_en": "German wind and solar",
+   "vnt": "GW",
+   "skaitmenys": 1,
+   "rodyti": true,
+   "reikšmė": 27.925,
+   "ankstesnė": 11.046,
+   "įprasta": 24.253,
+   "p10": 12.506,
+   "p33": 21.896,
+   "p67": 27.027,
+   "p90": 38.0,
+   "dienų": 7,
+   "poveikis": "mažina",
+   "stipru": false,
+   "pokyčio_įvertis": -48.6
+  },
+  {
+   "raktas": "rez_pN",
+   "pavadinimas_lt": "Pietų Norvegijos rezervuarai",
+   "pavadinimas_en": "Southern Norway reservoirs",
+   "vnt": "%",
+   "skaitmenys": 0,
+   "rodyti": true,
+   "reikšmė": 51.413,
+   "ankstesnė": null,
+   "įprasta": 72.068,
+   "p10": 65.058,
+   "p33": 70.822,
+   "p67": 77.228,
+   "p90": 85.117,
+   "dienų": 7,
+   "poveikis": "kelia",
+   "stipru": true,
+   "twh": 28.6,
+   "įprasta_twh": 40.1,
+   "duomenų_data": "2026-12-07",
+   "rekordas": true,
+   "nuo_metų": 2015
+  },
+  {
+   "raktas": "nuc",
+   "pavadinimas_lt": "Branduolinės (Švedija, Suomija)",
+   "pavadinimas_en": "Nuclear (Sweden, Finland)",
+   "vnt": "GW",
+   "skaitmenys": 1,
+   "rodyti": true,
+   "reikšmė": 8.475,
+   "ankstesnė": 6.617,
+   "įprasta": 9.891,
+   "p10": 8.757,
+   "p33": 9.703,
+   "p67": 9.997,
+   "p90": 11.054,
+   "dienų": 7,
+   "poveikis": "kelia",
+   "stipru": true,
+   "pokyčio_įvertis": -15.7
+  },
+  {
+   "raktas": "wind_n",
+   "pavadinimas_lt": "Šiaurės šalių vėjas",
+   "pavadinimas_en": "Nordic wind",
+   "vnt": "GW",
+   "skaitmenys": 1,
+   "rodyti": true,
+   "reikšmė": 13.678,
+   "ankstesnė": 16.068,
+   "įprasta": 11.921,
+   "p10": 6.655,
+   "p33": 10.478,
+   "p67": 13.479,
+   "p90": 15.35,
+   "dienų": 7,
+   "poveikis": "mažina",
+   "stipru": false,
+   "pokyčio_įvertis": 11.7
+  },
+  {
+   "raktas": "load_n",
+   "pavadinimas_lt": "Šiaurės šalių vartojimas",
+   "pavadinimas_en": "Nordic consumption",
+   "vnt": "GW",
+   "skaitmenys": 1,
+   "rodyti": true,
+   "reikšmė": 51.424,
+   "ankstesnė": 47.128,
+   "įprasta": 49.281,
+   "p10": 46.597,
+   "p33": 47.576,
+   "p67": 50.794,
+   "p90": 54.274,
+   "dienų": 7,
+   "poveikis": "kelia",
+   "stipru": false,
+   "pokyčio_įvertis": 21.3
+  }
+ ],
+ "pastabos_lt": [
+  "Šiaurės Švedijoje (SE2) elektra kainavo 56 €/MWh, vidurio Švedijoje (SE3) – 147: pigi šiaurės energija pietų nepasiekė.",
+  "Pietų Norvegija elektrą importavo (vidutiniškai 461 MW); nuo 2024 m. ji eksportavo 94 % savaičių."
+ ],
+ "pastabos_en": [
+  "Power cost 56 €/MWh in northern Sweden (SE2) against 147 in central Sweden (SE3): cheap northern energy did not reach the south.",
+  "Southern Norway was a net importer (461 MW on average); since 2024 it has been a net exporter in 94% of weeks."
+ ],
+ "išvada_lt": [
+  "SE4 kaina per savaitę nukrito 56 €/MWh (iki 206).",
+  "Labiausiai ją mažino tai, kad Vokietijos vėjo ir saulės gamyba išaugo nuo 11,0 iki 27,9 GW."
+ ],
+ "lygis_lt": [
+  "Kainų lygį kėlė rekordiškai žemi Pietų Norvegijos rezervuarai, mažesnė branduolinių elektrinių gamyba ir didesnis Šiaurės šalių vartojimas.",
+  "Mažino didelė Vokietijos vėjo bei saulės gamyba ir stiprus Šiaurės šalių vėjas."
+ ],
+ "išvada_en": [
+  "The SE4 price fell by 56 €/MWh over the week (to 206).",
+  "The main downward push came from German wind and solar output, which rose from 11.0 to 27.9 GW."
+ ],
+ "lygis_en": [
+  "Price levels were pushed up by record-low reservoirs in southern Norway, lower nuclear output and higher Nordic consumption.",
+  "They were held down by high German wind and solar output and strong Nordic wind."
+ ],
+ "išnašos_lt": [],
+ "išnašos_en": [],
+ "duomenys": {
+  "lt_kainos_iki": "2026-12-13",
+  "šiaurės_kainos_iki": "2026-12-13",
+  "paros_iki": "2026-12-18",
+  "srautai_iki": "2026-12-18",
+  "rezervuarai_iki": "2026-12-07"
+ }
+}

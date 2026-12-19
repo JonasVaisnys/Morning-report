@@ -1,15 +1,16 @@
-name: Kainos šaknų duomenų rinkimas
+name: Kainos šaknų duomenys ir blokas
 
-# Vienkartinis Skandinavijos rinkų duomenų surinkimas kainos šaknų analizei
-# (kas lemia kaimynių kainas: rezervuarai, branduolinės elektrinės, vėjas, jungtys, žemynas).
-# Veikia tik šakoje „kainos-saknys" ir rezultatą įrašo į tą pačią šaką –
-# pagrindinės šakos ir rytinės ataskaitos neliečia, Claude API nenaudoja.
+# Šaka „kainos-saknys": Šiaurės šalių rinkų duomenys ir savaitės apžvalgos blokas „Kas lėmė kaimynų kainas".
+# Kiekvienas įkėlimas: savaitinis papildymas (21 d.) ir bloko duomenys (data/savaitė/kainos-šaknys.json).
+# Pilnas istorijos rinkimas (~35 min.) – tik kai įkėlimo žinutėje yra „[pilnas rinkimas]".
+# Rezultatą įrašo į tą pačią šaką – pagrindinės šakos ir rytinės ataskaitos neliečia, Claude API nenaudoja.
 
 on:
   push:
     branches: [kainos-saknys]
     paths:
       - "scripts/šiaurės rinkų istorija.py"
+      - "scripts/kainos šaknys.py"
       - ".github/workflows/saknu-rinkimas.yml"
 
 permissions:
@@ -27,9 +28,10 @@ jobs:
           python-version: "3.12"
 
       - name: Priklausomybės
-        run: pip install "requests>=2.31"
+        run: pip install -r requirements.txt
 
-      - name: Surinkti duomenis (dalimis, po kiekvienos išsaugoma)
+      - name: Pilnas istorijos rinkimas (dalimis, po kiekvienos išsaugoma)
+        if: contains(github.event.head_commit.message, '[pilnas rinkimas]')
         env:
           ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}
         run: |
@@ -44,3 +46,22 @@ jobs:
             git pull -q --rebase origin ${{ github.ref_name }} || true
             git push -q origin HEAD:${{ github.ref_name }} || true
           done
+
+      - name: Savaitinis papildymas ir blokas
+        env:
+          ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}
+        run: |
+          python "scripts/šiaurės rinkų istorija.py" --papildymas 21 || true
+          sed -i -E 's/securityToken=[^& )]+/securityToken=***/g' data/istorija/šiaurė/papildymai/*.txt || true
+          mkdir -p data/patikra
+          python "scripts/kainos šaknys.py" --tekstas > data/patikra/kainos-šaknys.txt 2> data/patikra/kainos-šaknys.log || true
+          date -u +"paleista %Y-%m-%d %H:%M UTC" >> data/patikra/kainos-šaknys.log
+
+      - name: Išsaugoti
+        run: |
+          git config user.name "Morning Report Bot"
+          git config user.email "bot@enerconsult.lt"
+          git add data/istorija/šiaurė data/savaitė/kainos-šaknys.json data/patikra/kainos-šaknys.txt data/patikra/kainos-šaknys.log
+          git diff --cached --quiet || git commit -q -m "Kainos šaknys: savaitinis papildymas ir bloko duomenys"
+          git pull -q --rebase origin ${{ github.ref_name }} || true
+          git push -q origin HEAD:${{ github.ref_name }}

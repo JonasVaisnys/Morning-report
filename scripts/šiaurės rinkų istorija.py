@@ -21,9 +21,12 @@ srautai.csv.gz, rinkimo-žurnalas-<dalis>.txt
 Naudojimas:
     python "scripts/šiaurės rinkų istorija.py"                    # visos dalys
     python "scripts/šiaurės rinkų istorija.py" --dalis kainos     # viena dalis: kainos | rezervuarai | paros | srautai
+    python "scripts/šiaurės rinkų istorija.py" --papildymas 21    # savaitinis papildymas: pastarosios 21 d. → šiaurė/papildymai/*.csv
     python "scripts/šiaurės rinkų istorija.py" --zondas           # tik patikra: po kelias dienas kiekvienai eilutei
 
 Pradžia: kainos, gamyba ir vartojimas – nuo 2022-01-01, srautai – nuo 2024-01-01, rezervuarai – nuo 2015 m.
+Papildymai (kainos.csv, paros.csv, srautai.csv, rezervuarai.csv) didžiųjų failų nekeičia; skaitant jų reikšmės
+turi pirmenybę (žr. „kainos šaknys.py“).
 
 Aplinkos kintamasis: ENTSOE_TOKEN
 Užklausų ir atsakymų skaitymo funkcijos – iš „istorijos rinkimas.py“.
@@ -214,11 +217,61 @@ def save_log(name: str) -> None:
         f.write("\n".join(R.LOG) + "\n")
 
 
+def merge_csv(path: str, key: str, new: dict) -> int:
+    """Papildymų failas: esamos eilutės ir naujos reikšmės (naujos turi pirmenybę). Grąžina eilučių skaičių."""
+    rows: dict[str, dict[str, str]] = {}
+    cols: list[str] = []
+    if os.path.exists(path):
+        with open(path, newline="", encoding="utf-8") as f:
+            rd = csv.DictReader(f)
+            cols = [c for c in (rd.fieldnames or []) if c != key]
+            for r in rd:
+                rows[r[key]] = {c: r[c] for c in cols if r.get(c) not in (None, "")}
+    for col, series in new.items():
+        if not series:
+            continue
+        if col not in cols:
+            cols.append(col)
+        for t, v in series.items():
+            k = t.strftime("%Y-%m-%dT%H:%M") if isinstance(t, datetime) else t.isoformat()
+            rows.setdefault(k, {})[col] = v
+    cols = sorted(cols)
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow([key] + cols)
+        for k in sorted(rows):
+            w.writerow([k] + [rows[k].get(c, "") for c in cols])
+    log(f"{os.path.basename(path)}: {len(cols)} stulp., {len(rows)} eil." + (f", {min(rows)} – {max(rows)}" if rows else ""))
+    return len(rows)
+
+
+def main_supplement(days: int) -> None:
+    """Savaitinis papildymas: pastarosios `days` dienų (ir rytojaus kainos) → data/istorija/šiaurė/papildymai/."""
+    now = datetime.now(timezone.utc).replace(tzinfo=None, minute=0, second=0, microsecond=0)
+    first, last = (now - timedelta(days=days)).replace(hour=0), (now + timedelta(days=2)).replace(hour=0)
+    pap = os.path.join(OUT, "papildymai")
+    os.makedirs(pap, exist_ok=True)
+    tasks = build_tasks()
+    chunks = [(first, last)]
+    log(f"Papildymas: {first:%Y-%m-%d} – {last:%Y-%m-%d} UTC; paleista {now:%Y-%m-%d %H:%M} UTC")
+    merge_csv(os.path.join(pap, "kainos.csv"), "utc", run_part("kainos", tasks, chunks))
+    merge_csv(os.path.join(pap, "paros.csv"), "data", run_part("paros", tasks, chunks))
+    merge_csv(os.path.join(pap, "srautai.csv"), "data", run_part("srautai", tasks, chunks))
+    years = ([now.year - 1] if now.month == 1 else []) + [now.year]
+    merge_csv(os.path.join(pap, "rezervuarai.csv"), "data", run_reservoirs(years, now))
+    with open(os.path.join(pap, "žurnalas.txt"), "w", encoding="utf-8") as f:
+        f.write("\n".join(R.LOG) + "\n")
+
+
 def main() -> None:
     if not R.TOKEN:
         print("Klaida: nenustatytas ENTSOE_TOKEN.", file=sys.stderr)
         sys.exit(1)
     args = sys.argv[1:]
+    if "--papildymas" in args:
+        i = args.index("--papildymas")
+        main_supplement(int(args[i + 1]) if i + 1 < len(args) and args[i + 1].isdigit() else 21)
+        return
     probe = "--zondas" in args
     parts = [args[args.index("--dalis") + 1]] if "--dalis" in args else PARTS
     now = datetime.now(timezone.utc).replace(tzinfo=None, minute=0, second=0, microsecond=0)
