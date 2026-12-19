@@ -1,0 +1,5 @@
+{
+  "aprašas": "Paramų kvietimų atranka ataskaitoms (Jono sprendimas 2026-12-19): rodomi tik elektros energetikos kvietimai – įkrovimas, elektromobiliai ir elektra varoma technika, vandenilis, šilumos siurbliai, visos saulės elektrinės, duomenų centrai; taip pat kaupikliai, vėjo elektrinės ir elektros tinklai. Pastatų atnaujinimas, katilai, šilumos tinklai be šilumos siurblių, biokuras ir kita – nerodoma. Tikrinamas tik kvietimo pavadinimas (mažosiomis raidėmis). Surinkimas per Chrome renka visus kvietimus – atranka taikoma tik ataskaitose (ataskaita.py ir savaitės ataskaita.py, funkcija grant_relevant).",
+  "įtraukti": ["saulės", "fotovolt", "elektrin", "kaupikl", "kaupimo", "baterij", "vėjo", "elektromobil", "elektra varom", "elektra ar vandeniliu", "įkrovim", "vandenil", "šilumos siurbl", "duomenų centr", "elektros"],
+  "neįtraukti": []
+}

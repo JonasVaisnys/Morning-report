@@ -403,6 +403,8 @@ def grants(w: Week) -> dict:
     first_state = d_iso(g.get("atnaujinta"))
     today = w.monday
     for x in g.get("kvietimai") or []:
+        if not A.grant_relevant(x):            # tik elektros energetika (scripts/ištekliai/paramų-atranka.json)
+            continue
         st, start, end, seen = x.get("būklė"), d_iso(x.get("pradžia")), d_iso(x.get("pabaiga")), d_iso(x.get("pirmą_kartą"))
         if st == "planuojamas":
             out["planuojami"].append(x)
@@ -713,8 +715,8 @@ def mail_grants(w: Week, gr) -> str:
     inner = bullets(items) if items else m_p(tr("Paramų pokyčių šią savaitę nėra.", "No changes in grants this week."), 14, 21, INK2)
     inner += more_link(week_url(w, "mr-savaites-paramos"), tr("Visi kvietimai su sumomis, terminais ir nuorodomis – svetainėje",
                                                               "All calls with amounts, deadlines and links – on the website"))
-    return m_section(tr("Paramos ir finansavimas", "Grants and funding"), tr("Kvietimai energetikai: nauji, besibaigiantys ir planuojami",
-                                                                          "Energy calls: new, closing and planned"), inner)
+    return m_section(tr("Paramos ir finansavimas", "Grants and funding"), tr("Elektros energetikos kvietimai: nauji, besibaigiantys ir planuojami",
+                                                                          "Electricity-sector calls: new, closing and planned"), inner)
 
 
 def mail_news(w: Week, news) -> str:
@@ -1020,8 +1022,8 @@ def w_grants(w: Week, gr) -> str:
     if gr.get("atnaujinta"):
         note += tr(f"; būsena – {md(gr['atnaujinta']).rstrip('.')}", f"; status as of {md(gr['atnaujinta'])}")
     body.append(f'<p class="mr-note">{e(dot(note) + tr(" Šaltiniai: APVA, ES investicijos, LEA, ILTE, Inovacijų agentūra, Energetikos ministerija.", " Sources: APVA, ES investicijos, LEA, ILTE, Innovation Agency Lithuania, Ministry of Energy."))}</p>')
-    return w_section("mr-savaites-paramos", tr("Paramos ir finansavimas", "Grants and funding"), tr("Kvietimai energetikai: nauji, besibaigiantys ir planuojami",
-                                                                                                "Energy calls: new, closing and planned"), body)
+    return w_section("mr-savaites-paramos", tr("Paramos ir finansavimas", "Grants and funding"), tr("Elektros energetikos kvietimai: nauji, besibaigiantys ir planuojami",
+                                                                                                "Electricity-sector calls: new, closing and planned"), body)
 
 
 def w_news(w: Week, news) -> str:

@@ -243,6 +243,22 @@ def load(path: str):
         return None
 
 
+_GRANT_RULES = None
+
+
+def grant_relevant(x: dict) -> bool:
+    """Ar paramos kvietimas – elektros energetikos (Jono sprendimas 2026-12-19).
+    Taisyklės – scripts/ištekliai/paramų-atranka.json; tikrinamas tik pavadinimas."""
+    global _GRANT_RULES
+    if _GRANT_RULES is None:
+        _GRANT_RULES = load(os.path.join(HERE, "ištekliai", "paramų-atranka.json")) or {}
+    inc = [w.lower() for w in _GRANT_RULES.get("įtraukti") or []]
+    if not inc:
+        return True
+    t = (x.get("pavadinimas") or "").lower()
+    return any(w in t for w in inc) and not any(w.lower() in t for w in _GRANT_RULES.get("neįtraukti") or [])
+
+
 def https(url) -> bool:
     return isinstance(url, str) and url.startswith(("https://", "http://"))
 
@@ -276,6 +292,8 @@ class Inputs:
         ta = load(os.path.join(data_dir, "teisės-aktai.json"))
         self.legal = ta if isinstance(ta, dict) and not ta.get("error") and ta.get("data") == iso and ta.get("energy_relevant") else None
         pa = load(os.path.join(data_dir, "paramos.json"))
+        if isinstance(pa, dict) and isinstance(pa.get("kvietimai"), list):
+            pa = dict(pa, kvietimai=[x for x in pa["kvietimai"] if isinstance(x, dict) and grant_relevant(x)])
         self.grants = pa if isinstance(pa, dict) and pa.get("data") == iso and pa.get("kvietimai") else None
 
     @property
@@ -1418,6 +1436,8 @@ def today_items(inp: Inputs) -> list[str]:
     t = load(os.path.join(base, "šaltiniai", "tar.json")) or {}
     out = []
     for x in g.get("kvietimai") or []:
+        if not grant_relevant(x):
+            continue
         name = re.sub(r"\s+\d{4}-\d{2}$", "", x.get("pavadinimas") or "").strip()
         inst = x.get("institucija") or ""
         end, start = (x.get("pabaiga") or "")[:10], (x.get("pradžia") or "")[:10]
