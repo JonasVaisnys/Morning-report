@@ -14,7 +14,11 @@ Duomenys:
   data/savaitė/papildomos-naujienos.json  rankiniai papildymai (naujienos, kurias kasdienė atranka praleido)
 
 Rezultatas (aplankas public/savaitė/, angliškai – public/en/savaitė/):
-  laiskas.html, laiskas-brevo.html, tema.txt, data.txt (pirmadienio data – rašoma paskutinė)
+  laiskas.html, laiskas-brevo.html, tema.txt – laiškas: šiandienos apžvalga ir atskirta savaitinė apžvalga
+      (išvados ir nuorodos į svetainę);
+  skiltis.html – svetainės dalis: schema, lentelės ir sąrašai su nuorodomis; ataskaita.py ją įterpia
+      į pirmadienio puslapį (Jono sprendimas 2026-12-19: laiške – išvados, internete – detalės);
+  data.txt (pirmadienio data – rašoma paskutinė)
 
 Angliška versija (--kalba en): tekstai – čia (tr), skaičiai ir datos – ataskaita.py (A.LANG),
 paramų ir teisės aktų pavadinimai bei praėjusių dienų naujienos – iš vertimų talpyklos (vertimai.py).
@@ -399,6 +403,8 @@ def grants(w: Week) -> dict:
     first_state = d_iso(g.get("atnaujinta"))
     today = w.monday
     for x in g.get("kvietimai") or []:
+        if not A.grant_relevant(x):            # tik elektros energetika (scripts/ištekliai/paramų-atranka.json)
+            continue
         st, start, end, seen = x.get("būklė"), d_iso(x.get("pradžia")), d_iso(x.get("pabaiga")), d_iso(x.get("pirmą_kartą"))
         if st == "planuojamas":
             out["planuojami"].append(x)
@@ -437,41 +443,7 @@ def week_news(w: Week) -> list[dict]:
     return out[:6]
 
 
-# ─── laiškas ─────────────────────────────────────────────────────────────────
-
-def mail_essence(w: Week, head: str, acts, acts_note, gr, news) -> str:
-    rows = []
-    avg, prev = float(w.W.LT.mean()), (float(w.P.LT.mean()) if len(w.P) else None)
-    ch = pct_change(avg, prev)
-    dd = w.daily()
-    hi_d, lo_d = dd.LT.idxmax(), dd.LT.idxmin()
-    if A.LANG == "en":
-        el = (f"<b>{num(avg)}{NB}€/MWh</b> on average" + (f" – {abs(round(ch))}% {'higher' if ch > 0 else 'lower'} than the previous week" if ch is not None else "")
-              + f". The most expensive day was {wd_loc(hi_d)} ({num(dd.LT[hi_d], 0)}), the cheapest {wd_loc(lo_d)} ({num(dd.LT[lo_d], 0)}{NB}€/MWh).")
-    else:
-        el = (f"<b>{num(avg)}{NB}€/MWh</b> vidutiniškai" + (f" – {abs(round(ch))}{NB}% {'brangiau' if ch > 0 else 'pigiau'} nei ankstesnę savaitę" if ch is not None else "")
-              + f". Brangiausia – {wd_loc(hi_d)} ({num(dd.LT[hi_d], 0)}), pigiausia – {wd_loc(lo_d)} ({num(dd.LT[lo_d], 0)}{NB}€/MWh).")
-    rows.append((tr("Elektra", "Electricity"), el))
-    if acts:
-        n = len(acts)
-        rows.append((tr("Teisės aktai", "Legislation"), e(word_n(n, ("energetikai aktualus aktas", "energetikai aktualūs aktai", "energetikai aktualių aktų"),
-                                                                 ("energy-related act", "energy-related acts")) + f": {vert(acts[0].get('pavadinimas', '').rstrip('.'))}.")))
-    elif acts_note:
-        rows.append((tr("Teisės aktai", "Legislation"), e(dot(acts_note))))
-    gtxt = []
-    if gr["nauji"]:
-        gtxt.append(tr("nauji: ", "new: ") + join_and([short_grant(x) for x in gr["nauji"][:2]]))
-    if gr["baigiasi"]:
-        gtxt.append(tr("baigiasi: ", "closing: ") + join_and([f"{short_grant(x)} ({md(x.get('pabaiga'))})" for x in gr["baigiasi"][:2]]))
-    if gtxt:
-        rows.append((tr("Paramos", "Grants"), e(cap("; ".join(gtxt)) + ".")))
-    if news:
-        more = (" " + tr("Dar ", "") + word_n(len(news) - 1, ("naujiena", "naujienos", "naujienų"), ("more item", "more items")) + ".") if len(news) > 1 else ""
-        rows.append((tr("Naujienos", "News"), e(tr("Svarbiausia: ", "Top story: ") + A.nf(news[0], "pavadinimas").rstrip(".") + "." + more)))
-    rows_html = "".join(f'<tr><td width="28%" valign="top" style="padding:9px 8px 9px 0; border-top:1px solid {LINE}; font-family:{FONT}; font-size:14px; line-height:20px; font-weight:bold; color:{INK};">{t}</td>'
-                        f'<td valign="top" style="padding:9px 0; border-top:1px solid {LINE}; font-family:{FONT}; font-size:14px; line-height:20px; color:{INK2};">{x}</td></tr>' for t, x in rows)
-    return m_section(tr("Savaitės esmė", "The week in brief"), None, m_table(rows_html), first=True)
-
+# ─── bendros dalys ───────────────────────────────────────────────────────────
 
 def join_and(items: list[str]) -> str:
     return A.en().join(items) if A.LANG == "en" else join_lt(items)
@@ -494,107 +466,6 @@ def short_grant(x) -> str:
     return vert(t)
 
 
-def mail_electricity(w: Week, head: str, paras: list[str]) -> str:
-    inner = m_p(e(head), 16, 22, INK, " font-weight:bold;") + "".join(m_p(e(t), 14, 21, INK2, " padding-top:6px;") for t in paras)
-    # kaina pagal dienas
-    dd = w.daily()
-    vmax = max(float(dd.LT.max()), 1)
-    rows_d = ""
-    for d, r in dd.iterrows():
-        reason = day_reason(w, d)
-        rows_d += (f'<tr><td width="20%" style="padding:6px 8px 6px 0; border-bottom:1px solid {LINE}; font-family:{FONT}; font-size:13px; line-height:18px; color:{INK};">'
-                   f'<b>{wd_short(d)}</b> <span style="color:{INK3};">{d.month:02d}-{d.day:02d}</span></td>'
-               f'<td width="34%" valign="middle" style="padding:6px 0; border-bottom:1px solid {LINE};">{m_bar(float(r.LT) / vmax * 100, INK)}</td>'
-               f'<td align="right" width="14%" style="padding:6px 8px; border-bottom:1px solid {LINE}; font-family:{FONT}; font-size:13px; line-height:18px; font-weight:bold; color:{INK}; text-align:right;">{num(r.LT)}</td>'
-               f'<td style="padding:6px 0; border-bottom:1px solid {LINE}; font-family:{FONT}; font-size:12px; line-height:17px; color:{INK2};">{e(reason)}</td></tr>')
-    inner += m_sub(tr("Kaina pagal dienas", "Price by day"), tr("paros vidurkiai, €/MWh; priežastis – pagrindinis dienos veiksnys",
-                                                                  "daily averages, €/MWh; reason – the main driver of the day")) + m_table(rows_d)
-    # kas lėmė kainą per savaitę
-    c, norm, price, n = w.contributions()
-    if c:
-        names = A.en().DRIVER_NAMES if A.LANG == "en" else dict(A.DRIVERS)
-        items = sorted([(v, k, names.get(k, k)) for k, v in c.items() if k != "kita"], key=lambda t: -t[0]) + [(c.get("kita", 0.0), "kita", A.other_name())]
-        maxpos = max([v for v, _, _ in items if v > 0] + [1])
-        maxneg = max([-v for v, _, _ in items if v < 0] + [1])
-        unit = min(40 / maxpos, 20 / maxneg)
-        bars = ""
-        for v, key, name in items:
-            r_ = round(v)
-            col = A.OTHER_BAR if key == "kita" else (A.RAISE_BAR if v > 0 else A.LOWER_BAR)
-            neg = m_bar(abs(v) * unit / 20 * 100, col, "right") if r_ < 0 else "&nbsp;"
-            pos = m_bar(abs(v) * unit / 40 * 100, col, "left") if r_ > 0 else "&nbsp;"
-            bars += (f'<tr><td width="34%" style="padding:4px 8px 4px 0; font-family:{FONT}; font-size:13px; line-height:18px; color:{INK};">{name}</td>'
-                   f'<td width="20%" valign="middle" style="padding:4px 0;">{neg}</td>'
-                   f'<td width="1" bgcolor="{INK}" style="width:1px; background:{INK}; font-size:0; line-height:0;">&nbsp;</td>'
-                   f'<td width="40%" valign="middle" style="padding:4px 0;">{pos}</td>'
-                   f'<td align="right" style="padding:4px 0; font-family:{FONT}; font-size:14px; line-height:18px; font-weight:bold; color:{INK}; text-align:right;">{sgn(r_)}</td></tr>')
-        bars += (f'<tr><td colspan="4" style="padding:8px 0 0; border-top:1px solid {INK}; font-family:{FONT}; font-size:13px; line-height:20px; color:{INK2};">'
-                 f'{tr("įprastomis sąlygomis", "normal conditions")} <b style="color:{INK};">{num(norm, 0)}</b> → {tr("per savaitę", "this week")} <b style="color:{INK};">{num(price)}</b></td>'
-               f'<td align="right" style="padding:8px 0 0; border-top:1px solid {INK}; font-family:{FONT}; font-size:16px; line-height:20px; font-weight:bold; color:{INK}; text-align:right;">{sgn(price - norm)}</td></tr>')
-        inner += m_sub(tr("Kas lėmė kainą per savaitę", "What drove the price over the week"),
-                       tr("dienų nuokrypių nuo įprastos kainos vidurkis, €/MWh", "average of daily deviations from the normal price, €/MWh")
-                       + f" ({word_n(n, ('diena', 'dienos', 'dienų'), ('day', 'days'))})") + m_table(bars)
-    # kaimynai
-    W, P = w.W, w.P
-    rows = m_th([(tr("Zona", "Zone"), "", "left"), (tr("Kaina, €/MWh", "Price, €/MWh"), "22%", "right"), (tr("Ankstesnė sav.", "Previous week"), "22%", "right"),
-                 (tr("Srautas, MW", "Flow, MW"), "24%", "right")])
-
-    def flow(a, b):
-        v = float((W[a] - W[b]).mean()) if a in W and b in W else None
-        if v is None or np.isnan(v) or abs(v) < 5:
-            return "–"
-        return tr(f"į LT {num(v, 0)}", f"to LT {num(v, 0)}") if v > 0 else tr(f"iš LT {num(-v, 0)}", f"from LT {num(-v, 0)}")
-    zn = tr({"LT": "Lietuva", "LV": "Latvija", "SE4": "Švedija (SE4)", "PL": "Lenkija", "FI": "Suomija", "EE": "Estija"},
-            {"LT": "Lithuania", "LV": "Latvia", "SE4": "Sweden (SE4)", "PL": "Poland", "FI": "Finland", "EE": "Estonia"})
-    for z, fl in (("LT", None), ("LV", ("prekyba_LV_LT", "prekyba_LT_LV")), ("SE4", ("prekyba_SE4_LT", "prekyba_LT_SE4")),
-                  ("PL", ("prekyba_PL_LT", "prekyba_LT_PL")), ("FI", None), ("EE", None)):
-        name = zn[z]
-        cur = float(W[z].mean())
-        prv = float(P[z].mean()) if len(P) else None
-        rows += ("<tr>" + m_td(name, bold=True, color=INK) + m_td(num(cur), "right", True, INK) + m_td(num(prv) if prv is not None else "–", "right")
-                 + m_td(flow(*fl) if fl else "–", "right") + "</tr>")
-    inner += m_sub(tr("Kaimynai", "Neighbours"), tr("savaitės vidurkiai; srautas – kitos paros prekybos grafikų vidurkis",
-                                                     "weekly averages; flow – average of day-ahead trade schedules")) + m_table(rows)
-    # sąlygos
-    cur_g, prv_g = w.gas_week()
-    rows = m_th([(tr("Rodiklis", "Indicator"), "", "left"), (tr("Per savaitę", "This week"), "26%", "right"), (tr("Ankstesnė sav.", "Previous week"), "26%", "right")])
-    for lbl, a_, b_, unit_ in ((tr("Vartojimas", "Consumption"), W.load.mean(), P.load.mean() if len(P) else None, "MW"),
-                               (tr("Vėjas", "Wind"), W.wind.mean(), P.wind.mean() if len(P) else None, "MW"),
-                               (tr("Saulė", "Solar"), W.sol.mean(), P.sol.mean() if len(P) else None, "MW"),
-                               (tr("Dujos (TTF)", "Gas (TTF)"), cur_g.ttf_eur_mwh.mean() if len(cur_g) else None, prv_g.ttf_eur_mwh.mean() if len(prv_g) else None, "€/MWh"),
-                               (tr("Taršos leidimai (ATL)", "Emission allowances (EUA)"), cur_g.eua_eur_t.mean() if len(cur_g) else None,
-                                prv_g.eua_eur_t.mean() if len(prv_g) else None, "€/t")):
-        d_ = 0 if unit_ == "MW" else 1
-        rows += ("<tr>" + m_td(lbl, bold=True, color=INK) + m_td(f"{num(a_, d_)}{NB}{unit_}" if a_ is not None and not pd.isna(a_) else "–", "right", True, INK)
-                 + m_td(f"{num(b_, d_)}" if b_ is not None and not pd.isna(b_) else "–", "right") + "</tr>")
-    inner += m_sub(tr("Sąlygos", "Conditions"), tr("savaitės vidurkiai; vėjas, saulė ir vartojimas – kitos paros prognozės",
-                                                     "weekly averages; wind, solar and consumption are day-ahead forecasts")) + m_table(rows)
-    inner += m_p(tr("Šaltiniai: ENTSO-E, Elering, Litgrid, EEX, ICE (TTF). Skaičiavimai – MB Enerconsult.",
-                    "Sources: ENTSO-E, Elering, Litgrid, EEX, ICE (TTF). Calculations by MB Enerconsult."), 11, 16, INK3, " padding-top:10px;")
-    cap_ = f"{range_lt(w.start, w.end)} · " + tr("kitos paros rinka", "day-ahead market") + ("" if w.complete else tr(" · savaitė dar nesibaigė", " · the week is not over yet"))
-    return m_section(tr("Elektros rinka per savaitę", "Electricity market over the week"), cap_, inner)
-
-
-def mail_legal(w: Week, acts, note) -> str:
-    if acts:
-        rows = m_th([(tr("Aktas", "Act"), "", "left"), (tr("Institucija, paskelbta", "Institution, published"), "30%", "left"),
-                     (tr("Įsigalioja", "In force from"), "16%", "right")])
-        for a in acts:
-            pub = (a.get("paskelbta_tar") or "")[:10]
-            inst = vert(a.get("priemusi_inst") or "") if A.LANG == "en" else A.inst_short(a.get("priemusi_inst"))
-            rows += ("<tr>" + m_td(e(vert((a.get("pavadinimas") or "").strip())) + f'<br><span style="font-weight:normal; font-size:11px; color:{INK3};">{e(vert(a.get("sritis") or ""))}</span>', bold=True, color=INK)
-                     + m_td(e(f"{inst}, {pub}".strip(", "))) + m_td(e((a.get("isigalioja") or "–")[:10]), "right") + "</tr>")
-        inner = m_table(rows)
-    else:
-        inner = m_p(e(tr("Šią savaitę energetikai aktualių teisės aktų Teisės aktų registre nepaskelbta.",
-                         "No energy-related legal acts were published in the Register of Legal Acts this week.") if not note
-                      else tr("Energetikai aktualių teisės aktų nerasta.", "No energy-related legal acts were found.")), 14, 21, INK2)
-    if note:
-        inner += m_p(e(dot(note)), 12, 18, INK3, " font-style:italic; padding-top:8px;")
-    return m_section(tr("Teisės aktai", "Legislation"), tr("Teisės aktų registre paskelbti energetikai aktualūs aktai",
-                                                        "Energy-related acts published in the Register of Legal Acts"), inner)
-
-
 ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4}
 
 
@@ -611,67 +482,54 @@ def start_txt(v) -> str:
     return v
 
 
-def grant_rows(xs, show_end=True) -> str:
-    rows = m_th([(tr("Kvietimas", "Call"), "", "left"), (tr("Suma", "Amount"), "24%", "right"), (tr("Terminas", "Deadline"), "16%", "right")])
-    for x in xs:
-        title = e(short_grant(x)) + f'<br><span style="font-weight:normal; font-size:11px; color:{INK3};">{e(vert(x.get("institucija") or "") or "–")}'
-        if x.get("pareiškėjai"):
-            title += f" · {e(vert(x['pareiškėjai']))}"
-        title += "</span>"
-        when = mmdd(x.get("pabaiga")) if show_end and x.get("pabaiga") else start_txt(x.get("pradžia"))
-        rows += "<tr>" + m_td(title, bold=True, color=INK) + m_td(e(fmt_sum(x.get("suma"))), "right") + m_td(e(when), "right") + "</tr>"
-    return m_table(rows)
+def period(w: Week) -> str:
+    return tr(f"{w.start.year} m. {range_lt(w.start, w.end)}", f"{range_lt(w.start, w.end)} {w.start.year}")
 
 
-def mail_grants(w: Week, gr) -> str:
-    inner = ""
+def week_url(w: Week, anchor: str | None = "mr-savaite") -> str:
+    """Pirmadienio Morning Report puslapis svetainėje: jame – ir savaitės apžvalgos dalis (žr. web_fragment)."""
+    return A.mr_day_url(w.monday) + (f"#{anchor}" if anchor else "")
+
+
+def essence_rows(w: Week, acts, acts_note, gr, news) -> list[tuple[str, str, str]]:
+    """Savaitės esmė: (tema, tekstas HTML, inkaras svetainėje)."""
+    rows = []
+    avg, prev = float(w.W.LT.mean()), (float(w.P.LT.mean()) if len(w.P) else None)
+    ch = pct_change(avg, prev)
+    dd = w.daily()
+    hi_d, lo_d = dd.LT.idxmax(), dd.LT.idxmin()
+    if A.LANG == "en":
+        el = (f"<b>{num(avg)}{NB}€/MWh</b> on average" + (f" – {abs(round(ch))}% {'higher' if ch > 0 else 'lower'} than the previous week" if ch is not None else "")
+              + f". The most expensive day was {wd_loc(hi_d)} ({num(dd.LT[hi_d], 0)}), the cheapest {wd_loc(lo_d)} ({num(dd.LT[lo_d], 0)}{NB}€/MWh).")
+    else:
+        el = (f"<b>{num(avg)}{NB}€/MWh</b> vidutiniškai" + (f" – {abs(round(ch))}{NB}% {'brangiau' if ch > 0 else 'pigiau'} nei ankstesnę savaitę" if ch is not None else "")
+              + f". Brangiausia – {wd_loc(hi_d)} ({num(dd.LT[hi_d], 0)}), pigiausia – {wd_loc(lo_d)} ({num(dd.LT[lo_d], 0)}{NB}€/MWh).")
+    rows.append((tr("Elektra", "Electricity"), el, "mr-savaites-elektra"))
+    if acts:
+        n = len(acts)
+        rows.append((tr("Teisės aktai", "Legislation"), e(word_n(n, ("energetikai aktualus aktas", "energetikai aktualūs aktai", "energetikai aktualių aktų"),
+                                                                 ("energy-related act", "energy-related acts")) + f": {vert(acts[0].get('pavadinimas', '').rstrip('.'))}."),
+                     "mr-savaites-aktai"))
+    elif acts_note:
+        rows.append((tr("Teisės aktai", "Legislation"), e(dot(acts_note)), "mr-savaites-aktai"))
+    gtxt = []
     if gr["nauji"]:
-        inner += m_sub(tr("Nauji ir prasideda", "New and opening")) + grant_rows(gr["nauji"], show_end=False)
+        gtxt.append(tr("nauji: ", "new: ") + join_and([short_grant(x) for x in gr["nauji"][:2]]))
     if gr["baigiasi"]:
-        inner += m_sub(tr("Baigiasi per 14 dienų", "Closing within 14 days")) + grant_rows(gr["baigiasi"])
-    if gr["planuojami"]:
-        pl = sorted(gr["planuojami"], key=lambda x: (0 if d_iso(x.get("pradžia")) else 1, x.get("pradžia") or "", -sum_mln(x.get("suma"))))
-        inner += m_sub(tr("Planuojami", "Planned"), tr("pirmiausia – su žinoma pradžios data", "those with a known start date first")) + grant_rows(pl[:5], show_end=False)
-        if len(pl) > 5:
-            n = len(pl) - 5
-            inner += m_p(e(tr("Dar ", "") + word_n(n, ("planuojamas kvietimas", "planuojami kvietimai", "planuojamų kvietimų"),
-                                                  ("more planned call", "more planned calls")) + "."), 12, 18, INK3, " padding-top:6px;")
-    if not inner:
-        inner = m_p(tr("Paramų pokyčių šią savaitę nėra.", "No changes in grants this week."), 14, 21, INK2)
-    note = tr(f"Iš viso stebima atvirų kvietimų: {gr['atviri']}", f"Open calls monitored in total: {gr['atviri']}")
-    if gr.get("atnaujinta"):
-        note += tr(f"; būsena – {md(gr['atnaujinta']).rstrip('.')}", f"; status as of {md(gr['atnaujinta'])}")
-    inner += m_p(e(dot(note) + tr(" Šaltiniai: APVA, ES investicijos, LEA, ILTE, Inovacijų agentūra, Energetikos ministerija.",
-                                  " Sources: APVA, ES investicijos, LEA, ILTE, Innovation Agency Lithuania, Ministry of Energy.")), 11, 16, INK3, " padding-top:10px;")
-    return m_section(tr("Paramos ir finansavimas", "Grants and funding"), tr("Kvietimai energetikai: nauji, besibaigiantys ir planuojami",
-                                                                          "Energy calls: new, closing and planned"), inner)
+        gtxt.append(tr("baigiasi: ", "closing: ") + join_and([f"{short_grant(x)} ({md(x.get('pabaiga'))})" for x in gr["baigiasi"][:2]]))
+    if gtxt:
+        rows.append((tr("Paramos", "Grants"), e(cap("; ".join(gtxt)) + "."), "mr-savaites-paramos"))
+    if news:
+        more = (" " + tr("Dar ", "") + word_n(len(news) - 1, ("naujiena", "naujienos", "naujienų"), ("more item", "more items")) + ".") if len(news) > 1 else ""
+        rows.append((tr("Naujienos", "News"), e(tr("Svarbiausia: ", "Top story: ") + A.nf(news[0], "pavadinimas").rstrip(".") + "." + more),
+                     "mr-savaites-naujienos"))
+    return rows
 
 
-def mail_news(news) -> str:
-    top, rest = news[0], news[1:]
-    when = lambda x: (x.get("paskelbta") or "")[:10]
-    lead = (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr><td bgcolor="#F4F5F2" style="padding:12px 14px; background:#F4F5F2;">'
-            + m_p(tr("Svarbiausia", "Top story"), 11, 16, INK3, " font-weight:bold;")
-            + m_p(e(A.nf(top, "pavadinimas")), 15, 21, INK, " font-weight:bold; padding-top:2px;")
-            + m_p(e(A.nf(top, "santrauka")), 13, 19, INK2, " padding-top:4px;")
-            + m_p(e(f"{vert(top.get('šaltinis') or '')} · {md(when(top))}"), 11, 16, INK3, " font-style:italic; padding-top:4px;")
-            + "</td></tr></table>")
-    body = ""
-    for reg in A.REGIONS:
-        rows = [n for n in rest if n.get("regionas") == reg]
-        if not rows:
-            continue
-        body += m_p(A.region_name(reg), 13, 18, INK, f" font-weight:bold; padding-top:16px; padding-bottom:2px; border-bottom:1px solid {INK};")
-        for n in rows:
-            body += (f'<div style="padding:8px 0; border-bottom:1px solid {LINE};">' + m_p(e(A.nf(n, "pavadinimas")), 13, 19, INK, " font-weight:bold;")
-                     + m_p(e(A.nf(n, "santrauka")), 13, 19, INK2) + m_p(e(f"{vert(n.get('šaltinis') or '')} · {md(when(n))}"), 11, 16, INK3, " font-style:italic;") + "</div>")
-    return m_section(tr("Savaitės naujienos", "News of the week"), tr("Svarbiausios savaitės energetikos naujienos · šaltinis nurodytas prie kiekvienos",
-                                                                    "The week's most important energy news · source given with each item"), lead + body)
-
-
-def mail_ahead(w: Week, gr, acts) -> str:
+def ahead_items(w: Week, gr, acts) -> list[tuple[date, str]]:
+    """Kas laukia šią savaitę: paraiškų terminai ir pradžios, teisės aktų įsigaliojimas (rikiuota pagal datą)."""
     today = w.monday
-    items = []                      # (data, tekstas) – rikiuojama pagal datą
+    items = []
     for x in sorted(gr["baigiasi"], key=lambda x: x.get("pabaiga") or ""):
         if (d := d_iso(x.get("pabaiga"))) and d <= today + timedelta(days=7):
             items.append((d, f"{md(x['pabaiga'])} – " + tr("baigiasi paraiškų priėmimas", "applications close")
@@ -683,43 +541,243 @@ def mail_ahead(w: Week, gr, acts) -> str:
     for a in acts:
         if (d := d_iso(a.get("isigalioja"))) and today <= d <= today + timedelta(days=7):
             items.append((d, f"{md(a['isigalioja'])} – " + tr("įsigalioja", "taking effect") + f": {vert(a.get('pavadinimas', '').rstrip('.'))}."))
+    items.sort(key=lambda t: t[0])
+    return items
+
+
+# ─── kainos šaknys (kas lėmė kaimynų kainas) ────────────────────────────────
+
+_SCH = None
+
+
+def schema_module():
+    global _SCH
+    if _SCH is None:
+        _SCH = _load("kainos_šaknų_schema", "kainos šaknų schema.py")
+    return _SCH
+
+
+def ks_block(w: Week) -> dict | None:
+    """data/savaitė/kainos-šaknys.json (žr. „kainos šaknys.py“) – tik šios apžvalgos pirmadieniui."""
+    d = load(os.path.join(w.data_dir, "savaitė", "kainos-šaknys.json"))
+    return d if isinstance(d, dict) and d.get("data") == w.monday.isoformat() and d.get("šaknys") else None
+
+
+def ks_lang() -> str:
+    return "en" if A.LANG == "en" else "lt"
+
+
+def roots_texts(ks: dict) -> tuple[str | None, list[str]]:
+    """Pirmas sakinys – kas lėmė kainų lygį (jei kryptis aiški), toliau – mažinę veiksniai ir savaitės pokytis."""
+    L = ks_lang()
+    lyg, isv = list(ks.get(f"lygis_{L}") or []), list(ks.get(f"išvada_{L}") or [])
+    if lyg:
+        return lyg[0], lyg[1:] + ([" ".join(isv)] if isv else [])
+    if isv:
+        return isv[0], ([" ".join(isv[1:])] if len(isv) > 1 else [])
+    return None, []
+
+
+def chain_sentence(ks: dict) -> str | None:
+    ch = ks.get("grandinė") or {}
+    k, c = ch.get("kilmė") or {}, ch.get("se4_sutampa") or {}
+    if not k.get("SE4"):
+        return None
+    if A.LANG == "en":
+        s = f"The Lithuanian price followed the Swedish SE4 price for {k['SE4']}% of hours"
+        if c.get("žemynas"):
+            s += f", and the SE4 price matched the eastern Danish or German price for {c['žemynas']}% of hours"
+    else:
+        s = f"Lietuvos kainą {k['SE4']}{NB}% valandų lėmė Švedijos SE4 kaina"
+        if c.get("žemynas"):
+            s += f", o ši {c['žemynas']}{NB}% valandų sutapo su Rytų Danijos arba Vokietijos kaina"
+    return s + "."
+
+
+# ─── laiškas ─────────────────────────────────────────────────────────────────
+# Laiške – šiandienos apžvalga ir savaitės išvados; schema, lentelės ir visi sąrašai su nuorodomis –
+# svetainėje, pirmadienio Morning Report puslapyje (Jono sprendimas 2026-12-19).
+
+def more_link(url: str, text: str) -> str:
+    return m_p(m_a(url, e(text) + f"{NB}→", INK), 13, 19, INK2, " padding-top:10px; font-weight:bold;")
+
+
+def bullets(items: list[str]) -> str:
+    return m_table("".join(f'<tr><td width="14" valign="top" style="padding:4px 0; font-family:{FONT}; font-size:13px; line-height:19px; color:{INK};">–</td>'
+                           f'<td style="padding:4px 0; font-family:{FONT}; font-size:13px; line-height:19px; color:{INK2};">{x}</td></tr>' for x in items))
+
+
+def topic_rows(rows: list[tuple[str, str, str]], url: str) -> str:
+    """Temų lentelė (kaip kasdienio laiško apžvalga); tema – nuoroda į tą svetainės skyrių."""
+    return m_table("".join(
+        f'<tr><td width="28%" valign="top" style="padding:9px 8px 9px 0; border-top:1px solid {LINE}; font-family:{FONT}; font-size:14px; line-height:20px; font-weight:bold; color:{INK};">'
+        f'{m_a(url + "#" + a, t, INK) if a else t}</td>'
+        f'<td valign="top" style="padding:9px 0; border-top:1px solid {LINE}; font-family:{FONT}; font-size:14px; line-height:20px; color:{INK2};">{x}</td></tr>'
+        for t, x, a in rows))
+
+
+def today_inputs(w: Week):
+    """Pirmadienio (šiandienos) kasdienės ataskaitos duomenys; jei dienos failai kitos datos – iš dienos archyvo (peržiūrai)."""
+    inp = A.Inputs(w.data_dir, w.monday)
+    iso = w.monday.isoformat()
+    if inp.price is None:
+        r = load(os.path.join(w.data_dir, "archyvas", f"{iso}.json")) or {}
+        s = r.get("elektros_rinka")
+        if isinstance(s, dict) and s.get("data") == iso and "kaina" in s:
+            inp.sit = s
+        h = r.get("valandos")
+        if isinstance(h, list) and len(h) == 24 and all(isinstance(v, (int, float)) for v in h):
+            inp.hours = [float(v) for v in h]
+        n = r.get("naujienos")
+        if not inp.news and isinstance(n, dict) and n.get("data") == iso and n.get("naujienos"):
+            inp.news = A.news_en(n) if A.LANG == "en" else n
+    return inp
+
+
+def mail_today_overview(w: Week, inp) -> str:
+    rows = A.overview_rows(inp)
+    if not rows:
+        return ""
+    anchor = {tr("Elektra", "Electricity"): "mr-elektra", tr("Šiandien", "Today"): "mr-siandien", tr("Naujienos", "News"): "mr-naujienos"}
+    url = A.mr_day_url(w.monday)
+    inner = topic_rows([(t, x, anchor.get(t)) for t, x in rows], url) + more_link(url, tr("Visa šiandienos ataskaita su žemėlapiu ir grafikais – svetainėje",
+                                                                                     "Today's full report with the map and charts – on the website"))
+    return m_section(tr("Šiandienos apžvalga", "Today's overview"), f"{A.weekday_name(w.monday)}, {A.day_short(w.monday)}", inner, first=True)
+
+
+def mail_band(w: Week) -> str:
+    """Ryški juosta, kuri atskiria savaitės apžvalgą nuo šiandienos apžvalgos."""
+    return (f'<tr><td style="height:30px; line-height:30px; font-size:0;">&nbsp;</td></tr>'
+            f'<tr><td class="mr-px" bgcolor="{INK}" style="padding:16px 36px 15px; background:{INK};">'
+            + m_p(tr("Savaitinė apžvalga", "Weekly review"), 20, 26, "#FFFFFF", " font-weight:bold;")
+            + m_p(e(period(w) + " · " + tr("kas lėmė kainas ir kas laukia šią savaitę", "what drove prices and what lies ahead this week")),
+                  13, 19, "#C9D3E3", " padding-top:3px;")
+            + "</td></tr>")
+
+
+def mail_essence(w: Week, rows) -> str:
+    return m_section(tr("Savaitės esmė", "The week in brief"), None, topic_rows(rows, week_url(w, None)), first=True)
+
+
+def mail_roots(w: Week, ks: dict) -> str:
+    lead, rest = roots_texts(ks)
+    inner = m_p(e(lead), 16, 22, INK, " font-weight:bold;") if lead else ""
+    inner += "".join(m_p(e(x), 14, 21, INK2, " padding-top:6px;") for x in rest)
+    cs = chain_sentence(ks)
+    if cs:
+        inner += m_p(e(cs), 14, 21, INK2, " padding-top:6px;")
+    inner += ('<div style="height:14px; line-height:14px; font-size:0;">&nbsp;</div>'
+              + A.m_button(week_url(w, "mr-kaimynu-kainos"), tr("Žiūrėti schemą ir veiksnius svetainėje →", "See the map and drivers on the website →")))
+    return m_section(ks.get(f"pavadinimas_{ks_lang()}") or tr("Kas lėmė kaimynų kainas", "What drove neighbouring prices"),
+                     tr("Kodėl tokios buvo kaimynų rinkų kainos – iki šaknų", "Why neighbouring markets were priced as they were – down to the roots"), inner)
+
+
+def mail_electricity(w: Week, head: str, paras: list[str]) -> str:
+    inner = m_p(e(head), 16, 22, INK, " font-weight:bold;") + "".join(m_p(e(t), 14, 21, INK2, " padding-top:6px;") for t in paras)
+    inner += more_link(week_url(w, "mr-savaites-elektra"), tr("Kaina pagal dienas, veiksniai, kaimynai ir sąlygos – svetainėje",
+                                                               "Price by day, drivers, neighbours and conditions – on the website"))
+    cap_ = f"{range_lt(w.start, w.end)} · " + tr("kitos paros rinka", "day-ahead market") + ("" if w.complete else tr(" · savaitė dar nesibaigė", " · the week is not over yet"))
+    return m_section(tr("Elektros rinka per savaitę", "Electricity market over the week"), cap_, inner)
+
+
+def act_inst(a) -> str:
+    return vert(a.get("priemusi_inst") or "") if A.LANG == "en" else A.inst_short(a.get("priemusi_inst"))
+
+
+def mail_legal(w: Week, acts, note) -> str:
+    if acts:
+        inner = bullets([f'<b style="color:{INK};">{e(vert((a.get("pavadinimas") or "").strip()))}</b>'
+                         + (f' <span style="color:{INK3};">({e(act_inst(a))})</span>' if act_inst(a) else "") for a in acts[:3]])
+        if len(acts) > 3:
+            n = len(acts) - 3
+            inner += m_p(e(tr("Dar ", "") + word_n(n, ("aktas", "aktai", "aktų"), ("more act", "more acts")) + "."), 12, 18, INK3, " padding-top:4px;")
+        inner += more_link(week_url(w, "mr-savaites-aktai"), tr("Visi aktai su nuorodomis į Teisės aktų registrą – svetainėje",
+                                                                "All acts with links to the Register of Legal Acts – on the website"))
+    else:
+        inner = m_p(e(tr("Šią savaitę energetikai aktualių teisės aktų Teisės aktų registre nepaskelbta.",
+                         "No energy-related legal acts were published in the Register of Legal Acts this week.") if not note
+                      else tr("Energetikai aktualių teisės aktų nerasta.", "No energy-related legal acts were found.")), 14, 21, INK2)
+    if note:
+        inner += m_p(e(dot(note)), 12, 18, INK3, " font-style:italic; padding-top:8px;")
+    return m_section(tr("Teisės aktai", "Legislation"), tr("Teisės aktų registre paskelbti energetikai aktualūs aktai",
+                                                        "Energy-related acts published in the Register of Legal Acts"), inner)
+
+
+def mail_grants(w: Week, gr) -> str:
+    items = []
+    for x in gr["nauji"][:3]:
+        items.append(tr("Naujas: ", "New: ") + f'<b style="color:{INK};">{e(short_grant(x))}</b> ({e(vert(x.get("institucija") or "") or "–")}, {e(start_txt(x.get("pradžia")))})')
+    for x in gr["baigiasi"][:3]:
+        items.append(tr(f"Baigiasi {md(x.get('pabaiga'))}: ", f"Closes {md(x.get('pabaiga'))}: ")
+                     + f'<b style="color:{INK};">{e(short_grant(x))}</b> ({e(vert(x.get("institucija") or "") or "–")})')
+    if gr["planuojami"]:
+        items.append(e(tr("Planuojami: ", "Planned: ") + word_n(len(gr["planuojami"]), ("kvietimas", "kvietimai", "kvietimų"), ("call", "calls")) + "."))
+    inner = bullets(items) if items else m_p(tr("Paramų pokyčių šią savaitę nėra.", "No changes in grants this week."), 14, 21, INK2)
+    inner += more_link(week_url(w, "mr-savaites-paramos"), tr("Visi kvietimai su sumomis, terminais ir nuorodomis – svetainėje",
+                                                              "All calls with amounts, deadlines and links – on the website"))
+    return m_section(tr("Paramos ir finansavimas", "Grants and funding"), tr("Elektros energetikos kvietimai: nauji, besibaigiantys ir planuojami",
+                                                                          "Electricity-sector calls: new, closing and planned"), inner)
+
+
+def mail_news(w: Week, news) -> str:
+    top, rest = news[0], news[1:4]
+    when = lambda x: (x.get("paskelbta") or "")[:10]
+    inner = (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr><td bgcolor="#F4F5F2" style="padding:12px 14px; background:#F4F5F2;">'
+             + m_p(tr("Svarbiausia", "Top story"), 11, 16, INK3, " font-weight:bold;")
+             + m_p(e(A.nf(top, "pavadinimas")), 15, 21, INK, " font-weight:bold; padding-top:2px;")
+             + m_p(e(A.nf(top, "santrauka")), 13, 19, INK2, " padding-top:4px;")
+             + m_p(e(f"{vert(top.get('šaltinis') or '')} · {md(when(top))}"), 11, 16, INK3, " font-style:italic; padding-top:4px;")
+             + "</td></tr></table>")
+    if rest:
+        inner += '<div style="height:6px; line-height:6px; font-size:0;">&nbsp;</div>' + bullets(
+            [f'<b style="color:{INK};">{e(A.nf(n, "pavadinimas"))}</b> <span style="color:{INK3};">({e(vert(n.get("šaltinis") or ""))})</span>' for n in rest])
+    inner += more_link(week_url(w, "mr-savaites-naujienos"), tr("Visos savaitės naujienos su nuorodomis į šaltinius – svetainėje",
+                                                                "All the week's news with links to the sources – on the website"))
+    return m_section(tr("Savaitės naujienos", "News of the week"), tr("Svarbiausios savaitės energetikos naujienos", "The week's most important energy news"), inner)
+
+
+def mail_ahead(w: Week, items) -> str:
     if not items:
         return ""
-    items.sort(key=lambda t: t[0])
-    rows = "".join(f'<tr><td width="14" valign="top" style="padding:4px 0; font-family:{FONT}; font-size:13px; line-height:19px; color:{INK};">–</td>'
-                   f'<td style="padding:4px 0; font-family:{FONT}; font-size:13px; line-height:19px; color:{INK2};">{e(t)}</td></tr>' for _, t in items)
+    today = w.monday
     return m_section(tr("Savaitė prieš akis", "The week ahead"), f"{range_lt(today, today + timedelta(days=6))} · "
-                     + tr("terminai ir įsigaliojimai", "deadlines and legislation taking effect"), m_table(rows))
+                     + tr("terminai ir įsigaliojimai", "deadlines and legislation taking effect"), bullets([e(t) for _, t in items]))
 
 
-def email(w: Week) -> tuple[str, str]:
-    head, paras = electricity_summary(w)
-    acts, acts_note = legal_acts(w)
-    gr = grants(w)
-    news = week_news(w)
+def email(w: Week, parts: dict) -> tuple[str, str]:
+    head, paras = parts["head"], parts["paras"]
+    acts, acts_note, gr, news, ks = parts["acts"], parts["acts_note"], parts["gr"], parts["news"], parts["ks"]
     rows = []
     rows.append(m_tr(m_table(
         f'<tr><td style="padding:0 0 12px; border-bottom:1px solid #A6A6A6; font-family:{FONT}; font-size:20px; line-height:26px; font-weight:bold; letter-spacing:0.02em; color:{INK};">{m_a(A.site_url(), "Enerconsult", INK, False)}</td>'
         f'<td align="right" style="padding:0 0 12px; border-bottom:1px solid #A6A6A6; font-family:{FONT}; font-size:12px; line-height:26px; font-style:italic; color:{INK3}; text-align:right;">{tr("kas pirmadienį", "every Monday")}</td></tr>'),
         "24px 36px 0"))
-    sub = tr(f"Savaitės apžvalga · {w.start.year} m. {range_lt(w.start, w.end)}", f"Weekly review · {range_lt(w.start, w.end)} {w.start.year}")
+    sub = tr(f"Savaitės apžvalga · {period(w)}", f"Weekly review · {period(w)}")
     rows.append(m_tr(m_p("Morning Report", 26, 32, INK, " font-weight:bold;") + m_p(sub, 14, 20, INK, " padding-top:2px;")
-                     + m_p(tr("Lietuvos energetikos rinka per savaitę: elektros kainos, teisės aktai, paramos ir naujienos",
-                              "The Lithuanian energy market over the week: electricity prices, legislation, grants and news"), 12, 18, INK3, " font-style:italic; padding-top:2px;"),
+                     + m_p(tr("Šiandienos apžvalga ir praėjusios savaitės išvados. Schema, lentelės ir visi sąrašai su nuorodomis – svetainėje.",
+                              "Today's overview and last week's conclusions. The map, tables and full lists with links are on the website."),
+                           12, 18, INK3, " font-style:italic; padding-top:2px;"),
                      "18px 36px 0"))
-    rows.append(m_tr(A.m_button(A.mr_url(), tr("Kasdienė ataskaita svetainėje →", "Daily report on the website →")), "14px 36px 0"))
+    rows.append(m_tr(A.m_button(week_url(w), tr("Atidaryti svetainėje →", "Open on the website →")), "14px 36px 0"))
     if not w.complete:
         rows.append(m_tr(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#FFF4DC" style="padding:10px 12px; background:#FFF4DC; border-left:4px solid #F2A93B;">'
                          + m_p(e(dot(tr(f"Peržiūra: duomenys iki {md(w.end.isoformat())}", f"Preview: data up to {md(w.end.isoformat())}"))), 13, 19, INK) + "</td></tr></table>", "16px 36px 0"))
-    rows.append(mail_essence(w, head, acts, acts_note, gr, news))
+    today = mail_today_overview(w, parts["today"]) if parts.get("today") is not None else ""
+    if today:
+        rows.append(today)
+    rows.append(mail_band(w))
+    rows.append(mail_essence(w, parts["essence"]))
+    if ks:
+        rows.append(mail_roots(w, ks))
     rows.append(mail_electricity(w, head, paras))
     rows.append(mail_legal(w, acts, acts_note))
     rows.append(mail_grants(w, gr))
     if news:
-        rows.append(mail_news(news))
-    ah = mail_ahead(w, gr, acts)
+        rows.append(mail_news(w, news))
+    ah = mail_ahead(w, parts["ahead"])
     if ah:
         rows.append(ah)
+    rows.append(m_tr(A.m_button(week_url(w), tr("Visa savaitės apžvalga svetainėje →", "The full weekly review on the website →")), "26px 36px 0"))
     if A.LANG == "en":
         foot = (m_p("See you next Monday.", 16, 22, INK, " font-weight:bold;")
                 + m_p(f'The daily Morning Report with the market map and archive – {m_a(A.MR_URL_EN, "enerconsult.lt/en/morning-report")}.', 12, 18, INK2, " padding-top:8px;")
@@ -733,7 +791,7 @@ def email(w: Week) -> tuple[str, str]:
                      + f'<p style="margin:14px 0 0; padding-top:12px; border-top:1px solid #A6A6A6; font-family:{FONT}; font-size:11px; line-height:16px; text-align:center; color:{INK3};">Morning Report · {m_a(A.site_url(), "MB Enerconsult", INK3)} · {m_a(A.privacy_url(), tr("Privatumo politika", "Privacy policy"), INK3)}</p></div>',
                      "26px 36px 28px"))
     body = "\n".join(rows)
-    pre = head
+    pre = (roots_texts(ks)[0] if ks and roots_texts(ks)[0] else head)
     html_ = f'''<!doctype html>
 <html lang="{A.LANG}">
 <head>
@@ -767,6 +825,256 @@ def email(w: Week) -> tuple[str, str]:
     return html_, subject
 
 
+# ─── svetainė: savaitės apžvalgos dalis pirmadienio puslapyje ──────────────
+# Fragmentą (public/savaitė/skiltis.html) ataskaita.py pirmadienį įterpia į dienos puslapį po apžvalgos.
+# Svetainės valymas leidžia tik „mr-“ klases ir id, nuorodas http(s), stilius – tik SVG elementuose.
+
+WORD_DIR = {"kelia": ("▲ kelia kainą", "▲ raises the price"), "mažina": ("▼ mažina kainą", "▼ lowers the price"), "neutralu": ("– neutralu", "– neutral")}
+SEV_WEB = {"kritinė": "high", "didelė": "high", "vidutinė": "medium", "maža": "low"}
+
+
+def w_section(sid: str, title: str, sub: str | None, body: list[str]) -> str:
+    o = [f'<section class="mr-block" id="{sid}">', f'<h2 class="mr-h">{e(title)}</h2>']
+    if sub:
+        o.append(f'<p class="mr-sub">{e(sub)}</p>')
+    return "\n".join(o + [b for b in body if b] + ["</section>"])
+
+
+def w_h3(title: str, sub: str | None = None) -> str:
+    return f'<h3 class="mr-h3">{e(title)}</h3>' + (f'\n<p class="mr-sub">{e(sub)}</p>' if sub else "")
+
+
+def w_table(head: list[str], rows: list[list[str]]) -> str:
+    return ('<table class="mr-table">\n<thead><tr>' + "".join(f"<th>{h}</th>" for h in head) + "</tr></thead>\n<tbody>\n"
+            + "\n".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows) + "\n</tbody>\n</table>")
+
+
+def w_link(url, text: str) -> str:
+    return f'<a href="{A.ea(url)}">{text}</a>' if A.https(url) else text
+
+
+def w_overview(w: Week, rows) -> str:
+    li = "\n".join(f'<li class="mr-sip-row"><span class="mr-sip-topic">{t}</span><span class="mr-sip-text">{x}</span></li>' for t, x, _ in rows)
+    return w_section("mr-savaite", tr("Savaitinė apžvalga", "Weekly review"),
+                     period(w) + " · " + tr("praėjusios savaitės kainos ir jų šaknys, teisės aktai, paramos ir naujienos",
+                                            "last week's prices and their roots, legislation, grants and news"),
+                     ['<ul class="mr-sip">', li, "</ul>"])
+
+
+def w_roots(w: Week, ks: dict) -> str:
+    L = ks_lang()
+    lead, rest = roots_texts(ks)
+    body = [f'<p class="mr-headline">{e(lead)}</p>' if lead else ""] + [f'<p class="mr-text">{e(x)}</p>' for x in rest]
+    try:
+        S = schema_module()
+        svg = S.svg(S.week_data(w.data_dir, w.monday), ks, L)
+        body.append('<figure class="mr-fig mr-fig-map mr-fig-dark">\n<figcaption class="mr-cap">'
+                    + e(tr("Kainų žemėlapis: savaitės vidurkiai, €/MWh; rodyklės – vidutiniai srautai; gintarinė linija – kainų grandinė iki Lietuvos",
+                           "Price map: weekly averages, €/MWh; arrows – average flows; amber line – the price chain to Lithuania"))
+                    + "</figcaption>\n" + svg + "\n</figure>")
+        body.append(f'<p class="mr-note">{e(tr("Lietuvos jungtys – kitos paros prekybos grafikai, kitos – fiziniai srautai; taškinė linija – mažiau nei 100 MW; zonų ribos Švedijoje ir Norvegijoje – apytikslės. Skaičiai žymose – veiksnių numeriai žemiau.", "Lithuanian interconnectors show day-ahead trade schedules, the others physical flows; dotted line – under 100 MW; zone borders in Sweden and Norway are approximate. Numbers in the tags refer to the drivers below."))}</p>')
+    except Exception as exc:                          # be žemėlapio blokas vis tiek rodomas
+        print(f"Kainos šaknų žemėlapio nubraižyti nepavyko: {exc!r}", file=sys.stderr)
+    ch = ks.get("grandinė") or {}
+    kz = ch.get("kainos") or {}
+    eur = f"{NB}€/MWh"
+    k = ch.get("kilmė") or {}
+    if k:
+        names = {"SE4": tr("Švedija (SE4)", "Sweden (SE4)"), "PL": tr("Lenkija", "Poland"), "FI": tr("Suomija per Estiją ir Latviją", "Finland via Estonia and Latvia"),
+                 "Baltija": tr("Baltijos šalių kaina", "Common Baltic price"), "LT": tr("Atskira Lietuvos kaina", "Separate Lithuanian price")}
+        notes = {"SE4": f"{num(kz['SE4'], 0)}{eur}" if kz.get("SE4") else "", "PL": f"{num(kz['PL'], 0)}{eur}" if kz.get("PL") else "",
+                 "FI": f"{num(kz['FI'], 0)}{eur}" if kz.get("FI") else "", "Baltija": tr("LT, LV ir EE elektrinės", "LT, LV and EE power plants"),
+                 "LT": tr("visos jungtys pilnos", "all interconnectors full")}
+        kp = [A._kpi(names.get(z, z), str(v), "%", e(notes.get(z, ""))) for z, v in sorted(k.items(), key=lambda t: -t[1]) if v > 0]
+        body.append(w_h3(tr("Iš kur atėjo Lietuvos kaina", "Where the Lithuanian price came from"), tr("savaitės valandų dalis", "share of the week's hours")))
+        body.append('<div class="mr-kpis">\n' + "\n".join(kp) + "\n</div>")
+    c = ch.get("se4_sutampa") or {}
+    if c:
+        kp = [A._kpi(tr("Rytų Danija arba Vokietija", "Eastern Denmark or Germany"), str(c.get("žemynas", 0)), "%",
+                     e(f"DK2 {num(kz['DK2'], 0)}, DE {num(kz['DE'], 0)}{eur}" if kz.get("DK2") and kz.get("DE") else ""))]
+        if c.get("tik_SE3"):
+            kp.append(A._kpi(tr("Tik vidurio Švedija (SE3)", "Central Sweden (SE3) only"), str(c["tik_SE3"]), "%", e(f"{num(kz['SE3'], 0)}{eur}" if kz.get("SE3") else "")))
+        if c.get("atskira"):
+            kp.append(A._kpi(tr("Atskira SE4 kaina", "Separate SE4 price"), str(c["atskira"]), "%", e(tr("nesutapo su kaimynais", "matched no neighbour"))))
+        body.append(w_h3(tr("Su kuo sutapo Švedijos SE4 kaina", "What the Swedish SE4 price matched"), tr("savaitės valandų dalis", "share of the week's hours")))
+        body.append('<div class="mr-kpis">\n' + "\n".join(kp) + "\n</div>")
+    kp = []
+    rows = [r for r in ks.get("šaknys") or [] if r.get("rodyti")]
+    for i, r in enumerate(rows, 1):
+        d_ = r.get("skaitmenys", 1)
+        word = WORD_DIR.get(r.get("poveikis"), ("", ""))[1 if L == "en" else 0]
+        if r.get("stipru") and r.get("poveikis") in ("kelia", "mažina"):
+            word = word.replace("kelia", "stipriai kelia").replace("mažina", "stipriai mažina").replace("raises", "strongly raises").replace("lowers", "strongly lowers")
+        note = tr(f"įprastai {num(r['įprasta'], d_)}{NB}{r['vnt']}", f"usually {num(r['įprasta'], d_)}{NB}{r['vnt']}") + f" · {word}"
+        if r.get("raktas") == "rez_pN" and r.get("rekordas") and r.get("nuo_metų"):
+            note += tr(f" · mažiausia nuo {r['nuo_metų']} m.", f" · lowest since {r['nuo_metų']}")
+        kp.append(A._kpi(e(f"{i}. {r.get(f'pavadinimas_{L}') or r.get('raktas')}"), num(r["reikšmė"], d_), e(r["vnt"]), e(note)))
+    if kp:
+        body.append(w_h3(tr("Veiksniai", "Drivers"), tr("savaitės vidurkis ir įprastas šio metų laiko lygis", "weekly average and the usual level for this time of year")))
+        body.append('<div class="mr-kpis">\n' + "\n".join(kp) + "\n</div>")
+    extra = list(ks.get(f"pastabos_{L}") or []) + list(ks.get(f"išnašos_{L}") or [])
+    if extra:
+        body.append(f'<p class="mr-text">{e(" ".join(extra))}</p>')
+    body.append(f'<p class="mr-note">{e(tr("Duomenys: ENTSO-E (kainos, gamyba, vartojimas, srautai, rezervuarai), Litgrid. Įprastas lygis – to paties metų laiko ankstesnių metų mediana, perskaičiuota pagal dabartinę įrengtąją galią; rezervuarams – tos savaitės 2015 m. ir vėlesnių metų mediana. Skaičiavimai – MB Enerconsult.", "Data: ENTSO-E (prices, generation, consumption, flows, reservoirs), Litgrid. The usual level is the median for the same time of year in earlier years, rescaled to today’s installed capacity; for reservoirs, the median for the same week since 2015. Calculations by MB Enerconsult."))}</p>')
+    return w_section("mr-kaimynu-kainos", ks.get(f"pavadinimas_{L}") or tr("Kas lėmė kaimynų kainas", "What drove neighbouring prices"),
+                     tr("Kodėl tokios buvo kaimynų rinkų kainos – iki šaknų", "Why neighbouring markets were priced as they were – down to the roots"), body)
+
+
+def w_electricity(w: Week, head: str, paras: list[str]) -> str:
+    body = [f'<p class="mr-headline">{e(head)}</p>'] + [f'<p class="mr-text">{e(t)}</p>' for t in paras]
+    dd = w.daily()
+    body.append(w_h3(tr("Kaina pagal dienas", "Price by day"), tr("paros vidurkiai, €/MWh; priežastis – pagrindinis dienos veiksnys",
+                                                                   "daily averages, €/MWh; reason – the main driver of the day")))
+    body.append(w_table([tr("Diena", "Day"), tr("Kaina, €/MWh", "Price, €/MWh"), tr("Priežastis", "Reason")],
+                        [[f"{wd_short(d)} {d.month:02d}-{d.day:02d}", f"<b>{num(r.LT)}</b>", e(day_reason(w, d))] for d, r in dd.iterrows()]))
+    c, norm, price, n = w.contributions()
+    if c:
+        names = A.en().DRIVER_NAMES if A.LANG == "en" else dict(A.DRIVERS)
+        items = sorted([(v, k, names.get(k, k)) for k, v in c.items() if k != "kita"], key=lambda t: -t[0]) + [(c.get("kita", 0.0), "kita", A.other_name())]
+        li = []
+        for v, key, name in items:
+            r_ = round(v)
+            cls = "mr-other" if key == "kita" or r_ == 0 else ("mr-raise" if r_ > 0 else "mr-lower")
+            li.append(f'<li class="mr-driver {cls}" data-value="{r_}"><span class="mr-driver-name">{name}</span><span class="mr-driver-val">{sgn(r_)}</span></li>')
+        body.append('<div class="mr-drivers">\n' + w_h3(tr("Kas lėmė kainą per savaitę", "What drove the price over the week"),
+                                                         tr("dienų nuokrypių nuo įprastos kainos vidurkis, €/MWh", "average of daily deviations from the normal price, €/MWh")
+                                                         + f" ({word_n(n, ('diena', 'dienos', 'dienų'), ('day', 'days'))})")
+                    + '\n<ul class="mr-driver-list">\n' + "\n".join(li) + "\n</ul>"
+                    + f'\n<p class="mr-driver-total">{tr("įprastomis sąlygomis", "normal conditions")} <b>{num(norm, 0)}</b> → {tr("per savaitę", "this week")} <b>{num(price)}</b> '
+                    f'<span class="mr-delta">{sgn(price - norm)}</span></p>'
+                    + f'\n<p class="mr-keys"><span class="mr-key mr-raise">{tr("kelia kainą", "raises the price")}</span><span class="mr-key mr-lower">{tr("mažina kainą", "lowers the price")}</span>'
+                    f'<span class="mr-key mr-other">{tr("kita", "other")}</span></p>\n</div>')
+    W, P = w.W, w.P
+
+    def flow(a, b):
+        v = float((W[a] - W[b]).mean()) if a in W and b in W else None
+        if v is None or np.isnan(v) or abs(v) < 5:
+            return "–"
+        return tr(f"į LT {num(v, 0)}", f"to LT {num(v, 0)}") if v > 0 else tr(f"iš LT {num(-v, 0)}", f"from LT {num(-v, 0)}")
+    zn = tr({"LT": "Lietuva", "LV": "Latvija", "SE4": "Švedija (SE4)", "PL": "Lenkija", "FI": "Suomija", "EE": "Estija"},
+            {"LT": "Lithuania", "LV": "Latvia", "SE4": "Sweden (SE4)", "PL": "Poland", "FI": "Finland", "EE": "Estonia"})
+    rows = []
+    for z, fl in (("LT", None), ("LV", ("prekyba_LV_LT", "prekyba_LT_LV")), ("SE4", ("prekyba_SE4_LT", "prekyba_LT_SE4")),
+                  ("PL", ("prekyba_PL_LT", "prekyba_LT_PL")), ("FI", None), ("EE", None)):
+        prv = float(P[z].mean()) if len(P) else None
+        rows.append([f"<b>{zn[z]}</b>", f"<b>{num(float(W[z].mean()))}</b>", num(prv) if prv is not None else "–", flow(*fl) if fl else "–"])
+    body.append(w_h3(tr("Kaimynai", "Neighbours"), tr("savaitės vidurkiai; srautas – kitos paros prekybos grafikų vidurkis, MW",
+                                                       "weekly averages; flow – average of day-ahead trade schedules, MW")))
+    body.append(w_table([tr("Zona", "Zone"), tr("Kaina, €/MWh", "Price, €/MWh"), tr("Ankstesnė sav.", "Previous week"), tr("Srautas, MW", "Flow, MW")], rows))
+    cur_g, prv_g = w.gas_week()
+    rows = []
+    for lbl, a_, b_, unit_ in ((tr("Vartojimas", "Consumption"), W.load.mean(), P.load.mean() if len(P) else None, "MW"),
+                               (tr("Vėjas", "Wind"), W.wind.mean(), P.wind.mean() if len(P) else None, "MW"),
+                               (tr("Saulė", "Solar"), W.sol.mean(), P.sol.mean() if len(P) else None, "MW"),
+                               (tr("Dujos (TTF)", "Gas (TTF)"), cur_g.ttf_eur_mwh.mean() if len(cur_g) else None, prv_g.ttf_eur_mwh.mean() if len(prv_g) else None, "€/MWh"),
+                               (tr("Taršos leidimai (ATL)", "Emission allowances (EUA)"), cur_g.eua_eur_t.mean() if len(cur_g) else None,
+                                prv_g.eua_eur_t.mean() if len(prv_g) else None, "€/t")):
+        d_ = 0 if unit_ == "MW" else 1
+        rows.append([f"<b>{lbl}</b>", f"<b>{num(a_, d_)}{NB}{unit_}</b>" if a_ is not None and not pd.isna(a_) else "–",
+                     f"{num(b_, d_)}{NB}{unit_}" if b_ is not None and not pd.isna(b_) else "–"])
+    body.append(w_h3(tr("Sąlygos", "Conditions"), tr("savaitės vidurkiai; vėjas, saulė ir vartojimas – kitos paros prognozės",
+                                                     "weekly averages; wind, solar and consumption are day-ahead forecasts")))
+    body.append(w_table([tr("Rodiklis", "Indicator"), tr("Per savaitę", "This week"), tr("Ankstesnė sav.", "Previous week")], rows))
+    body.append(f'<p class="mr-note">{e(tr("Šaltiniai: ENTSO-E, Elering, Litgrid, EEX, ICE (TTF). Skaičiavimai – MB Enerconsult.", "Sources: ENTSO-E, Elering, Litgrid, EEX, ICE (TTF). Calculations by MB Enerconsult."))}</p>')
+    sub = f"{range_lt(w.start, w.end)} · " + tr("kitos paros rinka", "day-ahead market") + ("" if w.complete else tr(" · savaitė dar nesibaigė", " · the week is not over yet"))
+    return w_section("mr-savaites-elektra", tr("Elektros rinka per savaitę", "Electricity market over the week"), sub, body)
+
+
+def w_legal(w: Week, acts, note) -> str:
+    if acts:
+        rows = []
+        for a in acts:
+            title = w_link(a.get("url") or a.get("nuoroda"), e(vert((a.get("pavadinimas") or "").strip())))
+            area = vert(a.get("sritis") or "")
+            pub = (a.get("paskelbta_tar") or "")[:10]
+            rows.append([title + (f"<br>{e(area)}" if area else ""), e(f"{act_inst(a)}, {pub}".strip(", ")), e((a.get("isigalioja") or "–")[:10])])
+        body = [w_table([tr("Aktas", "Act"), tr("Institucija, paskelbta", "Institution, published"), tr("Įsigalioja", "In force from")], rows)]
+    else:
+        body = [f'<p class="mr-text">{e(tr("Šią savaitę energetikai aktualių teisės aktų Teisės aktų registre nepaskelbta.", "No energy-related legal acts were published in the Register of Legal Acts this week.") if not note else tr("Energetikai aktualių teisės aktų nerasta.", "No energy-related legal acts were found."))}</p>']
+    if note:
+        body.append(f'<p class="mr-note">{e(dot(note))}</p>')
+    return w_section("mr-savaites-aktai", tr("Teisės aktai", "Legislation"), tr("Teisės aktų registre paskelbti energetikai aktualūs aktai · e-tar.lt",
+                                                                               "Energy-related acts published in the Register of Legal Acts · e-tar.lt"), body)
+
+
+def w_grants(w: Week, gr) -> str:
+    def table(xs, show_end=True):
+        rows = []
+        for x in xs:
+            name = w_link(x.get("nuoroda"), e(short_grant(x)))
+            who = vert(x.get("institucija") or "") or "–"
+            if x.get("pareiškėjai"):
+                who += f" · {vert(x['pareiškėjai'])}"
+            when = mmdd(x.get("pabaiga")) if show_end and x.get("pabaiga") else start_txt(x.get("pradžia"))
+            rows.append([f"{name}<br>{e(who)}", e(fmt_sum(x.get("suma"))), e(when)])
+        return w_table([tr("Kvietimas", "Call"), tr("Suma", "Amount"), tr("Terminas", "Deadline") if show_end else tr("Pradžia", "Opens")], rows)
+    body = []
+    if gr["nauji"]:
+        body += [w_h3(tr("Nauji ir prasideda", "New and opening")), table(gr["nauji"], show_end=False)]
+    if gr["baigiasi"]:
+        body += [w_h3(tr("Baigiasi per 14 dienų", "Closing within 14 days")), table(gr["baigiasi"])]
+    if gr["planuojami"]:
+        pl = sorted(gr["planuojami"], key=lambda x: (0 if d_iso(x.get("pradžia")) else 1, x.get("pradžia") or "", -sum_mln(x.get("suma"))))
+        body += [w_h3(tr("Planuojami", "Planned"), tr("pirmiausia – su žinoma pradžios data", "those with a known start date first")), table(pl, show_end=False)]
+    if not body:
+        body = [f'<p class="mr-text">{e(tr("Paramų pokyčių šią savaitę nėra.", "No changes in grants this week."))}</p>']
+    note = tr(f"Iš viso stebima atvirų kvietimų: {gr['atviri']}", f"Open calls monitored in total: {gr['atviri']}")
+    if gr.get("atnaujinta"):
+        note += tr(f"; būsena – {md(gr['atnaujinta']).rstrip('.')}", f"; status as of {md(gr['atnaujinta'])}")
+    body.append(f'<p class="mr-note">{e(dot(note) + tr(" Šaltiniai: APVA, ES investicijos, LEA, ILTE, Inovacijų agentūra, Energetikos ministerija.", " Sources: APVA, ES investicijos, LEA, ILTE, Innovation Agency Lithuania, Ministry of Energy."))}</p>')
+    return w_section("mr-savaites-paramos", tr("Paramos ir finansavimas", "Grants and funding"), tr("Elektros energetikos kvietimai: nauji, besibaigiantys ir planuojami",
+                                                                                                "Electricity-sector calls: new, closing and planned"), body)
+
+
+def w_news(w: Week, news) -> str:
+    o = ['<div class="mr-news-list">']
+    for n in news:
+        sev = SEV_WEB.get(n.get("svarba"))
+        cls = "mr-news" + (f" mr-sev-{sev}" if sev else "")
+        title = w_link(n.get("nuoroda"), e(A.nf(n, "pavadinimas")))
+        reg = A.region_name(n["regionas"]) if n.get("regionas") in A.REGIONS else ""
+        src = f"{vert(n.get('šaltinis') or '')} · {md((n.get('paskelbta') or '')[:10])}"
+        o.append(f'<article class="{cls}"><p class="mr-news-meta"><span class="mr-region">{e(reg)}</span><span class="mr-source">{e(src)}</span></p>'
+                 f'<h3 class="mr-news-topic">{title}</h3><p class="mr-news-text">{e(A.nf(n, "santrauka"))}</p></article>')
+    o.append("</div>")
+    return w_section("mr-savaites-naujienos", tr("Savaitės naujienos", "News of the week"),
+                     tr("Svarbiausios savaitės energetikos naujienos · šaltinis – prie kiekvienos naujienos", "The week's most important energy news · source given with each item"), o)
+
+
+def w_ahead(w: Week, items) -> str:
+    if not items:
+        return ""
+    today = w.monday
+    return w_section("mr-savaite-pries-akis", tr("Savaitė prieš akis", "The week ahead"),
+                     f"{range_lt(today, today + timedelta(days=6))} · " + tr("terminai ir įsigaliojimai", "deadlines and legislation taking effect"),
+                     [f'<p class="mr-text">– {e(t)}</p>' for _, t in items])
+
+
+def web_fragment(w: Week, parts: dict) -> str:
+    ks = parts["ks"]
+    blocks = [w_overview(w, parts["essence"]),
+              w_roots(w, ks) if ks else "",
+              w_electricity(w, parts["head"], parts["paras"]),
+              w_legal(w, parts["acts"], parts["acts_note"]),
+              w_grants(w, parts["gr"]),
+              w_news(w, parts["news"]) if parts["news"] else "",
+              w_ahead(w, parts["ahead"])]
+    return "\n\n".join(b for b in blocks if b) + "\n"
+
+
+def site_ok(frag: str) -> list[str]:
+    """Patikra pagal svetainės valymo taisykles: ko svetainė neparodytų."""
+    bad = []
+    bad += [f"klasė {c}" for cl in re.findall(r'class="([^"]*)"', frag) for c in cl.split() if not c.startswith("mr-")]
+    bad += [f"id {i}" for i in re.findall(r'\bid="([^"]*)"', frag) if not re.fullmatch(r"mr-[\w-]+", i)]
+    bad += [f"url({u})" for u in re.findall(r"url\(([^)]*)\)", frag) if not u.startswith("#mr-")]
+    html_only = re.sub(r"<svg\b.*?</svg>", "", frag, flags=re.S)
+    if "style=" in html_only:
+        bad.append("style ne SVG elemente")
+    bad += [f"nuoroda {h}" for h in re.findall(r'href="([^"]*)"', html_only) if not re.match(r"(https?://|mailto:)", h)]
+    return bad
+
+
 def main() -> None:
     args = sys.argv[1:]
     data_dir = os.path.join(ROOT, "data")
@@ -789,7 +1097,28 @@ def main() -> None:
     today = date.fromisoformat(pos[0]) if pos else datetime.now(VLN).date()
     monday = today - timedelta(days=today.weekday())
     w = Week(data_dir, monday, iki)
-    mail, subject = email(w)
+    head, paras = electricity_summary(w)
+    acts, acts_note = legal_acts(w)
+    gr = grants(w)
+    news = week_news(w)
+    parts = {"head": head, "paras": paras, "acts": acts, "acts_note": acts_note, "gr": gr, "news": news, "ks": ks_block(w),
+             "essence": essence_rows(w, acts, acts_note, gr, news), "ahead": ahead_items(w, gr, acts), "today": None}
+    try:
+        parts["today"] = today_inputs(w)
+    except Exception as exc:                          # be šiandienos apžvalgos laiškas vis tiek siunčiamas
+        print(f"Šiandienos apžvalgos duomenų nėra: {exc!r}", file=sys.stderr)
+    if not parts["ks"]:
+        print("Kainos šaknų bloko šiam pirmadieniui nėra (data/savaitė/kainos-šaknys.json) – apžvalga be jo.", file=sys.stderr)
+    mail, subject = email(w, parts)
+    frag = None
+    try:
+        frag = web_fragment(w, parts)
+        bad = site_ok(frag)
+        if bad:
+            print(f"Svetainės daliai netinka: {bad[:5]} – svetainėje savaitės apžvalgos nebus.", file=sys.stderr)
+            frag = None
+    except Exception as exc:                          # be svetainės dalies laiškas vis tiek siunčiamas
+        print(f"Svetainės dalies pagaminti nepavyko: {exc!r}", file=sys.stderr)
     os.makedirs(out_dir, exist_ok=True)
 
     def write(rel, text):
@@ -802,8 +1131,14 @@ def main() -> None:
     assert A.unsub_line() in mail
     write("laiskas-brevo.html", mail.replace(A.unsub_line(), A.brevo_footer_lines()))
     write("tema.txt", subject + "\n")
+    # svetainės dalis pirmadienio puslapiui (ataskaita.py ją įterpia, kai data.txt sutampa su ataskaitos data)
+    if frag:
+        write("skiltis.html", frag)
+    elif os.path.exists(os.path.join(out_dir, "skiltis.html")):
+        os.remove(os.path.join(out_dir, "skiltis.html"))      # kad neliktų praėjusios savaitės
     write("data.txt", monday.isoformat())
-    print(f"Savaitės apžvalga {w.start}–{w.end} ({'pilna' if w.complete else 'dalinė'}, {A.LANG}): {len(mail)} B → {out_dir}", file=sys.stderr)
+    print(f"Savaitės apžvalga {w.start}–{w.end} ({'pilna' if w.complete else 'dalinė'}, {A.LANG}): laiškas {len(mail)} B, "
+          f"svetainė {len(frag) if frag else 0} B → {out_dir}", file=sys.stderr)
 
 
 if __name__ == "__main__":
