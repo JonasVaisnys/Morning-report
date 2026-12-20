@@ -531,37 +531,34 @@ def today_entries(inp) -> list[dict]:
     return out
 
 
-def hero_text(inp) -> str:
-    """Kaip ataskaita.hero_text: kainos būsena ir veiksniai, kurie ją labiausiai lėmė."""
+def hero_parts(inp) -> tuple[str, str]:
+    """Kaip ataskaita.hero_parts: antraštė (kainos įvertinimas) ir sakinys apie veiksnius, kurie kainą labiausiai lėmė."""
     num, sgn, cap, e = A.num, A.sgn, A.cap, A.e
     if not inp.sit:
-        h = inp.hours
-        hl = lambda i: f'<span style="white-space:nowrap;">{A.hours_label(i)}</span>'
-        return (f"Daily average. The most expensive hour is {hl(h.index(max(h)))} at {num(max(h))}{NB}€/MWh, "
-                f"the cheapest {hl(h.index(min(h)))} at {num(min(h))}{NB}€/MWh.")
+        return "Daily average", ""
     k = inp.sit["kaina"]
     st = k.get("būsena") or ""
     c = {f: A.contributions(inp).get(f, 0.0) for f, _ in A.drivers(inp)}
     up = max(c.items(), key=lambda t: t[1], default=None)
     dn = min(c.items(), key=lambda t: t[1], default=None)
-    head = cap(PRICE_PHRASE.get(st) or NORMAL_PRICE) + "."
+    head = cap(PRICE_PHRASE.get(st) or NORMAL_PRICE)
     if _balanced(st, up, dn):
-        return (head + f" {cap(e(reason(inp, up[0], 1)))} ({sgn(up[1])}{NB}€/MWh) and {e(reason(inp, dn[0], -1))} "
-                f"({sgn(dn[1])}{NB}€/MWh) almost offset each other.")
+        return head, (f"{cap(e(reason(inp, up[0], 1)))} ({sgn(up[1])}{NB}€/MWh) and {e(reason(inp, dn[0], -1))} "
+                      f"({sgn(dn[1])}{NB}€/MWh) almost offset each other.")
     sign = 1 if float(k["lt"]) - float(k["norma"]) >= 0 else -1
     same = sorted([(f, v) for f, v in c.items() if v * sign >= 5], key=lambda t: -abs(t[1]))[:3]
     opp = sorted([(f, v) for f, v in c.items() if v * sign <= -5], key=lambda t: -abs(t[1]))[:1]
     txt = ""
     if same:
         f0, v0 = same[0]
-        txt = f" The price is pushed {'up' if sign > 0 else 'down'} most by {e(reason(inp, f0, sign))} ({sgn(v0)}{NB}€/MWh)"
+        txt = f"The price is pushed {'up' if sign > 0 else 'down'} most by {e(reason(inp, f0, sign))} ({sgn(v0)}{NB}€/MWh)"
         rest = [f"{e(reason(inp, f, sign, intense=False))} ({sgn(v)})" for f, v in same[1:] if abs(v) >= 0.3 * abs(v0)]
         txt += (", followed by " + join(rest) if rest else "") + "."
     if opp:
         f, v = opp[0]
         bit = "slightly " if same and abs(v) < 0.4 * abs(same[0][1]) else ""
-        txt += f" {cap(e(reason(inp, f, -sign, intense=False)))} {bit}pushes it {'down' if sign > 0 else 'up'} ({sgn(v)}{NB}€/MWh)."
-    return head + txt
+        txt += (" " if txt else "") + f"{cap(e(reason(inp, f, -sign, intense=False)))} {bit}pushes it {'down' if sign > 0 else 'up'} ({sgn(v)}{NB}€/MWh)."
+    return head, txt
 
 
 def hooks(inp) -> list[tuple[str, str]]:

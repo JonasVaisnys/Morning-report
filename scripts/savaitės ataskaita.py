@@ -608,7 +608,8 @@ def chain_sentence(ks: dict) -> str | None:
 # svetainėje, pirmadienio Morning Report puslapyje (Jono sprendimas 2026-12-19).
 
 def more_link(url: str, text: str) -> str:
-    return m_p(m_a(url, e(text) + f"{NB}→", INK), 13, 19, INK2, " padding-top:10px; font-weight:bold;")
+    """Kvietimas į svetainę skyriaus pabaigoje – ta pati juosta kaip kasdieniame laiške."""
+    return A.m_more(url, text)
 
 
 def ml(url, html_text: str) -> str:
@@ -661,11 +662,14 @@ def mail_today_overview(w: Week, inp) -> str:
 
 def mail_band(w: Week) -> str:
     """Ryški juosta, kuri atskiria savaitės apžvalgą nuo šiandienos apžvalgos."""
+    # tamsi figūra su tinkleliu, kaip kasdienio laiško pirmasis ekranas; tinklelis – atskirame langelyje be paraščių
     return (f'<tr><td style="height:30px; line-height:30px; font-size:0;">&nbsp;</td></tr>'
-            f'<tr><td class="mr-px" bgcolor="{INK}" style="padding:16px 36px 15px; background:{INK};">'
-            + m_p(tr("Savaitinė apžvalga", "Weekly review"), 20, 26, "#FFFFFF", " font-weight:bold;")
-            + m_p(e(period(w) + " · " + tr("kas lėmė kainas ir kas laukia šią savaitę", "what drove prices and what lies ahead this week")),
-                  13, 19, "#C9D3E3", " padding-top:3px;")
+            f'<tr><td bgcolor="{A.D_BG}" style="background-color:{A.D_BG};{A.GRID_DARK}">'
+            + m_table('<tr><td class="mr-px" style="padding:16px 36px 15px;">'
+                      + m_p(tr("Savaitinė apžvalga", "Weekly review"), 20, 26, "#FFFFFF", " font-weight:bold;")
+                      + m_p(e(period(w) + " · " + tr("kas lėmė kainas ir kas laukia šią savaitę", "what drove prices and what lies ahead this week")),
+                            13, 19, A.D_TEXT2, " padding-top:3px;")
+                      + "</td></tr>")
             + "</td></tr>")
 
 
@@ -762,18 +766,11 @@ def mail_ahead(w: Week, items) -> str:
 def email(w: Week, parts: dict) -> tuple[str, str]:
     head, paras = parts["head"], parts["paras"]
     acts, acts_note, gr, news, ks = parts["acts"], parts["acts_note"], parts["gr"], parts["news"], parts["ks"]
-    rows = []
-    rows.append(m_tr(m_table(
-        f'<tr><td style="padding:0 0 12px; border-bottom:1px solid #A6A6A6; font-family:{FONT}; font-size:20px; line-height:26px; font-weight:bold; letter-spacing:0.02em; color:{INK};">{m_a(A.site_url(), "Enerconsult", INK, False)}</td>'
-        f'<td align="right" style="padding:0 0 12px; border-bottom:1px solid #A6A6A6; font-family:{FONT}; font-size:12px; line-height:26px; font-style:italic; color:{INK3}; text-align:right;">{tr("kas pirmadienį", "every Monday")}</td></tr>'),
-        "24px 36px 0"))
-    sub = tr(f"Savaitės apžvalga · {period(w)}", f"Weekly review · {period(w)}")
-    rows.append(m_tr(m_p("Morning Report", 26, 32, INK, " font-weight:bold;") + m_p(sub, 14, 20, INK, " padding-top:2px;")
-                     + m_p(tr("Šiandienos apžvalga ir praėjusios savaitės išvados. Schema, lentelės ir visi sąrašai su nuorodomis – svetainėje.",
-                              "Today's overview and last week's conclusions. The map, tables and full lists with links are on the website."),
-                           12, 18, INK3, " font-style:italic; padding-top:2px;"),
-                     "18px 36px 0"))
-    rows.append(m_tr(A.m_button(week_url(w), tr("Atidaryti svetainėje →", "Open on the website →")), "14px 36px 0"))
+    # antraštė – bendra su kasdieniu laišku (gintaro linija, „Enerconsult · …“, pavadinimas, laikotarpis ir nuoroda į svetainę)
+    rows = A.mail_masthead(e(tr(f"Savaitės apžvalga · {period(w)}", f"Weekly review · {period(w)}")),
+                           (week_url(w), tr("Atidaryti svetainėje", "Open on the website")),
+                           tr("Šiandienos apžvalga ir praėjusios savaitės išvados. Schema, lentelės ir visi sąrašai su nuorodomis – svetainėje.",
+                              "Today's overview and last week's conclusions. The map, tables and full lists with links are on the website."))
     if not w.complete:
         rows.append(m_tr(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#FFF4DC" style="padding:10px 12px; background:#FFF4DC; border-left:4px solid #F2A93B;">'
                          + m_p(e(dot(tr(f"Peržiūra: duomenys iki {md(w.end.isoformat())}", f"Preview: data up to {md(w.end.isoformat())}"))), 13, 19, INK) + "</td></tr></table>", "16px 36px 0"))
@@ -807,35 +804,7 @@ def email(w: Week, parts: dict) -> tuple[str, str]:
                      "26px 36px 28px"))
     body = "\n".join(rows)
     pre = (roots_texts(ks)[0] if ks and roots_texts(ks)[0] else head)
-    html_ = f'''<!doctype html>
-<html lang="{A.LANG}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="x-apple-disable-message-reformatting">
-<meta name="format-detection" content="telephone=no, date=no, address=no">
-<style>
-@media only screen and (max-width: 480px) {{
-  .mr-px {{ padding-left: 16px !important; padding-right: 16px !important; }}
-  .mr-outer {{ padding: 8px 0 !important; }}
-}}
-</style>
-<title>Morning Report · {tr("savaitės apžvalga", "weekly review")} · {e(range_lt(w.start, w.end))}</title>
-</head>
-<body style="margin:0; padding:0; background:#F2F2F2;">
-<div style="display:none; max-height:0; overflow:hidden; mso-hide:all;">{e(pre)}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F2F2F2" style="background:#F2F2F2;">
-<tr><td class="mr-outer" align="center" style="padding:24px 10px;">
-<!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="max-width:600px; background:#FFFFFF; border-collapse:collapse;">
-{body}
-</table>
-<!--[if mso]></td></tr></table><![endif]-->
-</td></tr>
-</table>
-</body>
-</html>
-'''
+    html_ = A.mail_document(f"Morning Report · {tr('savaitės apžvalga', 'weekly review')} · {range_lt(w.start, w.end)}", pre, body)
     subject = f"Morning Report · {tr('savaitės apžvalga', 'weekly review')} · {range_lt(w.start, w.end)} · LT {num(float(w.W.LT.mean()), 0)} €/MWh".replace(NB, " ")
     return html_, subject
 

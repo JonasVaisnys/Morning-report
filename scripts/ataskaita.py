@@ -73,6 +73,16 @@ RAISE_BAR, LOWER_BAR, OTHER_BAR = "#C55A11", "#2B5797", "#808080"
 RAISE_TXT, LOWER_TXT = "#A84A0C", "#2B5797"
 SEV_COLOR = {"kritinė": "#C00000", "didelė": "#C55A11", "vidutinė": "#BF8F00", "maža": "#808080"}
 FONT = "'Segoe UI', Arial, Helvetica, sans-serif"
+MONO = "'IBM Plex Mono', Consolas, Menlo, Monaco, 'Courier New', monospace"     # antraštėlės ir ašių skaičiai, kaip svetainėje
+# svetainės (enerconsult.lt/morning-report) spalvos ir fonai – laiškas turi atrodyti kaip to puslapio dalis
+PAPER, ACCENT, GREEN, STEEL, D_TEXT2, D_AXIS = "#F4F5F2", "#F2A93B", "#4CC38A", "#8FA3C0", "#C5D1E3", "#41557A"
+GRID_LIGHT = (" background-image:linear-gradient(rgba(22,38,76,.086) 1px, transparent 1px), linear-gradient(90deg, rgba(22,38,76,.086) 1px, transparent 1px),"
+              " linear-gradient(rgba(22,38,76,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(22,38,76,.04) 1px, transparent 1px);"
+              " background-size:40px 40px, 40px 40px, 8px 8px, 8px 8px;")       # milimetrinis popierius, kaip svetainės fone
+GRID_DARK = (" background-image:linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);"
+             " background-size:40px 40px;")                                    # tinklelis tamsiose figūrose
+WD_SHORT = ["pirm.", "antr.", "treč.", "ketv.", "penkt.", "šešt.", "sekm."]
+WD_SHORT_EN = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
 # Laiško nuorodos (2026-11-19 sprendimas: laiške – nuorodos į svetainę, turinys lieka laiške)
 SITE_URL = "https://enerconsult.lt/"
@@ -1431,6 +1441,7 @@ def block_grants(inp: Inputs) -> str:
 
 # ─── šiandien: terminai ir įsigaliojimai (lėti procesai – savaitės apžvalgoje) ──
 
+NEWS_MAX = 8            # tiek naujienų kasdieniame laiške; jei jų daugiau – nuoroda į visas svetainėje
 DAILY_SLOW = False      # teisės aktų ir paramų sąrašai kasdieniame laiške (2026-11-20 sprendimas: jie – savaitės apžvalgoje)
 
 
@@ -1473,13 +1484,22 @@ def today_text(x: dict) -> str:
     return f"{x['įvadas']}: {x['pavadinimas']}{inst}."
 
 
-def today_html(x: dict, link_style: str = "") -> str:
-    """Kaip today_text, bet pavadinimas – nuoroda į kvietimą ar e-TAR (jei ji žinoma)."""
-    name = e(x["pavadinimas"])
+def shorten(text: str, limit: int) -> str:
+    """Tekstas, sutrumpintas ties žodžio riba, su daugtaškiu."""
+    if len(text) <= limit:
+        return text
+    cut = text[:limit].rsplit(" ", 1)[0].rstrip(" ,;:–-„\"")
+    return cut + "…"
+
+
+def today_html(x: dict, link_style: str = "", limit: int | None = None) -> str:
+    """Kaip today_text, bet pavadinimas – nuoroda į kvietimą ar e-TAR (jei ji žinoma); limit – ilgiausias rodomas pavadinimas."""
+    name = e(shorten(x["pavadinimas"], limit) if limit else x["pavadinimas"])
     if x.get("nuoroda"):
         name = f'<a href="{ea(clean_url(x["nuoroda"]))}"' + (f' style="{link_style}"' if link_style else "") + f">{name}</a>"
     inst = f" ({e(x['institucija'])})" if x.get("institucija") else ""
-    return f"{e(x['įvadas'])}: {name}{inst}."
+    cut = bool(limit) and len(x["pavadinimas"]) > limit and not inst       # po daugtaškio taško nebereikia
+    return f"{e(x['įvadas'])}: {name}{inst}" + ("" if cut else ".")
 
 
 def today_items(inp: Inputs) -> list[str]:
@@ -1569,9 +1589,15 @@ def mr_day_url(d: date, anchor: str | None = None) -> str:
     return f"{mr_url()}?data={d.isoformat()}" + (f"#{anchor}" if anchor else "")
 
 
+def m_gap(h: int) -> str:
+    return f'<div style="height:{h}px; line-height:{h}px; font-size:0;">&nbsp;</div>'
+
+
 def m_more(url: str, text: str) -> str:
-    """Kvietimas pažiūrėti svetainėje (laiško skyriaus pabaigoje)."""
-    return m_p(m_a(url, e(text) + f"{NB}→", INK), 13, 19, INK2, " padding-top:12px; font-weight:bold;")
+    """Kvietimas į svetainę skyriaus pabaigoje: juosta popieriaus fone su gintaro kraštu ir rodykle."""
+    return m_gap(14) + m_table(
+        f'<tr><td bgcolor="{PAPER}" style="padding:10px 14px; background:{PAPER}; border-left:3px solid {ACCENT}; font-family:{FONT}; font-size:13px; '
+        f'line-height:19px; font-weight:bold; color:{INK};"><a href="{ea(url)}" style="color:{INK}; text-decoration:none;">{e(text)}{NB}→</a></td></tr>')
 
 
 def m_a(url: str, text: str, color: str = INK, underline: bool = True) -> str:
@@ -1579,11 +1605,13 @@ def m_a(url: str, text: str, color: str = INK, underline: bool = True) -> str:
     return f'<a href="{ea(url)}" style="color:{color}; text-decoration:{deco};">{text}</a>'
 
 
-def m_button(url: str, text: str) -> str:
-    # spalva ir paraštės – langelyje, kad mygtukas atrodytų vienodai ir Outlook kompiuteryje
+def m_button(url: str, text: str, dark: bool = False) -> str:
+    # spalva ir paraštės – langelyje, kad mygtukas atrodytų vienodai ir Outlook kompiuteryje; kampai statūs, kaip svetainėje;
+    # dark – baltas mygtukas tamsioje figūroje
+    bg, fg = ("#FFFFFF", INK) if dark else (INK, "#FFFFFF")
     return (f'<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;"><tr>'
-            f'<td bgcolor="{INK}" style="padding:9px 18px; background:{INK}; border-radius:3px;">'
-            f'<a href="{ea(url)}" style="font-family:{FONT}; font-size:13px; line-height:18px; font-weight:bold; color:#FFFFFF; text-decoration:none;">{text}</a>'
+            f'<td bgcolor="{bg}" style="padding:10px 18px; background:{bg};">'
+            f'<a href="{ea(url)}" style="font-family:{FONT}; font-size:13px; line-height:18px; font-weight:bold; color:{fg}; text-decoration:none;">{text}</a>'
             f'</td></tr></table>')
 
 
@@ -1607,17 +1635,24 @@ def brevo_footer_lines() -> str:
             + m_a(mailto, MR_MAILBOX, INK2) + ".")
 
 
-def m_section(title: str, caption: str | None, inner: str, first=False) -> str:
-    top = "" if first else f"border-top:1px solid {LINE}; padding-top:18px;"
+def m_section(title: str, caption: str | None, inner: str, first=False, strong=False) -> str:
+    """Laiško skyrius. strong – pagrindinis numeruotas skyrius: virš jo stora tamsi linija (lentelės langeliu – matoma ir Outlook)."""
     cap_html = m_p(caption, 12, 18, INK3, " font-style:italic;") if caption else ""
-    return m_tr(f'<div style="{top}">' + m_p(title, 18, 24, INK, " font-weight:bold;") + cap_html
-                + f'<div style="height:12px; line-height:12px; font-size:0;">&nbsp;</div>{inner}</div>')
+    if strong:
+        rule = m_table(f'<tr><td height="2" bgcolor="{INK}" style="height:2px; background:{INK}; font-size:1px; line-height:1px; mso-line-height-rule:exactly;">&nbsp;</td></tr>')
+        return m_tr(rule + m_gap(14) + m_p(title, 20, 26, INK, " font-weight:bold;") + cap_html + m_gap(12) + inner, "30px 36px 0")
+    top = "" if first else f"border-top:1px solid {LINE}; padding-top:18px;"
+    return m_tr(f'<div style="{top}">' + m_p(title, 18, 24, INK, " font-weight:bold;") + cap_html + m_gap(12) + f'{inner}</div>')
 
 
-def m_sub(title: str, caption: str | None = None) -> str:
+def m_sub(title: str, caption: str | None = None, link: tuple[str, str] | None = None, first: bool = False) -> str:
+    """Skyriaus dalies antraštė; link – (adresas, tekstas): maža nuoroda į svetainę antraštės dešinėje."""
     c = m_p(caption, 11, 16, INK3) if caption else ""
-    return f'<div style="height:16px; line-height:16px; font-size:0;">&nbsp;</div>' + m_p(title, 14, 20, INK, " font-weight:bold;") + c + \
-        '<div style="height:6px; line-height:6px; font-size:0;">&nbsp;</div>'
+    t = m_p(title, 14, 20, INK, " font-weight:bold;")
+    if link:
+        t = m_table(f'<tr><td valign="bottom" style="padding:0;">{t}</td><td align="right" valign="bottom" style="padding:0 0 0 8px; font-family:{FONT}; '
+                    f'font-size:12px; line-height:20px; font-weight:bold; text-align:right; white-space:nowrap;">{m_a(link[0], e(link[1]) + f"{NB}→", INK)}</td></tr>')
+    return ("" if first else m_gap(18)) + t + c + m_gap(6)
 
 
 def m_th(cells: list[tuple[str, str, str]]) -> str:
@@ -1637,13 +1672,13 @@ def m_bar(width_pct: float, color: str, align="left") -> str:
             f'<tr><td height="12" bgcolor="{color}" style="height:12px; background:{color}; font-size:0; line-height:0;">&nbsp;</td></tr></table>')
 
 
-# ─── laiško pradžia: „Per 30 sekundžių“ (Jono užduotis 2026-12-20) ──────────
-# Laiške – aukšto lygio santrauka su išvadomis; prie naujienų, paramų ir teisės aktų – nuorodos į šaltinius (… ↗),
-# prie elektros ir rinkų išvadų – kvietimai į svetainę (… →), kur žemėlapis, grafikai ir visos detalės.
-
-HERO_LIGHT, HERO_TEXT = "#C9D3E3", "#E4E9F1"     # šviesus tekstas tamsiame fone
-TEASER_BG, ACCENT = "#EEF2F8", "#F2A93B"
-
+# ─── laiškas: pirmasis ekranas, kainos, priežastys, aktualijos (Jono užduotis 2026-12-20) ──
+# Tikslai: 1) aiškiai ir tiksliai įvardyti šiandienos situaciją – kainas, priežastis, aktualijas;
+#          2) vesti į svetainę – kiekviena išvada turi nuorodą ten, kur žemėlapis, grafikai ir visos detalės.
+# Išvaizda – kaip svetainės Morning Report puslapio: popieriaus fonas su tinkleliu, tamsios figūros, gintaro
+# akcentas, statūs kampai. Tinklelis – CSS gradientas: pašto programose, kurios jo nerodo (Outlook kompiuteryje),
+# lieka lygus fonas. Prie naujienų, paramų ir teisės aktų – nuorodos į šaltinius (↗), prie elektros ir rinkų
+# išvadų – kvietimai į svetainę (→). Grafikai – lentelės langeliais: SVG ir paveikslėlių pašto programos patikimai nerodo.
 
 def m_go(url: str, text: str, color: str = INK) -> str:
     """Kvietimas į Morning Report svetainę: „Kodėl? →“."""
@@ -1656,38 +1691,61 @@ def m_src(url: str, html_text: str, color: str = INK, bold: bool = False) -> str
             f'{html_text}</a>')
 
 
-def hero_text(inp: Inputs) -> str:
-    """Pirmojo ekrano tekstas: kainos būsena ir veiksniai, kurie ją labiausiai lėmė (iki trijų, su €/MWh)."""
+def m_dark(inner: str, pad: str = "20px 20px 22px") -> str:
+    """Tamsi figūra kaip svetainėje. Tinklelis – atskirame langelyje be paraščių: jei pašto programa gradiento
+    nerodo ar pašalina visą to langelio stilių, lieka lygus tamsus fonas (bgcolor), o turinio paraštės nenukenčia."""
+    return m_table(f'<tr><td bgcolor="{D_BG}" style="background-color:{D_BG};{GRID_DARK}">'
+                   + m_table(f'<tr><td style="padding:{pad};">{inner}</td></tr>') + "</td></tr>")
+
+
+def m_tiles(cells: list[tuple[str, str, str, str]]) -> str:
+    """Rodiklių juosta popieriaus fone: (pavadinimas, reikšmė, vienetai, pastaba – HTML)."""
+    w = 100 // len(cells)
+    tds = ""
+    for i, (label, value, unit, note) in enumerate(cells):
+        u = f'<span style="font-size:11px; line-height:14px; font-weight:normal; color:{INK3};">{NB}{e(unit)}</span>' if unit else ""
+        tds += (f'<td width="{w}%" valign="top" bgcolor="{PAPER}" style="padding:9px 8px 10px 10px; background:{PAPER}; border-left:{"0" if i == 0 else "3px solid #FFFFFF"};">'
+                + m_p(e(label), 11, 15, INK3, " font-weight:bold;")
+                + f'<p style="margin:0; padding-top:3px; font-family:{FONT}; font-size:18px; line-height:24px; font-weight:bold; color:{INK}; white-space:nowrap;">{value}{u}</p>'
+                + (m_p(note, 11, 15, INK3, " padding-top:2px;") if note else "") + "</td>")
+    return m_table(f"<tr>{tds}</tr>")
+
+
+def _px_bar(px: int, color: str) -> str:
+    """Vienas grafiko stulpelis: lentelės langelis nurodyto aukščio (veikia ir Outlook kompiuteryje)."""
+    return (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
+            f'<td height="{px}" bgcolor="{color}" style="font-size:1px;line-height:1px;mso-line-height-rule:exactly">&nbsp;</td></tr></table>')
+
+
+def hero_parts(inp: Inputs) -> tuple[str, str]:
+    """Pirmojo ekrano antraštė (kainos įvertinimas) ir sakinys apie veiksnius, kurie kainą labiausiai lėmė (iki trijų, su €/MWh)."""
     if LANG == "en":
-        return en().hero_text(inp)
+        return en().hero_parts(inp)
     if not inp.sit:
-        h = inp.hours
-        hl = lambda i: f'<span style="white-space:nowrap;">{hours_label(i)}</span>'
-        return (f"Paros vidurkis. Brangiausia {hl(h.index(max(h)))} – {num(max(h))}{NB}€/MWh, "
-                f"pigiausia {hl(h.index(min(h)))} – {num(min(h))}{NB}€/MWh.")
+        return "Paros vidurkis", ""
     k = inp.sit["kaina"]
     st = k.get("būsena") or ""
     c = {f: contributions(inp).get(f, 0.0) for f, _ in drivers(inp)}
     up = max(c.items(), key=lambda t: t[1], default=None)
     dn = min(c.items(), key=lambda t: t[1], default=None)
-    head = cap(PRICE_PHRASE.get(st) or "įprasta kaina šiam metų laikui") + "."
+    head = cap(PRICE_PHRASE.get(st) or "įprasta kaina šiam metų laikui")
     if st not in PRICE_PHRASE and up and dn and up[1] >= 15 and dn[1] <= -15 and min(up[1], -dn[1]) >= 0.6 * max(up[1], -dn[1]):
-        return (head + f" {cap(e(reason(inp, up[0], 1)))} ({sgn(up[1])}{NB}€/MWh) ir {e(reason(inp, dn[0], -1))} "
-                f"({sgn(dn[1])}{NB}€/MWh) beveik atsveria vienas kitą.")
+        return head, (f"{cap(e(reason(inp, up[0], 1)))} ({sgn(up[1])}{NB}€/MWh) ir {e(reason(inp, dn[0], -1))} "
+                      f"({sgn(dn[1])}{NB}€/MWh) beveik atsveria vienas kitą.")
     sign = 1 if float(k["lt"]) - float(k["norma"]) >= 0 else -1
     same = sorted([(f, v) for f, v in c.items() if v * sign >= 5], key=lambda t: -abs(t[1]))[:3]
     opp = sorted([(f, v) for f, v in c.items() if v * sign <= -5], key=lambda t: -abs(t[1]))[:1]
     txt = ""
     if same:
         f0, v0 = same[0]
-        txt = f" Kainą labiausiai {'kelia' if sign > 0 else 'mažina'} {e(reason(inp, f0, sign))} ({sgn(v0)}{NB}€/MWh)"
+        txt = f"Kainą labiausiai {'kelia' if sign > 0 else 'mažina'} {e(reason(inp, f0, sign))} ({sgn(v0)}{NB}€/MWh)"
         rest = [f"{e(reason(inp, f, sign, intense=False))} ({sgn(v)})" for f, v in same[1:] if abs(v) >= 0.3 * abs(v0)]
         txt += (", taip pat " + join_lt(rest) if rest else "") + "."
     if opp:
         f, v = opp[0]
         bit = "šiek tiek " if same and abs(v) < 0.4 * abs(same[0][1]) else ""
-        txt += f" {cap(bit + ('mažina' if sign > 0 else 'kelia'))} {e(reason(inp, f, -sign, intense=False))} ({sgn(v)}{NB}€/MWh)."
-    return head + txt
+        txt += (" " if txt else "") + f"{cap(bit + ('mažina' if sign > 0 else 'kelia'))} {e(reason(inp, f, -sign, intense=False))} ({sgn(v)}{NB}€/MWh)."
+    return head, txt
 
 
 def hooks(inp: Inputs) -> list[tuple[str, str]]:
@@ -1715,38 +1773,122 @@ def hooks(inp: Inputs) -> list[tuple[str, str]]:
     return out[:2]
 
 
+def _px_stack(segs: list[tuple[int, str]]) -> str:
+    """Stulpelis iš kelių dalių (iš viršaus žemyn): lentelė su po vieną nurodyto aukščio langelį kiekvienai daliai;
+    dalis be spalvos – tarpas (matosi figūros fonas)."""
+    rows = "".join(f'<tr><td height="{px}"' + (f' bgcolor="{col}"' if col else "") + ' style="font-size:1px;line-height:1px;mso-line-height-rule:exactly">&nbsp;</td></tr>'
+                   for px, col in segs if px > 0)
+    return f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">{rows}</table>' if rows else "&nbsp;"
+
+
+def m_hours_chart(h: list[float], norma: float | None = None, height: int = 72) -> str:
+    """Valandinių kainų stulpeliai tamsioje figūroje. Ašis nuo nulio (kaip svetainės grafike); neigiamos kainos – stulpeliai žemyn.
+    Jei žinoma kaina įprastomis sąlygomis (norma), per visą grafiką eina jos lygio linija, o stulpelio dalis virš jos – oranžinė
+    (ta pati spalva kaip „kelia kainą“). Po ašimi – žymos ties pigiausia (žalia) ir brangiausia (gintarinė) valanda;
+    po grafiku – jų laikas, kaina ir skirtumas."""
+    n, hi, lo = len(h), max(h), min(h)
+    ref = float(norma) if isinstance(norma, (int, float)) and norma > 0 else None
+    top, neg = max(hi, ref or 0.0, 0.0), max(-lo, 0.0)
+    if n < 2 or top + neg <= 0:
+        return ""
+    hn = max(8, round(height * neg / (top + neg))) if neg else 0
+    hp = max(8, height - hn) if top else 0
+    i_lo, i_hi = h.index(lo), h.index(hi)
+    w = f"{100 / n:.2f}%"
+    px = lambda v: max(0, round(hp * v / top)) if top else 0
+    above = False
+    r = px(ref) if ref else 0                      # įprastos kainos lygis taškais nuo ašies
+    cols = ""
+    for v in h:
+        if not ref or r < 3:
+            segs = [(max(2, px(v)), STEEL)] if v > 0 else []
+        elif v >= ref:                             # virš įprastos: oranžinė dalis, lygio linija, stulpelis iki įprastos kainos
+            segs = [(px(v) - r, RAISE_BAR), (1, D_INK), (r - 1, STEEL)]
+            above = above or px(v) - r > 0
+        else:                                      # žemiau įprastos: lygio linija, tarpas, stulpelis
+            base = min(max(2, px(v)), r - 1) if v > 0 else 0
+            segs = [(1, D_INK), (r - 1 - base, None), (base, STEEL)]
+        cols += f'<td width="{w}" height="{hp}" valign="bottom" style="padding:0 1px;font-size:1px;line-height:1px">{_px_stack(segs)}</td>'
+    line = 'style="font-size:1px;line-height:1px;mso-line-height-rule:exactly"'
+    rows = (f"<tr>{cols}</tr>" if hp else "") + f'<tr><td colspan="{n}" height="1" bgcolor="{D_AXIS}" {line}>&nbsp;</td></tr>'
+    if hn:
+        rows += "<tr>" + "".join(
+            f'<td width="{w}" height="{hn}" valign="top" style="padding:0 1px;font-size:1px;line-height:1px">'
+            + _px_stack([(max(2, round(hn * -v / neg)), "#5E8FD6")] if v < 0 else []) + "</td>" for v in h) + "</tr>"
+    if hi > lo:                                   # žymos po ašimi: pigiausia ir brangiausia valanda
+        marks, at = "", 0
+        for i, col in sorted(((i_lo, GREEN), (i_hi, ACCENT))):
+            if i > at:
+                marks += f'<td colspan="{i - at}" height="4" {line}>&nbsp;</td>'
+            marks += f'<td height="4" style="padding:1px 1px 0;font-size:1px;line-height:1px">{_px_stack([(3, col)])}</td>'
+            at = i + 1
+        if at < n:
+            marks += f'<td colspan="{n - at}" height="4" {line}>&nbsp;</td>'
+        rows += f"<tr>{marks}</tr>"
+    ticks = ""
+    for t in range(0, n, 6):
+        ticks += (f'<td colspan="{min(6, n - t)}" align="left" style="padding:2px 0 0 1px; font-family:{MONO}; font-size:10px; line-height:13px; color:{D_MUTED}; text-align:left;">'
+                  + (tr(f"0{NB}val.", f"0{NB}h") if t == 0 else str(t)) + "</td>")
+    chart = (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse; table-layout:fixed;">'
+             f'{rows}<tr>{ticks}</tr></table>')
+    key = ""
+    if ref and r >= 3:
+        bits = [f'<span style="color:{D_INK};">–{NB}–</span>{NB}' + tr("įprasta", "normal") + f"{NB}({num(ref, 0)})"] \
+            + ([f'<span style="color:{RAISE_BAR};">■</span>{NB}' + tr(f"virš{NB}jos", f"above{NB}it")] if above else [])
+        key = (f'<td align="right" valign="bottom" style="padding:0 0 0 8px; font-family:{FONT}; font-size:11px; line-height:15px; color:{D_MUTED}; text-align:right;">'
+               + f"{NB}{NB} ".join(bits) + "</td>")
+    head = m_table(f'<tr><td valign="bottom" style="padding:0; font-family:{MONO}; font-size:11px; line-height:15px; color:{D_MUTED}; white-space:nowrap;">'
+                   + tr("Kaina per parą, €/MWh", "Price by hour, €/MWh") + f"</td>{key}</tr>")
+    cells = ((GREEN, tr("Pigiausia", "Cheapest"), hours_label(i_lo), num(lo)), (ACCENT, tr("Brangiausia", "Most expensive"), hours_label(i_hi), num(hi)),
+             (None, tr("Skirtumas", "Spread"), "€/MWh", num(round(hi, 1) - round(lo, 1))))
+    leg = ""
+    for i, (col, a, b, v) in enumerate(cells):
+        mark = f'<span style="color:{col};">■</span>{NB}' if col else ""
+        leg += (f'<td width="{(34, 37, 29)[i]}%" valign="top" style="padding:10px 6px 0 0;">'
+                + m_p(mark + e(a), 11, 15, D_MUTED, " font-weight:bold; white-space:nowrap;") + m_p(e(b), 11, 15, D_MUTED, " white-space:nowrap;")
+                + m_p(v, 18, 24, "#FFFFFF", " font-weight:bold; padding-top:2px;") + "</td>")
+    return head + m_gap(8) + chart + m_table(f"<tr>{leg}</tr>")
+
+
 def mail_hero(inp: Inputs) -> str:
-    """Pirmasis ekranas: šiandienos kaina dideliais skaičiais, nuokrypis nuo įprastos, kodėl – ir kvietimas į analizę."""
+    """Pirmasis ekranas – tamsi figūra kaip svetainėje: kaina, nuokrypis nuo įprastos, įvertinimas ir priežastys,
+    valandinių kainų stulpeliai ir kvietimas į analizę svetainėje."""
     s, d = inp.sit, inp.day
+    head, body = hero_parts(inp)
     chip = ""
     if s:
         k = s["kaina"]
         diff = float(k["lt"]) - float(k["norma"])
         col = RAISE_BAR if round(diff) > 0 else LOWER_BAR if round(diff) < 0 else INK3
-        # žyma – eilutinis elementas (ne lentelė su align), kad paaiškinimas būtų po ja, o ne šone
-        chip = (f'<td align="right" valign="top" style="padding:4px 0 0 10px; text-align:right;">'
-                f'<span style="display:inline-block; padding:5px 9px; background:{col}; border-radius:3px; font-family:{FONT}; font-size:15px; '
-                f'line-height:19px; font-weight:bold; color:#FFFFFF; white-space:nowrap;">{sgn(diff)}{NB}€/MWh</span>'
-                + m_p(tr(f"nuo kainos įprastomis<br>sąlygomis ({num(k['norma'], 0)}{NB}€/MWh)", f"vs. the price under<br>normal conditions ({num(k['norma'], 0)}{NB}€/MWh)"),
-                      11, 15, HERO_LIGHT, " padding-top:6px; text-align:right;")
-                + "</td>")
+        note = tr(f"nuo kainos įprastomis<br>sąlygomis ({num(k['norma'], 0)}{NB}€/MWh)", f"vs. the price under<br>normal conditions ({num(k['norma'], 0)}{NB}€/MWh)")
+        # žyma ir paaiškinimas – atskirose tos pačios lentelės eilutėse, kad paaiškinimas visur būtų po žyma, o ne šalia
+        chip = (f'<td align="right" valign="top" style="padding:6px 0 0 10px;">'
+                f'<table role="presentation" align="right" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">'
+                f'<tr><td align="right" style="padding:0;"><table role="presentation" align="right" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr>'
+                f'<td bgcolor="{col}" style="padding:4px 9px; background:{col}; font-family:{FONT}; font-size:15px; line-height:20px; font-weight:bold; color:#FFFFFF; white-space:nowrap;">'
+                f'{sgn(diff)}{NB}€/MWh</td></tr></table></td></tr>'
+                f'<tr><td align="right" style="padding:6px 0 0; font-family:{FONT}; font-size:11px; line-height:15px; color:{D_MUTED}; text-align:right;">{note}</td></tr>'
+                f'</table></td>')
     price = (f'<td valign="top" style="padding:0;">'
-             + m_p(tr("Elektra šiandien · Lietuva, kitos paros rinka", "Electricity today · Lithuania, day-ahead market"), 12, 18, HERO_LIGHT)
-             + f'<p style="margin:0; padding-top:2px; font-family:{FONT}; font-size:38px; line-height:44px; font-weight:bold; color:#FFFFFF; white-space:nowrap;">'
-             f'{num(inp.price)}<span style="font-size:16px; line-height:20px; font-weight:normal; color:{HERO_LIGHT};">{NB}€/MWh</span></p></td>')
-    btn = (f'<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;"><tr>'
-           f'<td bgcolor="#FFFFFF" style="padding:9px 16px; background:#FFFFFF; border-radius:3px;">'
-           f'<a href="{ea(mr_day_url(d, "mr-elektra"))}" style="font-family:{FONT}; font-size:13px; line-height:18px; font-weight:bold; color:{INK}; text-decoration:none;">'
-           + e(tr("Kodėl? Analizė ir rinkos žemėlapis", "Why? The analysis and the market map") if s
-               else tr("Valandinių kainų grafikas svetainėje", "The hourly price chart on the website")) + f"{NB}→</a></td></tr></table>")
-    inner = (m_table(f"<tr>{price}{chip}</tr>")
-             + m_p(hero_text(inp), 15, 22, HERO_TEXT, " padding-top:10px;")
-             + '<div style="height:14px; line-height:14px; font-size:0;">&nbsp;</div>' + btn)
-    return m_tr(m_table(f'<tr><td bgcolor="{INK}" style="padding:18px 20px 20px; background:{INK}; border-radius:4px;">{inner}</td></tr>'), "16px 36px 0")
+             f'<p style="margin:0; font-family:{FONT}; font-size:40px; line-height:46px; font-weight:bold; color:#FFFFFF; white-space:nowrap;">'
+             f'{num(inp.price)}<span style="font-size:16px; line-height:20px; font-weight:normal; color:{D_MUTED};">{NB}€/MWh</span></p></td>')
+    inner = (f'<p style="margin:0; font-family:{MONO}; font-size:11px; line-height:16px; color:{D_MUTED};">'
+             + tr("Elektra šiandien · Lietuva, kitos paros rinka", "Electricity today · Lithuania, day-ahead market") + "</p>"
+             + m_gap(4) + m_table(f"<tr>{price}{chip}</tr>")
+             + m_p(e(head), 20, 26, "#FFFFFF", " font-weight:bold; padding-top:12px;"))
+    if body:
+        inner += m_p(body, 14, 21, D_TEXT2, " padding-top:4px;")
+    if inp.hours:
+        ch = m_hours_chart(inp.hours, (s or {}).get("kaina", {}).get("norma") if s else None)
+        inner += (m_gap(18) + ch) if ch else ""
+    cta = (tr("Kodėl? Analizė ir rinkos žemėlapis", "Why? The analysis and the market map") if s
+           else tr("Valandinių kainų grafikas svetainėje", "The hourly price chart on the website"))
+    inner += m_gap(18) + m_button(mr_day_url(d, "mr-elektra"), e(cta) + f"{NB}→", dark=True)
+    return m_tr(m_dark(inner), "12px 36px 0")
 
 
 def brief_rows(inp: Inputs) -> list[tuple[str, str]]:
-    """Po pirmuoju ekranu: dienos faktai, terminai, svarbiausia naujiena ir rinkos – kiekvienas su nuoroda."""
+    """Po pirmuoju ekranu: dienos faktai su „Kodėl? →“, šiandienos terminai ir svarbiausia naujiena – kiekvienas su nuoroda."""
     d, rows = inp.day, []
     if inp.sit:
         for lab, txt in hooks(inp):
@@ -1755,7 +1897,7 @@ def brief_rows(inp: Inputs) -> list[tuple[str, str]]:
     td = sorted(today_entries(inp), key=lambda x: x["rūšis"] != "parama")
     for x in td[:2]:
         lab = tr("Parama", "Grant") if x["rūšis"] == "parama" else tr("Teisės aktas", "Legislation")
-        rows.append((lab, today_html(x, f"color:{INK}; text-decoration:underline;")))
+        rows.append((lab, today_html(x, f"color:{INK}; text-decoration:underline;", limit=130)))
     if len(td) > 2:
         rows.append(("", m_go(mr_day_url(d, "mr-siandien"), tr(f"Visas šiandienos sąrašas ({len(td)}) – svetainėje", f"Today's full list ({len(td)}) on the website"))))
     if inp.news:
@@ -1769,13 +1911,6 @@ def brief_rows(inp: Inputs) -> list[tuple[str, str]]:
         more = (f'<br><span style="font-size:12px; line-height:18px; color:{INK3};">'
                 + e(tr(f"Dar {n} {plural(n, 'naujiena', 'naujienos', 'naujienų')} – žemiau.", f"{n} more {'item' if n == 1 else 'items'} below.")) + "</span>") if n > 0 else ""
         rows.append((tr("Naujiena", "Top story"), t + src + more))
-    if inp.world:
-        bits = []
-        for label, val, unit, d1, d7, d30 in world_kpis(inp.world):
-            m = re.search(r"\(([^)]+)\)", label)
-            ch = f" ({pct(d7)} {tr('per 7 d.', 'in 7 days')})" if d7 is not None and not bits else (f" ({pct(d7)})" if d7 is not None else "")
-            bits.append(f"{e(m.group(1) if m else label)} {num(val, 2)}{NB}{e(unit)}{ch}")
-        rows.append((tr("Rinkos", "Markets"), " · ".join(bits) + " " + m_go(mr_day_url(d, "mr-pasaulio-rinkos"), tr("Plačiau", "More"))))
     return rows
 
 
@@ -1785,111 +1920,193 @@ def mail_brief(inp: Inputs) -> str:
     rows = brief_rows(inp)
     if not hero and not rows:
         return ""
-    title = m_tr(m_p(tr("Per 30 sekundžių", "In 30 seconds"), 18, 24, INK, " font-weight:bold;"), "22px 36px 0")
+    title = m_tr(m_p(tr("Per 30 sekundžių", "In 30 seconds"), 18, 24, INK, " font-weight:bold;"), "20px 36px 0")
     body = ""
     if rows:
         body = m_tr(m_table("".join(
-            f'<tr><td width="22%" valign="top" style="padding:9px 10px 9px 0; border-bottom:1px solid {LINE}; font-family:{FONT}; font-size:13px; line-height:20px; '
+            f'<tr><td width="22%" valign="top" style="padding:10px 10px 10px 0; border-bottom:1px solid {LINE}; font-family:{FONT}; font-size:13px; line-height:20px; '
             f'font-weight:bold; color:{INK};">{e(t)}</td>'
-            f'<td valign="top" style="padding:9px 0; border-bottom:1px solid {LINE}; font-family:{FONT}; font-size:14px; line-height:20px; color:{INK2};">{x}</td></tr>'
-            for t, x in rows)), "10px 36px 0")
+            f'<td valign="top" style="padding:10px 0; border-bottom:1px solid {LINE}; font-family:{FONT}; font-size:14px; line-height:20px; color:{INK2};">{x}</td></tr>'
+            for t, x in rows)), "8px 36px 0")
     return "\n".join(x for x in (title, hero, body) if x)
 
 
-def mail_energy(inp: Inputs) -> str:
-    """Elektros rinka laiške: kas lemia kainą, kainos ir srautai, paros kainų intervalas. Tekstinė analizė, sąlygos,
-    žemėlapis ir valandinis grafikas – svetainėje (Jono užduotis 2026-12-20: laiške – išvados, svetainėje – detalės)."""
+def recent_prices(inp: Inputs, n: int = 6) -> list[tuple[date, float]]:
+    """Ankstesnių dienų (iki n) Lietuvos paros kainos iš dienos archyvo data/archyvas/ – savaitės kontekstui laiške."""
+    out = []
+    base = os.path.join(getattr(inp, "data_dir", None) or DATA_DIR, "archyvas")
+    for k in range(n, 0, -1):
+        dd = date.fromordinal(inp.day.toordinal() - k)
+        r = load(os.path.join(base, f"{dd.isoformat()}.json"))
+        if not isinstance(r, dict):
+            continue
+        s, hrs, p = r.get("elektros_rinka"), r.get("valandos"), None
+        if isinstance(s, dict) and s.get("data") == dd.isoformat() and isinstance((s.get("kaina") or {}).get("lt"), (int, float)):
+            p = float(s["kaina"]["lt"])
+        elif isinstance(hrs, list) and hrs and all(isinstance(v, (int, float)) for v in hrs):
+            p = sum(hrs) / len(hrs)
+        if p is not None:
+            out.append((dd, p))
+    return out
+
+
+def m_week_bars(inp: Inputs, rp: list[tuple[date, float]], height: int = 44) -> str:
+    """Paskutinių dienų paros kainos stulpeliais (šiandien – tamsus stulpelis): ar šiandienos kaina išskirtinė savaitės fone.
+    Vienas langelis vienai dienai: reikšmė virš stulpelio, po juo – savaitės diena."""
+    days = rp + [(inp.day, float(inp.price))]
+    top = max(max(p for _, p in days), 1.0)
+    w = f"{100 / len(days):.2f}%"
+    tds = ""
+    for dd, p in days:
+        now = dd == inp.day
+        px = max(2, round(height * max(p, 0.0) / top))
+        lab = tr("šiandien", "today") if now else (WD_SHORT_EN if LANG == "en" else WD_SHORT)[dd.weekday()]
+        tds += (f'<td width="{w}" align="center" valign="bottom" style="padding:0 8px; font-family:{FONT}; font-size:11px; line-height:16px; '
+                f'font-weight:{"bold" if now else "normal"}; color:{INK if now else INK3}; text-align:center; white-space:nowrap;">'
+                f'{num(p, 0)}{_px_bar(px, INK if now else "#AEB9CB")}{lab}</td>')
+    chart = (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse; table-layout:fixed;">'
+             f'<tr>{tds}</tr></table>')
+    return m_table(f'<tr><td bgcolor="{PAPER}" style="padding:10px 8px 8px; background:{PAPER};">{chart}</td></tr>')
+
+
+def mail_prices(inp: Inputs) -> tuple[str, str] | None:
+    """Kainos: savaitės kontekstas, Lietuva ir kaimynės (kainos ir prekybos srautai), pasaulio rinkos – trumpai.
+    Žemėlapis, valandinis grafikas ir dujų kainos grandinė – svetainėje. Grąžina (paantraštė, turinys)."""
     s, d = inp.sit, inp.day
     inner = ""
+    rp = recent_prices(inp) if inp.price is not None else []
+    if len(rp) >= 3:
+        capt = tr("Lietuvos paros kaina, €/MWh", "Lithuanian daily price, €/MWh")
+        if rp[-1][0].toordinal() == d.toordinal() - 1:
+            diff = float(inp.price) - rp[-1][1]
+            capt += tr(f" · nuo vakar {sgn(diff, 1)}", f" · {sgn(diff, 1)} since yesterday")
+        n = len(rp) + 1
+        inner += m_sub(tr(f"Paskutinės {n} dienos", f"The last {n} days"), capt, (mr_url() + tr("#archyvas", "#archive"), tr("Archyvas", "Archive")), first=True) \
+            + m_week_bars(inp, rp)
     if s:
-        # kas lemia kainą
-        c = contributions(inp)
-        items = sorted([(c.get(k, 0.0), k, name) for k, name in drivers(inp)], key=lambda t: -t[0]) + [(c.get("kita", 0.0), "kita", other_name())]
-        maxpos = max([v for v, _, _ in items if v > 0] + [1])
-        maxneg = max([-v for v, _, _ in items if v < 0] + [1])
-        unit = min(40 / maxpos, 20 / maxneg)          # procentai lentelės pločio vienam €/MWh
-        bars = ""
-        for v, key, name in items:
-            r = round(v)
-            col = OTHER_BAR if key == "kita" else (RAISE_BAR if v > 0 else LOWER_BAR)
-            neg = m_bar(abs(v) * unit / 20 * 100, col, "right") if r < 0 else "&nbsp;"
-            pos = m_bar(abs(v) * unit / 40 * 100, col, "left") if r > 0 else "&nbsp;"
-            bars += (f'<tr><td width="34%" style="padding:4px 8px 4px 0; font-family:{FONT}; font-size:13px; line-height:18px; color:{INK};">{name}</td>'
-                   f'<td width="20%" valign="middle" style="padding:4px 0;">{neg}</td>'
-                   f'<td width="1" bgcolor="{INK}" style="width:1px; background:{INK}; font-size:0; line-height:0;">&nbsp;</td>'
-                   f'<td width="40%" valign="middle" style="padding:4px 0;">{pos}</td>'
-                   f'<td align="right" style="padding:4px 0; font-family:{FONT}; font-size:14px; line-height:18px; font-weight:bold; color:{INK}; text-align:right;">{sgn(r)}</td></tr>')
-        k = s["kaina"]
-        bars += (f'<tr><td colspan="4" style="padding:8px 0 0; border-top:1px solid {INK}; font-family:{FONT}; font-size:13px; line-height:20px; color:{INK2};">'
-               f'{tr("įprastomis sąlygomis", "normal conditions")} <b style="color:{INK};">{num(k["norma"], 0)}</b> → {tr("šiandien", "today")} <b style="color:{INK};">{num(k["lt"])}</b></td>'
-               f'<td align="right" style="padding:8px 0 0; border-top:1px solid {INK}; font-family:{FONT}; font-size:16px; line-height:20px; font-weight:bold; color:{INK}; text-align:right;">{sgn(float(k["lt"]) - float(k["norma"]))}</td></tr>')
-        legend = "".join(f'<td width="10" height="10" bgcolor="{col}" style="width:10px; height:10px; background:{col}; font-size:0; line-height:0;">&nbsp;</td>'
-                         f'<td style="padding:0 14px 0 6px; font-family:{FONT}; font-size:11px; line-height:16px; color:{INK3};">{t}</td>'
-                         for col, t in ((RAISE_BAR, tr("kelia kainą", "raises the price")), (LOWER_BAR, tr("mažina kainą", "lowers the price")),
-                                        (OTHER_BAR, tr("kita – veiksniai jos nepaaiškina", "other – not explained by the drivers"))))
-        inner += m_p(tr("Kas lemia kainą", "What drives the price"), 14, 20, INK, " font-weight:bold;") + \
-            m_p(tr("nuokrypis nuo kainos įprastomis sąlygomis, €/MWh", "deviation from the price under normal conditions, €/MWh"), 11, 16, INK3) + \
-            '<div style="height:6px; line-height:6px; font-size:0;">&nbsp;</div>' + m_table(bars) + \
-            f'<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse; margin-top:8px;"><tr>{legend}</tr></table>' + \
-            m_p(e(drivers_note(inp)), 11, 16, INK3, " padding-top:6px;")
-        # kainos ir srautai
         m, kn = s["mainai"], s["kaimynai"]
 
         def flow(v):
             if abs(v) < 5:
                 return "–"
             return (tr("į Lietuvą", "to Lithuania") if v > 0 else tr("iš Lietuvos", "from Lithuania")) + f" {num(abs(v), 0)}{NB}MW"
-        rows = m_th([(tr("Zona", "Zone"), "", "left"), (tr("Kaina, €/MWh", "Price, €/MWh"), "26%", "right"), (tr("Prekybos srautas", "Trade flow"), "36%", "left")])
-        rows += "<tr>" + m_td(tr("Lietuva", "Lithuania"), bold=True, color=INK) + m_td(num(s["kaina"]["lt"]), "right", True, INK) + m_td("–") + "</tr>"
+        rows = m_th([(tr("Zona", "Zone"), "", "left"), (tr("Kaina, €/MWh", "Price, €/MWh"), "23%", "right"), (tr("Prekybos srautas", "Trade flow"), "42%", "left")])
+        hl = f" background:{PAPER};"
+        rows += ("<tr>" + m_td(tr("Lietuva", "Lithuania"), bold=True, color=INK, extra=hl) + m_td(num(s["kaina"]["lt"]), "right", True, INK, hl)
+                 + m_td("–", extra=hl) + "</tr>")
         for code, name in tr((("LV", "Latvija"), ("SE4", "Švedija (SE4)"), ("PL", "Lenkija")), (("LV", "Latvia"), ("SE4", "Sweden (SE4)"), ("PL", "Poland"))):
             rows += "<tr>" + m_td(name, bold=True, color=INK) + m_td(num(kn[code]), "right", True, INK) + m_td(flow(m[code]["mw"])) + "</tr>"
         tot = m["iš_viso"]
         if LANG == "en":
-            mix = (f"In Lithuania: wind {num(s['vėjas']['mw'], 0)}{NB}MW, solar {num(s['saulė']['mw'], 0)}{NB}MW. "
-                   f"Net {'import' if tot['mw'] >= 0 else 'export'} – {num(abs(tot['mw']), 0)}{NB}MW, {abs(tot['proc_vartojimo'])}% of consumption.")
+            net = f"Net {'import' if tot['mw'] >= 0 else 'export'} – {num(abs(tot['mw']), 0)}{NB}MW, {abs(tot['proc_vartojimo'])}% of Lithuania's consumption."
         else:
-            mix = (f"Lietuvoje: vėjas {num(s['vėjas']['mw'], 0)}{NB}MW, saulė {num(s['saulė']['mw'], 0)}{NB}MW. "
-                   f"Grynasis {'importas' if tot['mw'] >= 0 else 'eksportas'} – {num(abs(tot['mw']), 0)}{NB}MW, {abs(tot['proc_vartojimo'])}{NB}% vartojimo.")
-        inner += m_sub(tr("Kainos ir srautai", "Prices and flows"), tr("paros vidurkiai", "daily averages")) + m_table(rows) + \
-            m_p(mix, 12, 18, INK2, " padding-top:6px;")
-    if inp.hours:
-        # paros kainų intervalas: kaupikliams ir lanksčiam vartojimui svarbiausias skaičius
-        h = inp.hours
-        i_lo, i_hi = h.index(min(h)), h.index(max(h))
-        cells = ((tr("Pigiausia", "Cheapest"), hours_label(i_lo), num(min(h))), (tr("Brangiausia", "Most expensive"), hours_label(i_hi), num(max(h))),
-                 (tr("Skirtumas", "Spread"), tr("brangiausia − pigiausia", "highest − lowest"), num(round(max(h), 1) - round(min(h), 1))))
-        strip = "".join(
-            f'<td width="33%" valign="top" bgcolor="#F4F5F2" style="padding:9px 10px; background:#F4F5F2; border-left:{"0" if i == 0 else "3px solid #FFFFFF"};">'
-            + m_p(f"{e(a)}", 11, 15, INK3, " font-weight:bold;") + m_p(e(b), 11, 15, INK3, " white-space:nowrap;")
-            + m_p(f"{v}", 20, 26, INK, " font-weight:bold; padding-top:3px;") + "</td>" for i, (a, b, v) in enumerate(cells))
-        inner += m_sub(tr("Kaina per parą", "Price through the day"), tr("valandinės kitos paros kainos, €/MWh", "hourly day-ahead prices, €/MWh")) + m_table(f"<tr>{strip}</tr>")
-    visuals = [name for name, ok in ((tr("rinkos žemėlapis", "the market map"), bool(s)), (tr("valandinių kainų grafikas", "the hourly price chart"), bool(inp.hours)),
-                                     (tr("visa analizė", "the full analysis"), bool(s))) if ok]
+            net = f"Grynasis {'importas' if tot['mw'] >= 0 else 'eksportas'} – {num(abs(tot['mw']), 0)}{NB}MW, {abs(tot['proc_vartojimo'])}{NB}% Lietuvos vartojimo."
+        inner += m_sub(tr("Lietuva ir kaimynės", "Lithuania and its neighbours"), tr("paros vidurkiai", "daily averages"),
+                       (mr_day_url(d, "mr-elektra"), tr("Rinkos žemėlapis", "Market map")), first=not inner) \
+            + m_table(rows) + m_p(net, 12, 18, INK2, " padding-top:6px;")
+    if inp.world:
+        pr = inp.world
+        labels = tr(("Nafta · Brent", "Dujos · TTF", "CO2 · ATL"), ("Oil · Brent", "Gas · TTF", "CO2 · EUA"))
+        cells = []
+        for i, (label, val, unit, d1, d7, d30) in enumerate(world_kpis(pr)):
+            chg = ""
+            if d7 is not None:
+                chg = (f'<span style="color:{RAISE_TXT if d7 > 0 else LOWER_TXT if d7 < 0 else INK3}; font-weight:bold;">{pct(d7)}</span> '
+                       + tr("per 7 d.", "in 7 days"))
+            cells.append((labels[i] if i < len(labels) else label, num(val, 2), unit, chg))
+        mm = re.match(r"(\d{4})-(\d\d)-(\d\d)T(\d\d:\d\d)", pr["rodikliai"]["brent"].get("kotiruotės_laikas") or "")
+        capt = tr("nafta, dujos ir taršos leidimai", "oil, gas and emission allowances")
+        if mm:
+            capt += " · " + tr("kotiruotės", "quotes as of") + f" {day_short(date(int(mm.group(1)), int(mm.group(2)), int(mm.group(3))))} {mm.group(4)}"
+        inner += m_sub(tr("Pasaulio rinkos", "Global markets"), capt,
+                       (mr_day_url(d, "mr-pasaulio-rinkos"), tr("Grafikas svetainėje", "Chart on the website")), first=not inner) + m_tiles(cells)
+    if not inner:
+        return None
+    visuals = [name for name, ok in ((tr("rinkos žemėlapis", "the market map"), bool(s)),
+                                     (tr("valandinių kainų grafikas su įprastų kainų juosta", "the hourly price chart with the normal price band") if s
+                                      else tr("valandinių kainų grafikas", "the hourly price chart"), bool(inp.hours)),
+                                     (tr("grafikas „Nuo dujų iki elektros kainos“", "the “From gas to the electricity price” chart"),
+                                      bool(inp.world and world_chain_svg(inp.world)))) if ok]
     if visuals:
         joined = cap(en().join(visuals) if LANG == "en" else join_lt(visuals))
         inner += m_more(mr_day_url(d, "mr-elektra"), joined + tr(" – svetainėje", " – on the website"))
-    inner += m_p(energy_sources(), 11, 16, INK3, " padding-top:10px;")
-    return m_section(tr("Elektros rinka", "Electricity market"), f"{weekday_name(d)}, {day_short(d)} · " + tr("kitos paros rinka", "day-ahead market"), inner)
+    return f"{weekday_name(d)}, {day_short(d)} · " + tr("kitos paros rinka", "day-ahead market"), inner
 
 
-def mail_news(inp: Inputs) -> str:
-    """Naujienos: antraštė – nuoroda į šaltinį, po santrauka – šaltinio pavadinimas (irgi nuoroda)."""
+def mail_causes(inp: Inputs) -> tuple[str, str] | None:
+    """Priežastys: kas kainą kelia ir kas mažina (€/MWh nuo kainos įprastomis sąlygomis) ir sąlygos, palyginti su įprastomis.
+    Tekstinė analizė, jungčių apkrova ir žemėlapis – svetainėje. Grąžina (paantraštė, turinys)."""
+    s, d = inp.sit, inp.day
+    if not s:
+        return None
+    c = contributions(inp)
+    items = sorted([(c.get(k, 0.0), k, name) for k, name in drivers(inp)], key=lambda t: -t[0]) + [(c.get("kita", 0.0), "kita", other_name())]
+    maxpos = max([v for v, _, _ in items if v > 0] + [1])
+    maxneg = max([-v for v, _, _ in items if v < 0] + [1])
+    unit = min(40 / maxpos, 20 / maxneg)          # procentai lentelės pločio vienam €/MWh
+    bars = ""
+    for v, key, name in items:
+        r = round(v)
+        col = OTHER_BAR if key == "kita" else (RAISE_BAR if v > 0 else LOWER_BAR)
+        neg = m_bar(abs(v) * unit / 20 * 100, col, "right") if r < 0 else "&nbsp;"
+        pos = m_bar(abs(v) * unit / 40 * 100, col, "left") if r > 0 else "&nbsp;"
+        bars += (f'<tr><td width="34%" style="padding:4px 8px 4px 0; font-family:{FONT}; font-size:13px; line-height:18px; color:{INK};">{name}</td>'
+                 f'<td width="20%" valign="middle" style="padding:4px 0;">{neg}</td>'
+                 f'<td width="1" bgcolor="{INK}" style="width:1px; background:{INK}; font-size:0; line-height:0;">&nbsp;</td>'
+                 f'<td width="40%" valign="middle" style="padding:4px 0;">{pos}</td>'
+                 f'<td align="right" style="padding:4px 0; font-family:{FONT}; font-size:14px; line-height:18px; font-weight:bold; color:{INK}; text-align:right;">{sgn(r)}</td></tr>')
+    k = s["kaina"]
+    bars += (f'<tr><td colspan="4" style="padding:8px 0 0; border-top:1px solid {INK}; font-family:{FONT}; font-size:13px; line-height:20px; color:{INK2};">'
+             f'{tr("įprastomis sąlygomis", "normal conditions")} <b style="color:{INK};">{num(k["norma"], 0)}</b> → {tr("šiandien", "today")} <b style="color:{INK};">{num(k["lt"])}</b></td>'
+             f'<td align="right" style="padding:8px 0 0; border-top:1px solid {INK}; font-family:{FONT}; font-size:16px; line-height:20px; font-weight:bold; color:{INK}; text-align:right;">{sgn(float(k["lt"]) - float(k["norma"]))}</td></tr>')
+    legend = "".join(f'<td width="10" height="10" bgcolor="{col}" style="width:10px; height:10px; background:{col}; font-size:0; line-height:0;">&nbsp;</td>'
+                     f'<td style="padding:0 14px 0 6px; font-family:{FONT}; font-size:11px; line-height:16px; color:{INK3};">{t}</td>'
+                     for col, t in ((RAISE_BAR, tr("kelia kainą", "raises the price")), (LOWER_BAR, tr("mažina kainą", "lowers the price")),
+                                    (OTHER_BAR, tr("kita – veiksniai jos nepaaiškina", "other – not explained by the drivers"))))
+    inner = (m_table(bars)
+             + f'<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse; margin-top:8px;"><tr>{legend}</tr></table>'
+             + m_p(e(drivers_note(inp)), 11, 16, INK3, " padding-top:6px;"))
+    nrm = lambda x: e(f"{tr('įprasta', 'normal')} {num(x['norma'], 0)}")
+    cells = [(name, num(s[key]["mw"], 0), "MW", nrm(s[key])) for key, name in (("vėjas", tr("Vėjas", "Wind")), ("saulė", tr("Saulė", "Solar")),
+                                                                                 ("vartojimas", tr("Vartojimas", "Consumption")))
+             if isinstance(s.get(key), dict) and "mw" in s[key] and "norma" in s[key]]
+    if cells:
+        inner += m_sub(tr("Sąlygos šiandien", "Conditions today"), tr("paros vidurkiai ir kas įprasta šiuo metų laiku", "daily averages and what is normal for the time of year")) \
+            + m_tiles(cells)
+    inner += m_more(mr_day_url(d, "mr-elektra"), tr("Visa analizė: kaimynų kainos, jungčių apkrova ir sąlygos – svetainėje",
+                                                     "The full analysis: neighbouring prices, interconnector loading and conditions – on the website"))
+    return tr("Kas kelia ir kas mažina kainą: nuokrypis nuo kainos įprastomis sąlygomis, €/MWh",
+              "What raises and what lowers the price: deviation from the price under normal conditions, €/MWh"), inner
+
+
+def mail_news(inp: Inputs) -> tuple[str, str] | None:
+    """Aktualijos: naujienos per parą. Antraštė – nuoroda į šaltinį, kvadratėlis – svarba (kaip svetainėje),
+    po santrauka – šaltinio pavadinimas (irgi nuoroda). Grąžina (paantraštė, turinys)."""
+    if not inp.news:
+        return None
     items = news_sorted(inp)
+    extra = max(0, len(items) - NEWS_MAX)          # laiške – svarbiausios; visos – svetainėje (ir laiškas netampa per didelis)
+    items = items[:NEWS_MAX]
     top, rest = items[0], items[1:]
+    sev_col = lambda n: SEV_COLOR.get(n.get("svarba"))
 
-    def head(n, size, lh):
+    def head(n):
         t = e(nf(n, "pavadinimas"))
-        return m_src(n["nuoroda"], t, INK, True) if https(n.get("nuoroda")) else f"<b>{t}</b>"
+        mark = f'<span style="color:{sev_col(n)};">■</span>{NB}' if sev_col(n) else ""
+        return mark + (m_src(n["nuoroda"], t, INK, True) if https(n.get("nuoroda")) else f"<b>{t}</b>")
 
     def meta(n, region=False):
-        src = e(n.get("šaltinis") or "")
-        if src and https(n.get("nuoroda")):
-            src = m_src(n["nuoroda"], src + f"{NB}↗", INK3)
-        return " · ".join(x for x in (src, e(region_name(n["regionas"])) if region and n.get("regionas") else "") if x)
+        return " · ".join(x for x in (e(n.get("šaltinis") or ""), e(region_name(n["regionas"])) if region and n.get("regionas") else "") if x)
 
-    lead = (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr><td bgcolor="#F4F5F2" style="padding:12px 14px; background:#F4F5F2;">'
+    present = [k for k in SEV_COLOR if any(n.get("svarba") == k for n in items)]
+    legend = ""
+    if present:
+        legend = m_p(tr("Svarba: ", "Importance: ") + f"{NB}{NB} ".join(f'<span style="color:{SEV_COLOR[k]};">■</span>{NB}{e(tr(k, SEV[k]))}' for k in present),
+                     11, 16, INK3, " padding-bottom:10px;")
+    lead = (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr>'
+            f'<td bgcolor="{PAPER}" style="padding:12px 14px; background:{PAPER}; border-left:4px solid {sev_col(top) or INK};">'
             + m_p(tr("Svarbiausia", "Top story"), 11, 16, INK3, " font-weight:bold;")
-            + m_p(head(top, 15, 21), 15, 21, INK, " padding-top:2px;")
+            + m_p(head(top), 15, 21, INK, " padding-top:2px;")
             + m_p(e(nf(top, "santrauka")), 13, 19, INK2, " padding-top:4px;")
             + m_p(meta(top, True), 11, 16, INK3, " font-style:italic; padding-top:4px;")
             + "</td></tr></table>")
@@ -1900,41 +2117,12 @@ def mail_news(inp: Inputs) -> str:
             continue
         body += m_p(region_name(reg), 13, 18, INK, f" font-weight:bold; padding-top:16px; padding-bottom:2px; border-bottom:1px solid {INK};")
         for n in rows:
-            body += (f'<div style="padding:8px 0; border-bottom:1px solid {LINE};">' + m_p(head(n, 13, 19), 13, 19, INK)
+            body += (f'<div style="padding:8px 0; border-bottom:1px solid {LINE};">' + m_p(head(n), 13, 19, INK)
                      + m_p(e(nf(n, "santrauka")), 13, 19, INK2) + m_p(meta(n), 11, 16, INK3, " font-style:italic;") + "</div>")
-    return m_section(tr("Naujienos", "News"), tr("Per parą · antraštė atveria šaltinį", "Past 24 hours · the headline opens the source"), lead + body)
-
-
-def mail_world(inp: Inputs) -> str:
-    """Pasaulio rinkos laiške – trumpai: rodikliai ir santrauka; grafikas ir „Ką stebėti“ – svetainėje (Jono pastaba 2026-12-08)."""
-    pr = inp.world
-
-    def ch(v):
-        if v is None:
-            return "–"
-        return f'<span style="color:{RAISE_TXT if v > 0 else LOWER_TXT}; font-weight:bold;">{pct(v)}</span>'
-    rows = m_th([(tr("Rodiklis", "Indicator"), "", "left"), (tr("Kaina", "Price"), "28%", "right"), (tr("Per dieną", "1 day"), "17%", "right"),
-                 (tr("Per 7 d.", "7 days"), "16%", "right")])
-    for label, val, unit, d1, d7, d30 in world_kpis(pr):
-        # siaurame ekrane vienetas nukeliamas po skaičiumi, kad lentelė tilptų telefone
-        rows += ("<tr>" + m_td(label, bold=True, color=INK) + m_td(f'<b style="color:{INK}; white-space:nowrap;">{num(val, 2)}</b> '
-                                                                   f'<span style="font-size:11px; white-space:nowrap;">{e(unit)}</span>', "right")
-                 + m_td(ch(d1), "right") + m_td(ch(d7), "right") + "</tr>")
-    sec = world_sections(pr)
-    inner = m_table(rows)
-    summary = tr("Santrauka", "Summary")
-    if sec.get(summary):
-        inner += m_p(_md_inline(" ".join(sec[summary])), 13, 19, INK2, " padding-top:10px;")
-    inner += m_more(mr_day_url(inp.day, "mr-pasaulio-rinkos"),
-                    tr("Grafikas „Nuo dujų iki elektros kainos“ ir ką stebėti – svetainėje", "The “From gas to the electricity price” chart and what to watch – on the website")
-                    if world_chain_svg(pr) else tr("Visa pasaulio rinkų analizė – svetainėje", "The full global markets analysis – on the website"))
-    R = pr["rodikliai"]
-    t = R["brent"].get("kotiruotės_laikas") or ""
-    mm = re.match(r"(\d{4})-(\d\d)-(\d\d)T(\d\d:\d\d)", t)
-    capt = tr("Nafta, dujos ir taršos leidimai", "Oil, gas and emission allowances")
-    if mm:
-        capt = f"{tr('Kotiruotės', 'Quotes as of')} {day_short(date(int(mm.group(1)), int(mm.group(2)), int(mm.group(3))))} {mm.group(4)} · " + capt.lower()
-    return m_section(tr("Pasaulio rinkos", "Global markets"), capt, inner)
+    if extra:
+        body += m_more(mr_day_url(inp.day, "mr-naujienos"),
+                       tr(f"Dar {extra} {plural(extra, 'naujiena', 'naujienos', 'naujienų')} – svetainėje", f"{extra} more news {'item' if extra == 1 else 'items'} – on the website"))
+    return tr("Naujienos per parą · antraštė atveria šaltinį", "News of the past 24 hours · the headline opens the source"), legend + lead + body
 
 
 def mail_legal(inp: Inputs) -> str:
@@ -1964,7 +2152,7 @@ def mail_grants(inp: Inputs) -> str:
 def mail_week_teaser(d: date) -> str:
     """Pirmadienį kasdienio laiško skaitytojams: savaitės apžvalga – svetainėje (jos laiško jie negauna)."""
     return m_tr(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr>'
-                f'<td bgcolor="{TEASER_BG}" style="padding:12px 14px; background:{TEASER_BG}; border-left:4px solid {ACCENT};">'
+                f'<td bgcolor="{PAPER}" style="padding:12px 14px; background:{PAPER}; border-left:4px solid {ACCENT};">'
                 + m_p(tr("Šiandien svetainėje – savaitės apžvalga", "Today on the website – the weekly review"), 14, 20, INK, " font-weight:bold;")
                 + m_p(e(tr("Kas lėmė kaimynų rinkų kainas praėjusią savaitę: schema, veiksniai, teisės aktai, paramos ir naujienos.",
                            "What drove neighbouring market prices last week: the map, the drivers, legislation, grants and news.")), 13, 19, INK2, " padding-top:2px;")
@@ -1973,7 +2161,7 @@ def mail_week_teaser(d: date) -> str:
 
 
 def mail_site_teaser(inp: Inputs, weekly: bool) -> str:
-    """Laiško pabaigoje: ką skaitytojas ras svetainėje, ko laiške nėra – ir vienas aiškus mygtukas."""
+    """Laiško pabaigoje – tamsi figūra: ką skaitytojas ras svetainėje, ko laiške nėra, ir vienas aiškus mygtukas."""
     items = []
     if weekly:
         items.append(tr("Savaitės apžvalga: kas lėmė kaimynų rinkų kainas – schema ir veiksniai",
@@ -1981,43 +2169,110 @@ def mail_site_teaser(inp: Inputs, weekly: bool) -> str:
     if inp.sit:
         items.append(tr("Rinkos žemėlapis: kainos ir srautai tarp Lietuvos ir kaimynių", "The market map: prices and flows between Lithuania and its neighbours"))
     if inp.hours:
-        items.append(tr("Valandinių kainų grafikas", "The hourly price chart"))
+        items.append(tr("Valandinių kainų grafikas su įprastų kainų juosta", "The hourly price chart with the normal price band") if inp.sit
+                     else tr("Valandinių kainų grafikas", "The hourly price chart"))
     if inp.sit:
-        items.append(tr("Kainos analizė ir sąlygos: vėjas, saulė, vartojimas ir dujos, palyginti su įprastomis",
-                        "The price analysis and conditions: wind, solar, consumption and gas compared with normal"))
+        items.append(tr("Kainos analizė: kodėl tokia kaina, kas vyksta kaimynėse ir jungtyse",
+                        "The price analysis: why the price is what it is, what is happening next door and on the interconnectors"))
     if inp.world and world_chain_svg(inp.world):
         items.append(tr("Grafikas „Nuo dujų iki elektros kainos“ ir ką stebėti rinkose", "The “From gas to the electricity price” chart and what to watch in the markets"))
     items.append(tr("Ankstesnių dienų ataskaitų archyvas", "The archive of previous reports"))
     lis = "".join(f'<tr><td width="16" valign="top" style="padding:3px 0; font-family:{FONT}; font-size:13px; line-height:19px; font-weight:bold; color:{ACCENT};">–</td>'
-                  f'<td style="padding:3px 0; font-family:{FONT}; font-size:13px; line-height:19px; color:{INK2};">{e(x)}</td></tr>' for x in items)
-    return m_tr(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr>'
-                f'<td bgcolor="{TEASER_BG}" style="padding:16px 18px 18px; background:{TEASER_BG}; border-left:4px solid {ACCENT};">'
-                + m_p(tr("Svetainėje – daugiau nei laiške", "More on the website than in the email"), 16, 22, INK, " font-weight:bold;")
-                + '<div style="height:6px; line-height:6px; font-size:0;">&nbsp;</div>' + m_table(lis)
-                + '<div style="height:14px; line-height:14px; font-size:0;">&nbsp;</div>'
-                + m_button(mr_day_url(inp.day), tr("Atidaryti visą ataskaitą →", "Open the full report →"))
-                + "</td></tr></table>", "26px 36px 0")
+                  f'<td style="padding:3px 0; font-family:{FONT}; font-size:13px; line-height:19px; color:{D_TEXT2};">{e(x)}</td></tr>' for x in items)
+    inner = (m_p(tr("Svetainėje – daugiau nei laiške", "More on the website than in the email"), 18, 24, "#FFFFFF", " font-weight:bold;")
+             + m_gap(8) + m_table(lis) + m_gap(16)
+             + m_button(mr_day_url(inp.day), tr("Atidaryti visą ataskaitą →", "Open the full report →"), dark=True))
+    return m_tr(m_dark(inner, "20px 20px 22px"), "28px 36px 0")
 
 
 def preheader(inp: Inputs) -> str:
-    """Tekstas, kurį pašto programa rodo šalia temos: kaina ir svarbiausia naujiena."""
-    parts = [energy_headline(inp)] if inp.price is not None else []
+    """Tekstas, kurį pašto programa rodo šalia temos. Temoje – kaina ir jos įvertinimas, todėl čia – priežastys ir svarbiausia naujiena."""
+    parts = []
+    if inp.price is not None:
+        body = html.unescape(re.sub(r"<[^>]+>", "", hero_parts(inp)[1])) if inp.sit else ""
+        if not body and inp.hours:
+            h = inp.hours
+            i_lo, i_hi = h.index(min(h)), h.index(max(h))
+            body = tr(f"Pigiausia {hours_label(i_lo)} – {num(min(h))}, brangiausia {hours_label(i_hi)} – {num(max(h))}{NB}€/MWh.",
+                      f"Cheapest at {hours_label(i_lo)} – {num(min(h))}, most expensive at {hours_label(i_hi)} – {num(max(h))}{NB}€/MWh.")
+        parts.append(body or energy_headline(inp))
     if inp.news:
-        parts.append((tr("Taip pat: ", "Also: ") if parts else "") + nf(news_sorted(inp)[0], "pavadinimas").rstrip(".") + ".")
+        parts.append((tr("Svarbiausia naujiena: ", "Top story: ") if parts else "") + nf(news_sorted(inp)[0], "pavadinimas").rstrip(".") + ".")
     return " ".join(parts) or "Morning Report"
+
+
+def mail_subject(inp: Inputs) -> str:
+    """Laiško tema: pirmiausia kaina ir jos įvertinimas, tada data. Siuntėjo vardas – „Morning Report“, todėl temoje jo nekartojame."""
+    d = day_short(inp.day)
+    if inp.price is None:
+        return f"Morning Report · {d}"
+    lead = f"{tr('Elektra', 'Electricity')} {num(inp.price)} €/MWh"
+    if inp.sit:
+        st = inp.sit["kaina"].get("būsena") or ""
+        phrase = (en().PRICE_PHRASE.get(st) or en().NORMAL_PRICE) if LANG == "en" else (PRICE_PHRASE.get(st) or "įprasta kaina šiam metų laikui")
+        lead += f" – {phrase}"
+    return f"{lead} · {d}".replace(NB, " ")
+
+
+def mail_masthead(sub: str, link: tuple[str, str], note: str | None = None) -> list[str]:
+    """Laiško antraštė kaip svetainės puslapio: gintaro linija, „Enerconsult · Lietuvos energetikos rinkos apžvalga“, pavadinimas,
+    po juo – data (ar savaitės laikotarpis) ir nuoroda į svetainę. Bendra kasdieniam ir savaitės laiškui."""
+    bar = (f'<tr><td height="4" bgcolor="{ACCENT}" style="height:4px; background:{ACCENT}; font-size:1px; line-height:1px; mso-line-height-rule:exactly;">&nbsp;</td></tr>')
+    kicker = (f'<p style="margin:0; font-family:{MONO}; font-size:11px; line-height:16px; color:{INK3};">'
+              + m_a(site_url(), "Enerconsult", INK3, False) + " · " + tr("Lietuvos energetikos rinkos apžvalga", "Lithuanian energy market report") + "</p>")
+    row = m_table(f'<tr><td valign="bottom" style="padding:0; font-family:{FONT}; font-size:14px; line-height:20px; color:{INK2};">{sub}</td>'
+                  f'<td align="right" valign="bottom" style="padding:0 0 0 8px; font-family:{FONT}; font-size:13px; line-height:20px; font-weight:bold; text-align:right; white-space:nowrap;">'
+                  f'{m_a(link[0], e(link[1]) + f"{NB}→", INK)}</td></tr>')
+    inner = (kicker + m_p("Morning Report", 30, 36, INK, " font-weight:bold; padding-top:4px;") + m_gap(2) + row
+             + (m_p(note, 12, 18, INK3, " font-style:italic; padding-top:4px;") if note else ""))
+    return [bar, m_tr(inner, "22px 36px 0")]
+
+
+def mail_document(title: str, pre: str, body: str) -> str:
+    """Visas laiško HTML: popieriaus fonas su tinkleliu (kaip svetainėje), balta kortelė su plonu rėmeliu.
+    Tinklelis – atskirame langelyje be paraščių (kaip m_dark). Bendras kasdieniam ir savaitės laiškui."""
+    # po įžangos – tarpai, kad pašto programa šalia temos nerodytų laiško pradžios teksto
+    spacer = "&#847;&zwnj;&nbsp;" * 60
+    return f'''<!doctype html>
+<html lang="{LANG}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="format-detection" content="telephone=no, date=no, address=no">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<style>
+@media only screen and (max-width: 480px) {{
+  .mr-px {{ padding-left: 16px !important; padding-right: 16px !important; }}
+  .mr-outer {{ padding: 8px 0 !important; }}
+}}
+</style>
+<title>{e(title)}</title>
+</head>
+<body style="margin:0; padding:0; background-color:{PAPER};">
+<div style="display:none; max-height:0; overflow:hidden; mso-hide:all;">{e(pre)}{spacer}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{PAPER}" style="background-color:{PAPER};">
+<tr><td bgcolor="{PAPER}" style="background-color:{PAPER};{GRID_LIGHT}">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr><td class="mr-outer" align="center" style="padding:24px 10px;">
+<!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="max-width:600px; background-color:#FFFFFF; border:1px solid {LINE}; border-collapse:collapse;">
+{body}
+</table>
+<!--[if mso]></td></tr></table><![endif]-->
+</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>
+'''
 
 
 def email(inp: Inputs, alerts: list[str], weekly: bool = False) -> str:
     d = inp.day
-    rows = []
-    rows.append(m_tr(m_table(
-        f'<tr><td style="padding:0 0 12px; border-bottom:1px solid #A6A6A6; font-family:{FONT}; font-size:20px; line-height:26px; font-weight:bold; letter-spacing:0.02em; color:{INK};">{m_a(site_url(), "Enerconsult", INK, False)}</td>'
-        f'<td align="right" style="padding:0 0 12px; border-bottom:1px solid #A6A6A6; font-family:{FONT}; font-size:12px; line-height:26px; font-style:italic; color:{INK3}; text-align:right;">{tr("kasdien 7:00", "daily at 7:00")}</td></tr>'),
-        "24px 36px 0"))
-    rows.append(m_tr(m_p("Morning Report", 26, 32, INK, " font-weight:bold;")
-                     + m_p(e(day_long(d)) + f' <span style="color:{INK3};">·</span> ' + m_a(mr_day_url(d), tr("Atidaryti svetainėje", "Open on the website") + f"{NB}→", INK),
-                           14, 20, INK, " padding-top:2px;"),
-                     "18px 36px 0"))
+    rows = mail_masthead(e(f"{weekday_name(d)}, {day_short(d)}"), (mr_day_url(d), tr("Atidaryti svetainėje", "Open on the website")))
     for a in alerts:
         rows.append(m_tr(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#FFF4DC" style="padding:10px 12px; background:#FFF4DC; border-left:4px solid {ACCENT};">'
                          + m_p(e(a), 13, 19, INK) + "</td></tr></table>", "16px 36px 0"))
@@ -2026,16 +2281,14 @@ def email(inp: Inputs, alerts: list[str], weekly: bool = False) -> str:
         rows.append(br)
     if weekly:
         rows.append(mail_week_teaser(d))
-    if inp.price is not None:
-        rows.append(mail_energy(inp))
+    # trys numeruoti skyriai – kaip Jonas apibrėžė ataskaitos tikslą: kainos, priežastys, aktualijos
+    parts = [(tr("Kainos", "Prices"), mail_prices(inp)), (tr("Priežastys", "Drivers"), mail_causes(inp)), (tr("Aktualijos", "News"), mail_news(inp))]
+    for i, (title, part) in enumerate([p for p in parts if p[1]], 1):
+        rows.append(m_section(f"{i}. {title}", part[0], part[1], strong=True))
     if inp.grants and DAILY_SLOW:
         rows.append(mail_grants(inp))
     if inp.legal and DAILY_SLOW:
         rows.append(mail_legal(inp))
-    if inp.news:
-        rows.append(mail_news(inp))
-    if inp.world:
-        rows.append(mail_world(inp))
     rows.append(mail_site_teaser(inp, weekly))
     if LANG == "en":
         foot = (m_p("See you tomorrow at 7:00.", 16, 22, INK, " font-weight:bold;")
@@ -2047,42 +2300,10 @@ def email(inp: Inputs, alerts: list[str], weekly: bool = False) -> str:
                 + m_p("Naudinga? Persiųskite šį laišką kolegai.", 12, 18, INK2, " padding-top:8px;")
                 + m_p(f'Gavote persiųstą laišką? {m_a(MR_URL + "#prenumerata", "Užsiprenumeruokite")}.', 12, 18, INK2, " padding-top:6px;")
                 + m_p(f'Vaizdinė versija su rinkos žemėlapiu, grafikais ir ankstesnių dienų archyvu – {m_a(MR_URL, "enerconsult.lt/morning-report")}.', 12, 18, INK2, " padding-top:6px;"))
-    rows.append(m_tr(f'<div style="border-top:1px solid {LINE}; padding-top:18px;">' + foot
-                     + m_p(unsub_line(), 12, 18, INK2, " padding-top:6px;")
-                     + f'<p style="margin:14px 0 0; padding-top:12px; border-top:1px solid #A6A6A6; font-family:{FONT}; font-size:11px; line-height:16px; text-align:center; color:{INK3};">Morning Report · {m_a(site_url(), "MB Enerconsult", INK3)} · {m_a(privacy_url(), tr("Privatumo politika", "Privacy policy"), INK3)}</p></div>',
-                     "26px 36px 28px"))
-    body = "\n".join(rows)
-    # po įžangos – tarpai, kad pašto programa šalia temos nerodytų laiško pradžios teksto
-    spacer = "&#847;&zwnj;&nbsp;" * 60
-    return f'''<!doctype html>
-<html lang="{LANG}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="x-apple-disable-message-reformatting">
-<meta name="format-detection" content="telephone=no, date=no, address=no">
-<style>
-@media only screen and (max-width: 480px) {{
-  .mr-px {{ padding-left: 16px !important; padding-right: 16px !important; }}
-  .mr-outer {{ padding: 8px 0 !important; }}
-}}
-</style>
-<title>Morning Report · {e(day_short(d))}</title>
-</head>
-<body style="margin:0; padding:0; background:#F2F2F2;">
-<div style="display:none; max-height:0; overflow:hidden; mso-hide:all;">{e(preheader(inp))}{spacer}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F2F2F2" style="background:#F2F2F2;">
-<tr><td class="mr-outer" align="center" style="padding:24px 10px;">
-<!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="max-width:600px; background:#FFFFFF; border-collapse:collapse;">
-{body}
-</table>
-<!--[if mso]></td></tr></table><![endif]-->
-</td></tr>
-</table>
-</body>
-</html>
-'''
+    rows.append(m_tr(foot + m_p(unsub_line(), 12, 18, INK2, " padding-top:6px;")
+                     + f'<p style="margin:14px 0 0; padding-top:12px; border-top:1px solid #A6A6A6; font-family:{FONT}; font-size:11px; line-height:16px; text-align:center; color:{INK3};">Morning Report · {m_a(site_url(), "MB Enerconsult", INK3)} · {m_a(privacy_url(), tr("Privatumo politika", "Privacy policy"), INK3)}</p>',
+                     "24px 36px 28px"))
+    return mail_document(f"Morning Report · {day_short(d)}", preheader(inp), "\n".join(rows))
 
 
 # ─── dienos duomenų archyvas savaitės apžvalgai ─────────────────────────────
@@ -2140,7 +2361,7 @@ def main() -> None:
         print(f"Pirmadienis: svetainės puslapyje – savaitės apžvalgos dalis ({len(weekly)} B)", file=sys.stderr)
     frag = fragment(inp, alerts, weekly)
     mail = email(inp, alerts, bool(weekly))
-    subject = f"Morning Report · {day_short(day)}" + (f" · LT {num(inp.price)}{NB}€/MWh".replace(NB, " ") if inp.price is not None else "")
+    subject = mail_subject(inp)
     akcentas = (energy_headline(inp) if inp.price is not None else "Morning Report").replace(NB, " ")
 
     os.makedirs(os.path.join(out_dir, "archyvas"), exist_ok=True)
@@ -2160,6 +2381,9 @@ def main() -> None:
     if bad or not re.fullmatch(r"#[0-9A-Fa-f]{6}", LINE):
         sys.exit(f"Sugadinti stiliai laiške ar fragmente ({len(bad)}), pvz. {bad[:1]} – laiškas nesiunčiamas")
     write("laiskas.html", mail)
+    kb = len(mail.encode("utf-8")) / 1024
+    if kb > 90:                              # Gmail kerpa laiškus nuo ~102 kB (Brevo dar pailgina nuorodas)
+        print(f"Įspėjimas: laiškas {kb:.0f} kB – Gmail gali jį nukirpti (riba ~102 kB)", file=sys.stderr)
     # Brevo variantas: atsisakymas – Brevo nuoroda, kontaktas – tik pastaboms
     assert unsub_line() in mail
     write("laiskas-brevo.html", mail.replace(unsub_line(), brevo_footer_lines()))
