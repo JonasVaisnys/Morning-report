@@ -1,0 +1,365 @@
+{
+ "data": "2026-12-20",
+ "elektros_rinka": {
+  "data": "2026-12-20",
+  "ref_dienų": 35,
+  "galia": {
+   "vėjas": 2507,
+   "saulė": 3018
+  },
+  "vartojimas": {
+   "mw": 1596,
+   "norma": 1558,
+   "intervalas": [
+    1529,
+    1604
+   ],
+   "būsena": "įprastas",
+   "nuokrypis_proc": 2.4,
+   "procentilis": null
+  },
+  "vėjas": {
+   "mw": 562,
+   "norma": 860,
+   "intervalas": [
+    694,
+    1160
+   ],
+   "būsena": "mažesnė nei įprasta",
+   "procentilis": 26
+  },
+  "saulė": {
+   "mw": 36,
+   "norma": 11,
+   "intervalas": [
+    8,
+    15
+   ],
+   "būsena": "gerokai didesnė nei įprasta",
+   "procentilis": 97
+  },
+  "kita_gamyba": {
+   "mw": 232,
+   "norma": 203,
+   "būsena": "didesnė nei įprasta",
+   "valandos": "00–06",
+   "vėjas_faktas": 587,
+   "saulė_faktas": 0,
+   "vartojimas_faktas": 1263
+  },
+  "dujos": {
+   "ttf": 71.7,
+   "norma_12mėn": 56.7,
+   "santykis": 1.26,
+   "būsena": "brangesnės nei įprasta",
+   "prieš_metus": 28.2
+  },
+  "kaina": {
+   "lt": 176.6,
+   "norma": 88.7,
+   "intervalas": [
+    58,
+    121
+   ],
+   "norma_su_šiandienos_dujomis": 106.9,
+   "būsena": "gerokai didesnė nei įprasta",
+   "min": 140.3,
+   "max": 217.0,
+   "min_val": 0,
+   "max_val": 18,
+   "modelis": 181.5,
+   "modelis_su_jungtimis": 166.6
+  },
+  "indėliai": {
+   "dujos": 30.0,
+   "vartojimas": 2.4,
+   "vėjas": 17.4,
+   "saulė": -1.4,
+   "pralaidumai": 0.0,
+   "kaimynai": 31.2,
+   "kita": 8.3
+  },
+  "dujų_metodas": "šiandienos sąlygomis",
+  "kaimynų_detalės": {
+   "kainos": 43.6,
+   "jungčių_apkrova": -12.4
+  },
+  "kaimynai": {
+   "LV": 148.4,
+   "SE4": 176.4,
+   "PL": 144.7,
+   "EE": 127.5,
+   "FI": 98.9
+  },
+  "lt_lv_skiriasi_val": 19,
+  "kaimynų_būsena": {
+   "SE4": {
+    "kaina": 176.4,
+    "norma_su_šiandienos_dujomis": 76.1,
+    "būsena": "gerokai didesnė nei įprasta",
+    "procentilis": 91
+   },
+   "PL": {
+    "kaina": 144.7,
+    "norma_su_šiandienos_dujomis": 150.7,
+    "būsena": "įprasta",
+    "procentilis": 49
+   },
+   "FI": {
+    "kaina": 98.9,
+    "norma_su_šiandienos_dujomis": 61.6,
+    "būsena": "didesnė nei įprasta",
+    "procentilis": 69
+   }
+  },
+  "mainai": {
+   "SE4": {
+    "mw": 108,
+    "proc_vartojimo": 7
+   },
+   "PL": {
+    "mw": -209,
+    "proc_vartojimo": -13
+   },
+   "LV": {
+    "mw": 725,
+    "proc_vartojimo": 45
+   },
+   "iš_viso": {
+    "mw": 624,
+    "proc_vartojimo": 39
+   },
+   "maks": {
+    "SE4_imp": 584,
+    "SE4_eksp": 474,
+    "PL_imp": 0,
+    "PL_eksp": 217,
+    "LV_imp": 890,
+    "LV_eksp": 0
+   }
+  },
+  "nordpool": {},
+  "pralaidumai": {
+   "LT–SE4 (NordBalt)": {
+    "importas": {
+     "mw": 700,
+     "min": 700,
+     "nominalas": 700,
+     "pask_data": "2026-12-21"
+    },
+    "eksportas": {
+     "mw": 700,
+     "min": 700,
+     "nominalas": 700,
+     "pask_data": "2026-12-21"
+    }
+   },
+   "LT–PL (LitPol)": {
+    "importas": {
+     "mw": 177,
+     "min": 174,
+     "nominalas": 164,
+     "pask_data": "2026-12-21"
+    },
+    "eksportas": {
+     "mw": 210,
+     "min": 204,
+     "nominalas": 196,
+     "pask_data": "2026-12-21"
+    }
+   },
+   "LT–LV": {
+    "importas": {
+     "mw": 751,
+     "min": 638,
+     "nominalas": 843,
+     "pask_data": "2026-12-21"
+    },
+    "eksportas": {
+     "mw": 909,
+     "min": 842,
+     "nominalas": 944,
+     "pask_data": "2026-12-21"
+    }
+   }
+  },
+  "sąlygos": {
+   "srmc": 163.1,
+   "srmc_norma": 135.4,
+   "cap_def": 0
+  },
+  "jungtys_būsena": {
+   "SE4": {
+    "eksportas_pilnas_val": 0,
+    "importas_pilnas_val": 0
+   },
+   "PL": {
+    "eksportas_pilnas_val": 23,
+    "importas_pilnas_val": 0
+   },
+   "LV": {
+    "eksportas_pilnas_val": 0,
+    "importas_pilnas_val": 21
+   }
+  },
+  "lt_lv": {
+   "brangiau_val": 18,
+   "pigiau_val": 0,
+   "skirtumas": 28.1
+  },
+  "kaimynų_valandos": {
+   "SE4": {
+    "min": 140.1,
+    "max": 216.2,
+    "max_val": 18
+   },
+   "PL": {
+    "min": 87.8,
+    "max": 216.6,
+    "max_val": 17
+   },
+   "LV": {
+    "min": 115.0,
+    "max": 173.7,
+    "max_val": 21
+   },
+   "FI": {
+    "min": 60.4,
+    "max": 114.9,
+    "max_val": 17
+   }
+  },
+  "prieš_kainą": {
+   "PL": {
+    "eksportas": {
+     "val": 20,
+     "mw": 209,
+     "lt": 170.7,
+     "kaimynė": 131.3,
+     "nuo": null,
+     "iki": null
+    }
+   }
+  }
+ },
+ "valandos": [
+  140.26,
+  157.12,
+  153.28,
+  154.05,
+  155.27,
+  150.6,
+  147.61,
+  150.54,
+  154.46,
+  165.05,
+  167.75,
+  172.21,
+  173.54,
+  177.98,
+  184.82,
+  192.78,
+  205.94,
+  214.35,
+  217.01,
+  211.02,
+  210.96,
+  204.47,
+  195.28,
+  180.91
+ ],
+ "naujienos": {
+  "data": "2026-12-20",
+  "sugeneruota": "2026-12-20T05:38:13+02:00",
+  "svarbiausia": 0,
+  "naujienos": [
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "„Orlen“ degalinių veikla atkurta",
+    "santrauka": "Visų 30 „Orlen“ degalinių veikla Lietuvoje atkurta. Paskutinė degalinė atidaryta Marijampolėje.",
+    "svarba": "didelė",
+    "šaltinis": "15min verslas",
+    "nuoroda": "https://www.15min.lt/verslas/naujiena/finansai/visu-30-orlen-degaliniu-veikla-lietuvoje-atkurta-paskutine-atidaryta-marijampoleje-662-2832458?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed",
+    "paskelbta": "2026-12-19 10:01",
+    "pavadinimas_en": "Orlen filling stations back in operation",
+    "santrauka_en": "All 30 Orlen filling stations in Lithuania are back in operation. The last station was reopened in Marijampolė."
+   },
+   {
+    "regionas": "Europa",
+    "pavadinimas": "ES nesupaprastino valstybės pagalbos branduolinėms elektrinėms",
+    "santrauka": "Europos Komisija nori palengvinti valstybių narių galimybes remti elektros gamybą iš atsinaujinančiųjų išteklių mokesčių mokėtojų lėšomis. Analogiškų lengvatų branduolinei energetikai nenumato, nors tokio sprendimo laukė kelios branduolinę energetiką plėtojančios šalys.",
+    "svarba": "vidutinė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/energetika/2026/12/19/es-atsisake-supaprastinti-valstybes-pagalbos-teikima-branduolinems-elektrinems-594425",
+    "paskelbta": "2026-12-19 16:45",
+    "pavadinimas_en": "EU has not simplified state aid for nuclear power plants",
+    "santrauka_en": "The European Commission wants to make it easier for member states to support electricity generation from renewable sources with taxpayers’ money. It does not provide for similar relaxations for nuclear energy, although several countries developing nuclear energy had been expecting such a decision."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "Degalų kainos Vilniuje augo, Rygoje ir Taline mažėjo",
+    "santrauka": "Per savaitę degalai Vilniuje pabrango, o Rygoje ir Taline atpigo.",
+    "svarba": "vidutinė",
+    "šaltinis": "15min verslas",
+    "nuoroda": "https://www.15min.lt/verslas/naujiena/finansai/vilniuje-degalai-sia-savaite-brango-rygoje-ir-taline-pigo-662-2832592?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed",
+    "paskelbta": "2026-12-19 15:58",
+    "pavadinimas_en": "Fuel prices rose in Vilnius and fell in Riga and Tallinn",
+    "santrauka_en": "Over the week, fuel became more expensive in Vilnius and cheaper in Riga and Tallinn."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "„Orlen“ žada bent 150 mln. Eur pelno mokesčio",
+    "santrauka": "Savaitės akcentuose rašoma, kad „Orlen“ žada sumokėti bent 150 mln. Eur pelno mokesčio. Taip pat minima, kad ECB trečią kartą kelia palūkanas.",
+    "svarba": "vidutinė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/verslo-aplinka/2026/12/19/savaites-akcentai-ecb-treciakart-kelia-palukanas-orlen-zada-bent-150-mln-eur-pelno-mokescio-594437",
+    "paskelbta": "2026-12-19 09:40",
+    "pavadinimas_en": "Orlen promises at least EUR 150 million in corporate income tax",
+    "santrauka_en": "The weekly highlights state that Orlen promises to pay at least EUR 150 million in corporate income tax. It is also mentioned that the ECB is raising interest rates for the third time."
+   },
+   {
+    "regionas": "Pasaulis",
+    "pavadinimas": "Pasaulio bankas prognozuoja brangsiančią energiją",
+    "santrauka": "Pasaulio bankas prognozuoja, kad 2026 m. žaliavos brangs 23 %, o energijos kainos pakils 32 %.",
+    "svarba": "maža",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/rinkos/2026/12/19/infografika-zaliavu-kainas-kaitina-keli-sukretimai-594273",
+    "paskelbta": "2026-12-19 17:45",
+    "pavadinimas_en": "World Bank forecasts more expensive energy",
+    "santrauka_en": "The World Bank forecasts that in 2026 commodity prices will rise by 23% and energy prices by 32%."
+   }
+  ],
+  "kandidatų": 9
+ },
+ "pasaulio_rinkos": {
+  "kotiruotės_laikas": "2026-12-18T23:59+02:00",
+  "rodikliai": [
+   {
+    "pavadinimas": "Nafta (Brent)",
+    "reikšmė": 90.02,
+    "vienetai": "USD/bbl",
+    "per_dieną": 0.4,
+    "per_7d": 6.19,
+    "per_30d": -2.1
+   },
+   {
+    "pavadinimas": "Dujos (TTF)",
+    "reikšmė": 71.694,
+    "vienetai": "€/MWh",
+    "per_dieną": 2.72,
+    "per_7d": -3.98,
+    "per_30d": -11.32
+   },
+   {
+    "pavadinimas": "Taršos leidimai (ATL)",
+    "reikšmė": 80.86,
+    "vienetai": "€/t",
+    "per_dieną": -0.22,
+    "per_7d": -3.96,
+    "per_30d": -9.56
+   }
+  ]
+ },
+ "teisės_aktai": null,
+ "paramos": null
+}
