@@ -503,8 +503,9 @@ def energy_overview(inp) -> str:
 
 # ─── šiandien, naujienos ─────────────────────────────────────────────────────
 
-def today_items(inp) -> list[str]:
-    """Kaip ataskaita.today_items, angliškai; pavadinimai – iš vertimų talpyklos (data/vertimai.json)."""
+def today_entries(inp) -> list[dict]:
+    """Kaip ataskaita.today_entries, angliškai; pavadinimai – iš vertimų talpyklos (data/vertimai.json).
+    Paramos – tik elektros energetikos (ataskaita.grant_relevant, kaip lietuviškai)."""
     d = inp.day
     iso, tom = d.isoformat(), date.fromordinal(d.toordinal() + 1).isoformat()
     base = getattr(inp, "data_dir", None) or os.path.join(A.ROOT, "data")
@@ -512,19 +513,77 @@ def today_items(inp) -> list[str]:
     t = A.load(os.path.join(base, "šaltiniai", "tar.json")) or {}
     out = []
     for x in g.get("kvietimai") or []:
-        name = A.vertimas(re.sub(r"\s+\d{4}-\d{2}$", "", x.get("pavadinimas") or "").strip())
-        inst = A.vertimas(x.get("institucija") or "")
+        if not A.grant_relevant(x):
+            continue
+        it = {"rūšis": "parama", "pavadinimas": A.vertimas(re.sub(r"\s+\d{4}-\d{2}$", "", x.get("pavadinimas") or "").strip()),
+              "institucija": A.vertimas(x.get("institucija") or ""), "nuoroda": x.get("nuoroda") if A.https(x.get("nuoroda")) else None}
         end, start = (x.get("pabaiga") or "")[:10], (x.get("pradžia") or "")[:10]
         if x.get("būklė") == "paskelbtas" and end == iso:
-            out.append(f"Applications close today: {name} ({inst}).")
+            out.append(dict(it, įvadas="Applications close today"))
         elif x.get("būklė") == "paskelbtas" and end == tom:
-            out.append(f"Applications close tomorrow: {name} ({inst}).")
+            out.append(dict(it, įvadas="Applications close tomorrow"))
         if start == iso:
-            out.append(f"Applications open today: {name} ({inst}).")
+            out.append(dict(it, įvadas="Applications open today"))
     for a in t.get("aktai") or []:
         if (a.get("isigalioja") or "")[:10] == iso:
-            out.append(f"Taking effect today: {A.vertimas((a.get('pavadinimas') or '').rstrip('.'))}.")
+            out.append({"rūšis": "aktas", "įvadas": "Taking effect today", "pavadinimas": A.vertimas((a.get("pavadinimas") or "").rstrip(".")),
+                        "institucija": "", "nuoroda": a.get("nuoroda") if A.https(a.get("nuoroda")) else None})
     return out
+
+
+def hero_text(inp) -> str:
+    """Kaip ataskaita.hero_text: kainos būsena ir veiksniai, kurie ją labiausiai lėmė."""
+    num, sgn, cap, e = A.num, A.sgn, A.cap, A.e
+    if not inp.sit:
+        h = inp.hours
+        hl = lambda i: f'<span style="white-space:nowrap;">{A.hours_label(i)}</span>'
+        return (f"Daily average. The most expensive hour is {hl(h.index(max(h)))} at {num(max(h))}{NB}€/MWh, "
+                f"the cheapest {hl(h.index(min(h)))} at {num(min(h))}{NB}€/MWh.")
+    k = inp.sit["kaina"]
+    st = k.get("būsena") or ""
+    c = {f: A.contributions(inp).get(f, 0.0) for f, _ in A.drivers(inp)}
+    up = max(c.items(), key=lambda t: t[1], default=None)
+    dn = min(c.items(), key=lambda t: t[1], default=None)
+    head = cap(PRICE_PHRASE.get(st) or NORMAL_PRICE) + "."
+    if _balanced(st, up, dn):
+        return (head + f" {cap(e(reason(inp, up[0], 1)))} ({sgn(up[1])}{NB}€/MWh) and {e(reason(inp, dn[0], -1))} "
+                f"({sgn(dn[1])}{NB}€/MWh) almost offset each other.")
+    sign = 1 if float(k["lt"]) - float(k["norma"]) >= 0 else -1
+    same = sorted([(f, v) for f, v in c.items() if v * sign >= 5], key=lambda t: -abs(t[1]))[:3]
+    opp = sorted([(f, v) for f, v in c.items() if v * sign <= -5], key=lambda t: -abs(t[1]))[:1]
+    txt = ""
+    if same:
+        f0, v0 = same[0]
+        txt = f" The price is pushed {'up' if sign > 0 else 'down'} most by {e(reason(inp, f0, sign))} ({sgn(v0)}{NB}€/MWh)"
+        rest = [f"{e(reason(inp, f, sign, intense=False))} ({sgn(v)})" for f, v in same[1:] if abs(v) >= 0.3 * abs(v0)]
+        txt += (", followed by " + join(rest) if rest else "") + "."
+    if opp:
+        f, v = opp[0]
+        bit = "slightly " if same and abs(v) < 0.4 * abs(same[0][1]) else ""
+        txt += f" {cap(e(reason(inp, f, -sign, intense=False)))} {bit}pushes it {'down' if sign > 0 else 'up'} ({sgn(v)}{NB}€/MWh)."
+    return head + txt
+
+
+def hooks(inp) -> list[tuple[str, str]]:
+    """Kaip ataskaita.hooks: šuolis, srautai prieš kainą, brangesnė nei Latvijoje kaina – po vieną sakinį."""
+    num, s, out = A.num, inp.sit or {}, []
+    for x in (s.get("šuoliai") or [])[:1]:
+        out.append(("Price spike", f"At {A.hours_label(int(x['val']))} the price spikes to {num(x['kaina'])}{NB}€/MWh"
+                    + (f" – {num(x['kartai'])} times the price in the neighbouring hours." if x.get("kartai") else ".")))
+    for z, d in (s.get("prieš_kainą") or {}).items():
+        if z not in ZONE:
+            continue
+        for kind, x in d.items():
+            n = int(x["val"])
+            out.append(("Flows", f"Lithuania exports to {ZONE[z]} even when it is cheaper there ({hours(n)} a day) – this raises the Lithuanian price."
+                        if kind == "eksportas" else
+                        f"Lithuania imports from {ZONE[z]} even when it is more expensive there ({hours(n)} a day) – this lowers the Lithuanian price."))
+    ll = s.get("lt_lv") or {}
+    n_hi, dlt = int(ll.get("brangiau_val") or 0), float(ll.get("skirtumas") or 0)
+    if n_hi >= 6 and dlt >= 10:
+        out.append(("Latvia", f"Electricity is more expensive in Lithuania than in Latvia for {hours(n_hi)} – "
+                              f"by {num(dlt)}{NB}€/MWh on average over the day."))
+    return out[:2]
 
 
 def today_overview(inp) -> str:

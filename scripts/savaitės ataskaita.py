@@ -526,23 +526,32 @@ def essence_rows(w: Week, acts, acts_note, gr, news) -> list[tuple[str, str, str
     return rows
 
 
-def ahead_items(w: Week, gr, acts) -> list[tuple[date, str]]:
-    """Kas laukia šią savaitę: paraiškų terminai ir pradžios, teisės aktų įsigaliojimas (rikiuota pagal datą)."""
+def ahead_items(w: Week, gr, acts) -> list[dict]:
+    """Kas laukia šią savaitę: paraiškų terminai ir pradžios, teisės aktų įsigaliojimas (rikiuota pagal datą).
+    Įrašas: data, įvadas, pavadinimas, pabaiga ir nuoroda į kvietimą ar e-TAR."""
     today = w.monday
     items = []
     for x in sorted(gr["baigiasi"], key=lambda x: x.get("pabaiga") or ""):
         if (d := d_iso(x.get("pabaiga"))) and d <= today + timedelta(days=7):
-            items.append((d, f"{md(x['pabaiga'])} – " + tr("baigiasi paraiškų priėmimas", "applications close")
-                          + f": {short_grant(x)} ({vert(x.get('institucija') or '') or '–'})."))
+            items.append({"d": d, "įvadas": f"{md(x['pabaiga'])} – " + tr("baigiasi paraiškų priėmimas", "applications close"),
+                          "pavadinimas": short_grant(x), "pabaiga": f" ({vert(x.get('institucija') or '') or '–'}).", "nuoroda": x.get("nuoroda")})
     for x in gr["nauji"]:
         if (d := d_iso(x.get("pradžia"))) and today <= d <= today + timedelta(days=7):
-            items.append((d, f"{md(x['pradžia'])} – " + tr("prasideda paraiškų priėmimas", "applications open")
-                          + f": {short_grant(x)} ({vert(x.get('institucija') or '') or '–'})."))
+            items.append({"d": d, "įvadas": f"{md(x['pradžia'])} – " + tr("prasideda paraiškų priėmimas", "applications open"),
+                          "pavadinimas": short_grant(x), "pabaiga": f" ({vert(x.get('institucija') or '') or '–'}).", "nuoroda": x.get("nuoroda")})
     for a in acts:
         if (d := d_iso(a.get("isigalioja"))) and today <= d <= today + timedelta(days=7):
-            items.append((d, f"{md(a['isigalioja'])} – " + tr("įsigalioja", "taking effect") + f": {vert(a.get('pavadinimas', '').rstrip('.'))}."))
-    items.sort(key=lambda t: t[0])
+            items.append({"d": d, "įvadas": f"{md(a['isigalioja'])} – " + tr("įsigalioja", "taking effect"),
+                          "pavadinimas": vert(a.get("pavadinimas", "").rstrip(".")), "pabaiga": ".", "nuoroda": a.get("nuoroda")})
+    items.sort(key=lambda t: t["d"])
     return items
+
+
+def ahead_html(x: dict, mail: bool) -> str:
+    name = e(x["pavadinimas"])
+    if A.https(x.get("nuoroda")):
+        name = A.m_src(x["nuoroda"], name) if mail else w_link(x["nuoroda"], name)
+    return f"{e(x['įvadas'])}: {name}{e(x['pabaiga'])}"
 
 
 # ─── kainos šaknys (kas lėmė kaimynų kainas) ────────────────────────────────
@@ -600,6 +609,11 @@ def chain_sentence(ks: dict) -> str | None:
 
 def more_link(url: str, text: str) -> str:
     return m_p(m_a(url, e(text) + f"{NB}→", INK), 13, 19, INK2, " padding-top:10px; font-weight:bold;")
+
+
+def ml(url, html_text: str) -> str:
+    """Pavadinimas laiške: nuoroda į šaltinį (e-TAR, kvietimas, naujiena), jei ji žinoma (Jono užduotis 2026-12-20)."""
+    return A.m_src(url, html_text, INK, True) if A.https(url) else f'<b style="color:{INK};">{html_text}</b>'
 
 
 def bullets(items: list[str]) -> str:
@@ -686,7 +700,7 @@ def act_inst(a) -> str:
 
 def mail_legal(w: Week, acts, note) -> str:
     if acts:
-        inner = bullets([f'<b style="color:{INK};">{e(vert((a.get("pavadinimas") or "").strip()))}</b>'
+        inner = bullets([ml(a.get("url") or a.get("nuoroda"), e(vert((a.get("pavadinimas") or "").strip())))
                          + (f' <span style="color:{INK3};">({e(act_inst(a))})</span>' if act_inst(a) else "") for a in acts[:3]])
         if len(acts) > 3:
             n = len(acts) - 3
@@ -699,24 +713,24 @@ def mail_legal(w: Week, acts, note) -> str:
                       else tr("Energetikai aktualių teisės aktų nerasta.", "No energy-related legal acts were found.")), 14, 21, INK2)
     if note:
         inner += m_p(e(dot(note)), 12, 18, INK3, " font-style:italic; padding-top:8px;")
-    return m_section(tr("Teisės aktai", "Legislation"), tr("Teisės aktų registre paskelbti energetikai aktualūs aktai",
-                                                        "Energy-related acts published in the Register of Legal Acts"), inner)
+    return m_section(tr("Teisės aktai", "Legislation"), tr("Teisės aktų registre paskelbti energetikai aktualūs aktai · pavadinimas atveria e-TAR",
+                                                        "Energy-related acts published in the Register of Legal Acts · the title opens e-TAR"), inner)
 
 
 def mail_grants(w: Week, gr) -> str:
     items = []
     for x in gr["nauji"][:3]:
-        items.append(tr("Naujas: ", "New: ") + f'<b style="color:{INK};">{e(short_grant(x))}</b> ({e(vert(x.get("institucija") or "") or "–")}, {e(start_txt(x.get("pradžia")))})')
+        items.append(tr("Naujas: ", "New: ") + f'{ml(x.get("nuoroda"), e(short_grant(x)))} ({e(vert(x.get("institucija") or "") or "–")}, {e(start_txt(x.get("pradžia")))})')
     for x in gr["baigiasi"][:3]:
         items.append(tr(f"Baigiasi {md(x.get('pabaiga'))}: ", f"Closes {md(x.get('pabaiga'))}: ")
-                     + f'<b style="color:{INK};">{e(short_grant(x))}</b> ({e(vert(x.get("institucija") or "") or "–")})')
+                     + f'{ml(x.get("nuoroda"), e(short_grant(x)))} ({e(vert(x.get("institucija") or "") or "–")})')
     if gr["planuojami"]:
         items.append(e(tr("Planuojami: ", "Planned: ") + word_n(len(gr["planuojami"]), ("kvietimas", "kvietimai", "kvietimų"), ("call", "calls")) + "."))
     inner = bullets(items) if items else m_p(tr("Paramų pokyčių šią savaitę nėra.", "No changes in grants this week."), 14, 21, INK2)
     inner += more_link(week_url(w, "mr-savaites-paramos"), tr("Visi kvietimai su sumomis, terminais ir nuorodomis – svetainėje",
                                                               "All calls with amounts, deadlines and links – on the website"))
-    return m_section(tr("Paramos ir finansavimas", "Grants and funding"), tr("Elektros energetikos kvietimai: nauji, besibaigiantys ir planuojami",
-                                                                          "Electricity-sector calls: new, closing and planned"), inner)
+    return m_section(tr("Paramos ir finansavimas", "Grants and funding"), tr("Elektros energetikos kvietimai: nauji, besibaigiantys ir planuojami · pavadinimas atveria kvietimą",
+                                                                          "Electricity-sector calls: new, closing and planned · the title opens the call"), inner)
 
 
 def mail_news(w: Week, news) -> str:
@@ -724,16 +738,17 @@ def mail_news(w: Week, news) -> str:
     when = lambda x: (x.get("paskelbta") or "")[:10]
     inner = (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr><td bgcolor="#F4F5F2" style="padding:12px 14px; background:#F4F5F2;">'
              + m_p(tr("Svarbiausia", "Top story"), 11, 16, INK3, " font-weight:bold;")
-             + m_p(e(A.nf(top, "pavadinimas")), 15, 21, INK, " font-weight:bold; padding-top:2px;")
+             + m_p(ml(top.get("nuoroda"), e(A.nf(top, "pavadinimas"))), 15, 21, INK, " font-weight:bold; padding-top:2px;")
              + m_p(e(A.nf(top, "santrauka")), 13, 19, INK2, " padding-top:4px;")
              + m_p(e(f"{vert(top.get('šaltinis') or '')} · {md(when(top))}"), 11, 16, INK3, " font-style:italic; padding-top:4px;")
              + "</td></tr></table>")
     if rest:
         inner += '<div style="height:6px; line-height:6px; font-size:0;">&nbsp;</div>' + bullets(
-            [f'<b style="color:{INK};">{e(A.nf(n, "pavadinimas"))}</b> <span style="color:{INK3};">({e(vert(n.get("šaltinis") or ""))})</span>' for n in rest])
+            [f'{ml(n.get("nuoroda"), e(A.nf(n, "pavadinimas")))} <span style="color:{INK3};">({e(vert(n.get("šaltinis") or ""))})</span>' for n in rest])
     inner += more_link(week_url(w, "mr-savaites-naujienos"), tr("Visos savaitės naujienos su nuorodomis į šaltinius – svetainėje",
                                                                 "All the week's news with links to the sources – on the website"))
-    return m_section(tr("Savaitės naujienos", "News of the week"), tr("Svarbiausios savaitės energetikos naujienos", "The week's most important energy news"), inner)
+    return m_section(tr("Savaitės naujienos", "News of the week"), tr("Svarbiausios savaitės energetikos naujienos · antraštė atveria šaltinį",
+                                                                     "The week's most important energy news · the headline opens the source"), inner)
 
 
 def mail_ahead(w: Week, items) -> str:
@@ -741,7 +756,7 @@ def mail_ahead(w: Week, items) -> str:
         return ""
     today = w.monday
     return m_section(tr("Savaitė prieš akis", "The week ahead"), f"{range_lt(today, today + timedelta(days=6))} · "
-                     + tr("terminai ir įsigaliojimai", "deadlines and legislation taking effect"), bullets([e(t) for _, t in items]))
+                     + tr("terminai ir įsigaliojimai", "deadlines and legislation taking effect"), bullets([ahead_html(x, True) for x in items]))
 
 
 def email(w: Week, parts: dict) -> tuple[str, str]:
@@ -850,7 +865,7 @@ def w_table(head: list[str], rows: list[list[str]]) -> str:
 
 
 def w_link(url, text: str) -> str:
-    return f'<a href="{A.ea(url)}">{text}</a>' if A.https(url) else text
+    return f'<a href="{A.ea(A.clean_url(url))}">{text}</a>' if A.https(url) else text
 
 
 def w_overview(w: Week, rows) -> str:
@@ -1047,7 +1062,7 @@ def w_ahead(w: Week, items) -> str:
     today = w.monday
     return w_section("mr-savaite-pries-akis", tr("Savaitė prieš akis", "The week ahead"),
                      f"{range_lt(today, today + timedelta(days=6))} · " + tr("terminai ir įsigaliojimai", "deadlines and legislation taking effect"),
-                     [f'<p class="mr-text">– {e(t)}</p>' for _, t in items])
+                     [f'<p class="mr-text">– {ahead_html(x, False)}</p>' for x in items])
 
 
 def web_fragment(w: Week, parts: dict) -> str:
