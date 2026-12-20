@@ -1443,6 +1443,8 @@ def block_grants(inp: Inputs) -> str:
 
 NEWS_MAX = 8            # tiek naujienų kasdieniame laiške; jei jų daugiau – nuoroda į visas svetainėje
 DAILY_SLOW = False      # teisės aktų ir paramų sąrašai kasdieniame laiške (2026-11-20 sprendimas: jie – savaitės apžvalgoje)
+# Pastaba: nuo 2026-12-20 data/šaltiniai/tar.json apima paskutines 7 dienas (žr. rytinis-surinkimas.md), todėl įjungus DAILY_SLOW
+# teisės aktų sąraše reikėtų palikti tik naujus (pagal paskelbta_tar), kitaip kasdien kartotųsi visos savaitės aktai.
 
 
 def today_entries(inp: Inputs) -> list[dict]:

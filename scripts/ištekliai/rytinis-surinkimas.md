@@ -18,8 +18,10 @@ Taisyklės visai užduočiai:
 
 ## 1. Teisės aktai → `data/šaltiniai/tar.json`
 
-1. NUO – lauko `iki` reikšmė iš esamo `data/šaltiniai/tar.json`, jei ji ne senesnė nei 7 d. Kitaip NUO = D − 1 d. IKI = D.
-   Jei NUO jau lygi D (šiandien surinkta), šį skyrių praleisti.
+1. NUO = D − 7 d., IKI = D – kasdien renkamos visos paskutinės 7 dienos (nuo 2026-12-20). Priežastys: data.gov.lt aktus įkelia su kelių dienų
+   vėlavimu (2026-12-20 vakare naujausi buvo 12-17 paskelbti aktai), todėl vienos dienos langas jų nepagaudavo, o savaitės apžvalgai
+   pirmadienį reikia visos praėjusios savaitės (`savaitės ataskaita.py` ima tik šį failą).
+   Jei esamo `data/šaltiniai/tar.json` laukas `iki` jau lygus D ir `surinkta` yra šios dienos (D, Vilniaus laiku), šį skyrių praleisti.
 2. Kortelėje atidaryti `https://get.data.gov.lt/`.
 3. Sudėti JavaScript tekstą: `const R = ` + `scripts/ištekliai/teisės-aktų-atranka.json` turinys + `;`, `const NUO = "…";`, `const IKI = "…";` ir po jų visas `scripts/ištekliai/tar-surinkimas.js` turinys. Vykdyti `javascript_tool` toje kortelėje.
 4. Grąžintą JSON eilutę be pakeitimų įrašyti į `data/šaltiniai/tar.json`. Patikrinti `python3 -c "import json;json.load(open('data/šaltiniai/tar.json'))"`.

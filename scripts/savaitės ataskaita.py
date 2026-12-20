@@ -388,6 +388,21 @@ def legal_acts(w: Week) -> tuple[list, str]:
         span = f"{range_lt(nuo, iki - timedelta(days=1))}" if nuo and iki and iki > nuo else "–"
         note = tr(f"Teisės aktų registras šiai apžvalgai patikrintas tik už {span.rstrip('.')}",
                   f"The Register of Legal Acts was checked for this review only for {span.rstrip('.')}")
+    else:
+        # data.gov.lt aktus įkelia su kelių dienų vėlavimu (2026-12-20 vakare naujausi buvo 12-17 paskelbti aktai):
+        # jei surinktuose duomenyse nėra aktų, paskelbtų paskutinę savaitės darbo dieną, tai pasakoma atvirai
+        days = [d for d in (d_iso(k) for k in (t.get("pagal_dieną") or {})) if d and d <= w.end]
+        last_wd = w.end
+        while last_wd.weekday() >= 5:
+            last_wd -= timedelta(days=1)
+        newest = max(days, default=None)
+        if isinstance(t.get("pagal_dieną"), dict) and (newest is None or newest < last_wd):
+            if newest:
+                note = tr(f"Teisės aktų registro atviruose duomenyse naujausi aktai – {range_lt(newest, newest)} paskelbti; vėlesni į šią apžvalgą nepateko",
+                          f"The newest acts in the Register's open data were published on {range_lt(newest, newest)} – later ones are not included in this review")
+            else:
+                note = tr("Teisės aktų registro atviruose duomenyse šios savaitės aktų dar nėra",
+                          "The Register's open data do not yet contain acts for this week")
     return acts, note
 
 
