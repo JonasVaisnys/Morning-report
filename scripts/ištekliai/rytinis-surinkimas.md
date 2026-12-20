@@ -24,8 +24,13 @@ Taisyklės visai užduočiai:
    Jei esamo `data/šaltiniai/tar.json` laukas `iki` jau lygus D ir `surinkta` yra šios dienos (D, Vilniaus laiku), šį skyrių praleisti.
 2. Kortelėje atidaryti `https://get.data.gov.lt/`.
 3. Sudėti JavaScript tekstą: `const R = ` + `scripts/ištekliai/teisės-aktų-atranka.json` turinys + `;`, `const NUO = "…";`, `const IKI = "…";` ir po jų visas `scripts/ištekliai/tar-surinkimas.js` turinys. Vykdyti `javascript_tool` toje kortelėje.
-4. Grąžintą JSON eilutę be pakeitimų įrašyti į `data/šaltiniai/tar.json`. Patikrinti `python3 -c "import json;json.load(open('data/šaltiniai/tar.json'))"`.
-5. Klaidos atveju (HTTP ne 200, tuščias atsakymas) failo nekeisti.
+   Skriptas visą rezultatą (JSON) įrašo į patį puslapį, o grąžina tik trumpą kvitą: `{"nuo","iki","viso","aktu","baitai","sha":[8 skaičiai]}`. Kvitą išsaugoti tiksliai tokį, koks grąžintas.
+4. Tos pačios kortelės tekstą perskaityti įrankiu `get_page_text` – jame yra visas JSON (nuo pirmo `{` iki paskutinio `}`). Per `javascript_tool` JSON neskaityti: ilgą atsakymą šis įrankis nukerta (~1000 simbolių), o tekstą su e-TAR nuorodų kodais blokuoja (patikrinta 2026-12-20).
+   Perskaitytą tekstą be jokių pakeitimų įrašyti į laikiną failą ne saugykloje (pvz. `/tmp/tar-puslapis.txt`): nieko netaisyti, netrumpinti ir neversti.
+5. Paleisti `python3 "scripts/ištekliai/tar-įrašymas.py" /tmp/tar-puslapis.txt '<kvitas>'`. Jis patikrina kontrolinę sumą ir tik tada perrašo `data/šaltiniai/tar.json`.
+   Jei praneša „Neįrašyta“ – dar kartą perskaityti puslapį (`get_page_text`), iš naujo įrašyti laikiną failą ir pakartoti, daugiausia du kartus. Rankomis `tar.json` nerašyti ir netaisyti.
+6. Klaidos atveju (HTTP ne 200, skriptas baigiasi klaida, `viso` = 0 – septynių dienų lange taip nebūna, patikra nepavyksta) failo nekeisti ir eiti prie paramų.
+   Šiam skyriui skirti ne daugiau kaip 10 min., kad liktų laiko paramoms.
 
 ## 2. Paramos → `data/paramos.json` ir `data/šaltiniai/paramos-būsena.json`
 

@@ -1,7 +1,10 @@
 // Rytinis TAR surinkimas per Claude in Chrome (lietuviškas IP – data.gov.lt užkarda nepraleidžia GitHub serverių).
 // Vykdoma kortelėje, atidarytoje https://get.data.gov.lt/ (tas pats šaltinis, todėl CORS netrukdo).
 // Prieš šį tekstą įterpiama: const R = <scripts/ištekliai/teisės-aktų-atranka.json>; const NUO = "YYYY-MM-DD"; const IKI = "YYYY-MM-DD";
-// Grąžina JSON eilutę, kurią reikia be pakeitimų įrašyti į data/šaltiniai/tar.json.
+// Rezultatas (JSON) įrašomas į patį puslapį (<pre id="tar">) – jį reikia perskaityti įrankiu get_page_text.
+// Pati funkcija grąžina tik trumpą kvitą {nuo, iki, viso, aktu, baitai, sha}: javascript_tool ilgą atsakymą nukerta (~1000 simb.),
+// o tekstą su ilgais šešioliktainiais kodais (e-TAR nuorodos) blokuoja. Pagal kvitą scripts/ištekliai/tar-įrašymas.py patikrina,
+// ar perskaitytas tekstas nepakito, ir tik tada įrašo data/šaltiniai/tar.json.
 const D = "/datasets/gov/lrsk/teises_aktai/Dokumentas";
 const F = "select(_id,nuoroda,pavadinimas,rusis,priemusi_inst,parengusi_inst,priimtas,paskelbta_tar,isigalioja,tar_kodas,atv_dok_nr,galioj_busena)";
 const url = `${D}?${F}&paskelbta_tar>="${NUO}"&paskelbta_tar<"${IKI}"&limit(5000)`;
@@ -29,4 +32,15 @@ const aktai = rows
   }));
 const perDay = {};
 for (const d of rows) perDay[d.paskelbta_tar] = (perDay[d.paskelbta_tar] || 0) + 1;
-JSON.stringify({ "šaltinis": "data.gov.lt TAR", nuo: NUO, iki: IKI, surinkta: new Date().toISOString(), viso: rows.length, pagal_dieną: perDay, aktai }, null, 1);
+const obj = { "šaltinis": "data.gov.lt TAR", nuo: NUO, iki: IKI, surinkta: new Date().toISOString(), viso: rows.length, pagal_dieną: perDay, aktai };
+// kontrolinė suma – nuo glausto JSON (be tarpų), kad tarpų ar eilučių pokyčiai skaitant puslapį jos nekeistų
+const bytes = new TextEncoder().encode(JSON.stringify(obj));
+const dv = new DataView(await crypto.subtle.digest("SHA-256", bytes));
+const sha = [0, 1, 2, 3, 4, 5, 6, 7].map(i => dv.getUint32(i * 4));
+document.title = "tar";
+document.body.innerHTML = "";
+const pre = document.createElement("pre");
+pre.id = "tar";
+pre.textContent = JSON.stringify(obj, null, 1);
+document.body.appendChild(pre);
+JSON.stringify({ nuo: NUO, iki: IKI, viso: rows.length, aktu: aktai.length, baitai: bytes.length, sha });
