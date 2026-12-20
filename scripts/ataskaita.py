@@ -1971,6 +1971,72 @@ def m_week_bars(inp: Inputs, rp: list[tuple[date, float]], height: int = 44) -> 
     return m_table(f'<tr><td bgcolor="{PAPER}" style="padding:10px 8px 8px; background:{PAPER};">{chart}</td></tr>')
 
 
+LINE_NAMES = {"SE4": "LT–SE4 (NordBalt)", "PL": "LT–PL (LitPol)", "LV": "LT–LV"}
+
+
+def line_load(s: dict, code: str, n_hours: int = 24) -> str:
+    """Antra eilutė prie prekybos srauto: jungties pralaidumas ta kryptimi ir kiek valandų per parą ji buvo pilnai apkrauta
+    (siaura juostelė – pilnų valandų dalis). Duomenys – tie patys kaip svetainės eilutėje „Pralaidumų ribojimas“."""
+    v = ((s.get("mainai") or {}).get(code) or {}).get("mw")
+    st = (s.get("jungtys_būsena") or {}).get(code)
+    if not isinstance(v, (int, float)) or not isinstance(st, dict):
+        return ""
+    imp, exp = int(st.get("importas_pilnas_val") or 0), int(st.get("eksportas_pilnas_val") or 0)
+    dirn = "importas" if imp > exp or (imp == exp and v >= 0) else "eksportas"
+    cap_mw = (((s.get("pralaidumai") or {}).get(LINE_NAMES[code]) or {}).get(dirn) or {}).get("mw")
+    if not isinstance(cap_mw, (int, float)) or cap_mw <= 0:
+        return ""
+    full = min(n_hours, imp if dirn == "importas" else exp)
+    # jei pilnai apkrauta buvo ne ta kryptis, kuria eina paros vidurkio srautas, kryptis įvardijama
+    cap_name = tr("pralaidumas", "capacity")
+    if abs(v) >= 5 and (dirn == "importas") != (v > 0):
+        cap_name = tr("importo pralaidumas", "import capacity") if dirn == "importas" else tr("eksporto pralaidumas", "export capacity")
+    pct_full = round(100 * full / n_hours) if n_hours else 0
+    if full:
+        bar = (f'<td width="{pct_full}%" height="4" bgcolor="{RAISE_BAR}" style="height:4px; background:{RAISE_BAR}; font-size:0; line-height:0;">&nbsp;</td>'
+               + (f'<td height="4" bgcolor="{LINE}" style="height:4px; background:{LINE}; font-size:0; line-height:0;">&nbsp;</td>' if pct_full < 100 else ""))
+        txt = tr(f"pilna {full} iš {n_hours}{NB}val.", f"full {full} of {n_hours}{NB}h")
+    else:
+        bar = f'<td height="4" bgcolor="{LINE}" style="height:4px; background:{LINE}; font-size:0; line-height:0;">&nbsp;</td>'
+        txt = tr("pilnai apkrauta nebuvo", "never fully loaded")
+    return (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse; margin-top:5px;"><tr>{bar}</tr></table>'
+            f'<span style="display:block; padding-top:3px; font-size:11px; line-height:15px; color:{INK3};">' + cap_name
+            + f" {num(cap_mw, 0)}{NB}MW · {txt}</span>")
+
+
+def m_balance(s: dict) -> str:
+    """Iš ko dengiamas Lietuvos vartojimas (paros vidurkiai): vėjas, saulė, kita vietinė gamyba ir grynasis importas – viena juosta.
+    Kita gamyba – balanso likutis (vartojimas be vėjo, saulės ir grynojo importo); jei likutis neigiamas, juosta nerodoma."""
+    try:
+        cons, wind, sol = float(s["vartojimas"]["mw"]), float(s["vėjas"]["mw"]), float(s["saulė"]["mw"])
+        net = float(s["mainai"]["iš_viso"]["mw"])
+    except (KeyError, TypeError, ValueError):
+        return ""
+    other = cons - wind - sol - net
+    if cons <= 0 or other < 0 or wind < 0 or sol < 0:
+        return ""
+    segs = [(tr("Vėjas", "Wind"), wind, INK), (tr("Saulė", "Solar"), sol, "#5E7AB0"), (tr("Kita gamyba", "Other generation"), other, "#AEB9CB")]
+    if net > 0:
+        segs.append((tr("Importas", "Imports"), net, ACCENT))
+    total = sum(v for _, v, _ in segs)
+    bar = "".join(f'<td width="{max(1, round(100 * v / total))}%" height="14" bgcolor="{col}" style="height:14px; background:{col}; font-size:0; line-height:0;">&nbsp;</td>'
+                  for _, v, col in segs if v > 0)
+    w = 100 // len(segs)
+    leg = "".join(f'<td width="{w}%" valign="top" style="padding:7px 6px 0 0;">'
+                  + m_p(f'<span style="color:{col};">■</span>{NB}{e(name)}', 11, 15, INK3, " font-weight:bold; white-space:nowrap;")
+                  + m_p(f'{num(v, 0)}{NB}MW', 14, 19, INK, " font-weight:bold; white-space:nowrap;")
+                  + m_p(f'{round(100 * v / cons)}{tr(NB, "")}% ' + tr("vartojimo", "of consumption"), 11, 15, INK3) + "</td>" for name, v, col in segs)
+    if net > 0:
+        note = tr(f"Vartojimas – {num(cons, 0)}{NB}MW. ", f"Consumption – {num(cons, 0)}{NB}MW. ")
+    else:
+        note = tr(f"Vartojimas – {num(cons, 0)}{NB}MW, perteklius ({num(-net, 0)}{NB}MW) eksportuojamas. ",
+                  f"Consumption – {num(cons, 0)}{NB}MW; the surplus ({num(-net, 0)}{NB}MW) is exported. ")
+    note += tr("Kita gamyba – balanso likutis: vartojimas be vėjo, saulės ir grynojo importo.",
+               "Other generation is the balance remainder: consumption less wind, solar and net imports.")
+    return (m_sub(tr("Iš ko dengiamas vartojimas", "How consumption is covered"), tr("paros vidurkiai, MW", "daily averages, MW"))
+            + m_table(f"<tr>{bar}</tr>") + m_table(f"<tr>{leg}</tr>") + m_p(e(note), 11, 16, INK3, " padding-top:6px;"))
+
+
 def mail_prices(inp: Inputs) -> tuple[str, str] | None:
     """Kainos: savaitės kontekstas, Lietuva ir kaimynės (kainos ir prekybos srautai), pasaulio rinkos – trumpai.
     Žemėlapis, valandinis grafikas ir dujų kainos grandinė – svetainėje. Grąžina (paantraštė, turinys)."""
@@ -1992,12 +2058,14 @@ def mail_prices(inp: Inputs) -> tuple[str, str] | None:
             if abs(v) < 5:
                 return "–"
             return (tr("į Lietuvą", "to Lithuania") if v > 0 else tr("iš Lietuvos", "from Lithuania")) + f" {num(abs(v), 0)}{NB}MW"
-        rows = m_th([(tr("Zona", "Zone"), "", "left"), (tr("Kaina, €/MWh", "Price, €/MWh"), "23%", "right"), (tr("Prekybos srautas", "Trade flow"), "42%", "left")])
+        nh = len(inp.hours) if inp.hours else 24
+        rows = m_th([(tr("Zona", "Zone"), "", "left"), (tr("Kaina, €/MWh", "Price, €/MWh"), "22%", "right"),
+                     (tr("Prekybos srautas ir jungtis", "Trade flow and interconnector"), "50%", "left")])
         hl = f" background:{PAPER};"
         rows += ("<tr>" + m_td(tr("Lietuva", "Lithuania"), bold=True, color=INK, extra=hl) + m_td(num(s["kaina"]["lt"]), "right", True, INK, hl)
                  + m_td("–", extra=hl) + "</tr>")
         for code, name in tr((("LV", "Latvija"), ("SE4", "Švedija (SE4)"), ("PL", "Lenkija")), (("LV", "Latvia"), ("SE4", "Sweden (SE4)"), ("PL", "Poland"))):
-            rows += "<tr>" + m_td(name, bold=True, color=INK) + m_td(num(kn[code]), "right", True, INK) + m_td(flow(m[code]["mw"])) + "</tr>"
+            rows += "<tr>" + m_td(name, bold=True, color=INK) + m_td(num(kn[code]), "right", True, INK) + m_td(flow(m[code]["mw"]) + line_load(s, code, nh)) + "</tr>"
         tot = m["iš_viso"]
         if LANG == "en":
             net = f"Net {'import' if tot['mw'] >= 0 else 'export'} – {num(abs(tot['mw']), 0)}{NB}MW, {abs(tot['proc_vartojimo'])}% of Lithuania's consumption."
@@ -2075,6 +2143,7 @@ def mail_causes(inp: Inputs) -> tuple[str, str] | None:
     if cells:
         inner += m_sub(tr("Sąlygos šiandien", "Conditions today"), tr("paros vidurkiai ir kas įprasta šiuo metų laiku", "daily averages and what is normal for the time of year")) \
             + m_tiles(cells)
+    inner += m_balance(s)
     inner += m_more(mr_day_url(d, "mr-elektra"), tr("Visa analizė: kaimynų kainos, jungčių apkrova ir sąlygos – svetainėje",
                                                      "The full analysis: neighbouring prices, interconnector loading and conditions – on the website"))
     return tr("Kas kelia ir kas mažina kainą: nuokrypis nuo kainos įprastomis sąlygomis, €/MWh",
