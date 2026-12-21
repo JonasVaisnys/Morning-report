@@ -1,8 +1,8 @@
 {
- "data": "2026-12-14",
+ "data": "2026-12-21",
  "savaitė": {
-  "nuo": "2026-12-07",
-  "iki": "2026-12-13",
+  "nuo": "2026-12-14",
+  "iki": "2026-12-20",
   "pilna": true
  },
  "pavadinimas_lt": "Kas lėmė kaimynų kainas",
@@ -11,24 +11,34 @@
  "paantraštė_en": "price roots: the continent and the Nordics; weekly averages, usual – the median for this time of year",
  "grandinė": {
   "lt": {
-   "kaina": 211.2,
-   "ankstesnė": 260.8
+   "kaina": 182.0,
+   "ankstesnė": 211.2
   },
   "kilmė": {
+   "SE4": 63,
+   "PL": 17,
+   "FI": 1,
+   "Baltija": 14,
+   "LT": 5
+  },
+  "kilmė_ankstesnė": {
    "SE4": 51,
    "PL": 12,
    "FI": 2,
    "Baltija": 12,
    "LT": 22
   },
-  "kilmė_ankstesnė": {
-   "SE4": 74,
-   "PL": 14,
-   "FI": 0,
-   "Baltija": 4,
-   "LT": 8
-  },
   "kainos": {
+   "SE4": 171.0,
+   "SE3": 142.7,
+   "SE2": 101.9,
+   "DK2": 173.1,
+   "DE": 171.9,
+   "NO2": 171.7,
+   "PL": 198.9,
+   "FI": 107.4
+  },
+  "kainos_ankstesnės": {
    "SE4": 206.1,
    "SE3": 146.9,
    "SE2": 55.6,
@@ -38,31 +48,21 @@
    "PL": 244.0,
    "FI": 69.9
   },
-  "kainos_ankstesnės": {
-   "SE4": 262.2,
-   "SE3": 172.5,
-   "SE2": 26.6,
-   "DK2": 316.5,
-   "DE": 326.6,
-   "NO2": 241.2,
-   "PL": 330.6,
-   "FI": 47.9
-  },
   "se4_sutampa": {
-   "žemynas": 81,
-   "DK2": 80,
-   "DE": 28,
-   "SE3": 5,
-   "tik_SE3": 0,
-   "atskira": 19
+   "žemynas": 78,
+   "DK2": 78,
+   "DE": 41,
+   "SE3": 20,
+   "tik_SE3": 10,
+   "atskira": 12
   },
   "tekstas_lt": [
-   "LT kainą 51 % valandų lėmė Švedijos SE4 kaina (206 €/MWh), 22 % – atskira Lietuvos kaina (visos jungtys pilnos), 12 % – Lenkijos kaina (244 €/MWh), 12 % – bendra Baltijos šalių kaina.",
-   "SE4 kaina 81 % valandų sutapo su Rytų Danijos arba Vokietijos kaina (218 ir 215 €/MWh), likusias 19 % valandų buvo atskira – nesutapo nei su jomis, nei su vidurio Švedijos SE3 kaina (147 €/MWh)."
+   "LT kainą 63 % valandų lėmė Švedijos SE4 kaina (171 €/MWh), 17 % – Lenkijos kaina (199 €/MWh), 14 % – bendra Baltijos šalių kaina, 5 % – atskira Lietuvos kaina (visos jungtys pilnos).",
+   "SE4 kaina 78 % valandų sutapo su Rytų Danijos arba Vokietijos kaina (173 ir 172 €/MWh), 10 % – tik su vidurio Švedijos SE3 kaina (143 €/MWh), 12 % valandų buvo atskira."
   ],
   "tekstas_en": [
-   "For 51% of hours the Lithuanian price was set by the Swedish SE4 price (206 €/MWh), 22% – a separate Lithuanian price (all interconnectors full), 12% – the Polish price (244 €/MWh), 12% – the common Baltic price.",
-   "The SE4 price matched the eastern Danish or German price for 81% of hours (218 and 215 €/MWh) and stood apart for the remaining 19%, matching neither them nor the central Swedish SE3 price (147 €/MWh)."
+   "For 63% of hours the Lithuanian price was set by the Swedish SE4 price (171 €/MWh), 17% – the Polish price (199 €/MWh), 14% – the common Baltic price, 5% – a separate Lithuanian price (all interconnectors full).",
+   "The SE4 price matched the eastern Danish or German price for 78% of hours (173 and 172 €/MWh), the central Swedish SE3 price alone for 10% (143 €/MWh) and stood apart for 12%."
   ]
  },
  "šaknys": [
@@ -73,17 +73,17 @@
    "vnt": "GW",
    "skaitmenys": 1,
    "rodyti": true,
-   "reikšmė": 27.925,
-   "ankstesnė": 11.046,
-   "įprasta": 24.253,
-   "p10": 12.506,
-   "p33": 21.896,
-   "p67": 27.027,
-   "p90": 38.0,
+   "reikšmė": 25.953,
+   "ankstesnė": 27.925,
+   "įprasta": 25.265,
+   "p10": 12.901,
+   "p33": 22.554,
+   "p67": 27.907,
+   "p90": 42.278,
    "dienų": 7,
-   "poveikis": "mažina",
+   "poveikis": "neutralu",
    "stipru": false,
-   "pokyčio_įvertis": -48.6
+   "pokyčio_įvertis": 5.7
   },
   {
    "raktas": "rez_pN",
@@ -115,17 +115,17 @@
    "vnt": "GW",
    "skaitmenys": 1,
    "rodyti": true,
-   "reikšmė": 8.475,
-   "ankstesnė": 6.617,
-   "įprasta": 9.891,
-   "p10": 8.757,
-   "p33": 9.703,
-   "p67": 9.997,
-   "p90": 11.054,
+   "reikšmė": 9.826,
+   "ankstesnė": 8.475,
+   "įprasta": 9.954,
+   "p10": 8.695,
+   "p33": 9.665,
+   "p67": 10.28,
+   "p90": 11.091,
    "dienų": 7,
-   "poveikis": "kelia",
-   "stipru": true,
-   "pokyčio_įvertis": -15.7
+   "poveikis": "neutralu",
+   "stipru": false,
+   "pokyčio_įvertis": -11.8
   },
   {
    "raktas": "wind_n",
@@ -134,17 +134,17 @@
    "vnt": "GW",
    "skaitmenys": 1,
    "rodyti": true,
-   "reikšmė": 13.678,
-   "ankstesnė": 16.068,
-   "įprasta": 11.921,
-   "p10": 6.655,
-   "p33": 10.478,
-   "p67": 13.479,
-   "p90": 15.35,
+   "reikšmė": 9.446,
+   "ankstesnė": 13.678,
+   "įprasta": 11.998,
+   "p10": 7.339,
+   "p33": 10.783,
+   "p67": 13.894,
+   "p90": 16.005,
    "dienų": 7,
-   "poveikis": "mažina",
+   "poveikis": "kelia",
    "stipru": false,
-   "pokyčio_įvertis": 11.7
+   "pokyčio_įvertis": 20.8
   },
   {
    "raktas": "load_n",
@@ -153,50 +153,52 @@
    "vnt": "GW",
    "skaitmenys": 1,
    "rodyti": true,
-   "reikšmė": 51.424,
-   "ankstesnė": 47.128,
-   "įprasta": 49.281,
-   "p10": 46.597,
-   "p33": 47.576,
-   "p67": 50.794,
-   "p90": 54.274,
+   "reikšmė": 48.784,
+   "ankstesnė": 51.424,
+   "įprasta": 49.379,
+   "p10": 46.794,
+   "p33": 47.737,
+   "p67": 50.837,
+   "p90": 54.142,
    "dienų": 7,
-   "poveikis": "kelia",
+   "poveikis": "neutralu",
    "stipru": false,
-   "pokyčio_įvertis": 21.3
+   "pokyčio_įvertis": -13.0
   }
  ],
  "pastabos_lt": [
-  "Šiaurės Švedijoje (SE2) elektra kainavo 56 €/MWh, vidurio Švedijoje (SE3) – 147: pigi šiaurės energija pietų nepasiekė.",
-  "Pietų Norvegija elektrą importavo (vidutiniškai 461 MW); nuo 2024 m. ji eksportavo 94 % savaičių."
+  "Pietų Norvegija elektrą importavo (vidutiniškai 1 269 MW); nuo 2024 m. ji eksportavo 92 % savaičių."
  ],
  "pastabos_en": [
-  "Power cost 56 €/MWh in northern Sweden (SE2) against 147 in central Sweden (SE3): cheap northern energy did not reach the south.",
-  "Southern Norway was a net importer (461 MW on average); since 2024 it has been a net exporter in 94% of weeks."
+  "Southern Norway was a net importer (1,269 MW on average); since 2024 it has been a net exporter in 92% of weeks."
  ],
  "išvada_lt": [
-  "SE4 kaina per savaitę nukrito 56 €/MWh (iki 206).",
-  "Labiausiai ją mažino tai, kad Vokietijos vėjo ir saulės gamyba išaugo nuo 11,0 iki 27,9 GW."
+  "SE4 kaina per savaitę nukrito 35 €/MWh (iki 171).",
+  "Labiausiai ją mažino tai, kad Šiaurės šalių vartojimas sumažėjo nuo 51,4 iki 48,8 GW.",
+  "Antras pagal svarbą pokytis: Švedijos ir Suomijos branduolinių elektrinių gamyba išaugo nuo 8,5 iki 9,8 GW."
  ],
  "lygis_lt": [
-  "Kainų lygį kėlė rekordiškai žemi Pietų Norvegijos rezervuarai, mažesnė branduolinių elektrinių gamyba ir didesnis Šiaurės šalių vartojimas.",
-  "Mažino didelė Vokietijos vėjo bei saulės gamyba ir stiprus Šiaurės šalių vėjas."
+  "Kainų lygį kėlė rekordiškai žemi Pietų Norvegijos rezervuarai ir silpnas Šiaurės šalių vėjas."
  ],
  "išvada_en": [
-  "The SE4 price fell by 56 €/MWh over the week (to 206).",
-  "The main downward push came from German wind and solar output, which rose from 11.0 to 27.9 GW."
+  "The SE4 price fell by 35 €/MWh over the week (to 171).",
+  "The main downward push came from Nordic consumption, which fell from 51.4 to 48.8 GW.",
+  "The second largest change was in Swedish and Finnish nuclear output, which rose from 8.5 to 9.8 GW."
  ],
  "lygis_en": [
-  "Price levels were pushed up by record-low reservoirs in southern Norway, lower nuclear output and higher Nordic consumption.",
-  "They were held down by high German wind and solar output and strong Nordic wind."
+  "Price levels were pushed up by record-low reservoirs in southern Norway and weak Nordic wind."
  ],
- "išnašos_lt": [],
- "išnašos_en": [],
+ "išnašos_lt": [
+  "Rezervuarų lygis – 12-07 prasidėjusios savaitės (naujesnių duomenų nėra)."
+ ],
+ "išnašos_en": [
+  "Reservoir level is for the week starting 07.12 (no newer data)."
+ ],
  "duomenys": {
-  "lt_kainos_iki": "2026-12-13",
-  "šiaurės_kainos_iki": "2026-12-13",
-  "paros_iki": "2026-12-18",
-  "srautai_iki": "2026-12-18",
+  "lt_kainos_iki": "2026-12-20",
+  "šiaurės_kainos_iki": "2026-12-20",
+  "paros_iki": "2026-12-20",
+  "srautai_iki": "2026-12-20",
   "rezervuarai_iki": "2026-12-07"
  }
 }
