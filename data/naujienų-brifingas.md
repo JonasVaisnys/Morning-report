@@ -1,14 +1,18 @@
-# Naujienų brifingas — 2026-12-21
+# Naujienų brifingas — 2026-12-22
 
-## Kaimynai
+## Lietuva
 
-[**Lenkija atsisako anglies: Belchatuvo kasyklą užlies vandeniu**](https://www.vz.lt/energetika/2026/12/20/lenkija-pamazu-nusisuka-nuo-anglies-didziausia-kasykla-uzlies-vandeniu-594291)
-Lenkija pamažu nusisuka nuo anglies, o uždaromą didžiausią atvirą Belchatuvo kasyklą netrukus bus pradėta versti dirbtiniu ežeru. Vienos iš anglies elektrinių teritorijoje ateityje gali atsirasti 6 mažieji moduliniai reaktoriai (SMR). _Verslo žinios, 2026-12-20 11:50_
+[**Seimas balsuos dėl naftos įmonių viršpelnio mokesčio**](https://www.15min.lt/verslas/naujiena/finansai/seimas-apsispres-del-naftos-imoniu-virspelnio-mokescio-662-2834032?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed)
+Seimas antradienį balsuos dėl naftos įmonių viršpelnio mokesčio. _15min verslas, 2026-12-22 07:10_
 
-## Pasaulis
+[**Dyzelino CO2 dedamosios įšaldymas vėl grįš į darbotvarkę**](https://www.vz.lt/verslo-aplinka/2026/12/21/v-sinkevicius-sausi-reikes-grizti-prie-visos-dyzelino-co2-dedamosios-isaldymo-594491)
+Vyriausybė siūlo Seimui nuo sausio dyzelino ir naftos dujų akcizų CO2 dedamąją didinti mažiau nei numatyta anksčiau. Demokratų sąjungos „Vardan Lietuvos“ pirmininkas V. Sinkevičius sako, kad sausį reikės grįžti prie visos dedamosios įšaldymo klausimo. _Verslo žinios, 2026-12-21 14:10_
 
-[**Pasaulio bankas prognozuoja brangstančias žaliavas ir energiją**](https://www.vz.lt/rinkos/2026/12/19/infografika-zaliavu-kainas-kaitina-keli-sukretimai-594273)
-Pasaulio bankas prognozuoja, kad 2026 m. žaliavos brangs 23 %, o energijos kainos pakils 32 %. Žaliavų kainas kaitina keli sukrėtimai. _Verslo žinios, 2026-12-19 17:45_
+[**Komitetas prieš „Orlen Lietuvos“ įmokos nukreipimą į Gynybos fondą**](https://www.15min.lt/verslas/naujiena/finansai/seimo-komitetas-pries-kad-150-mln-euru-orlen-lietuvos-imoka-patektu-i-gynybos-fonda-662-2833694?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed)
+Seimo komitetas nepritaria, kad 150 mln. eurų „Orlen Lietuvos“ įmoka patektų į Gynybos fondą. _15min verslas, 2026-12-21 16:10_
+
+[**„Ignitis grupės“ dividendų ex-diena**](https://www.vz.lt/mano-pinigai/2026/12/21/sia-savaite-svarbu-ko-tiketis-birzose-594455)
+Šią savaitę Baltijos biržoje ateis „Ignitis grupės“ dividendų ex-diena. _Verslo žinios, 2026-12-21 07:30_
 
 ---
-_Generuota automatiškai 2026-12-21 · MB Enerconsult_
+_Generuota automatiškai 2026-12-22 · MB Enerconsult_

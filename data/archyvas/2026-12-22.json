@@ -1,0 +1,364 @@
+{
+ "data": "2026-12-22",
+ "elektros_rinka": {
+  "data": "2026-12-22",
+  "ref_dienų": 88,
+  "galia": {
+   "vėjas": 2507,
+   "saulė": 3018
+  },
+  "vartojimas": {
+   "mw": 1773,
+   "norma": 1701,
+   "intervalas": [
+    1670,
+    1752
+   ],
+   "būsena": "didesnis nei įprasta",
+   "nuokrypis_proc": 4.2,
+   "procentilis": null
+  },
+  "vėjas": {
+   "mw": 247,
+   "norma": 908,
+   "intervalas": [
+    711,
+    1163
+   ],
+   "būsena": "gerokai mažesnė nei įprasta",
+   "procentilis": 9
+  },
+  "saulė": {
+   "mw": 28,
+   "norma": 11,
+   "intervalas": [
+    8,
+    18
+   ],
+   "būsena": "didesnė nei įprasta",
+   "procentilis": 85
+  },
+  "kita_gamyba": {
+   "mw": 239,
+   "norma": 215,
+   "būsena": "įprasta",
+   "valandos": "00–06",
+   "vėjas_faktas": 124,
+   "saulė_faktas": 0,
+   "vartojimas_faktas": 1284
+  },
+  "dujos": {
+   "ttf": 66.4,
+   "norma_12mėn": 56.9,
+   "santykis": 1.17,
+   "būsena": "brangesnės nei įprasta",
+   "prieš_metus": 28.2
+  },
+  "kaina": {
+   "lt": 185.0,
+   "norma": 131.2,
+   "intervalas": [
+    90,
+    169
+   ],
+   "norma_su_šiandienos_dujomis": 148.3,
+   "būsena": "didesnė nei įprasta",
+   "min": 146.0,
+   "max": 215.1,
+   "min_val": 2,
+   "max_val": 13,
+   "modelis": 228.3,
+   "modelis_su_jungtimis": 225.7
+  },
+  "indėliai": {
+   "dujos": 21.3,
+   "vartojimas": 3.8,
+   "vėjas": 41.4,
+   "saulė": -1.0,
+   "pralaidumai": 0.0,
+   "kaimynai": 24.3,
+   "kita": -36.0
+  },
+  "dujų_metodas": "šiandienos sąlygomis",
+  "kaimynų_detalės": {
+   "kainos": 26.6,
+   "jungčių_apkrova": -2.3
+  },
+  "kaimynai": {
+   "LV": 185.0,
+   "SE4": 178.4,
+   "PL": 179.1,
+   "EE": 162.3,
+   "FI": 116.4
+  },
+  "lt_lv_skiriasi_val": 0,
+  "kaimynų_būsena": {
+   "SE4": {
+    "kaina": 178.4,
+    "norma_su_šiandienos_dujomis": 102.0,
+    "būsena": "didesnė nei įprasta",
+    "procentilis": 78
+   },
+   "PL": {
+    "kaina": 179.1,
+    "norma_su_šiandienos_dujomis": 134.2,
+    "būsena": "didesnė nei įprasta",
+    "procentilis": 73
+   },
+   "FI": {
+    "kaina": 116.4,
+    "norma_su_šiandienos_dujomis": 96.8,
+    "būsena": "įprasta",
+    "procentilis": 60
+   }
+  },
+  "mainai": {
+   "SE4": {
+    "mw": 482,
+    "proc_vartojimo": 27
+   },
+   "PL": {
+    "mw": 16,
+    "proc_vartojimo": 1
+   },
+   "LV": {
+    "mw": 655,
+    "proc_vartojimo": 37
+   },
+   "iš_viso": {
+    "mw": 1153,
+    "proc_vartojimo": 65
+   },
+   "maks": {
+    "SE4_imp": 700,
+    "SE4_eksp": 231,
+    "PL_imp": 188,
+    "PL_eksp": 219,
+    "LV_imp": 890,
+    "LV_eksp": 0
+   }
+  },
+  "nordpool": {},
+  "pralaidumai": {
+   "LT–SE4 (NordBalt)": {
+    "importas": {
+     "mw": 700,
+     "min": 700,
+     "nominalas": 700,
+     "pask_data": "2026-12-23"
+    },
+    "eksportas": {
+     "mw": 700,
+     "min": 700,
+     "nominalas": 700,
+     "pask_data": "2026-12-23"
+    }
+   },
+   "LT–PL (LitPol)": {
+    "importas": {
+     "mw": 184,
+     "min": 178,
+     "nominalas": 164,
+     "pask_data": "2026-12-23"
+    },
+    "eksportas": {
+     "mw": 204,
+     "min": 192,
+     "nominalas": 196,
+     "pask_data": "2026-12-23"
+    }
+   },
+   "LT–LV": {
+    "importas": {
+     "mw": 939,
+     "min": 604,
+     "nominalas": 841,
+     "pask_data": "2026-12-23"
+    },
+    "eksportas": {
+     "mw": 883,
+     "min": 811,
+     "nominalas": 944,
+     "pask_data": "2026-12-23"
+    }
+   }
+  },
+  "sąlygos": {
+   "srmc": 153.4,
+   "srmc_norma": 135.8,
+   "cap_def": 0
+  },
+  "jungtys_būsena": {
+   "SE4": {
+    "eksportas_pilnas_val": 0,
+    "importas_pilnas_val": 14
+   },
+   "PL": {
+    "eksportas_pilnas_val": 6,
+    "importas_pilnas_val": 5
+   },
+   "LV": {
+    "eksportas_pilnas_val": 0,
+    "importas_pilnas_val": 0
+   }
+  },
+  "lt_lv": {
+   "brangiau_val": 0,
+   "pigiau_val": 0,
+   "skirtumas": 0.0
+  },
+  "kaimynų_valandos": {
+   "SE4": {
+    "min": 145.5,
+    "max": 212.0,
+    "max_val": 19
+   },
+   "PL": {
+    "min": 146.0,
+    "max": 216.8,
+    "max_val": 19
+   },
+   "LV": {
+    "min": 146.0,
+    "max": 215.1,
+    "max_val": 13
+   },
+   "FI": {
+    "min": 78.6,
+    "max": 150.6,
+    "max_val": 16
+   }
+  },
+  "kitos_aiškinimas": {
+   "nuo": 0,
+   "iki": 24,
+   "valandų": 24,
+   "kryptimi_val": 22,
+   "paros_val": 24,
+   "dalis": 1.0,
+   "kaina": 185.0,
+   "modelis": 225.7,
+   "LV": 185.0,
+   "EE": 162.3,
+   "FI": 116.4,
+   "SE4": 178.4,
+   "PL": 179.1,
+   "lt_lygu_lv_val": 24,
+   "x_se4": 0,
+   "i_se4": 14,
+   "x_pl": 6,
+   "i_pl": 5,
+   "x_lv": 0,
+   "i_lv": 0
+  }
+ },
+ "valandos": [
+  162.25,
+  146.0,
+  145.99,
+  146.17,
+  147.99,
+  149.53,
+  152.92,
+  167.71,
+  209.99,
+  201.91,
+  204.25,
+  183.44,
+  191.91,
+  215.08,
+  199.0,
+  205.67,
+  204.14,
+  204.06,
+  210.53,
+  212.5,
+  209.11,
+  202.11,
+  188.24,
+  180.09
+ ],
+ "naujienos": {
+  "data": "2026-12-22",
+  "sugeneruota": "2026-12-22T05:42:05+02:00",
+  "svarbiausia": 0,
+  "naujienos": [
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "Seimas balsuos dėl naftos įmonių viršpelnio mokesčio",
+    "santrauka": "Seimas antradienį balsuos dėl naftos įmonių viršpelnio mokesčio.",
+    "svarba": "didelė",
+    "šaltinis": "15min verslas",
+    "nuoroda": "https://www.15min.lt/verslas/naujiena/finansai/seimas-apsispres-del-naftos-imoniu-virspelnio-mokescio-662-2834032?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed",
+    "paskelbta": "2026-12-22 07:10",
+    "pavadinimas_en": "The Seimas to vote on the windfall tax on oil companies",
+    "santrauka_en": "The Seimas will vote on the windfall tax on oil companies on Tuesday."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "Dyzelino CO2 dedamosios įšaldymas vėl grįš į darbotvarkę",
+    "santrauka": "Vyriausybė siūlo Seimui nuo sausio dyzelino ir naftos dujų akcizų CO2 dedamąją didinti mažiau nei numatyta anksčiau. Demokratų sąjungos „Vardan Lietuvos“ pirmininkas V. Sinkevičius sako, kad sausį reikės grįžti prie visos dedamosios įšaldymo klausimo.",
+    "svarba": "didelė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/verslo-aplinka/2026/12/21/v-sinkevicius-sausi-reikes-grizti-prie-visos-dyzelino-co2-dedamosios-isaldymo-594491",
+    "paskelbta": "2026-12-21 14:10",
+    "pavadinimas_en": "Freezing of the CO2 component of diesel to return to the agenda",
+    "santrauka_en": "The Government is proposing that the Seimas increase the CO2 component of excise duties on diesel and petroleum gases from January by less than previously planned. V. Sinkevičius, chairman of the Democrats’ Union “Vardan Lietuvos”, says that in January it will be necessary to return to the question of freezing the entire component."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "Komitetas prieš „Orlen Lietuvos“ įmokos nukreipimą į Gynybos fondą",
+    "santrauka": "Seimo komitetas nepritaria, kad 150 mln. eurų „Orlen Lietuvos“ įmoka patektų į Gynybos fondą.",
+    "svarba": "vidutinė",
+    "šaltinis": "15min verslas",
+    "nuoroda": "https://www.15min.lt/verslas/naujiena/finansai/seimo-komitetas-pries-kad-150-mln-euru-orlen-lietuvos-imoka-patektu-i-gynybos-fonda-662-2833694?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed",
+    "paskelbta": "2026-12-21 16:10",
+    "pavadinimas_en": "Committee against directing Orlen Lietuva’s payment to the Defence Fund",
+    "santrauka_en": "A Seimas committee does not support Orlen Lietuva’s EUR 150 million payment going to the Defence Fund."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "„Ignitis grupės“ dividendų ex-diena",
+    "santrauka": "Šią savaitę Baltijos biržoje ateis „Ignitis grupės“ dividendų ex-diena.",
+    "svarba": "vidutinė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/mano-pinigai/2026/12/21/sia-savaite-svarbu-ko-tiketis-birzose-594455",
+    "paskelbta": "2026-12-21 07:30",
+    "pavadinimas_en": "Ignitis Group dividend ex-date",
+    "santrauka_en": "This week the Baltic exchange will see the Ignitis Group dividend ex-date."
+   }
+  ],
+  "kandidatų": 14
+ },
+ "pasaulio_rinkos": {
+  "kotiruotės_laikas": "2026-12-22T05:26+02:00",
+  "rodikliai": [
+   {
+    "pavadinimas": "Nafta (Brent)",
+    "reikšmė": 88.42,
+    "vienetai": "USD/bbl",
+    "per_dieną": -1.78,
+    "per_7d": 4.29,
+    "per_30d": -4.48
+   },
+   {
+    "pavadinimas": "Dujos (TTF)",
+    "reikšmė": 66.4,
+    "vienetai": "€/MWh",
+    "per_dieną": -7.38,
+    "per_7d": -5.67,
+    "per_30d": -24.93
+   },
+   {
+    "pavadinimas": "Taršos leidimai (ATL)",
+    "reikšmė": 80.86,
+    "vienetai": "€/t",
+    "per_dieną": -0.22,
+    "per_7d": -3.96,
+    "per_30d": -9.56
+   }
+  ]
+ },
+ "teisės_aktai": null,
+ "paramos": null
+}

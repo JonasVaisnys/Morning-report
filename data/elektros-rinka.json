@@ -1,138 +1,138 @@
 {
- "data": "2026-12-21",
+ "data": "2026-12-22",
  "ref_dienų": 88,
  "galia": {
   "vėjas": 2507,
   "saulė": 3018
  },
  "vartojimas": {
-  "mw": 1733,
-  "norma": 1716,
+  "mw": 1773,
+  "norma": 1701,
   "intervalas": [
-   1683,
-   1766
+   1670,
+   1752
   ],
-  "būsena": "įprastas",
-  "nuokrypis_proc": 1.0,
+  "būsena": "didesnis nei įprasta",
+  "nuokrypis_proc": 4.2,
   "procentilis": null
  },
  "vėjas": {
-  "mw": 1010,
+  "mw": 247,
   "norma": 908,
   "intervalas": [
    711,
-   1148
+   1163
   ],
-  "būsena": "įprasta",
-  "procentilis": 57
+  "būsena": "gerokai mažesnė nei įprasta",
+  "procentilis": 9
  },
  "saulė": {
-  "mw": 29,
+  "mw": 28,
   "norma": 11,
   "intervalas": [
    8,
-   16
+   18
   ],
   "būsena": "didesnė nei įprasta",
-  "procentilis": 86
+  "procentilis": 85
  },
  "kita_gamyba": {
-  "mw": 241,
+  "mw": 239,
   "norma": 215,
   "būsena": "įprasta",
   "valandos": "00–06",
-  "vėjas_faktas": 1180,
+  "vėjas_faktas": 124,
   "saulė_faktas": 0,
-  "vartojimas_faktas": 1294
+  "vartojimas_faktas": 1284
  },
  "dujos": {
-  "ttf": 71.7,
-  "norma_12mėn": 56.8,
-  "santykis": 1.26,
+  "ttf": 66.4,
+  "norma_12mėn": 56.9,
+  "santykis": 1.17,
   "būsena": "brangesnės nei įprasta",
   "prieš_metus": 28.2
  },
  "kaina": {
-  "lt": 192.1,
-  "norma": 131.6,
+  "lt": 185.0,
+  "norma": 131.2,
   "intervalas": [
    90,
-   171
+   169
   ],
-  "norma_su_šiandienos_dujomis": 158.3,
+  "norma_su_šiandienos_dujomis": 148.3,
   "būsena": "didesnė nei įprasta",
-  "min": 139.5,
-  "max": 222.9,
+  "min": 146.0,
+  "max": 215.1,
   "min_val": 2,
-  "max_val": 16,
-  "modelis": 185.9,
-  "modelis_su_jungtimis": 174.0
+  "max_val": 13,
+  "modelis": 228.3,
+  "modelis_su_jungtimis": 225.7
  },
  "indėliai": {
-  "dujos": 32.4,
-  "vartojimas": 1.0,
-  "vėjas": -5.0,
-  "saulė": -0.5,
+  "dujos": 21.3,
+  "vartojimas": 3.8,
+  "vėjas": 41.4,
+  "saulė": -1.0,
   "pralaidumai": 0.0,
-  "kaimynai": 17.5,
-  "kita": 15.1
+  "kaimynai": 24.3,
+  "kita": -36.0
  },
  "dujų_metodas": "šiandienos sąlygomis",
  "kaimynų_detalės": {
-  "kainos": 27.4,
-  "jungčių_apkrova": -9.9
+  "kainos": 26.6,
+  "jungčių_apkrova": -2.3
  },
  "kaimynai": {
-  "LV": 153.2,
-  "SE4": 193.0,
-  "PL": 178.8,
-  "EE": 97.2,
-  "FI": 96.3
+  "LV": 185.0,
+  "SE4": 178.4,
+  "PL": 179.1,
+  "EE": 162.3,
+  "FI": 116.4
  },
- "lt_lv_skiriasi_val": 17,
+ "lt_lv_skiriasi_val": 0,
  "kaimynų_būsena": {
   "SE4": {
-   "kaina": 193.0,
-   "norma_su_šiandienos_dujomis": 110.8,
+   "kaina": 178.4,
+   "norma_su_šiandienos_dujomis": 102.0,
    "būsena": "didesnė nei įprasta",
-   "procentilis": 80
+   "procentilis": 78
   },
   "PL": {
-   "kaina": 178.8,
-   "norma_su_šiandienos_dujomis": 143.3,
-   "būsena": "įprasta",
-   "procentilis": 65
+   "kaina": 179.1,
+   "norma_su_šiandienos_dujomis": 134.2,
+   "būsena": "didesnė nei įprasta",
+   "procentilis": 73
   },
   "FI": {
-   "kaina": 96.3,
-   "norma_su_šiandienos_dujomis": 96.3,
+   "kaina": 116.4,
+   "norma_su_šiandienos_dujomis": 96.8,
    "būsena": "įprasta",
-   "procentilis": 50
+   "procentilis": 60
   }
  },
  "mainai": {
   "SE4": {
-   "mw": -243,
-   "proc_vartojimo": -14
+   "mw": 482,
+   "proc_vartojimo": 27
   },
   "PL": {
-   "mw": -190,
-   "proc_vartojimo": -11
+   "mw": 16,
+   "proc_vartojimo": 1
   },
   "LV": {
-   "mw": 660,
-   "proc_vartojimo": 38
+   "mw": 655,
+   "proc_vartojimo": 37
   },
   "iš_viso": {
-   "mw": 227,
-   "proc_vartojimo": 13
+   "mw": 1153,
+   "proc_vartojimo": 65
   },
   "maks": {
-   "SE4_imp": 494,
-   "SE4_eksp": 694,
-   "PL_imp": 167,
-   "PL_eksp": 236,
-   "LV_imp": 838,
+   "SE4_imp": 700,
+   "SE4_eksp": 231,
+   "PL_imp": 188,
+   "PL_eksp": 219,
+   "LV_imp": 890,
    "LV_eksp": 0
   }
  },
@@ -143,123 +143,111 @@
     "mw": 700,
     "min": 700,
     "nominalas": 700,
-    "pask_data": "2026-12-22"
+    "pask_data": "2026-12-23"
    },
    "eksportas": {
     "mw": 700,
     "min": 700,
     "nominalas": 700,
-    "pask_data": "2026-12-22"
+    "pask_data": "2026-12-23"
    }
   },
   "LT–PL (LitPol)": {
    "importas": {
     "mw": 184,
-    "min": 175,
+    "min": 178,
     "nominalas": 164,
-    "pask_data": "2026-12-22"
+    "pask_data": "2026-12-23"
    },
    "eksportas": {
-    "mw": 222,
-    "min": 193,
+    "mw": 204,
+    "min": 192,
     "nominalas": 196,
-    "pask_data": "2026-12-22"
+    "pask_data": "2026-12-23"
    }
   },
   "LT–LV": {
    "importas": {
-    "mw": 1185,
-    "min": 862,
-    "nominalas": 842,
-    "pask_data": "2026-12-22"
+    "mw": 939,
+    "min": 604,
+    "nominalas": 841,
+    "pask_data": "2026-12-23"
    },
    "eksportas": {
-    "mw": 1188,
-    "min": 1000,
+    "mw": 883,
+    "min": 811,
     "nominalas": 944,
-    "pask_data": "2026-12-22"
+    "pask_data": "2026-12-23"
    }
   }
  },
  "sąlygos": {
-  "srmc": 163.1,
-  "srmc_norma": 135.6,
+  "srmc": 153.4,
+  "srmc_norma": 135.8,
   "cap_def": 0
  },
  "jungtys_būsena": {
   "SE4": {
-   "eksportas_pilnas_val": 3,
-   "importas_pilnas_val": 0
+   "eksportas_pilnas_val": 0,
+   "importas_pilnas_val": 14
   },
   "PL": {
-   "eksportas_pilnas_val": 18,
-   "importas_pilnas_val": 0
+   "eksportas_pilnas_val": 6,
+   "importas_pilnas_val": 5
   },
   "LV": {
    "eksportas_pilnas_val": 0,
-   "importas_pilnas_val": 1
+   "importas_pilnas_val": 0
   }
  },
  "lt_lv": {
-  "brangiau_val": 17,
+  "brangiau_val": 0,
   "pigiau_val": 0,
-  "skirtumas": 38.9
+  "skirtumas": 0.0
  },
  "kaimynų_valandos": {
   "SE4": {
-   "min": 155.9,
-   "max": 222.3,
-   "max_val": 16
+   "min": 145.5,
+   "max": 212.0,
+   "max_val": 19
   },
   "PL": {
-   "min": 109.5,
-   "max": 227.2,
-   "max_val": 18
+   "min": 146.0,
+   "max": 216.8,
+   "max_val": 19
   },
   "LV": {
-   "min": 104.0,
-   "max": 200.5,
-   "max_val": 18
+   "min": 146.0,
+   "max": 215.1,
+   "max_val": 13
   },
   "FI": {
-   "min": 85.9,
-   "max": 111.6,
-   "max_val": 11
+   "min": 78.6,
+   "max": 150.6,
+   "max_val": 16
   }
  },
  "kitos_aiškinimas": {
   "nuo": 0,
-  "iki": 23,
-  "valandų": 23,
+  "iki": 24,
+  "valandų": 24,
   "kryptimi_val": 22,
   "paros_val": 24,
-  "dalis": 1.01,
-  "kaina": 193.6,
-  "modelis": 174.5,
-  "LV": 153.0,
-  "EE": 97.6,
-  "FI": 96.7,
-  "SE4": 194.5,
+  "dalis": 1.0,
+  "kaina": 185.0,
+  "modelis": 225.7,
+  "LV": 185.0,
+  "EE": 162.3,
+  "FI": 116.4,
+  "SE4": 178.4,
   "PL": 179.1,
-  "lt_lygu_lv_val": 6,
-  "x_se4": 3,
-  "i_se4": 0,
-  "x_pl": 17,
-  "i_pl": 0,
+  "lt_lygu_lv_val": 24,
+  "x_se4": 0,
+  "i_se4": 14,
+  "x_pl": 6,
+  "i_pl": 5,
   "x_lv": 0,
-  "i_lv": 1
- },
- "prieš_kainą": {
-  "PL": {
-   "eksportas": {
-    "val": 8,
-    "mw": 200,
-    "lt": 194.0,
-    "kaimynė": 141.2,
-    "nuo": 5,
-    "iki": 13
-   }
-  }
+  "i_lv": 0
  }
 }
 
