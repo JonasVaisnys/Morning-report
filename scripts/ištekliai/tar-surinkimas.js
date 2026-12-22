@@ -1,46 +1,139 @@
 // Rytinis TAR surinkimas per Claude in Chrome (lietuviškas IP – data.gov.lt užkarda nepraleidžia GitHub serverių).
-// Vykdoma kortelėje, atidarytoje https://get.data.gov.lt/ (tas pats šaltinis, todėl CORS netrukdo).
+// Du šaltiniai, tas pats rezultatas:
+//   SALTINIS = "data.gov.lt" – vykdoma kortelėje, atidarytoje https://get.data.gov.lt/ (atvirų duomenų API, viena užklausa);
+//   SALTINIS = "e-tar"       – vykdoma kortelėje, atidarytoje https://www.e-tar.lt/portal/lt/newLegalActs?showByValidDate=false
+//                              („Naujausi teisės aktai“: valstybės institucijų ir savivaldybių aktai, puslapiai po 20, naujausi viršuje).
+//   data.gov.lt aktų rinkinys dažnai neatsako (2026-12-22 net limit(1) nepateikė per 2 min., vėliau HTTP 500) ir aktus įkelia su
+//   kelių dienų vėlavimu, todėl jam nepavykus imama iš e-TAR.
 // Prieš šį tekstą įterpiama: const R = <scripts/ištekliai/teisės-aktų-atranka.json>; const NUO = "YYYY-MM-DD"; const IKI = "YYYY-MM-DD";
+//   const SALTINIS = "data.gov.lt" arba "e-tar";
+// Darbas vyksta fone: skriptas iškart grąžina „paleista“, o būseną rašo į window.__tar:
+//   {būsena: "vyksta"} → {būsena: "baigta", kvitas: "<kvitas>"} arba {būsena: "klaida", klaida: "..."}.
+//   Būseną tikrinti trumpu javascript_tool kvietimu `JSON.stringify(window.__tar)` kas ~10 s
+//   (ilgai laukiantis javascript_tool kvietimas po 45 s nutrūksta ir „užšaldo“ kortelę – patikrinta 2026-12-22).
 // Rezultatas (JSON) įrašomas į patį puslapį (<pre id="tar">) – jį reikia perskaityti įrankiu get_page_text.
-// Pati funkcija grąžina tik trumpą kvitą {nuo, iki, viso, aktu, baitai, sha}: javascript_tool ilgą atsakymą nukerta (~1000 simb.),
+// Kvitas {nuo, iki, viso, aktu, baitai, sha} trumpas: javascript_tool ilgą atsakymą nukerta (~1000 simb.),
 // o tekstą su ilgais šešioliktainiais kodais (e-TAR nuorodos) blokuoja. Pagal kvitą scripts/ištekliai/tar-įrašymas.py patikrina,
 // ar perskaitytas tekstas nepakito, ir tik tada įrašo data/šaltiniai/tar.json.
-const D = "/datasets/gov/lrsk/teises_aktai/Dokumentas";
-const F = "select(_id,nuoroda,pavadinimas,rusis,priemusi_inst,parengusi_inst,priimtas,paskelbta_tar,isigalioja,tar_kodas,atv_dok_nr,galioj_busena)";
-const url = `${D}?${F}&paskelbta_tar>="${NUO}"&paskelbta_tar<"${IKI}"&limit(5000)`;
-const resp = await fetch(url, { headers: { Accept: "application/json" } });
-if (!resp.ok) throw new Error(`data.gov.lt HTTP ${resp.status}`);
-const rows = (await resp.json())._data || [];
-const low = s => (s || "").toLowerCase();
-function sritis(d) {
-  const t = low(d.pavadinimas), pi = low(d.priemusi_inst) + " " + low(d.parengusi_inst);
-  if (R["neįtraukti_pavadinime"].some(k => t.includes(k))) return null;
-  if (R["neįtraukti_institucijos"].some(k => pi.includes(k))) return null;
-  if (pi.includes("valstybinė energetikos reguliavimo taryba") && R["vert_ne_energetika"].some(k => t.includes(k))) return null;
-  for (const [s, kws] of R["sritys"]) if (kws.some(k => t.includes(k))) return s;
-  return R["visada_institucijos"].some(k => pi.includes(k)) ? "Kita energetika" : null;
-}
-const order = R["sritys"].map(x => x[0]);
-const aktai = rows
-  .map(d => ({ ...d, sritis: sritis(d) }))
-  .filter(d => d.sritis)
-  .sort((a, b) => (a.paskelbta_tar || "").localeCompare(b.paskelbta_tar || "") || order.indexOf(a.sritis) - order.indexOf(b.sritis))
-  .map(d => ({
-    pavadinimas: d.pavadinimas, sritis: d.sritis, rusis: d.rusis, priemusi_inst: d.priemusi_inst,
-    priimtas: d.priimtas, paskelbta_tar: d.paskelbta_tar, isigalioja: d.isigalioja,
-    tar_kodas: d.tar_kodas, atv_dok_nr: d.atv_dok_nr, nuoroda: d.nuoroda,
-  }));
-const perDay = {};
-for (const d of rows) perDay[d.paskelbta_tar] = (perDay[d.paskelbta_tar] || 0) + 1;
-const obj = { "šaltinis": "data.gov.lt TAR", nuo: NUO, iki: IKI, surinkta: new Date().toISOString(), viso: rows.length, pagal_dieną: perDay, aktai };
-// kontrolinė suma – nuo glausto JSON (be tarpų), kad tarpų ar eilučių pokyčiai skaitant puslapį jos nekeistų
-const bytes = new TextEncoder().encode(JSON.stringify(obj));
-const dv = new DataView(await crypto.subtle.digest("SHA-256", bytes));
-const sha = [0, 1, 2, 3, 4, 5, 6, 7].map(i => dv.getUint32(i * 4));
-document.title = "tar";
-document.body.innerHTML = "";
-const pre = document.createElement("pre");
-pre.id = "tar";
-pre.textContent = JSON.stringify(obj, null, 1);
-document.body.appendChild(pre);
-JSON.stringify({ nuo: NUO, iki: IKI, viso: rows.length, aktu: aktai.length, baitai: bytes.length, sha });
+window.__tar = { "būsena": "vyksta", "šaltinis": SALTINIS, "pradėta": new Date().toISOString() };
+(async () => {
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+  // ── data.gov.lt: viena užklausa, ne ilgiau kaip 150 s ──
+  async function isDataGov() {
+    const D = "/datasets/gov/lrsk/teises_aktai/Dokumentas";
+    const F = "select(_id,nuoroda,pavadinimas,rusis,priemusi_inst,parengusi_inst,priimtas,paskelbta_tar,isigalioja,tar_kodas,atv_dok_nr,galioj_busena)";
+    const url = `${D}?${F}&paskelbta_tar>="${NUO}"&paskelbta_tar<"${IKI}"&limit(5000)`;
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 150000);
+    let resp;
+    try {
+      resp = await fetch(url, { headers: { Accept: "application/json" }, signal: ctl.signal });
+    } catch (e) {
+      throw new Error(ctl.signal.aborted ? "data.gov.lt neatsakė per 150 s" : `data.gov.lt: ${e.message}`);
+    } finally {
+      clearTimeout(timer);
+    }
+    if (!resp.ok) throw new Error(`data.gov.lt HTTP ${resp.status}`);
+    return { rows: (await resp.json())._data || [], pavadinimas: "data.gov.lt TAR" };
+  }
+
+  // ── e-TAR „Naujausi teisės aktai“: verčiami puslapiai, kol registracijos data tampa ankstesnė už NUO ──
+  async function isEtar() {
+    if (!window.PrimeFaces || !location.pathname.includes("newLegalActs")) throw new Error("e-TAR: kortelėje ne „Naujausi teisės aktai“ puslapis");
+    const rows = [], seen = new Set();
+    for (const tab of [0, 1]) {  // 0 – valstybės institucijų ir įstaigų, 1 – savivaldybių teisės aktai
+      const id = `contentForm:newLegalActsTabs:${tab}:newLegalActsTable`;
+      const w = PrimeFaces.widgets[`widget_contentForm_newLegalActsTabs_${tab}_newLegalActsTable`];
+      if (!w || !document.getElementById(id)) throw new Error(`e-TAR: nerasta ${tab}-oji lentelė`);
+      // numatytasis laikotarpis – paskutinis mėnuo; jis turi apimti NUO
+      const nuoLaukas = [...document.querySelectorAll(`input[name^="contentForm:newLegalActsTabs:${tab}:"][name$="calendar_input"]`)][0];
+      if (!nuoLaukas || !(nuoLaukas.value <= NUO)) throw new Error(`e-TAR: lentelės laikotarpis prasideda ${nuoLaukas && nuoLaukas.value}, vėliau nei ${NUO}`);
+      const table = () => document.getElementById(id);
+      const head = [...table().querySelectorAll("thead th")].map(th => th.textContent.replace(/\s+/g, " ").trim());
+      const col = name => { const i = head.findIndex(h => h.startsWith(name)); if (i < 0) throw new Error(`e-TAR: nerastas stulpelis „${name}“`); return i; };
+      const C = { rusis: col("Rūšis"), pav: col("Pavadinimas"), nr: col("Įstaigos suteiktas"), priimtas: col("Priėmimo data"), reg: col("Registracijos data"), isig: col("Įsigaliojimo data") };
+      const pages = w.paginator.getPageCount ? w.paginator.getPageCount() : Math.ceil(w.cfg.paginator.rowCount / w.cfg.paginator.rows);
+      let prevReg = "9999-99-99";
+      for (let page = 0; page < pages; page++) {
+        if (page > 0 || (w.paginator.getCurrentPage ? w.paginator.getCurrentPage() : 0) !== 0) {
+          const before = table().querySelector("tbody tr").textContent;
+          w.paginator.setPage(page);
+          const t0 = Date.now();
+          while (table().querySelector("tbody tr").textContent === before) {
+            if (Date.now() - t0 > 20000) throw new Error(`e-TAR: ${tab}-osios lentelės ${page + 1} puslapis neįsikėlė per 20 s`);
+            await sleep(250);
+          }
+          await sleep(150);
+        }
+        let older = false;
+        for (const tr of table().querySelectorAll("tbody tr")) {
+          const td = tr.querySelectorAll("td");
+          if (td.length < head.length) continue;  // „Įrašų nerasta“
+          const txt = i => td[i].textContent.replace(/\s+/g, " ").trim();  // textContent: neaktyvaus skirtuko innerText kitoks
+          const reg = txt(C.reg);
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(reg)) throw new Error(`e-TAR: netikėta registracijos data „${reg}“`);
+          if (reg > prevReg) throw new Error("e-TAR: aktai surikiuoti ne nuo naujausių");
+          prevReg = reg;
+          if (reg < NUO) { older = true; continue; }
+          if (reg >= IKI) continue;
+          const a = td[C.pav].querySelector("a[href*='/legalAct/']");
+          if (!a) throw new Error("e-TAR: akto eilutėje nėra nuorodos");
+          const hash = a.getAttribute("href").split("/legalAct/")[1].split(/[?#]/)[0];
+          if (seen.has(hash)) continue;
+          seen.add(hash);
+          // langelis: <a>pavadinimas</a><br> Priėmė <institucija><br>Identifikacinis kodas <kodas>
+          const rest = txt(C.pav).slice(a.textContent.replace(/\s+/g, " ").trim().length);
+          const pr = ((rest.match(/Priėmė\s+(.*?)\s*(?:Identifikacinis kodas|$)/) || [])[1] || "").trim();
+          const kodas = (rest.match(/Identifikacinis kodas\s+(\S+)/) || [])[1] || "";
+          rows.push({
+            pavadinimas: a.textContent.replace(/\s+/g, " ").trim(), rusis: txt(C.rusis), priemusi_inst: pr, parengusi_inst: "",
+            priimtas: txt(C.priimtas) || null, paskelbta_tar: reg, isigalioja: txt(C.isig) || null,
+            tar_kodas: kodas || null, atv_dok_nr: txt(C.nr) || null, nuoroda: `https://e-tar.lt/portal/lt/legalAct/${hash}`,
+          });
+        }
+        if (older) break;
+      }
+    }
+    return { rows, pavadinimas: "e-TAR (Naujausi teisės aktai)" };
+  }
+
+  const { rows, pavadinimas } = SALTINIS === "e-tar" ? await isEtar() : await isDataGov();
+  const low = s => (s || "").toLowerCase();
+  function sritis(d) {
+    const t = low(d.pavadinimas), pi = low(d.priemusi_inst) + " " + low(d.parengusi_inst);
+    if (R["neįtraukti_pavadinime"].some(k => t.includes(k))) return null;
+    if (R["neįtraukti_institucijos"].some(k => pi.includes(k))) return null;
+    if (pi.includes("valstybinė energetikos reguliavimo taryba") && R["vert_ne_energetika"].some(k => t.includes(k))) return null;
+    for (const [s, kws] of R["sritys"]) if (kws.some(k => t.includes(k))) return s;
+    return R["visada_institucijos"].some(k => pi.includes(k)) ? "Kita energetika" : null;
+  }
+  const order = R["sritys"].map(x => x[0]);
+  const aktai = rows
+    .map(d => ({ ...d, sritis: sritis(d) }))
+    .filter(d => d.sritis)
+    .sort((a, b) => (a.paskelbta_tar || "").localeCompare(b.paskelbta_tar || "") || order.indexOf(a.sritis) - order.indexOf(b.sritis))
+    .map(d => ({
+      pavadinimas: d.pavadinimas, sritis: d.sritis, rusis: d.rusis, priemusi_inst: d.priemusi_inst,
+      priimtas: d.priimtas, paskelbta_tar: d.paskelbta_tar, isigalioja: d.isigalioja,
+      tar_kodas: d.tar_kodas, atv_dok_nr: d.atv_dok_nr, nuoroda: d.nuoroda,
+    }));
+  const perDay = {};
+  for (const d of rows) perDay[d.paskelbta_tar] = (perDay[d.paskelbta_tar] || 0) + 1;
+  const obj = { "šaltinis": pavadinimas, nuo: NUO, iki: IKI, surinkta: new Date().toISOString(), viso: rows.length, pagal_dieną: perDay, aktai };
+  // kontrolinė suma – nuo glausto JSON (be tarpų), kad tarpų ar eilučių pokyčiai skaitant puslapį jos nekeistų
+  const bytes = new TextEncoder().encode(JSON.stringify(obj));
+  const dv = new DataView(await crypto.subtle.digest("SHA-256", bytes));
+  const sha = [0, 1, 2, 3, 4, 5, 6, 7].map(i => dv.getUint32(i * 4));
+  document.title = "tar";
+  document.body.innerHTML = "";
+  const pre = document.createElement("pre");
+  pre.id = "tar";
+  pre.textContent = JSON.stringify(obj, null, 1);
+  document.body.appendChild(pre);
+  return JSON.stringify({ nuo: NUO, iki: IKI, viso: rows.length, aktu: aktai.length, baitai: bytes.length, sha });
+})().then(
+  k => { window.__tar = { "būsena": "baigta", "šaltinis": SALTINIS, kvitas: k }; },
+  e => { window.__tar = { "būsena": "klaida", "šaltinis": SALTINIS, klaida: String(e && e.message || e) }; },
+);
+"paleista";

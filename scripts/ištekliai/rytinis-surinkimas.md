@@ -18,18 +18,31 @@ Taisyklės visai užduočiai:
 
 ## 1. Teisės aktai → `data/šaltiniai/tar.json`
 
-1. NUO = D − 7 d., IKI = D – kasdien renkamos visos paskutinės 7 dienos (nuo 2026-12-20). Priežastys: data.gov.lt aktus įkelia su kelių dienų
-   vėlavimu (2026-12-20 vakare naujausi buvo 12-17 paskelbti aktai), todėl vienos dienos langas jų nepagaudavo, o savaitės apžvalgai
-   pirmadienį reikia visos praėjusios savaitės (`savaitės ataskaita.py` ima tik šį failą).
+Du šaltiniai: pirmiausia data.gov.lt (atvirų duomenų API), jam nepavykus – e-TAR „Naujausi teisės aktai“. Rezultato forma ta pati,
+lauke `šaltinis` įrašoma, iš kur paimta. data.gov.lt teisės aktų rinkinys gruodį neatsakydavo maždaug pusę rytų
+(2026-12-22 nepateikė net `limit(1)` per 2 min., vėliau HTTP 500) ir aktus įkelia su kelių dienų vėlavimu; e-TAR rodo aktus jau kitą dieną.
+
+1. NUO = D − 7 d., IKI = D – kasdien renkamos visos paskutinės 7 dienos (nuo 2026-12-20). Priežastys: data.gov.lt aktus įkelia su
+   vėlavimu, todėl vienos dienos langas jų nepagaudavo, o savaitės apžvalgai pirmadienį reikia visos praėjusios savaitės
+   (`savaitės ataskaita.py` ima tik šį failą).
    Jei esamo `data/šaltiniai/tar.json` laukas `iki` jau lygus D ir `surinkta` yra šios dienos (D, Vilniaus laiku), šį skyrių praleisti.
-2. Kortelėje atidaryti `https://get.data.gov.lt/`.
-3. Sudėti JavaScript tekstą: `const R = ` + `scripts/ištekliai/teisės-aktų-atranka.json` turinys + `;`, `const NUO = "…";`, `const IKI = "…";` ir po jų visas `scripts/ištekliai/tar-surinkimas.js` turinys. Vykdyti `javascript_tool` toje kortelėje.
-   Skriptas visą rezultatą (JSON) įrašo į patį puslapį, o grąžina tik trumpą kvitą: `{"nuo","iki","viso","aktu","baitai","sha":[8 skaičiai]}`. Kvitą išsaugoti tiksliai tokį, koks grąžintas.
-4. Tos pačios kortelės tekstą perskaityti įrankiu `get_page_text` – jame yra visas JSON (nuo pirmo `{` iki paskutinio `}`). Per `javascript_tool` JSON neskaityti: ilgą atsakymą šis įrankis nukerta (~1000 simbolių), o tekstą su e-TAR nuorodų kodais blokuoja (patikrinta 2026-12-20).
+2. Skriptas: `const R = ` + `scripts/ištekliai/teisės-aktų-atranka.json` turinys + `;`, `const NUO = "…";`, `const IKI = "…";`,
+   `const SALTINIS = "data.gov.lt";` (arba `"e-tar"`) ir po jų visas `scripts/ištekliai/tar-surinkimas.js` turinys.
+3. **Bandymas A – data.gov.lt.** Kortelėje atidaryti `https://get.data.gov.lt/`, vykdyti skriptą su `SALTINIS = "data.gov.lt"` per `javascript_tool`.
+   Skriptas iškart grąžina „paleista“ ir dirba fone. Būseną tikrinti kas ~10 s trumpu kvietimu `JSON.stringify(window.__tar)`
+   (ilgo kvietimo nelaukti: po 45 s jis nutrūksta ir kortelė „užšąla“). Skriptas pats nutraukia užklausą po 150 s.
+   - `būsena: "baigta"` → kvitą (`kvitas`) išsaugoti tiksliai tokį, koks grąžintas, ir eiti į 5 žingsnį.
+   - `būsena: "klaida"`, arba `viso` = 0, arba kortelė neatsako → bandymas B. Užšalusią kortelę uždaryti ir atidaryti naują.
+4. **Bandymas B – e-TAR.** Kortelėje atidaryti `https://www.e-tar.lt/portal/lt/newLegalActs?showByValidDate=false` (kiekvienam bandymui iš naujo,
+   kad lentelė būtų pirmame puslapyje), vykdyti tą patį skriptą su `SALTINIS = "e-tar"` ir taip pat tikrinti `window.__tar` (paprastai užtrunka 10–30 s).
+   Skriptas skaito „Valstybės institucijų ir įstaigų“ ir „Savivaldybių“ teisės aktų lenteles: verčia puslapius (po 20 aktų, naujausi viršuje),
+   kol registracijos data tampa ankstesnė už NUO. Tai tik puslapių vertimas – datų laukų ir paieškos formos nekeisti.
+   Lentelės dydžio per `rows` nekeisti – e-TAR tada grąžina „Vidinė sistemos klaida (500)“ (patikrinta 2026-12-22).
+5. Tos pačios kortelės tekstą perskaityti įrankiu `get_page_text` – jame yra visas JSON (nuo pirmo `{` iki paskutinio `}`). Per `javascript_tool` JSON neskaityti: ilgą atsakymą šis įrankis nukerta (~1000 simbolių), o tekstą su e-TAR nuorodų kodais blokuoja (patikrinta 2026-12-20).
    Perskaitytą tekstą be jokių pakeitimų įrašyti į laikiną failą ne saugykloje (pvz. `/tmp/tar-puslapis.txt`): nieko netaisyti, netrumpinti ir neversti.
-5. Paleisti `python3 "scripts/ištekliai/tar-įrašymas.py" /tmp/tar-puslapis.txt '<kvitas>'`. Jis patikrina kontrolinę sumą ir tik tada perrašo `data/šaltiniai/tar.json`.
+6. Paleisti `python3 "scripts/ištekliai/tar-įrašymas.py" /tmp/tar-puslapis.txt '<kvitas>'`. Jis patikrina kontrolinę sumą ir tik tada perrašo `data/šaltiniai/tar.json`.
    Jei praneša „Neįrašyta“ – dar kartą perskaityti puslapį (`get_page_text`), iš naujo įrašyti laikiną failą ir pakartoti, daugiausia du kartus. Rankomis `tar.json` nerašyti ir netaisyti.
-6. Klaidos atveju (HTTP ne 200, skriptas baigiasi klaida, `viso` = 0 – septynių dienų lange taip nebūna, patikra nepavyksta) failo nekeisti ir eiti prie paramų.
+7. Jei nepavyko nė vienas šaltinis – failo nekeisti ir eiti prie paramų. Pabaigos pranešime nurodyti, kuris šaltinis panaudotas arba kodėl nepavyko abu.
    Šiam skyriui skirti ne daugiau kaip 10 min., kad liktų laiko paramoms.
 
 ## 2. Paramos → `data/paramos.json` ir `data/šaltiniai/paramos-būsena.json`
@@ -76,6 +89,6 @@ Svarba:
 
 1. `git add data/šaltiniai data/paramos.json`, `git commit -m "Rytinis surinkimas D"` (su sesijos priskyrimo eilutėmis), `git pull --rebase origin main`, `git push origin HEAD:main`. Nepavykus – pakartoti iki 3 kartų.
 2. Uždaryti Chrome kortelę.
-3. Pabaigoje trumpai parašyti: kiek TAR aktų ir energetikos aktų rasta, kiek paramų ir kokie pokyčiai, kurie šaltiniai nepavyko.
+3. Pabaigoje trumpai parašyti: kiek TAR aktų ir energetikos aktų rasta ir iš kurio šaltinio (data.gov.lt ar e-TAR), kiek paramų ir kokie pokyčiai, kurie šaltiniai nepavyko.
 
 Pastaba: tinklalapių JavaScript rezultatas įrankyje trumpinamas (~1500 simbolių). Ilgesnį tekstą įrašyti į puslapį (`document.body.innerHTML = ''` ir `<pre>`) ir skaityti `get_page_text`.

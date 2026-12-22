@@ -398,11 +398,11 @@ def legal_acts(w: Week) -> tuple[list, str]:
         newest = max(days, default=None)
         if isinstance(t.get("pagal_dieną"), dict) and (newest is None or newest < last_wd):
             if newest:
-                note = tr(f"Teisės aktų registro atviruose duomenyse naujausi aktai – {range_lt(newest, newest)} paskelbti; vėlesni į šią apžvalgą nepateko",
-                          f"The newest acts in the Register's open data were published on {range_lt(newest, newest)} – later ones are not included in this review")
+                note = tr(f"Teisės aktų registro surinktuose duomenyse naujausi aktai – {range_lt(newest, newest)} paskelbti; vėlesni į šią apžvalgą nepateko",
+                          f"The newest acts in the Register data collected were published on {range_lt(newest, newest)} – later ones are not included in this review")
             else:
-                note = tr("Teisės aktų registro atviruose duomenyse šios savaitės aktų dar nėra",
-                          "The Register's open data do not yet contain acts for this week")
+                note = tr("Teisės aktų registro surinktuose duomenyse šios savaitės aktų dar nėra",
+                          "The Register data collected do not yet contain acts for this week")
     return acts, note
 
 

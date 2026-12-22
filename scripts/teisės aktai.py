@@ -263,7 +263,8 @@ def main():
             docs = collected["aktai"]
             print(f"[teisės aktai] Iš surinkto failo: {collected.get('viso')} aktų, energetikos {len(docs)} "
                   f"({collected.get('nuo')} – {collected.get('iki')}, surinkta {collected.get('surinkta')})", file=sys.stderr)
-            source, period, total = "data.gov.lt TAR (surinkta per Chrome)", {"from": collected.get("nuo"), "to": day}, collected.get("viso", len(docs))
+            source = f"{collected.get('šaltinis') or 'data.gov.lt TAR'} (surinkta per Chrome)"
+            period, total = {"from": collected.get("nuo"), "to": day}, collected.get("viso", len(docs))
         else:
             nuo = (datetime.strptime(day, "%Y-%m-%d") - timedelta(days=1)).strftime("%Y-%m-%d")
             try:
