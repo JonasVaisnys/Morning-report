@@ -1,0 +1,706 @@
+{
+ "data": "2026-12-23",
+ "elektros_rinka": {
+  "data": "2026-12-23",
+  "ref_dienų": 88,
+  "galia": {
+   "vėjas": 2507,
+   "saulė": 3018
+  },
+  "vartojimas": {
+   "mw": 1753,
+   "norma": 1690,
+   "intervalas": [
+    1658,
+    1741
+   ],
+   "būsena": "didesnis nei įprasta",
+   "nuokrypis_proc": 3.7,
+   "procentilis": null
+  },
+  "vėjas": {
+   "mw": 247,
+   "norma": 919,
+   "intervalas": [
+    727,
+    1185
+   ],
+   "būsena": "gerokai mažesnė nei įprasta",
+   "procentilis": 10
+  },
+  "saulė": {
+   "mw": 22,
+   "norma": 12,
+   "intervalas": [
+    9,
+    18
+   ],
+   "būsena": "didesnė nei įprasta",
+   "procentilis": 77
+  },
+  "kita_gamyba": {
+   "mw": 251,
+   "norma": 216,
+   "būsena": "įprasta",
+   "valandos": "00–06",
+   "vėjas_faktas": 76,
+   "saulė_faktas": 0,
+   "vartojimas_faktas": 1286
+  },
+  "dujos": {
+   "ttf": 69.8,
+   "norma_12mėn": 57.0,
+   "santykis": 1.22,
+   "būsena": "brangesnės nei įprasta",
+   "prieš_metus": 27.7
+  },
+  "kaina": {
+   "lt": 166.1,
+   "norma": 130.6,
+   "intervalas": [
+    88,
+    165
+   ],
+   "norma_su_šiandienos_dujomis": 153.3,
+   "būsena": "didesnė nei įprasta",
+   "min": 111.5,
+   "max": 191.8,
+   "min_val": 23,
+   "max_val": 15,
+   "modelis": 214.6,
+   "modelis_su_jungtimis": 201.3
+  },
+  "indėliai": {
+   "dujos": 24.6,
+   "vartojimas": 3.8,
+   "vėjas": 45.5,
+   "saulė": -0.1,
+   "pralaidumai": 0.0,
+   "kaimynai": -8.3,
+   "kita": -30.0
+  },
+  "dujų_metodas": "šiandienos sąlygomis",
+  "kaimynų_detalės": {
+   "kainos": 3.0,
+   "jungčių_apkrova": -11.4
+  },
+  "kaimynai": {
+   "LV": 154.4,
+   "SE4": 152.4,
+   "PL": 164.6,
+   "EE": 145.1,
+   "FI": 40.1
+  },
+  "lt_lv_skiriasi_val": 9,
+  "kaimynų_būsena": {
+   "SE4": {
+    "kaina": 152.4,
+    "norma_su_šiandienos_dujomis": 102.0,
+    "būsena": "didesnė nei įprasta",
+    "procentilis": 72
+   },
+   "PL": {
+    "kaina": 164.6,
+    "norma_su_šiandienos_dujomis": 139.6,
+    "būsena": "įprasta",
+    "procentilis": 58
+   },
+   "FI": {
+    "kaina": 40.1,
+    "norma_su_šiandienos_dujomis": 94.3,
+    "būsena": "mažesnė nei įprasta",
+    "procentilis": 24
+   }
+  },
+  "mainai": {
+   "SE4": {
+    "mw": 421,
+    "proc_vartojimo": 24
+   },
+   "PL": {
+    "mw": 46,
+    "proc_vartojimo": 3
+   },
+   "LV": {
+    "mw": 649,
+    "proc_vartojimo": 37
+   },
+   "iš_viso": {
+    "mw": 1116,
+    "proc_vartojimo": 64
+   },
+   "maks": {
+    "SE4_imp": 700,
+    "SE4_eksp": 344,
+    "PL_imp": 186,
+    "PL_eksp": 172,
+    "LV_imp": 960,
+    "LV_eksp": 0
+   }
+  },
+  "nordpool": {},
+  "pralaidumai": {
+   "LT–SE4 (NordBalt)": {
+    "importas": {
+     "mw": 700,
+     "min": 700,
+     "nominalas": 700,
+     "pask_data": "2026-12-24"
+    },
+    "eksportas": {
+     "mw": 700,
+     "min": 700,
+     "nominalas": 700,
+     "pask_data": "2026-12-24"
+    }
+   },
+   "LT–PL (LitPol)": {
+    "importas": {
+     "mw": 183,
+     "min": 179,
+     "nominalas": 164,
+     "pask_data": "2026-12-24"
+    },
+    "eksportas": {
+     "mw": 206,
+     "min": 198,
+     "nominalas": 196,
+     "pask_data": "2026-12-24"
+    }
+   },
+   "LT–LV": {
+    "importas": {
+     "mw": 765,
+     "min": 503,
+     "nominalas": 843,
+     "pask_data": "2026-12-24"
+    },
+    "eksportas": {
+     "mw": 832,
+     "min": 711,
+     "nominalas": 944,
+     "pask_data": "2026-12-24"
+    }
+   }
+  },
+  "sąlygos": {
+   "srmc": 159.6,
+   "srmc_norma": 136.0,
+   "cap_def": 0
+  },
+  "jungtys_būsena": {
+   "SE4": {
+    "eksportas_pilnas_val": 0,
+    "importas_pilnas_val": 12
+   },
+   "PL": {
+    "eksportas_pilnas_val": 0,
+    "importas_pilnas_val": 7
+   },
+   "LV": {
+    "eksportas_pilnas_val": 0,
+    "importas_pilnas_val": 11
+   }
+  },
+  "lt_lv": {
+   "brangiau_val": 9,
+   "pigiau_val": 0,
+   "skirtumas": 11.7
+  },
+  "kaimynų_valandos": {
+   "SE4": {
+    "min": 79.4,
+    "max": 184.2,
+    "max_val": 10
+   },
+   "PL": {
+    "min": 107.8,
+    "max": 202.6,
+    "max_val": 15
+   },
+   "LV": {
+    "min": 111.5,
+    "max": 183.9,
+    "max_val": 1
+   },
+   "FI": {
+    "min": 23.1,
+    "max": 57.7,
+    "max_val": 0
+   }
+  },
+  "kitos_aiškinimas": {
+   "nuo": 1,
+   "iki": 24,
+   "valandų": 23,
+   "kryptimi_val": 23,
+   "paros_val": 24,
+   "dalis": 1.0,
+   "kaina": 166.2,
+   "modelis": 203.1,
+   "LV": 154.0,
+   "EE": 144.3,
+   "FI": 39.3,
+   "SE4": 151.9,
+   "PL": 164.7,
+   "lt_lygu_lv_val": 14,
+   "x_se4": 0,
+   "i_se4": 12,
+   "x_pl": 0,
+   "i_pl": 7,
+   "x_lv": 0,
+   "i_lv": 11
+  }
+ },
+ "valandos": [
+  163.19,
+  183.92,
+  172.7,
+  164.94,
+  154.96,
+  150.45,
+  150.53,
+  171.6,
+  183.91,
+  183.49,
+  185.6,
+  178.94,
+  174.21,
+  181.12,
+  187.34,
+  191.8,
+  161.47,
+  163.26,
+  162.73,
+  161.45,
+  158.44,
+  153.38,
+  135.2,
+  111.52
+ ],
+ "naujienos": {
+  "data": "2026-12-23",
+  "sugeneruota": "2026-12-23T05:38:49+02:00",
+  "svarbiausia": 0,
+  "naujienos": [
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "Naftos įmonių viršpelnio mokestis 2027 m.",
+    "santrauka": "Seimas nusprendė 2027 m. laikinai apmokestinti naftos perdirbimo ir gavybos įmonių viršpelnį 36 % tarifu. Visos šio mokesčio lėšos bus skirtos Gynybos fondui.",
+    "svarba": "didelė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/pramone/2026/12/22/seimas-apmokestino-naftos-imoniu-virspelni-36-tarifu-lesos-atiteks-gynybai-594553",
+    "paskelbta": "2026-12-22 13:19",
+    "pavadinimas_en": "Windfall tax on oil companies in 2027",
+    "santrauka_en": "The Seimas has decided to temporarily tax the windfall profits of oil refining and extraction companies at a rate of 36% in 2027. All proceeds from this tax will go to the Defence Fund."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "Teisinis pagrindas „Litgrid“ energetinių salų projektui",
+    "santrauka": "Seimas sudarė teisinį pagrindą „Litgrid“ energetinių salų projektui.",
+    "svarba": "didelė",
+    "šaltinis": "15min verslas",
+    "nuoroda": "https://www.15min.lt/verslas/naujiena/finansai/seimas-sudare-teisini-pagrinda-litgrid-energetiniu-salu-projektui-662-2834846?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed",
+    "paskelbta": "2026-12-22 18:36",
+    "pavadinimas_en": "Legal basis for Litgrid’s energy islands project",
+    "santrauka_en": "The Seimas has established the legal basis for Litgrid’s energy islands project."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "Švelnesnis prijungimo prie tinklų įkainių augimas",
+    "santrauka": "Seimas priėmė pataisas, kurios leis dar šiemet sušvelninti VERT patvirtintą prijungimo prie skirstomųjų tinklų įkainių augimą.",
+    "svarba": "didelė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/energetika/2026/12/22/parlamentas-igalino-vert-sumazinti-suplanuota-prijungimo-prie-elektros-tinklo-ikainiu-augima-594585",
+    "paskelbta": "2026-12-22 18:44",
+    "pavadinimas_en": "Milder increase in grid connection tariffs",
+    "santrauka_en": "The Seimas has adopted amendments that will make it possible to soften, as early as this year, the increase in distribution grid connection tariffs approved by VERT."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "Įteisintas elektros dalijimasis ir greitesnis tiekėjo keitimas",
+    "santrauka": "Gaminantiems vartotojams leista dalintis pagaminta elektra, o kitiems gyventojams – sudaryti kelias skirtingas elektros tiekimo sutartis. Taip pat leista greičiau pasikeisti tiekėją.",
+    "svarba": "vidutinė",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/energetika/2026/12/22/iteisintas-elektros-dalijimasis-ir-spartesnis-tiekejo-keitimas-594587",
+    "paskelbta": "2026-12-22 19:00",
+    "pavadinimas_en": "Electricity sharing and faster supplier switching legalised",
+    "santrauka_en": "Prosumers have been allowed to share the electricity they generate, and other residents to conclude several different electricity supply contracts. Switching supplier more quickly has also been permitted."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "Sumažintos elektros linijų apsaugos zonos",
+    "santrauka": "Seimas sumažino elektros linijų apsaugos zonas.",
+    "svarba": "vidutinė",
+    "šaltinis": "15min verslas",
+    "nuoroda": "https://www.15min.lt/verslas/naujiena/finansai/seimas-sumazino-elektros-liniju-apsaugos-zonas-662-2834764?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed",
+    "paskelbta": "2026-12-22 17:45",
+    "pavadinimas_en": "Protection zones of power lines reduced",
+    "santrauka_en": "The Seimas has reduced the protection zones of power lines."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "VERT reguliuos atliekų deginimo jėgainių kainodarą",
+    "santrauka": "Seimas nusprendė, kad VERT reguliuos atliekų deginimo jėgainių kainodarą.",
+    "svarba": "vidutinė",
+    "šaltinis": "15min verslas",
+    "nuoroda": "https://www.15min.lt/verslas/naujiena/finansai/seimas-vert-reguliuos-atlieku-deginimo-jegainiu-kainodara-662-2834904?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed",
+    "paskelbta": "2026-12-22 19:06",
+    "pavadinimas_en": "VERT to regulate pricing of waste incineration plants",
+    "santrauka_en": "The Seimas has decided that VERT will regulate the pricing of waste incineration plants."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "Paslėptosios žaliosios energetikos eksploatavimo išlaidos",
+    "santrauka": "Atsinaujinančiosios energetikos statybos sąnaudos pastaraisiais metais smarkiai sumažėjo. Tačiau sparčią vėjo, saulės ir baterijų plėtrą vis labiau lydi mažiau matomos eksploatavimo išlaidos.",
+    "svarba": "maža",
+    "šaltinis": "Verslo žinios",
+    "nuoroda": "https://www.vz.lt/energetika/2026/12/22/kas-minute-po-440-euru-vejais-kur-slypi-pasleptoji-zaliosios-energetikos-kaina-594551",
+    "paskelbta": "2026-12-22 12:58",
+    "pavadinimas_en": "Hidden operating costs of green energy",
+    "santrauka_en": "The construction costs of renewable energy have fallen sharply in recent years. However, the rapid expansion of wind, solar and batteries is increasingly accompanied by less visible operating costs."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "Elektros dingimas dalyje Vilniaus",
+    "santrauka": "Dalyje Vilniaus dingo elektra. Apie tiekimo sutrikimą pranešė ir „Lukiškių kalėjimas“.",
+    "svarba": "maža",
+    "šaltinis": "15min verslas",
+    "nuoroda": "https://www.15min.lt/verslas/naujiena/energetika/dalyje-vilniuje-nera-elektros-664-2834808?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed",
+    "paskelbta": "2026-12-22 18:27",
+    "pavadinimas_en": "Power outage in part of Vilnius",
+    "santrauka_en": "Part of Vilnius lost power. Lukiškės Prison also reported a supply disruption."
+   }
+  ],
+  "kandidatų": 19
+ },
+ "pasaulio_rinkos": {
+  "kotiruotės_laikas": "2026-12-23T05:28+02:00",
+  "rodikliai": [
+   {
+    "pavadinimas": "Nafta (Brent)",
+    "reikšmė": 90.9,
+    "vienetai": "USD/bbl",
+    "per_dieną": 0.32,
+    "per_7d": 9.29,
+    "per_30d": -1.8
+   },
+   {
+    "pavadinimas": "Dujos (TTF)",
+    "reikšmė": 69.79,
+    "vienetai": "€/MWh",
+    "per_dieną": 2.0,
+    "per_7d": -2.64,
+    "per_30d": -21.1
+   },
+   {
+    "pavadinimas": "Taršos leidimai (ATL)",
+    "reikšmė": 80.86,
+    "vienetai": "€/t",
+    "per_dieną": -0.22,
+    "per_7d": -3.96,
+    "per_30d": -9.56
+   }
+  ]
+ },
+ "teisės_aktai": [
+  {
+   "pavadinimas": "Dėl Lietuvos Respublikos energetikos ministro 2024 m. kovo 6 d. įsakymo Nr. 1-51 „Dėl Asmenų, įgijusių teisę plėtoti ir eksploatuoti atsinaujinančius energijos išteklius naudojančias elektrines jūrinėje teritorijoje, prisiimtų įsipareigojimų priežiūros ir vertinimo tvarkos aprašo patvirtinimo“ pakeitimo",
+   "sritis": "AEI ir kaupimas",
+   "rusis": "Įsakymas",
+   "priimtas": "2026-12-16",
+   "paskelbta_tar": "2026-12-16",
+   "isigalioja": "2026-12-17",
+   "galioj_busena": null,
+   "priemusi_inst": "Lietuvos Respublikos energetikos ministerija",
+   "tar_kodas": "2026-19961",
+   "atv_dok_nr": "1-293",
+   "url": "https://e-tar.lt/portal/lt/legalAct/b56c4a41f95711f1b4a08cb77c6aa18d"
+  },
+  {
+   "pavadinimas": "Dėl tarybos 2022-06-08 sprendimo Nr. 1-1461 „Dėl Vilniaus miesto savivaldybėje esančių daugiabučių ir individualių (vienbučių ir dvibučių) gyvenamųjų namų šilumos punktų su priklausomąja sistema atnaujinimo (modernizavimo) programos patvirtinimo, programos administratoriaus skyrimo ir dalinio finansavimo, skirto daugiabučių ir individualių (vienbučių ir dvibučių) gyvenamųjų namų šilumos punktų su priklausomąja sistema atnaujinimui (modernizavimui), tvarkos aprašo patvirtinimo“ pakeitimo",
+   "sritis": "Šiluma",
+   "rusis": "Sprendimas",
+   "priimtas": "2026-12-16",
+   "paskelbta_tar": "2026-12-16",
+   "isigalioja": "2026-12-17",
+   "galioj_busena": null,
+   "priemusi_inst": "Vilniaus miesto savivaldybės administracija",
+   "tar_kodas": "2026-19955",
+   "atv_dok_nr": "1-2038",
+   "url": "https://e-tar.lt/portal/lt/legalAct/ef012791f95611f1b4a08cb77c6aa18d"
+  },
+  {
+   "pavadinimas": "Dėl Vilniaus rajono šilumos ūkio specialiojo plano, patvirtinto Vilniaus rajono savivaldybės tarybos 2019 m. lapkričio 22 d. sprendimu Nr. T3-433 „Dėl atnaujinto Vilniaus rajono šilumos ūkio specialiojo plano patvirtinimo“, keitimo patvirtinimo",
+   "sritis": "Šiluma",
+   "rusis": "Sprendimas",
+   "priimtas": "2026-12-14",
+   "paskelbta_tar": "2026-12-16",
+   "isigalioja": "2026-12-17",
+   "galioj_busena": null,
+   "priemusi_inst": "Vilniaus rajono savivaldybės taryba",
+   "tar_kodas": "2026-19909",
+   "atv_dok_nr": "T3-332(1.6 E)",
+   "url": "https://e-tar.lt/portal/lt/legalAct/8fb6a8f1f93d11f1b4a08cb77c6aa18d"
+  },
+  {
+   "pavadinimas": "Dėl finansavimo skyrimo projektams, pateiktiems pagal 2021–2030 m. energetikos plėtros programos pažangos priemonės Nr. 03-001-06-05-01 „Įgyvendinti energijos vartojimo efektyvumą didinančias priemones viešuosiuose centrinės valdžios pastatuose, individualiuose gyvenamuosiuose namuose ir įmonėse“ veiklos „Gatvių apšvietimo infrastruktūros modernizavimas“ paramos schemos finansavimo kriterijų ir sąlygų aprašą",
+   "sritis": "Efektyvumas",
+   "rusis": "Įsakymas",
+   "priimtas": "2026-12-14",
+   "paskelbta_tar": "2026-12-16",
+   "isigalioja": "2026-12-17",
+   "galioj_busena": null,
+   "priemusi_inst": "Lietuvos Respublikos aplinkos ministerijos Aplinkos projektų valdymo agentūra",
+   "tar_kodas": "2026-19966",
+   "atv_dok_nr": "T1-490",
+   "url": "https://e-tar.lt/portal/lt/legalAct/018ae5e1f96111f1b4a08cb77c6aa18d"
+  },
+  {
+   "pavadinimas": "Dėl energetikos ministro 2014 m. kovo 13 d. įsakymo Nr. 1-47 „Dėl valstybei nuosavybės teise priklausančių šildomų ir (arba) vėsinamų valstybės institucijų ir įstaigų – valstybinio administravimo subjektų naudojamų pastatų tinkamų atnaujinimui sąrašo sudarymo metodikos patvirtinimo“ pripažinimo netekusiu galios",
+   "sritis": "Kita energetika",
+   "rusis": "Įsakymas",
+   "priimtas": "2026-12-16",
+   "paskelbta_tar": "2026-12-16",
+   "isigalioja": "2026-12-17",
+   "galioj_busena": null,
+   "priemusi_inst": "Lietuvos Respublikos energetikos ministerija",
+   "tar_kodas": "2026-19957",
+   "atv_dok_nr": "1-292",
+   "url": "https://e-tar.lt/portal/lt/legalAct/29b62571f95711f1b4a08cb77c6aa18d"
+  },
+  {
+   "pavadinimas": "Dėl orientacinių nacionalinių atsinaujinančių išteklių suteikiamo lankstumo 2030 ir 2035 metams tikslų nustatymo",
+   "sritis": "AEI ir kaupimas",
+   "rusis": "Nutarimas",
+   "priimtas": "2026-12-16",
+   "paskelbta_tar": "2026-12-17",
+   "isigalioja": "2026-12-17",
+   "galioj_busena": null,
+   "priemusi_inst": "Lietuvos Respublikos Vyriausybė",
+   "tar_kodas": "2026-20040",
+   "atv_dok_nr": "975",
+   "url": "https://e-tar.lt/portal/lt/legalAct/46fe20d0f9e611f1b4a08cb77c6aa18d"
+  },
+  {
+   "pavadinimas": "Dėl Lietuvos Respublikos Vyriausybės 2023 m. vasario 1 d. nutarimo Nr. 65 „Dėl elektros tinklų pralaidumų paskirstymo proporcijų ir pralaidumų dalies atsinaujinančius energijos išteklius naudojančioms elektrinėms sausumos teritorijoje iki 2030 metų nustatymo“ pakeitimo",
+   "sritis": "AEI ir kaupimas",
+   "rusis": "Nutarimas",
+   "priimtas": "2026-12-16",
+   "paskelbta_tar": "2026-12-17",
+   "isigalioja": "2027-01-01",
+   "galioj_busena": null,
+   "priemusi_inst": "Lietuvos Respublikos Vyriausybė",
+   "tar_kodas": "2026-20037",
+   "atv_dok_nr": "974",
+   "url": "https://e-tar.lt/portal/lt/legalAct/60013e70f9e411f1b4a08cb77c6aa18d"
+  },
+  {
+   "pavadinimas": "Dėl AB „Energijos skirstymo operatorius“ elektros energetikos sektoriaus investicijų sąrašo pirmos ir antros dalių pakartotinio derinimo",
+   "sritis": "Elektra",
+   "rusis": "Nutarimas",
+   "priimtas": "2026-12-17",
+   "paskelbta_tar": "2026-12-17",
+   "isigalioja": "2026-12-18",
+   "galioj_busena": null,
+   "priemusi_inst": "Valstybinė energetikos reguliavimo taryba",
+   "tar_kodas": "2026-20135",
+   "atv_dok_nr": "O3-1688",
+   "url": "https://e-tar.lt/portal/lt/legalAct/20b9a1d1fa2011f181929869c664fe2a"
+  },
+  {
+   "pavadinimas": "Dėl uždarosios akcinės bendrovės „Utenos šilumos tinklai“ šilumos gamybos ir (ar) tiekimo pajamų bazinio lygio nustatymo",
+   "sritis": "Šiluma",
+   "rusis": "Nutarimas",
+   "priimtas": "2026-12-17",
+   "paskelbta_tar": "2026-12-17",
+   "isigalioja": "2026-12-18",
+   "galioj_busena": null,
+   "priemusi_inst": "Valstybinė energetikos reguliavimo taryba",
+   "tar_kodas": "2026-20143",
+   "atv_dok_nr": "O3-1704",
+   "url": "https://e-tar.lt/portal/lt/legalAct/dafaf2a3fa2111f181929869c664fe2a"
+  },
+  {
+   "pavadinimas": "Dėl uždarosios akcinės bendrovės „Utenos šilumos tinklai“ karšto vandens kainų dedamųjų nustatymo",
+   "sritis": "Šiluma",
+   "rusis": "Nutarimas",
+   "priimtas": "2026-12-17",
+   "paskelbta_tar": "2026-12-17",
+   "isigalioja": "2026-12-18",
+   "galioj_busena": null,
+   "priemusi_inst": "Valstybinė energetikos reguliavimo taryba",
+   "tar_kodas": "2026-20142",
+   "atv_dok_nr": "O3-1703",
+   "url": "https://e-tar.lt/portal/lt/legalAct/b6eee3d0fa2111f181929869c664fe2a"
+  },
+  {
+   "pavadinimas": "Dėl uždarosios akcinės bendrovės „Plungės šilumos tinklai“ koreguoto šilumos gamybos ir (ar) tiekimo pajamų bazinio lygio vienašališko nustatymo",
+   "sritis": "Šiluma",
+   "rusis": "Nutarimas",
+   "priimtas": "2026-12-17",
+   "paskelbta_tar": "2026-12-17",
+   "isigalioja": "2026-12-18",
+   "galioj_busena": null,
+   "priemusi_inst": "Valstybinė energetikos reguliavimo taryba",
+   "tar_kodas": "2026-20140",
+   "atv_dok_nr": "O3-1702",
+   "url": "https://e-tar.lt/portal/lt/legalAct/61d74a40fa2111f181929869c664fe2a"
+  },
+  {
+   "pavadinimas": "Dėl uždarosios akcinės bendrovės „Nemėžio komunalininkas“ koreguoto šilumos gamybos ir (ar) tiekimo pajamų bazinio lygio vienašališko nustatymo",
+   "sritis": "Šiluma",
+   "rusis": "Nutarimas",
+   "priimtas": "2026-12-17",
+   "paskelbta_tar": "2026-12-17",
+   "isigalioja": "2026-12-17",
+   "galioj_busena": null,
+   "priemusi_inst": "Valstybinė energetikos reguliavimo taryba",
+   "tar_kodas": "2026-20139",
+   "atv_dok_nr": "O3-1701",
+   "url": "https://e-tar.lt/portal/lt/legalAct/44ca4f10fa2111f181929869c664fe2a"
+  },
+  {
+   "pavadinimas": "Dėl UAB Gren Švenčionys karšto vandens kainų dedamųjų nustatymo",
+   "sritis": "Šiluma",
+   "rusis": "Nutarimas",
+   "priimtas": "2026-12-17",
+   "paskelbta_tar": "2026-12-17",
+   "isigalioja": "2026-12-18",
+   "galioj_busena": null,
+   "priemusi_inst": "Valstybinė energetikos reguliavimo taryba",
+   "tar_kodas": "2026-20128",
+   "atv_dok_nr": "O3-1675",
+   "url": "https://e-tar.lt/portal/lt/legalAct/87704201fa1e11f181929869c664fe2a"
+  },
+  {
+   "pavadinimas": "Dėl Lietuvos Respublikos Aplinkos ministerijos aplinkos projektų valdymo agentūros direktoriaus 2026 m. rugpjūčio 19 d. įsakymo Nr. T1-312 „Dėl projektų sąrašo pagal 2022–2030 metų plėtros programos valdytojos Lietuvos Respublikos susisiekimo ministerijos susisiekimo plėtros programos pažangos priemonės Nr. 10-001-06-01-01 „Skatinti alternatyviųjų degalų naudojimą transporto sektoriuje“ veiklą „Grynųjų elektromobilių įsigijimo fiziniams asmenims skatinimas“ įgyvendinimo tvarkos aprašas“ patvirtinimo“ pakeitimo",
+   "sritis": "Transportas",
+   "rusis": "Įsakymas",
+   "priimtas": "2026-12-17",
+   "paskelbta_tar": "2026-12-17",
+   "isigalioja": "2026-12-18",
+   "galioj_busena": null,
+   "priemusi_inst": "Lietuvos Respublikos aplinkos ministerijos Aplinkos projektų valdymo agentūra",
+   "tar_kodas": "2026-20122",
+   "atv_dok_nr": "T1-497",
+   "url": "https://e-tar.lt/portal/lt/legalAct/2ff5e0a1fa1b11f181929869c664fe2a"
+  },
+  {
+   "pavadinimas": "Dėl Lietuvos Respublikos aplinkos ministerijos aplinkos projektų valdymo agentūros direktoriaus 2026 m. rugpjūčio 19 d. įsakymo Nr. T1-312 „Dėl projektų sąrašo pagal 2022–2030 metų plėtros programos valdytojos Lietuvos Respublikos susisiekimo ministerijos susisiekimo plėtros programos pažangos priemonės Nr. 10-001-06-01-01 „Skatinti alternatyviųjų degalų naudojimą transporto sektoriuje“ veiklą „Grynųjų elektromobilių įsigijimo fiziniams asmenims skatinimas“ įgyvendinimo tvarkos aprašas“ patvirtinimo“ pakeitimo",
+   "sritis": "Transportas",
+   "rusis": "Įsakymas",
+   "priimtas": "2026-12-18",
+   "paskelbta_tar": "2026-12-18",
+   "isigalioja": "2026-12-19",
+   "galioj_busena": null,
+   "priemusi_inst": "Lietuvos Respublikos aplinkos ministerijos Aplinkos projektų valdymo agentūra",
+   "tar_kodas": "2026-20334",
+   "atv_dok_nr": "T1-501",
+   "url": "https://e-tar.lt/portal/lt/legalAct/b59b0d31fadd11f1a56fe5383f632bde"
+  },
+  {
+   "pavadinimas": "Dėl Birštono savivaldybės tarybos 2026 m. gegužės 28 d. sprendimo Nr. TSE-79 „Dėl Birštono savivaldybės ilgalaikio materialiojo turto nuomos viešosioms elektromobilių įkrovimo stotelėms įrengti ir eksploatuoti“ pakeitimo",
+   "sritis": "Transportas",
+   "rusis": "Sprendimas",
+   "priimtas": "2026-12-17",
+   "paskelbta_tar": "2026-12-18",
+   "isigalioja": "2026-12-19",
+   "galioj_busena": null,
+   "priemusi_inst": "Birštono savivaldybės taryba",
+   "tar_kodas": "2026-20213",
+   "atv_dok_nr": "TSE-158",
+   "url": "https://e-tar.lt/portal/lt/legalAct/47ed2f60fa2011f181929869c664fe2a"
+  },
+  {
+   "pavadinimas": "Dėl Birštono savivaldybės tarybos 2026 m. kovo 12 d. sprendimo Nr. TSE-21 „Dėl nekilnojamojo turto nuomos viešosioms elektromobilių įkrovimo stotelėms įrengti ir eksploatuoti“ pakeitimo",
+   "sritis": "Transportas",
+   "rusis": "Sprendimas",
+   "priimtas": "2026-12-17",
+   "paskelbta_tar": "2026-12-18",
+   "isigalioja": "2026-12-19",
+   "galioj_busena": null,
+   "priemusi_inst": "Birštono savivaldybės taryba",
+   "tar_kodas": "2026-20212",
+   "atv_dok_nr": "TSE-157",
+   "url": "https://e-tar.lt/portal/lt/legalAct/2de13f31fa2011f181929869c664fe2a"
+  },
+  {
+   "pavadinimas": "Dėl Anykščių rajono savivaldybės energijos vartojimo efektyvumo didinimo veiksmų plano patvirtinimo",
+   "sritis": "Efektyvumas",
+   "rusis": "Sprendimas",
+   "priimtas": "2026-12-17",
+   "paskelbta_tar": "2026-12-18",
+   "isigalioja": "2026-12-19",
+   "galioj_busena": null,
+   "priemusi_inst": "Anykščių rajono savivaldybės taryba",
+   "tar_kodas": "2026-20231",
+   "atv_dok_nr": "1-TS-260",
+   "url": "https://e-tar.lt/portal/lt/legalAct/3f8c0c01fa2611f181929869c664fe2a"
+  },
+  {
+   "pavadinimas": "Dėl Atsiskaitymo už disbalansą sutarties standartinių sąlygų tvirtinimo",
+   "sritis": "Kita energetika",
+   "rusis": "Nutarimas",
+   "priimtas": "2026-12-18",
+   "paskelbta_tar": "2026-12-18",
+   "isigalioja": "2026-12-19",
+   "galioj_busena": null,
+   "priemusi_inst": "Valstybinė energetikos reguliavimo taryba",
+   "tar_kodas": "2026-20327",
+   "atv_dok_nr": "O3-1725",
+   "url": "https://e-tar.lt/portal/lt/legalAct/5bd5b4f1fadb11f1a56fe5383f632bde"
+  },
+  {
+   "pavadinimas": "Dėl energetikos ministro 2015 m. lapkričio 30 d. įsakymo Nr. 1-277 „Dėl Šilumos tarybos nuostatų ir sudėties patvirtinimo“ pakeitimo",
+   "sritis": "Šiluma",
+   "rusis": "Įsakymas",
+   "priimtas": "2026-12-21",
+   "paskelbta_tar": "2026-12-21",
+   "isigalioja": "2026-12-22",
+   "galioj_busena": null,
+   "priemusi_inst": "Lietuvos Respublikos energetikos ministerija",
+   "tar_kodas": "2026-20460",
+   "atv_dok_nr": "1-298",
+   "url": "https://e-tar.lt/portal/lt/legalAct/d860cc11fd1c11f1b0fcc8680f208ce0"
+  },
+  {
+   "pavadinimas": "Dėl uždarajai akcinei bendrovei ,,Šakių šilumos tinklai“ daugiabučių namų šildymo ir karšto vandens sistemų priežiūros maksimalių tarifų nustatymo",
+   "sritis": "Šiluma",
+   "rusis": "Sprendimas",
+   "priimtas": "2026-12-18",
+   "paskelbta_tar": "2026-12-21",
+   "isigalioja": "2026-12-22",
+   "galioj_busena": null,
+   "priemusi_inst": "Šakių rajono savivaldybės taryba",
+   "tar_kodas": "2026-20444",
+   "atv_dok_nr": "T-258",
+   "url": "https://e-tar.lt/portal/lt/legalAct/9d77e361fd1011f1b0fcc8680f208ce0"
+  },
+  {
+   "pavadinimas": "Dėl uždarosios akcinės bendrovės „Litesko“ filialo „Telšių šiluma“ 2027–2032 m. atsiskaitomųjų karšto vandens apskaitos prietaisų aptarnavimo veiklos plano suderinimo",
+   "sritis": "Šiluma",
+   "rusis": "Sprendimas",
+   "priimtas": "2026-12-17",
+   "paskelbta_tar": "2026-12-22",
+   "isigalioja": "2026-12-23",
+   "galioj_busena": null,
+   "priemusi_inst": "Telšių rajono savivaldybės taryba",
+   "tar_kodas": "2026-20637",
+   "atv_dok_nr": "T1-348",
+   "url": "https://e-tar.lt/portal/lt/legalAct/685da1c2fe0e11f1a6d0a204664f1209"
+  }
+ ],
+ "paramos": [
+  {
+   "pavadinimas": "Privačių elektromobilių įkrovimo stotelių kompensavimas gyventojams",
+   "institucija": "Energetikos ministerija",
+   "būsena": "nauja",
+   "svarba": "maža",
+   "pabaiga": "",
+   "pokytis": "Nauja planuojama priemonė: viešoji konsultacija dėl finansavimo sąlygų (pastabos iki 2027-01-08), kvietimą skelbs LEA",
+   "esmė": "Fiziniams asmenims – iki 40 proc. išlaidų už įrengtas privačias EV įkrovimo stoteles (nuo 2025-01-01), 1 mln. Eur",
+   "nuoroda": "https://enmin.lrv.lt/lt/naujienos/energetikos-ministerija-kviecia-dalyvauti-viesojoje-konsultacijoje-del-1-mln-euru-finansavimo-gyventoju-elektromobiliu-ikrovimo-prieigoms-irengti-5cHO"
+  }
+ ]
+}

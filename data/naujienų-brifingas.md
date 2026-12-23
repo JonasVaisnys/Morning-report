@@ -1,18 +1,30 @@
-# Naujienų brifingas — 2026-12-22
+# Naujienų brifingas — 2026-12-23
 
 ## Lietuva
 
-[**Seimas balsuos dėl naftos įmonių viršpelnio mokesčio**](https://www.15min.lt/verslas/naujiena/finansai/seimas-apsispres-del-naftos-imoniu-virspelnio-mokescio-662-2834032?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed)
-Seimas antradienį balsuos dėl naftos įmonių viršpelnio mokesčio. _15min verslas, 2026-12-22 07:10_
+[**Naftos įmonių viršpelnio mokestis 2027 m.**](https://www.vz.lt/pramone/2026/12/22/seimas-apmokestino-naftos-imoniu-virspelni-36-tarifu-lesos-atiteks-gynybai-594553)
+Seimas nusprendė 2027 m. laikinai apmokestinti naftos perdirbimo ir gavybos įmonių viršpelnį 36 % tarifu. Visos šio mokesčio lėšos bus skirtos Gynybos fondui. _Verslo žinios, 2026-12-22 13:19_
 
-[**Dyzelino CO2 dedamosios įšaldymas vėl grįš į darbotvarkę**](https://www.vz.lt/verslo-aplinka/2026/12/21/v-sinkevicius-sausi-reikes-grizti-prie-visos-dyzelino-co2-dedamosios-isaldymo-594491)
-Vyriausybė siūlo Seimui nuo sausio dyzelino ir naftos dujų akcizų CO2 dedamąją didinti mažiau nei numatyta anksčiau. Demokratų sąjungos „Vardan Lietuvos“ pirmininkas V. Sinkevičius sako, kad sausį reikės grįžti prie visos dedamosios įšaldymo klausimo. _Verslo žinios, 2026-12-21 14:10_
+[**Teisinis pagrindas „Litgrid“ energetinių salų projektui**](https://www.15min.lt/verslas/naujiena/finansai/seimas-sudare-teisini-pagrinda-litgrid-energetiniu-salu-projektui-662-2834846?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed)
+Seimas sudarė teisinį pagrindą „Litgrid“ energetinių salų projektui. _15min verslas, 2026-12-22 18:36_
 
-[**Komitetas prieš „Orlen Lietuvos“ įmokos nukreipimą į Gynybos fondą**](https://www.15min.lt/verslas/naujiena/finansai/seimo-komitetas-pries-kad-150-mln-euru-orlen-lietuvos-imoka-patektu-i-gynybos-fonda-662-2833694?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed)
-Seimo komitetas nepritaria, kad 150 mln. eurų „Orlen Lietuvos“ įmoka patektų į Gynybos fondą. _15min verslas, 2026-12-21 16:10_
+[**Švelnesnis prijungimo prie tinklų įkainių augimas**](https://www.vz.lt/energetika/2026/12/22/parlamentas-igalino-vert-sumazinti-suplanuota-prijungimo-prie-elektros-tinklo-ikainiu-augima-594585)
+Seimas priėmė pataisas, kurios leis dar šiemet sušvelninti VERT patvirtintą prijungimo prie skirstomųjų tinklų įkainių augimą. _Verslo žinios, 2026-12-22 18:44_
 
-[**„Ignitis grupės“ dividendų ex-diena**](https://www.vz.lt/mano-pinigai/2026/12/21/sia-savaite-svarbu-ko-tiketis-birzose-594455)
-Šią savaitę Baltijos biržoje ateis „Ignitis grupės“ dividendų ex-diena. _Verslo žinios, 2026-12-21 07:30_
+[**Įteisintas elektros dalijimasis ir greitesnis tiekėjo keitimas**](https://www.vz.lt/energetika/2026/12/22/iteisintas-elektros-dalijimasis-ir-spartesnis-tiekejo-keitimas-594587)
+Gaminantiems vartotojams leista dalintis pagaminta elektra, o kitiems gyventojams – sudaryti kelias skirtingas elektros tiekimo sutartis. Taip pat leista greičiau pasikeisti tiekėją. _Verslo žinios, 2026-12-22 19:00_
+
+[**Sumažintos elektros linijų apsaugos zonos**](https://www.15min.lt/verslas/naujiena/finansai/seimas-sumazino-elektros-liniju-apsaugos-zonas-662-2834764?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed)
+Seimas sumažino elektros linijų apsaugos zonas. _15min verslas, 2026-12-22 17:45_
+
+[**VERT reguliuos atliekų deginimo jėgainių kainodarą**](https://www.15min.lt/verslas/naujiena/finansai/seimas-vert-reguliuos-atlieku-deginimo-jegainiu-kainodara-662-2834904?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed)
+Seimas nusprendė, kad VERT reguliuos atliekų deginimo jėgainių kainodarą. _15min verslas, 2026-12-22 19:06_
+
+[**Paslėptosios žaliosios energetikos eksploatavimo išlaidos**](https://www.vz.lt/energetika/2026/12/22/kas-minute-po-440-euru-vejais-kur-slypi-pasleptoji-zaliosios-energetikos-kaina-594551)
+Atsinaujinančiosios energetikos statybos sąnaudos pastaraisiais metais smarkiai sumažėjo. Tačiau sparčią vėjo, saulės ir baterijų plėtrą vis labiau lydi mažiau matomos eksploatavimo išlaidos. _Verslo žinios, 2026-12-22 12:58_
+
+[**Elektros dingimas dalyje Vilniaus**](https://www.15min.lt/verslas/naujiena/energetika/dalyje-vilniuje-nera-elektros-664-2834808?utm_source=rssfeed_verslas&utm_medium=rss&utm_campaign=rssfeed)
+Dalyje Vilniaus dingo elektra. Apie tiekimo sutrikimą pranešė ir „Lukiškių kalėjimas“. _15min verslas, 2026-12-22 18:27_
 
 ---
-_Generuota automatiškai 2026-12-22 · MB Enerconsult_
+_Generuota automatiškai 2026-12-23 · MB Enerconsult_
