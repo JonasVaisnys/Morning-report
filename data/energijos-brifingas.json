@@ -47,6 +47,42 @@
     "PL": {
       "valandinės": {
         "00:00": null,
+        "01:00": 107.56,
+        "02:00": 98.89,
+        "03:00": 72.08,
+        "04:00": 48.52,
+        "05:00": 49.18,
+        "06:00": 50.65,
+        "07:00": 29.25,
+        "08:00": 37.0,
+        "09:00": 74.95,
+        "10:00": 107.23,
+        "11:00": 108.14,
+        "12:00": 108.09,
+        "13:00": 108.94,
+        "14:00": 114.98,
+        "15:00": 120.98,
+        "16:00": 124.0,
+        "17:00": 134.72,
+        "18:00": 141.43,
+        "19:00": 133.64,
+        "20:00": 131.55,
+        "21:00": 129.01,
+        "22:00": 128.82,
+        "23:00": 134.72
+      },
+      "statistika": {
+        "avg": 99.75,
+        "min": 29.25,
+        "max": 141.43,
+        "min_hour": "07:00",
+        "max_hour": "18:00",
+        "spread": 112.18
+      }
+    },
+    "SE4": {
+      "valandinės": {
+        "00:00": null,
         "01:00": null,
         "02:00": null,
         "03:00": null,
@@ -78,42 +114,6 @@
         "min_hour": null,
         "max_hour": null,
         "spread": null
-      }
-    },
-    "SE4": {
-      "valandinės": {
-        "00:00": null,
-        "01:00": 25.99,
-        "02:00": 19.76,
-        "03:00": 18.2,
-        "04:00": 19.52,
-        "05:00": 19.3,
-        "06:00": 18.54,
-        "07:00": 17.06,
-        "08:00": 35.76,
-        "09:00": 65.63,
-        "10:00": 92.23,
-        "11:00": 91.05,
-        "12:00": 88.96,
-        "13:00": 94.21,
-        "14:00": 102.56,
-        "15:00": 112.0,
-        "16:00": 130.02,
-        "17:00": 139.24,
-        "18:00": 141.25,
-        "19:00": 136.94,
-        "20:00": 134.11,
-        "21:00": 135.53,
-        "22:00": 133.67,
-        "23:00": 135.62
-      },
-      "statistika": {
-        "avg": 82.92,
-        "min": 17.06,
-        "max": 141.25,
-        "min_hour": "07:00",
-        "max_hour": "18:00",
-        "spread": 124.19
       }
     }
   },
@@ -177,16 +177,16 @@
   },
   "tarpsisteminiai_srautai": {
     "NordBalt (LT↔SE4)": {
-      "vidutinis_mw": null,
-      "kryptis": "nėra duomenų",
-      "max_importas_mw": null,
-      "max_eksportas_mw": null
+      "vidutinis_mw": 642.2,
+      "kryptis": "importas į LT",
+      "max_importas_mw": 732.8,
+      "max_eksportas_mw": 0.0
     },
     "LitPol Link (LT↔PL)": {
-      "vidutinis_mw": null,
-      "kryptis": "nėra duomenų",
-      "max_importas_mw": null,
-      "max_eksportas_mw": null
+      "vidutinis_mw": 125.9,
+      "kryptis": "importas į LT",
+      "max_importas_mw": 219.6,
+      "max_eksportas_mw": 1.0
     },
     "LT↔LV": {
       "vidutinis_mw": null,
@@ -196,11 +196,11 @@
     }
   },
   "lt_gamyba_vartojimas": {
-    "vartojimas_avg_mw": null,
-    "gamyba_avg_mw": 616.5,
+    "vartojimas_avg_mw": 1335.6,
+    "gamyba_avg_mw": 526.9,
     "saulė_avg_mw": 0.0,
-    "vėjas_avg_mw": 387.1,
-    "kita_avg_mw": 229.3,
-    "apsirūpinimas_%": null
+    "vėjas_avg_mw": 268.2,
+    "kita_avg_mw": 258.7,
+    "apsirūpinimas_%": 39.5
   }
 }
