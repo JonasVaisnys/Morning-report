@@ -20,6 +20,8 @@ import sys
 from datetime import date, datetime, time as dtime
 from zoneinfo import ZoneInfo
 
+import time
+
 import requests
 
 API = "https://api.brevo.com/v3"
@@ -147,7 +149,7 @@ def kalbos() -> dict:
 
 
 def kampanija(day: str, list_id: int, public: str = "public", test: bool = False, weekly: bool = False, at_time: dtime = dtime(7, 0),
-              exclude: list | None = None, lang: str = "lt") -> dict:
+              exclude: list | None = None, lang: str = "lt", resume_draft: bool = False) -> dict:
     """Sukuria ir suplanuoja dienos (arba savaitės apžvalgos) kampaniją. Kartotinis paleidimas tos pačios dienos kampanijos nedubliuoja.
     exclude – sąrašai, kurių kontaktai šios kampanijos negauna (pvz. pirmadienį – savaitės apžvalgos gavėjai);
     lang – „en“ prideda „ EN“ prie kampanijos pavadinimo (angliška versija)."""
@@ -193,15 +195,27 @@ def kampanija(day: str, list_id: int, public: str = "public", test: bool = False
             got = None                   # nepavykus patikrinti – bandoma siųsti kaip anksčiau
         if got is not None and not got:
             return {"praleista": f"sąraše #{recipients['listIds'][0]} be sąrašų {excl} gavėjų nėra"}
+    at = datetime.combine(date.fromisoformat(day), at_time, LT)
     # ar šios dienos kampanija jau yra
     for status in ("queued", "sent", "draft", "inProcess"):
         st, b = call("GET", "/emailCampaigns", params={"status": status, "limit": 50, "sort": "desc"})
         if st == 200:
             for c in b.get("campaigns", []):
                 if c.get("name") == name:
-                    return {"jau_yra": c.get("id"), "būsena": c.get("status")}
+                    found = {"jau_yra": c.get("id"), "būsena": c.get("status")}
+                    # kartotinis bandymas: jei ankstesnis bandymas kampaniją sukūrė, bet nespėjo išsiųsti ar suplanuoti
+                    # (liko juodraštis), ji užbaigiama; kitaip juodraščiai neliečiami
+                    if resume_draft and c.get("status") == "draft":
+                        if (at - datetime.now(LT)).total_seconds() < 120:
+                            st2, b2 = call("POST", f"/emailCampaigns/{c.get('id')}/sendNow")
+                            found["siųsta_iškart"] = st2
+                        else:
+                            st2, b2 = call("PUT", f"/emailCampaigns/{c.get('id')}", json={"scheduledAt": at.isoformat()})
+                            found["suplanuota"] = at.isoformat()
+                        if st2 not in (200, 204):
+                            found["klaida"] = f"juodraščio užbaigimas HTTP {st2}"
+                    return found
     now = datetime.now(LT)
-    at = datetime.combine(date.fromisoformat(day), at_time, LT)
     body = {"name": name, "subject": subject, "sender": SENDER, "htmlContent": html,
             "recipients": recipients,
             "inlineImageActivation": False, "mirrorActive": False}
@@ -223,6 +237,15 @@ def kampanija(day: str, list_id: int, public: str = "public", test: bool = False
     return out
 
 
+def laikina(res: dict) -> bool:
+    """Ar klaida laikina (verta kartoti): ryšio klaidos, HTTP 5xx, 429 ir 0. Turinio klaidos (nėra ataskaitos, HTTP 4xx) nekartojamos."""
+    if res.get("laikina"):
+        return True
+    import re
+    m = re.search(r"HTTP (\d+)", str(res.get("klaida", "")))
+    return bool(m) and (int(m.group(1)) >= 500 or int(m.group(1)) in (0, 408, 429))
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "patikra"
     if cmd == "patikra":
@@ -241,7 +264,20 @@ if __name__ == "__main__":
         pub = sys.argv[sys.argv.index("--public") + 1] if "--public" in sys.argv else (f"{base}/savaitė" if weekly else base)
         hh, mm = (sys.argv[sys.argv.index("--laikas") + 1] if "--laikas" in sys.argv else "07:00").split(":")
         exclude = [int(x) for x in sys.argv[sys.argv.index("--be") + 1].split(",") if x.strip()] if "--be" in sys.argv else []
-        res = kampanija(day, lid, pub, "--bandymas" in sys.argv, weekly, dtime(int(hh), int(mm)), exclude, lang)
+        # 2026-12-24: Brevo 05:45 neatsakė (HTTP 522, po to 30 s laukimo pabaiga) ir laiškas liko neišsiųstas.
+        # Todėl laikinos klaidos kartojamos: BREVO_BANDYMAI kartų (numatyta 7) kas BREVO_PAUZE sekundžių (numatyta 300).
+        tries = max(1, int(os.environ.get("BREVO_BANDYMAI", "7")))
+        pause = max(0, int(os.environ.get("BREVO_PAUZE", "300")))
+        for attempt in range(1, tries + 1):
+            try:
+                res = kampanija(day, lid, pub, "--bandymas" in sys.argv, weekly, dtime(int(hh), int(mm)), exclude, lang, attempt > 1)
+            except (requests.RequestException, RuntimeError) as exc:
+                res = {"klaida": f"Brevo neatsako: {type(exc).__name__}: {str(exc)[:200]}", "laikina": True}
+            if "klaida" not in res or attempt == tries or not laikina(res):
+                break
+            print(f"Bandymas {attempt} iš {tries} nepavyko ({res['klaida']}) – po {pause} s kartojama.", file=sys.stderr, flush=True)
+            time.sleep(pause)
+        res.pop("laikina", None)
         print(json.dumps(res, ensure_ascii=False, indent=1))
         if "klaida" in res:
             sys.exit(1)
