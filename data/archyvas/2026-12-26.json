@@ -1,0 +1,405 @@
+{
+ "data": "2026-12-26",
+ "elektros_rinka": {
+  "data": "2026-12-26",
+  "ref_dienų": 34,
+  "galia": {
+   "vėjas": 2507,
+   "saulė": 3018
+  },
+  "vartojimas": {
+   "mw": 1416,
+   "norma": 1505,
+   "intervalas": [
+    1476,
+    1549
+   ],
+   "būsena": "mažesnis nei įprasta",
+   "nuokrypis_proc": -5.9,
+   "procentilis": null
+  },
+  "vėjas": {
+   "mw": 681,
+   "norma": 902,
+   "intervalas": [
+    768,
+    1205
+   ],
+   "būsena": "mažesnė nei įprasta",
+   "procentilis": 26
+  },
+  "saulė": {
+   "mw": 42,
+   "norma": 14,
+   "intervalas": [
+    11,
+    17
+   ],
+   "būsena": "gerokai didesnė nei įprasta",
+   "procentilis": 91
+  },
+  "kita_gamyba": {
+   "mw": 216,
+   "norma": 205,
+   "būsena": "įprasta",
+   "valandos": "00–06",
+   "vėjas_faktas": 342,
+   "saulė_faktas": 0,
+   "vartojimas_faktas": 1201
+  },
+  "dujos": {
+   "ttf": 63.8,
+   "norma_12mėn": 57.3,
+   "santykis": 1.11,
+   "būsena": "brangesnės nei įprasta",
+   "prieš_metus": 28.1
+  },
+  "kaina": {
+   "lt": 20.6,
+   "norma": 87.4,
+   "intervalas": [
+    51,
+    120
+   ],
+   "norma_su_šiandienos_dujomis": 95.3,
+   "būsena": "mažesnė nei įprasta",
+   "min": 7.8,
+   "max": 73.4,
+   "min_val": 23,
+   "max_val": 0,
+   "modelis": 47.0,
+   "modelis_su_jungtimis": 37.2
+  },
+  "indėliai": {
+   "dujos": 1.7,
+   "vartojimas": -7.3,
+   "vėjas": 12.8,
+   "saulė": -2.4,
+   "pralaidumai": 0.0,
+   "kaimynai": -56.4,
+   "kita": -15.2
+  },
+  "dujų_metodas": "šiandienos sąlygomis",
+  "kaimynų_detalės": {
+   "kainos": -47.4,
+   "jungčių_apkrova": -9.0
+  },
+  "kaimynai": {
+   "LV": 20.6,
+   "SE4": 8.0,
+   "PL": 93.0,
+   "EE": 20.4,
+   "FI": 16.4
+  },
+  "lt_lv_skiriasi_val": 1,
+  "kaimynų_būsena": {
+   "SE4": {
+    "kaina": 8.0,
+    "norma_su_šiandienos_dujomis": 67.3,
+    "būsena": "gerokai mažesnė nei įprasta",
+    "procentilis": 12
+   },
+   "PL": {
+    "kaina": 93.0,
+    "norma_su_šiandienos_dujomis": 124.8,
+    "būsena": "įprasta",
+    "procentilis": 35
+   },
+   "FI": {
+    "kaina": 16.4,
+    "norma_su_šiandienos_dujomis": 62.8,
+    "būsena": "mažesnė nei įprasta",
+    "procentilis": 26
+   }
+  },
+  "mainai": {
+   "SE4": {
+    "mw": 678,
+    "proc_vartojimo": 48
+   },
+   "PL": {
+    "mw": -218,
+    "proc_vartojimo": -15
+   },
+   "LV": {
+    "mw": 255,
+    "proc_vartojimo": 18
+   },
+   "iš_viso": {
+    "mw": 714,
+    "proc_vartojimo": 50
+   },
+   "maks": {
+    "SE4_imp": 700,
+    "SE4_eksp": 0,
+    "PL_imp": 0,
+    "PL_eksp": 231,
+    "LV_imp": 712,
+    "LV_eksp": 0
+   }
+  },
+  "nordpool": {},
+  "pralaidumai": {
+   "LT–SE4 (NordBalt)": {
+    "importas": {
+     "mw": 700,
+     "min": 700,
+     "nominalas": 700,
+     "pask_data": "2026-12-27"
+    },
+    "eksportas": {
+     "mw": 700,
+     "min": 700,
+     "nominalas": 700,
+     "pask_data": "2026-12-27"
+    }
+   },
+   "LT–PL (LitPol)": {
+    "importas": {
+     "mw": 182,
+     "min": 179,
+     "nominalas": 164,
+     "pask_data": "2026-12-27"
+    },
+    "eksportas": {
+     "mw": 218,
+     "min": 197,
+     "nominalas": 197,
+     "pask_data": "2026-12-27"
+    }
+   },
+   "LT–LV": {
+    "importas": {
+     "mw": 866,
+     "min": 603,
+     "nominalas": 842,
+     "pask_data": "2026-12-27"
+    },
+    "eksportas": {
+     "mw": 957,
+     "min": 876,
+     "nominalas": 945,
+     "pask_data": "2026-12-27"
+    }
+   }
+  },
+  "sąlygos": {
+   "srmc": 148.8,
+   "srmc_norma": 136.5,
+   "cap_def": 0
+  },
+  "jungtys_būsena": {
+   "SE4": {
+    "eksportas_pilnas_val": 0,
+    "importas_pilnas_val": 22
+   },
+   "PL": {
+    "eksportas_pilnas_val": 24,
+    "importas_pilnas_val": 0
+   },
+   "LV": {
+    "eksportas_pilnas_val": 0,
+    "importas_pilnas_val": 1
+   }
+  },
+  "lt_lv": {
+   "brangiau_val": 0,
+   "pigiau_val": 0,
+   "skirtumas": 0.0
+  },
+  "kaimynų_valandos": {
+   "SE4": {
+    "min": -5.9,
+    "max": 38.0,
+    "max_val": 1
+   },
+   "PL": {
+    "min": 55.1,
+    "max": 136.3,
+    "max_val": 0
+   },
+   "LV": {
+    "min": 7.8,
+    "max": 73.4,
+    "max_val": 0
+   },
+   "FI": {
+    "min": 6.5,
+    "max": 20.2,
+    "max_val": 15
+   }
+  },
+  "kitos_aiškinimas": {
+   "nuo": 0,
+   "iki": 19,
+   "valandų": 19,
+   "kryptimi_val": 19,
+   "paros_val": 24,
+   "dalis": 1.19,
+   "kaina": 22.4,
+   "modelis": 47.3,
+   "LV": 22.4,
+   "EE": 22.4,
+   "FI": 17.7,
+   "SE4": 10.8,
+   "PL": 97.6,
+   "lt_lygu_lv_val": 19,
+   "x_se4": 0,
+   "i_se4": 17,
+   "x_pl": 19,
+   "i_pl": 0,
+   "x_lv": 0,
+   "i_lv": 0
+  }
+ },
+ "valandos": [
+  73.4,
+  39.62,
+  22.52,
+  15.82,
+  14.7,
+  14.57,
+  15.74,
+  18.19,
+  18.69,
+  19.31,
+  19.03,
+  19.0,
+  19.0,
+  18.94,
+  19.36,
+  20.19,
+  19.99,
+  19.05,
+  17.69,
+  16.1,
+  12.79,
+  19.19,
+  12.77,
+  7.78
+ ],
+ "naujienos": null,
+ "pasaulio_rinkos": {
+  "kotiruotės_laikas": "2026-12-24T20:43+02:00",
+  "rodikliai": [
+   {
+    "pavadinimas": "Nafta (Brent)",
+    "reikšmė": 90.8,
+    "vienetai": "USD/bbl",
+    "per_dieną": 0.17,
+    "per_7d": 1.27,
+    "per_30d": -0.66
+   },
+   {
+    "pavadinimas": "Dujos (TTF)",
+    "reikšmė": 63.84,
+    "vienetai": "€/MWh",
+    "per_dieną": -4.01,
+    "per_7d": -8.53,
+    "per_30d": -30.36
+   },
+   {
+    "pavadinimas": "Taršos leidimai (ATL)",
+    "reikšmė": 80.86,
+    "vienetai": "€/t",
+    "per_dieną": -0.22,
+    "per_7d": -3.96,
+    "per_30d": -9.56
+   }
+  ]
+ },
+ "teisės_aktai": [
+  {
+   "pavadinimas": "Dėl energetikos ministro 2015 m. lapkričio 30 d. įsakymo Nr. 1-277 „Dėl Šilumos tarybos nuostatų ir sudėties patvirtinimo“ pakeitimo",
+   "sritis": "Šiluma",
+   "rusis": "Įsakymas",
+   "priimtas": "2026-12-21",
+   "paskelbta_tar": "2026-12-21",
+   "isigalioja": "2026-12-22",
+   "galioj_busena": null,
+   "priemusi_inst": "Lietuvos Respublikos energetikos ministerija",
+   "tar_kodas": "2026-20460",
+   "atv_dok_nr": "1-298",
+   "url": "https://e-tar.lt/portal/lt/legalAct/d860cc11fd1c11f1b0fcc8680f208ce0"
+  },
+  {
+   "pavadinimas": "Dėl uždarajai akcinei bendrovei ,,Šakių šilumos tinklai“ daugiabučių namų šildymo ir karšto vandens sistemų priežiūros maksimalių tarifų nustatymo",
+   "sritis": "Šiluma",
+   "rusis": "Sprendimas",
+   "priimtas": "2026-12-18",
+   "paskelbta_tar": "2026-12-21",
+   "isigalioja": "2026-12-22",
+   "galioj_busena": null,
+   "priemusi_inst": "Šakių rajono savivaldybės taryba",
+   "tar_kodas": "2026-20444",
+   "atv_dok_nr": "T-258",
+   "url": "https://e-tar.lt/portal/lt/legalAct/9d77e361fd1011f1b0fcc8680f208ce0"
+  },
+  {
+   "pavadinimas": "Dėl uždarosios akcinės bendrovės „Litesko“ filialo „Telšių šiluma“ 2027–2032 m. atsiskaitomųjų karšto vandens apskaitos prietaisų aptarnavimo veiklos plano suderinimo",
+   "sritis": "Šiluma",
+   "rusis": "Sprendimas",
+   "priimtas": "2026-12-17",
+   "paskelbta_tar": "2026-12-22",
+   "isigalioja": "2026-12-23",
+   "galioj_busena": null,
+   "priemusi_inst": "Telšių rajono savivaldybės taryba",
+   "tar_kodas": "2026-20637",
+   "atv_dok_nr": "T1-348",
+   "url": "https://e-tar.lt/portal/lt/legalAct/685da1c2fe0e11f1a6d0a204664f1209"
+  },
+  {
+   "pavadinimas": "Dėl energetikos ministro ir ekonomikos ir inovacijų ministro 2012 m. gruodžio 10 d. įsakymo Nr. 1-256/4-1205 „Dėl Pastatuose įrengtų šildymo sistemų ir kombinuotųjų šildymo ir vėdinimo sistemų, kurių vardinė atiduodamoji galia didesnė kaip 70 kW, energinio efektyvumo didinimo reglamento ir pastatų oro kondicionavimo arba kombinuotųjų oro kondicionavimo ir vėdinimo sistemų, kurių vardinė atiduodamoji galia didesnė kaip 70 kW, energinio efektyvumo didinimo reglamento patvirtinimo“ pakeitimo",
+   "sritis": "Šiluma",
+   "rusis": "Įsakymas",
+   "priimtas": "2026-12-23",
+   "paskelbta_tar": "2026-12-23",
+   "isigalioja": "2026-12-24",
+   "galioj_busena": null,
+   "priemusi_inst": "Lietuvos Respublikos energetikos ministerija, Lietuvos Respublikos ekonomikos ir inovacijų ministerija",
+   "tar_kodas": "2026-20723",
+   "atv_dok_nr": "1-305/4-539",
+   "url": "https://e-tar.lt/portal/lt/legalAct/d5a201a0fec611f19a72d689fff05cbf"
+  },
+  {
+   "pavadinimas": "Dėl Lietuvos Respublikos aplinkos ministro 2016 m. lapkričio 11 d. įsakymo Nr. D1-754 „Dėl statybos techninio reglamento STR 2.01.02:2016 „Pastatų energinio naudingumo projektavimas ir sertifikavimas“ patvirtinimo“ pakeitimo",
+   "sritis": "Efektyvumas",
+   "rusis": "Įsakymas",
+   "priimtas": "2026-12-23",
+   "paskelbta_tar": "2026-12-23",
+   "isigalioja": "2027-01-01",
+   "galioj_busena": null,
+   "priemusi_inst": "Lietuvos Respublikos aplinkos ministerija",
+   "tar_kodas": "2026-20743",
+   "atv_dok_nr": "D1-241",
+   "url": "https://e-tar.lt/portal/lt/legalAct/fe6e1da1fed311f19a72d689fff05cbf"
+  },
+  {
+   "pavadinimas": "Dėl finansavimo skyrimo projektams, pateiktiems pagal 2022–2030 metų Lietuvos Respublikos aplinkos ministerijos aplinkos apsaugos ir klimato kaitos valdymo plėtros programos pažangos priemonės Nr. 02-001-06-04-02 „Didinti klimato kaitos politikos veiksmingumą“ veiklą „Privačių juridinių asmenų energijos vartojimo efektyvumo priemonių įgyvendinimas“",
+   "sritis": "Efektyvumas",
+   "rusis": "Įsakymas",
+   "priimtas": "2026-12-22",
+   "paskelbta_tar": "2026-12-23",
+   "isigalioja": "2026-12-24",
+   "galioj_busena": null,
+   "priemusi_inst": "Lietuvos Respublikos aplinkos ministerijos Aplinkos projektų valdymo agentūra",
+   "tar_kodas": "2026-20718",
+   "atv_dok_nr": "T1-511",
+   "url": "https://e-tar.lt/portal/lt/legalAct/b25b2981fec411f19a72d689fff05cbf"
+  },
+  {
+   "pavadinimas": "Dėl Žmogaus palaikų, užterštų radioaktyviosiomis medžiagomis po įvykusios branduolinės ar radiologinės avarijos, tvarkymo rekomendacijų patvirtinimo",
+   "sritis": "Kita energetika",
+   "rusis": "Įsakymas",
+   "priimtas": "2026-12-23",
+   "paskelbta_tar": "2026-12-23",
+   "isigalioja": "2026-12-24",
+   "galioj_busena": null,
+   "priemusi_inst": "Radiacinės saugos centras",
+   "tar_kodas": "2026-20732",
+   "atv_dok_nr": "V-76",
+   "url": "https://e-tar.lt/portal/lt/legalAct/6e16f310fecb11f19a72d689fff05cbf"
+  }
+ ],
+ "paramos": null
+}

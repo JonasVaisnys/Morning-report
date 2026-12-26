@@ -1,16 +1,16 @@
 {
-  "data": "2026-12-25",
-  "savaitės_diena": "penktadienis",
-  "sugeneruota": "2026-12-25T05:39:03+02:00",
+  "data": "2026-12-26",
+  "savaitės_diena": "šeštadienis",
+  "sugeneruota": "2026-12-26T05:39:35+02:00",
   "rodikliai": {
     "brent": {
-      "reikšmė": 88.22,
+      "reikšmė": 90.8,
       "data": "2026-12-24",
       "vienetai": "USD/bbl",
-      "pokytis_d_proc": -2.68,
-      "pokytis_7d_proc": -1.61,
-      "pokytis_30d_proc": -3.48,
-      "pokytis_metai_proc": 41.74,
+      "pokytis_d_proc": 0.17,
+      "pokytis_7d_proc": 1.27,
+      "pokytis_30d_proc": -0.66,
+      "pokytis_metai_proc": 45.89,
       "šaltinis": "Yahoo Finance (BZ=F)",
       "kotiruotės_laikas": "2026-12-24T20:43+02:00"
     },
@@ -26,13 +26,13 @@
       "kotiruotės_laikas": "2026-12-24T14:10+02:00"
     },
     "henry_hub": {
-      "reikšmė": 3.125,
+      "reikšmė": 3.444,
       "data": "2026-12-24",
       "vienetai": "USD/MMBtu",
-      "pokytis_d_proc": -11.8,
-      "pokytis_7d_proc": -13.36,
-      "pokytis_30d_proc": -5.96,
-      "pokytis_metai_proc": -26.33,
+      "pokytis_d_proc": -2.79,
+      "pokytis_7d_proc": -4.52,
+      "pokytis_30d_proc": 3.64,
+      "pokytis_metai_proc": -18.81,
       "šaltinis": "Yahoo Finance (NG=F)"
     },
     "eurusd": {
@@ -45,7 +45,7 @@
       "pokytis_metai_proc": -9.26,
       "šaltinis": "ECB"
     },
-    "brent_eur": 82.49,
+    "brent_eur": 84.9,
     "brent_fizinė": {
       "reikšmė": 93.05,
       "data": "2026-12-22",
@@ -68,37 +68,37 @@
       "šaltinis": "EEX pirminiai aukcionai"
     },
     "saugyklos_es": {
-      "dujų_diena": "2026-12-23",
-      "užpildymas_proc": 54.78,
-      "paros_pokytis_pp": -0.17,
-      "saugykloje_twh": 620.2815,
+      "dujų_diena": "2026-12-24",
+      "užpildymas_proc": 54.74,
+      "paros_pokytis_pp": -0.0,
+      "saugykloje_twh": 619.8779,
       "talpa_twh": 1132.3616,
-      "grynasis_srautas_gwh_d": -1962.0,
-      "prieš_metus_proc": 66.08,
+      "grynasis_srautas_gwh_d": -24.5,
+      "prieš_metus_proc": 65.67,
       "šaltinis": "GIE AGSI+"
     },
     "saugyklos_lv": {
-      "dujų_diena": "2026-12-23",
-      "užpildymas_proc": 47.52,
+      "dujų_diena": "2026-12-24",
+      "užpildymas_proc": 45.94,
       "paros_pokytis_pp": 0.0,
-      "saugykloje_twh": 11.5978,
+      "saugykloje_twh": 11.2119,
       "talpa_twh": 24.4053,
       "grynasis_srautas_gwh_d": 0.1,
-      "prieš_metus_proc": 49.89,
+      "prieš_metus_proc": 49.65,
       "šaltinis": "GIE AGSI+"
     },
     "lt_elektra": {
-      "data": "2026-12-25",
+      "data": "2026-12-26",
       "šiandien": {
-        "vidurkis": 127.91,
-        "vakaro_pikas_18_21": 139.66,
-        "vidurdienis_10_15": 145.11,
-        "vakaro_ir_vidurdienio_skirtumas": -5.46,
-        "min": 77.02,
-        "max": 156.67,
+        "vidurkis": 20.56,
+        "vakaro_pikas_18_21": 16.45,
+        "vidurdienis_10_15": 19.25,
+        "vakaro_ir_vidurdienio_skirtumas": -2.81,
+        "min": 7.0,
+        "max": 97.0,
         "intervalų": 96
       },
-      "vidurkis_7d": 162.65,
+      "vidurkis_7d": 154.96,
       "šaltinis": "Nord Pool per Elering"
     }
   },
@@ -122,8 +122,8 @@
       "eua_data": "2026-12-14"
     },
     "nafta_dujos": {
-      "koreliacija": 0.53,
-      "beta": 0.72,
+      "koreliacija": 0.51,
+      "beta": 0.71,
       "dienų": 60,
       "bazė_250d": {
         "koreliacija": 0.57,
@@ -133,79 +133,399 @@
     },
     "dujos_elektra": {
       "dienų": 31,
-      "laiko_dalis_proc": 77.9,
-      "vakaro_dalis_proc": 88.3,
-      "jautrumas_vid_eur_mwh_per_10": 14.16,
+      "laiko_dalis_proc": 74.7,
+      "vakaro_dalis_proc": 85.1,
+      "jautrumas_vid_eur_mwh_per_10": 13.58,
       "jautrumas_dujų_zonoje_eur_mwh_per_10": 18.2
     },
     "šiandien": {
-      "vakaro_piko_skirtumas": -9.1,
-      "vertinimas": "vakaro kaina dujų zonoje"
+      "vakaro_piko_skirtumas": -132.4,
+      "vertinimas": "dujos vakaro kainos nenustato"
     }
   },
   "naujienos": [
     {
-      "leidinys": "Reuters",
-      "pavadinimas": "South Korea battles oil spill in rough seas after tankers collide",
-      "nuoroda": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPc3F3RW5HLXlqdzNnT0Z2TFNTZTJPM0Z6YmladDA3ZU9EdUdNZ2ludlBZdzNrWTQ5MDJtM2ExdS1sYUxzakd3M01lT19jMktzdklKa1lGRzEtM1hNVkpXYWpUaG5kZFpNU3pKakxnaEpicnM2VEd5b21VTHFMRTU5YjgyblBhVnI2QVExZzlFTXlTWTNhbzlHbEhoYUc4NEtKMmhobk1hamZoMTVCSUV4MGRlbGVMU3A5UDFj?oc=5",
-      "laikas": "2026-12-25T05:25+02:00",
-      "tema": "nafta",
-      "kalba": "en"
-    },
-    {
       "leidinys": "Bloomberg",
-      "pavadinimas": "GCOMHWTT:IND | Bloomberg Global Commodity Midland Crude TR Index | Indices | Bloomberg Professional Services",
-      "nuoroda": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9KTm1PYUdmb2JfRUJtQmVKdmIyRXRaSk0zZkR1Yl9hbkdicWpFTXY0bkZOWmh4VGppUF9QZzdHclNHdGpLX3NVRm00YXoyeGw4THRBM01KTjNscmtnVjZvc183WVp2OXBEVzhSLWdScllDLU5QSXNzcWRtN3cxRmc?oc=5",
-      "laikas": "2026-12-25T02:30+02:00",
-      "tema": "nafta",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "Bloomberg",
-      "pavadinimas": "North Korea’s Arms Pipeline to Russia Dries Up as War in Ukraine Shifts",
-      "nuoroda": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPbWVDZldBOGFfTlN0ZHRTOEY3amxDUEx2ak82b1Y4UnZNU0xVaDNsY1NSN3Z2SEtzV0JkbW1fbFotbXRfbmxoMUVEYmJvYkR1WVVZVGJpMEx1cFYxOHVhYmVramN0M2pPQW1QOWJvX2JmdGdwM0xDRzVOZkVJQnBseUZFdjVGeGJ2OC1DNWE5RFBDbXY2Zlg0ejUwS1A1NHRid2lyakRWU0s0ajFnR3ZJ?oc=5",
-      "laikas": "2026-12-25T01:30+02:00",
-      "tema": "geopolitika ir makro",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "Bloomberg",
-      "pavadinimas": "Mexico’s Utility Grants Approval To 46 Renewable Energy Projects",
-      "nuoroda": "https://www.bloomberg.com/news/articles/2026-12-24/mexico-s-utility-grants-approval-to-46-renewable-energy-projects",
-      "laikas": "2026-12-25T00:48+02:00",
+      "pavadinimas": "Shawn Hurley, Energy Power Inc: Profile and Biography",
+      "nuoroda": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE11ZlhHcWxpYW16andvSGl4X0plTy1BY3BMaVlIZ2pMMnhFQ1Z3eGkzSXdna2RSUm9jdnBZTk9YR0tpU2U3dlA0QU9XRmpDQUpFRDZoVVpUN0l5RmlibVE?oc=5",
+      "laikas": "2026-12-26T01:12+02:00",
       "tema": "elektra ir CO2",
       "kalba": "en"
     },
     {
       "leidinys": "Bloomberg",
-      "pavadinimas": "Mark O Eisele, Knox Oil Field Supply Inc: Profile and Biography",
-      "nuoroda": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9zc0FYaFlqSUxzbzVaSWJuNURtaDZCT200bzN6clJMV1pteEExdUN6LTIxZmFvbUpKbklESzNaZnFJRnBvM0dka0V6dmQ0OUlHdEJka0JBaldHcVlCY3c?oc=5",
-      "laikas": "2026-12-24T23:34+02:00",
-      "tema": "nafta",
+      "pavadinimas": "Steven Foster, Five Star Gas & Gear Inc: Profile and Biography",
+      "nuoroda": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9ta19wMEFPUE1RN0FtOVBiMWFsYUpfSmdVaFFPS1B4d2RQdGxIdkg5eldWME4zcllQNG1qY20tZW5ENmhMdTREb01iMk53c0pJa1JqcndSekdqSHJvc3c?oc=5",
+      "laikas": "2026-12-26T00:28+02:00",
+      "tema": "dujos",
       "kalba": "en"
     },
     {
-      "leidinys": "Energy Intelligence",
-      "pavadinimas": "Traders Rebuild Some Risk Premium in Oil Prices",
-      "nuoroda": "https://news.google.com/rss/articles/CBMickFVX3lxTE1MUmxCTzVBMWNwbTBMYURsM0ZoSFFzQlI1SnBSMktwX3ZlQ0NnSWVLbTJmS0plWVhCMUJ0QnZCaDVWYlpBWUkycHBwOVRMMmdLcklaOHF4QS0ySm9WZlhDaDFycTNsYkJoYXlHdUJSclhJUQ?oc=5",
-      "laikas": "2026-12-24T23:30+02:00",
+      "leidinys": "OilPrice.com",
+      "pavadinimas": "Can Nigeria Become an Oil Powerhouse and a Clean Energy Leader?",
+      "nuoroda": "https://oilprice.com/Energy/Energy-General/Can-Nigeria-Become-an-Oil-Powerhouse-and-a-Clean-Energy-Leader.html",
+      "laikas": "2026-12-25T22:00+02:00",
+      "tema": "dujos",
+      "kalba": "en"
+    },
+    {
+      "leidinys": "Nikkei",
+      "pavadinimas": "Japan eyes $3.7bn in investment to revive LNG carrier construction",
+      "nuoroda": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQYjlzdkkyNEliX3VwRkc5MnRlMTlvZTFicmdDYXI3cXpZUFFVQ015ZDhoRjVNLWRUTkExQ19IUk44Wm51NDdqVzR3NjA1Q0NKSkUzM0lrczI1N3FqLWlrbVVFUTFKblE3Ynl3SVQzZmV1T3dQdWtlZ29zWGgyd1V5cExsa2JuVmNUWXZFME1Td25KLUxoWFhFNXhaVndYN2lLdTAxRHQzaTVLTFNCQmxCMlJ1TQ?oc=5",
+      "laikas": "2026-12-25T20:38+02:00",
+      "tema": "dujos",
+      "kalba": "en"
+    },
+    {
+      "leidinys": "Bloomberg",
+      "pavadinimas": "Michael W Allman, Sempra Energy Production Co: Profile and Biography",
+      "nuoroda": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9TZnNMMEVpU1IyLTc3SE5kMVFTdXNkcVZ0bHhNaDlGcUVtWm9NekFBdTdLN1J2NTZBZ0NoR0c0Ylc5ZjBBSWNnaVZub2pjU3pXWEszajVRXy11WnRuOFE?oc=5",
+      "laikas": "2026-12-25T16:59+02:00",
+      "tema": "geopolitika ir makro",
+      "kalba": "en"
+    },
+    {
+      "leidinys": "Bloomberg",
+      "pavadinimas": "Energy",
+      "nuoroda": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9HRmg2QUZicWhxYkF0Q2NfSWo0aVlTTTc3T09aWDA5cXBWVHdsT25zQjRhSmNjdWxaVzVYWUxQbzF3MFdRX0d2RkJYN2ZrOXdEUUVIY2lB?oc=5",
+      "laikas": "2026-12-25T16:53+02:00",
+      "tema": "geopolitika ir makro",
+      "kalba": "en"
+    },
+    {
+      "leidinys": "Rigzone",
+      "pavadinimas": "Devon Faces $50MM Court Order in Wastewater Row",
+      "nuoroda": "https://www.rigzone.com/news/wire/devon_faces_50mm_court_order_in_wastewater_row-25-dec-2026-185402-article/?rss=true",
+      "laikas": "2026-12-25T16:00+02:00",
       "tema": "nafta",
       "kalba": "en"
     },
     {
       "leidinys": "Reuters",
-      "pavadinimas": "Oil steady as Iran fears ease; crude set for 40% annual gain",
-      "nuoroda": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNRGNNWTJFb0VDQUZrQTJmYjJoQ0RGMUJSbU5ZQzliQXowcnpnMlRlWVk5dXhNaVEzaUluWkw2OExTSFdsVm91Tm0zZmx5dy1Valpxb1JzLWNQWVVQNk42M3JQTW41cjdveUg1ajJNb3hTRmxqc1YxRG1sU2ZJYnFxQnJEdTVJdU53UlhDbnNmZ1hNbTJDRXY1ZnM3U3daOWkyYUFoUTNOazhycDhhX2V5ZmRna1oySTUtc09XMVlDWDE1cF9oNlVKbnBpaw?oc=5",
-      "laikas": "2026-12-24T22:01+02:00",
+      "pavadinimas": "Russian government says new equipment at oil plants will boost fuel supply",
+      "nuoroda": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNNjFCcnJKaE1qcHoyOWdIRFczUDJQb09mNjdidTJ5d1lkaUt0YXp5RnlUdDl5eDNWcXdaUTdLWkhDYWdxczFLbmY4YW1DOHgwbjVQQlNiT2RmcE50c2xNdjhuNDJkeTBQSnF6SEFxRDBlSXA3eURBekprQmk4bVhBWk5HODZiM0x5a0hLNVBtSjUtMV9DZ0V2bVhtR1ZqWGVjVkZ6R1NKYVFhMEFTMGR1Y2EzdG5TbkFQVXlHUWVGc2E?oc=5",
+      "laikas": "2026-12-25T15:41+02:00",
+      "tema": "nafta",
+      "kalba": "en"
+    },
+    {
+      "leidinys": "Rigzone",
+      "pavadinimas": "VEN Grants Shell Exploration License for Offshore Field",
+      "nuoroda": "https://www.rigzone.com/news/wire/ven_grants_shell_exploration_license_for_offshore_field-25-dec-2026-185385-article/?rss=true",
+      "laikas": "2026-12-25T14:00+02:00",
+      "tema": "dujos",
+      "kalba": "en"
+    },
+    {
+      "leidinys": "EnergyNow",
+      "pavadinimas": "Asia Seaborne Crude Oil Imports Hit Record High, but Fuel Remains Tight: Russell",
+      "nuoroda": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPdkpMVHhMMXk4cjVSTVZMbFRZQjZqdHJwX2d1aXFWbjZHcDlSLVJuMFdQeDlXNTdVTEdwMEFBdXlBZGllNU1ZMGt2UDFuVzMzanJYbUpIX1Vtc1hfVW9Bc0FQWExPVVhucnpjZTdBOGVjNXQ2UGtqa1VFVE1JdkkyQ0FKU0V1THF5dGhmaXpDSnNhUUl3V0JZMnA4UVROS3JCQXd6TlVZNWRaUE5JNVE?oc=5",
+      "laikas": "2026-12-25T13:35+02:00",
+      "tema": "nafta",
+      "kalba": "en"
+    },
+    {
+      "leidinys": "EnergyNow",
+      "pavadinimas": "LNG CHALLENGES: US LNG Market Faces High Development Costs, Limits on Expansion, Gulfstream LNG CEO Says",
+      "nuoroda": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNVDdfejEzYllBT1ZZYklrUDgweVlKbWtzekl6bjFHMzg1d1NFN2xqYmJtNHdWUG96bmZIOG0tT2NfTC0wNWtaMlJwTEVnWTB1MHpJV0hkMHVPanBoc3IyeUczZEpLNWdCLUN1MmFQOWNvOVdvMURqcHZNS0lNVE1BR3FmOEM5VGNrNnBWZHdreDY2NS1OeUxOd0hxdm1NYnV2LS1FNExkRXVBQ2Vwa3ZIMTRTMHEwNjJX?oc=5",
+      "laikas": "2026-12-25T13:35+02:00",
+      "tema": "dujos",
+      "kalba": "en"
+    },
+    {
+      "leidinys": "LNG Prime",
+      "pavadinimas": "LNG Prime announces collective breaks",
+      "nuoroda": "https://lngprime.com/corporate/lng-prime-announces-collective-breaks/201611/",
+      "laikas": "2026-12-25T13:24+02:00",
+      "tema": "dujos",
+      "kalba": "en"
+    },
+    {
+      "leidinys": "LNG Prime",
+      "pavadinimas": "Atlantic LNG rates flat, Pacific rates down this week",
+      "nuoroda": "https://lngprime.com/americas/atlantic-lng-rates-flat-pacific-rates-down-this-week/202183/",
+      "laikas": "2026-12-25T13:19+02:00",
+      "tema": "dujos",
+      "kalba": "en"
+    },
+    {
+      "leidinys": "LNG Prime",
+      "pavadinimas": "Pakistan seeks spot LNG cargo for next week",
+      "nuoroda": "https://lngprime.com/asia/pakistan-seeks-spot-lng-cargo-for-next-week/202221/",
+      "laikas": "2026-12-25T13:18+02:00",
+      "tema": "dujos",
+      "kalba": "en"
+    },
+    {
+      "leidinys": "Bloomberg",
+      "pavadinimas": "Watch Everybody’s Business: In a Year of Runaway Inflation, Oil Prices Cool",
+      "nuoroda": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQNjA2MmRaRHBERlFOUk54eHB3dmlZTjRKUmtOa3BKbXI4MW9CYWZKaXY4empBMUthOExaa0luZkIxU3dtYmZjUFhncnA5dHJ2YzZaLUcwamJGdVhiREJFRXJ6UzJVVmp1dmVWb0doX29CemxTVG9WemdDWG84aGpDTjZGQnhoSmtIaGF4cFMxLUlOYWM2OWxpWl9QLTJhVzZTSXAw?oc=5",
+      "laikas": "2026-12-25T13:12+02:00",
       "tema": "nafta",
       "kalba": "en"
     },
     {
       "leidinys": "Bloomberg",
-      "pavadinimas": "Bloomberg News Now",
-      "nuoroda": "https://www.bloomberg.com/news/videos/2026-12-24/bloomberg-news-now-video-my1zl6as",
-      "laikas": "2026-12-24T22:00+02:00",
+      "pavadinimas": "Everybody’s Business: In a Year of Runaway Inflation, Oil Prices Cool",
+      "nuoroda": "https://www.bloomberg.com/news/videos/2026-12-25/in-a-year-of-runaway-inflation-oil-prices-cool-video",
+      "laikas": "2026-12-25T13:10+02:00",
       "tema": "nafta",
+      "kalba": "en"
+    },
+    {
+      "leidinys": "Rigzone",
+      "pavadinimas": "NNPC Starts Up First Pipeline to Carry Gas to Abuja",
+      "nuoroda": "https://www.rigzone.com/news/nnpc_starts_up_first_pipeline_to_carry_gas_to_abuja-25-dec-2026-185376-article/?rss=true",
+      "laikas": "2026-12-25T13:00+02:00",
+      "tema": "dujos",
+      "kalba": "en"
+    },
+    {
+      "leidinys": "Rigzone",
+      "pavadinimas": "Chinese Oil Company Expands in Peru",
+      "nuoroda": "https://www.rigzone.com/news/wire/chinese_oil_company_expands_in_peru-25-dec-2026-185386-article/?rss=true",
+      "laikas": "2026-12-25T13:00+02:00",
+      "tema": "nafta",
+      "kalba": "en"
+    },
+    {
+      "leidinys": "LRT",
+      "pavadinimas": "Rusijos dujų eksportas iš Arkties atsidūrė pavojuje",
+      "nuoroda": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQa3J6UzBoY2pUYjRhdkFxTzZnN1JuZDJVWkx5bFdnU3dzNmpRTnlNMTF6Y1NoRE9RcDFjeUQwdm1oUlY0V2lHY0JpSWNoTGZBSmVJeVp1bTI0Q19ncUZ0cmtJWk9yNkZoNHE4a2lOcUxVdkN1YmVDdWlKVF9zUjJNTVVPQmprWjI5RU9JQnpRVmJVOGl4RS1Td3FrNmpKYjA?oc=5",
+      "laikas": "2026-12-25T13:00+02:00",
+      "tema": "dujos",
+      "kalba": "lt"
+    },
+    {
+      "leidinys": "Alfa",
+      "pavadinimas": "„Ignitis“ ragina greičiau deklaruoti elektros ir dujų skaitiklių rodmenis: to nepadarę pasigailės",
+      "nuoroda": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQM0FNRlp5SEFNSmIteTd6c2d6WldPQk84cDdpZ2tRMThIUDZSc0ZzR1loVVpibmdXNko0X2hVWVNrbV84MFdxcG9idmNsZE91dnFrRTQ2WHVjOVk3eXR3d1F1SWJHeDBRZEhtaHI0dlFLT1Q3cEg2U1BERklWOW9EWVZqaTYzNWs2TGxTUEpzNEhTaTBNSjVrRDE2YjMwVk5jZnBCb2RMc1doaGV4Y3Y0ekRsVzdSY1ZvVzJSaUhlNzg3S3lZM0NaaVJYRnhZOGx2cFBuWE4wajQ?oc=5",
+      "laikas": "2026-12-25T12:46+02:00",
+      "tema": "dujos",
+      "kalba": "lt"
+    },
+    {
+      "leidinys": "Reuters",
+      "pavadinimas": "Marathon Oil Corp (MRO.MX) | Stock Price & Latest News",
+      "nuoroda": "https://news.google.com/rss/articles/CBMibkFVX3lxTE8yYnRXdHZ5b1pLTURmYm1veXdOeXV4ZU41SjNuVU4wd1c0NDdOQ2lmOS1haGlRX3A5aHZYSkVKcDF6TlFOYnFEZmNMOEZhTjBxY3k2MVVPcTAzTGsyaFlqWDBaRFpCVEhLdXBQR1pB?oc=5",
+      "laikas": "2026-12-25T12:29+02:00",
+      "tema": "nafta",
+      "kalba": "en"
+    },
+    {
+      "leidinys": "Bloomberg",
+      "pavadinimas": "The Global Oil Shock That Wasn’t",
+      "nuoroda": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPd21zMHZ6V1YyeUZHMjFPU1o2RTdkZ0FZd2I3LUU0ajRpdWR2SmdjR3l5X3VIYkJ0d3Y4cGdKMzRTWk9rajdsM0kzMWJVejZZNU5EOEV5Y2NfVHZ5LWk4VHlDTm9hYlNzcW5MdVhCUlI4cFQ4eGFYbTlMUThjSDJuOTd2NmhJWGhYVGZN?oc=5",
+      "laikas": "2026-12-25T12:00+02:00",
+      "tema": "nafta",
+      "kalba": "en"
+    },
+    {
+      "leidinys": "Rigzone",
+      "pavadinimas": "IRH to Invest $1.25B in Essar Energy Business",
+      "nuoroda": "https://www.rigzone.com/news/wire/irh_to_invest_125b_in_essar_energy_business-25-dec-2026-185389-article/?rss=true",
+      "laikas": "2026-12-25T12:00+02:00",
+      "tema": "geopolitika ir makro",
+      "kalba": "en"
+    },
+    {
+      "leidinys": "EnergyNow",
+      "pavadinimas": "RANKED: The Top Crude Oil Producers in 2025 – Visual Capitalist – See How Countries Rank",
+      "nuoroda": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQc043cHk1ZjIxLWc2RVJUX2p1NnRHMmpRamNpNkVJNTBkNjliR1Z4amtCdkdVUzkzUnBRQ2ZpWFhHdGRUUWtybzFieTY2ek9qazdPaG5Ec0d3akx6a24wMlYzaDdnbjZrbmNVdTdZdXZSYlhGTVFUOHJoTGZhQ1RJR2tyaDNGckF0OWM0QW1ta2lVbnFoOFE?oc=5",
+      "laikas": "2026-12-25T11:20+02:00",
+      "tema": "nafta",
+      "kalba": "en"
+    },
+    {
+      "leidinys": "EnergyNow",
+      "pavadinimas": "Strategic Oil Reserve Buying Set to Support Crude Demand Through 2028",
+      "nuoroda": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQc2NrcWFuNXRIbm9FbUZHSUllMHMzQ1oySzVxdmxUeDRrUDRway1WNTZrdnRHYTA1Q1Fjd1dCMjlyOC1xUVM1NHBIRmFfa0JrUXV4Mmtqb1J4c2hraklGM2EtdVJYd3J4MmVvVXRDNmM3YXluNHExYWpRUXlqLWJuRlkzb1lNUjE4VVNHdHQwdmo2enZLT1poMVhFZ2JVRHBkWGc?oc=5",
+      "laikas": "2026-12-25T11:19+02:00",
+      "tema": "nafta",
+      "kalba": "en"
+    },
+    {
+      "leidinys": "EnergyNow",
+      "pavadinimas": "TotalEnergies Sees Strong Oil Trading Even as Gas Weakens",
+      "nuoroda": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQRGdGMml3NDZoaGZyS1M0MlZKMDhIRDBIOEJxQ01tX2VHM3FQYzMxeE9XNE5QNEtlc0UxTTU1S0ZXbi1wMUNNNldrOVVqb1BQeXNpeGs5Nm5tcDUtaVJ6UjR2ejVPT0gtT21OU3ZENnZvRHBXQkFqdk1ZeHhZaWNqb1NGWGRMVDBnZlliaFN3akxwZw?oc=5",
+      "laikas": "2026-12-25T11:19+02:00",
+      "tema": "dujos",
+      "kalba": "en"
+    },
+    {
+      "leidinys": "EnergyNow",
+      "pavadinimas": "US Natgas Falls 4% to 8-Week Low on Milder Weather Outlook, Lower LNG Export Flows",
+      "nuoroda": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOel9nMkFQdE91bzhyUVV6NndrbGF1cGFIZm1tMnIzdDY4dzlSeGRoeGNOWV9ZRUZmanRrYzBCc0ZlblJVT2o5eHhDTE0xc1BQUzJ0RUFscVc3dzhWM1c5SXFuNkZ4Y0tNZjFRMm9SVkh2dVkwdFhNa2NfMTY2aS10NkI3WWoxWVZqZzBJd2N1TVJWR3RKWmRiRHkwZU8tUmJxd0h2YnZqalJLVFNQZ1BPSQ?oc=5",
+      "laikas": "2026-12-25T11:17+02:00",
+      "tema": "dujos",
+      "kalba": "en"
+    },
+    {
+      "leidinys": "EnergyNow",
+      "pavadinimas": "US Loans 8.5 Million Barrels of SPR Oil in Second Batch Since Iran War",
+      "nuoroda": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNX3BNZktJMXBqOEdWZnNwTVd0T3owc2Q1TGZ5YUN6bDh0NFVXWDJDRXpYekRvTHZueldCaDFvaXFVOFh5OHJoTDJib210ZU9JRjlxeW5pS1ZaZDJZbHN0Z1dvNWZsZEZyeUtNODV0NnR6TVlTR0lwVThEM19LYzl0RkF4MnowOHpjNzdEQ3E0UEl4Tl9jTVptbld1NWlQc2x2RHFN?oc=5",
+      "laikas": "2026-12-25T11:14+02:00",
+      "tema": "nafta",
+      "kalba": "en"
+    },
+    {
+      "leidinys": "EnergyNow",
+      "pavadinimas": "US Crude and Gasoline Inventories Fell Last Week on Strong Demand, EIA Says",
+      "nuoroda": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQVVBXTDFwcUUyX2NoS3hTdkU0Z1YtRDkyMmtNMDJBbVJoLXF4a1VxS1JtS1MwenZLSHdlRWRyZW4yY21VTEVqelFybmJ5LVRuOTlnZlFRQy1Sc2VJdXRTQy02bmZLRWZacHRSSnFJN1ViTnBjcDFUSUhWT0REdHl5OVU4ZzRFR2VlTHJWTU1TdWVzMGtqTk1IZEd1Z2F6NFdvaGNQRGtUejI?oc=5",
+      "laikas": "2026-12-25T11:13+02:00",
+      "tema": "nafta",
+      "kalba": "en"
+    },
+    {
+      "leidinys": "Rigzone",
+      "pavadinimas": "Woodside Ships First LNG From $12.5B Project",
+      "nuoroda": "https://www.rigzone.com/news/wire/woodside_ships_first_lng_from_125b_project-25-dec-2026-185387-article/?rss=true",
+      "laikas": "2026-12-25T11:00+02:00",
+      "tema": "dujos",
+      "kalba": "en"
+    },
+    {
+      "leidinys": "Rigzone",
+      "pavadinimas": "Texas Upstream Oil Jobs Count Holds Steady",
+      "nuoroda": "https://www.rigzone.com/news/texas_upstream_oil_jobs_count_holds_steady-25-dec-2026-185393-article/?rss=true",
+      "laikas": "2026-12-25T11:00+02:00",
+      "tema": "dujos",
+      "kalba": "en"
+    },
+    {
+      "leidinys": "Offshore Energy",
+      "pavadinimas": "Venture Global lines up two-decade-long LNG deal with Marubeni",
+      "nuoroda": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNbTkta084U2JleVJpc1V5ODRDOUJKaTBBQXVGOUJIS1I2eEdZQkZudF9seXBiMldyTlFQQjBqNHBaeFZ2SmhuenRUSkpWTm1TUzYwYXRtQ0txNzFqcWlCZlFzZ0lzZ0lnR0hzME4tVmFCSkNxT254NFFlWjBHcnVMZ3J5bHdGSG5Nb2tYWExtczYzQ3NPekVGcFpfRGowNWU5VlZGNWNNYUg?oc=5",
+      "laikas": "2026-12-25T11:00+02:00",
+      "tema": "dujos",
+      "kalba": "en"
+    },
+    {
+      "leidinys": "Reuters",
+      "pavadinimas": "Kyrgyzstan curbs economic activity and power use to tackle fuel 'crisis'",
+      "nuoroda": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPaUVMUVZ1WTZTbEt2c2k4QlFiRFhfNG9yVENPdkJ5V09JNk9xNmNBM1ktN254a0ZrdV9iWDJ2TUtHQjFPS3ZWRDNyRmNDLW9iTHpXUVYzNks0cm5NNjlZTDZNY2VUMzRRemYyWmw3cmNsN2c0UEc5a2tLSGpuYjRyVVRiWWNLNmZJS3J3YXZHN3dHVXRRWkNVYVlzNU5zVV9YaWtic1JzWWZXQWNXSEpDXzVUVm4zUQ?oc=5",
+      "laikas": "2026-12-25T10:40+02:00",
+      "tema": "elektra ir CO2",
+      "kalba": "en"
+    },
+    {
+      "leidinys": "LNG Prime",
+      "pavadinimas": "Top 5 news of 2026",
+      "nuoroda": "https://lngprime.com/top-news-of-the-week/top-5-news-of-2026/202210/",
+      "laikas": "2026-12-25T10:30+02:00",
+      "tema": "dujos",
+      "kalba": "en"
+    },
+    {
+      "leidinys": "Offshore Energy",
+      "pavadinimas": "EIG’s MidOcean ups its stake in Chevron-operated Australian LNG project",
+      "nuoroda": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNNXhqRVR3ZzgwdkVwSGFHNHhVZmNxelVjYTY2bXV1aksxSjkzN0RiRUpCaGtDZmpHM0NPSEdjX2xoTWdYOERqR0tqVUQtZDMyUmZpWXJZa2JMcHlUbkI1ZGxFWjdZNzJpbUQzYVhpeEVSZ0dEcHRfeGx0cjdpWGdGa2JyWXMzdVJ0S0xIelZsdGhDSHZSdnY5bWJkSTQ2ZWpkV1U1MHBqdzRkTTh4elc2MDUwTQ?oc=5",
+      "laikas": "2026-12-25T10:30+02:00",
+      "tema": "dujos",
+      "kalba": "en"
+    },
+    {
+      "leidinys": "Reuters",
+      "pavadinimas": "AP Oil International Ltd (AOIL.SI) | Stock Price & Latest News",
+      "nuoroda": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBlVjg3YWxkTUJHcktPNXBTQldveWdHNmpJa0RVRjBWR0twek1ZRUt4Z2h4ZjU2VTdZY0dTd0lNMU9oS0JKWkhjQ3NJYzZGRFRPMko4TnIxZDVCbFZ6X2R6eWk4endZYWlNREhWVg?oc=5",
+      "laikas": "2026-12-25T10:18+02:00",
+      "tema": "nafta",
+      "kalba": "en"
+    },
+    {
+      "leidinys": "Bloomberg",
+      "pavadinimas": "Samuel John Hanton, Probe Oil Tools Ltd: Profile and Biography",
+      "nuoroda": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9LeFdqSnpGbUhTTVJmZ1ZPWFFOQmctd2dzWHdxWjVzMDJ5ZExKeVU5eHBtVmE1ZTFwU3l0VnNLWGstZ0FHejNMb3JYQ0g0cU9jNXV1b2FsX3NyTWxBSjg4a3N5WHdRejYtSlU4ZnBaYUZYdjUtMDVSaA?oc=5",
+      "laikas": "2026-12-25T09:53+02:00",
+      "tema": "nafta",
+      "kalba": "en"
+    },
+    {
+      "leidinys": "Reuters",
+      "pavadinimas": "Pioneer Oil and Gas (POGS.PK) | Stock Price & Latest News",
+      "nuoroda": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5EeVVaNlIxQWZENmk3bDVWb2VPcGVaMnNveXd5RTQzMWNpTC02dzFfbzNIN2pHYVl3ejRHZGFEenZ6T1BrdGIwVDVsc2J5bUs2NmE4Q0lGcnR2eE82MHgzYjdWQm5BZ0U5X1drbkJRRQ?oc=5",
+      "laikas": "2026-12-25T09:46+02:00",
+      "tema": "dujos",
+      "kalba": "en"
+    },
+    {
+      "leidinys": "Reuters",
+      "pavadinimas": "Shandong Molong Petroleum Machinery Co Ltd (002490.SZ) | Stock Price & Latest News",
+      "nuoroda": "https://news.google.com/rss/articles/CBMickFVX3lxTE5Zenk1dmZrdUxuaVlVWVBWT1dSTVJPX19QUG0tRVlqYWp3U1NJcXVVdDZrcTlVX0YwUzhQSUdpMG1Rb2hYMXJWMGgzeGtaazhOWlRXalJCNEcyU09ieThQUHZxQ3EwazJQczNrN1p4YjBFdw?oc=5",
+      "laikas": "2026-12-25T09:46+02:00",
+      "tema": "geopolitika ir makro",
+      "kalba": "en"
+    },
+    {
+      "leidinys": "Reuters",
+      "pavadinimas": "Japan's Eneos conducts unplanned shutdown of Negishi crude distillation unit",
+      "nuoroda": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPSjhwZkR6WHd3cGh5V0hiSFNCQW9xZEdLRUhXV0dwUklvMzhsTW1mSkxpZER0YVRYM1RDbk0tRzB2Q3FQSGFxMk42Y0VkRmFzT1N2MHZYYVliM2owNTRZaXV4NHdXa1JFY20wTWM3OXc0MThFUGVURm1WMnRiMXhoUlFCd2JEeXNUTHZSclZGS1NSMTVydGhKMjhIM1JUcENLS2lXaFdHV2VkNUZQMWVmR3FNV05feUZzN3BMTHp2ZGplVXFYS3c?oc=5",
+      "laikas": "2026-12-25T09:12+02:00",
+      "tema": "nafta",
+      "kalba": "en"
+    },
+    {
+      "leidinys": "Bloomberg",
+      "pavadinimas": "Joong-Kil An, Korea Gas Corp: Profile and Biography",
+      "nuoroda": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9BRFFfZFBZYmlsa2NsTU81eW9iX2FBOEhOLVVQRHNncGxBNGlxd2pBeGd5QUZpc2JVY0xWdF9BTWk5bjh6Y05jOTlUa2h6QWItbk5RS1BFbWxrbmRYc3NBVWpESTdleUp4LXFxZlRxNmw?oc=5",
+      "laikas": "2026-12-25T08:09+02:00",
+      "tema": "dujos",
+      "kalba": "en"
+    },
+    {
+      "leidinys": "Bloomberg",
+      "pavadinimas": "Ibrahim Suliman Al Otaieq, Natl Gas & Industrilization Co: Profile and Biography",
+      "nuoroda": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPLXVweVI2dzNINnVUTVdZcy1ibjJMa282MFBVQzQwRUVZblNhTXJwaWtMYzFaczI4czRENHdlVjlDRWFIWUdMVko4VGhCZnI1TTZkQVVGaFJXaktKd0lOVEp1NE9ncmpDYW9XNmRrblZxOFFPSEwzUXIyTnVST2o1bXNR?oc=5",
+      "laikas": "2026-12-25T08:09+02:00",
+      "tema": "dujos",
+      "kalba": "en"
+    },
+    {
+      "leidinys": "Bloomberg",
+      "pavadinimas": "Ram Naresh Singh Tomar, Bgr Energy Systems Ltd: Profile and Biography",
+      "nuoroda": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBadG1xU1dlcnJKSk9ucERWQkVqcGF1cXlGSi01MTZFdVlmeVRFSjNSUXUzYjFyMG41dG9wMVRpcjRCalRjSUczdVRoUXJQRDZYVTd4dF9tTDJPUUdHdWc?oc=5",
+      "laikas": "2026-12-25T08:06+02:00",
+      "tema": "geopolitika ir makro",
+      "kalba": "en"
+    },
+    {
+      "leidinys": "Reuters",
+      "pavadinimas": "Golar LNG Limited (0HDY.L) | Stock Price & Latest News",
+      "nuoroda": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9XdEdyM1Z3dlREUTN4aS02Mkp4amhzZzItd1BYV01YaW10dTdrXy1XUk1pNktkUlk5OHRzSE5sREdSWlRrc05Yb0M1bERxUWJmS3RJYXI2TG16dlVHUHFmelk2Zi0xQlg1UllTYTBB?oc=5",
+      "laikas": "2026-12-25T07:19+02:00",
+      "tema": "dujos",
+      "kalba": "en"
+    },
+    {
+      "leidinys": "Reuters",
+      "pavadinimas": "South Korea battles oil spill in rough seas after tankers collide",
+      "nuoroda": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPc3F3RW5HLXlqdzNnT0Z2TFNTZTJPM0Z6YmladDA3ZU9EdUdNZ2ludlBZdzNrWTQ5MDJtM2ExdS1sYUxzakd3M01lT19jMktzdklKa1lGRzEtM1hNVkpXYWpUaG5kZFpNU3pKakxnaEpicnM2VEd5b21VTHFMRTU5YjgyblBhVnI2QVExZzlFTXlTWTNhbzlHbEhoYUc4NEtKMmhobk1hamZoMTVCSUV4MGRlbGVMU3A5UDFj?oc=5",
+      "laikas": "2026-12-25T07:11+02:00",
+      "tema": "nafta",
+      "kalba": "en"
+    },
+    {
+      "leidinys": "Financial Times",
+      "pavadinimas": "Energy-importing countries paid $680bn extra for fuel in 2026",
+      "nuoroda": "https://www.ft.com/content/b86bd5f9-5c82-4830-8ddb-cb3d2fc12723?syn-25a6b1a6=1",
+      "laikas": "2026-12-25T07:00+02:00",
+      "tema": "nafta",
+      "kalba": "en"
+    },
+    {
+      "leidinys": "Reuters",
+      "pavadinimas": "NGL Energy Partners LP (NGL.N) | Stock Price & Latest News",
+      "nuoroda": "https://news.google.com/rss/articles/CBMibEFVX3lxTE04NFE0elFSWkV6SkVURUtpNVJMSENweG1PSWhhbnB2UXRWMlBwR2NnZHVCZzVkbzRuemExaEQ0ZEJKY2ZzT0dESnl1ZW5PNUVMTl9zSDhKYXhpQ1p3WEJpYmVNajhia0tlMEdZdQ?oc=5",
+      "laikas": "2026-12-25T05:55+02:00",
+      "tema": "geopolitika ir makro",
+      "kalba": "en"
+    },
+    {
+      "leidinys": "Bloomberg",
+      "pavadinimas": "Transportadora de Gas del Norte SA",
+      "nuoroda": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE42Y1B2QzRiZDN4NTZvdkFEeklCSzN3cVJtTExsVkxmbFFSN00yUWl1TUVlTzNkdFkxNk5oa1VKQTFwWXNVS2lkUXBfNlcxc1YxaG5vZ2hWU2t3bXczWHdJ?oc=5",
+      "laikas": "2026-12-25T05:53+02:00",
+      "tema": "dujos",
       "kalba": "en"
     },
     {
@@ -215,545 +535,23 @@
       "laikas": "2026-12-24T22:00+02:00",
       "tema": "elektra ir CO2",
       "kalba": "en"
-    },
-    {
-      "leidinys": "Bloomberg",
-      "pavadinimas": "Oil Steadies With Attacks on Middle Eastern Shipping in Focus",
-      "nuoroda": "https://news.google.com/rss/articles/CBMingFBVV95cUxOVGN4ZFdsbXRBdzJEc3o1MGstUUJUVmlOZzVBbEN2M3RrbjlyTWdUZnlSQkxoa0c5YlcxaXhVNm9qeldJNjY3U3RIVVpBR1Q3ZUVmV1JXNmdCTU53ZjdSV3F6MzVsX2JIUFY1UElIYWdTTkJuTWthZGlpc0dxMzItUTdNVW5xRTNVNjdWV2JjbUtzaGhXa2l0YTloOTMxQQ?oc=5",
-      "laikas": "2026-12-24T21:54+02:00",
-      "tema": "nafta",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "Rigzone",
-      "pavadinimas": "Oil Wavers as Hormuz Flows Hold Steady",
-      "nuoroda": "https://www.rigzone.com/news/wire/oil_wavers_as_hormuz_flows_hold_steady-24-dec-2026-185405-article/?rss=true",
-      "laikas": "2026-12-24T21:38+02:00",
-      "tema": "nafta",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "Reuters",
-      "pavadinimas": "US Senators press EPA to reallocate biofuel volumes lost to refinery waivers",
-      "nuoroda": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNR0l4YmxFWlE1QUxSMWp1UUtYaGpoVWlrb0M5RTFLUi12M05vbVRmV3FQU0lQTG5WVWMwTG5IaUNNck5SMmVHNWVWYXI3dkZTM2MySm81VnFReFpuTXJyRVBLV2FCWUN4TkR1ZE90U1duUXdUWFVoeXlrM3h0TTgzbVNsRHJkbDhGWFR3emxnMVI3WDNxa1N0dGVLV21EbHFMc0xoal9CSE1lZS05Z05tSC1TZU1nek9NenpiZmozYkM?oc=5",
-      "laikas": "2026-12-24T21:27+02:00",
-      "tema": "nafta",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "WSJ",
-      "pavadinimas": "Oil Futures End Mixed Ahead of Holiday Weekend",
-      "nuoroda": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNcEtnTTVPWGZ6M05XbndwUXlOeHlPRDNtTEFuN0d2bGNvcU5pX2tOdGVTWVczc3ZKdFZHbTVkd2NYRk5SdkNFQ0U1YkgtSUNFYzljWU1RS1ZzSmFTMUtLcE80X3lfbG5VSkZYM0ZMWkkwTzM5TjhISjV3Q0Z6SVV5WEJ0UTdIM3pSdVRLQWw1VVRFWUdmSjlnTGZ0ZW8wZ0c1cWRUN0pn?oc=5",
-      "laikas": "2026-12-24T21:21+02:00",
-      "tema": "nafta",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "Energy Intelligence",
-      "pavadinimas": "Venture Global Signs LNG Deal With Japan's Marubeni",
-      "nuoroda": "https://news.google.com/rss/articles/CBMickFVX3lxTE9vUzNMYVdyNE93aTh5S0c2M0ZOSlYtV3djTVFFc1hDUkJGRVhTZ1NHRTd5M0lURlZFOVExZGNnV1RGSUZkV0RRRGZ4bnpiR0lwN0M0Q2NJRXpkTDNEOXBjTkxlejVfVm5ibmdKUEszQUJOUQ?oc=5",
-      "laikas": "2026-12-24T20:52+02:00",
-      "tema": "dujos",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "Bloomberg",
-      "pavadinimas": "J B Jones, Jones Oil Inc: Profile and Biography",
-      "nuoroda": "https://news.google.com/rss/articles/CBMibEFVX3lxTE93cXFEamtteDEyRjBXdXlYWHdaOWVLbE9fWHdiclp5NmhxWlBMZmJUWkxNTHBPV2otc1dKV1NZTnZ0akJBM3doeUhvSDluQlZXLUZtNzN6NG80M0NXM2xqZDVtNEFXSjEtYWhGeg?oc=5",
-      "laikas": "2026-12-24T20:12+02:00",
-      "tema": "nafta",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "OilPrice.com",
-      "pavadinimas": "These Zombie Energy Projects Are Rising From the Dead",
-      "nuoroda": "https://oilprice.com/Energy/Energy-General/These-Zombie-Energy-Projects-Are-Rising-From-the-Dead.html",
-      "laikas": "2026-12-24T20:00+02:00",
-      "tema": "geopolitika ir makro",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "Bloomberg",
-      "pavadinimas": "‘Dunesday’ Boosts Holiday Box Office",
-      "nuoroda": "https://www.bloomberg.com/news/videos/2026-12-24/-dunesday-boosts-holiday-box-office-video",
-      "laikas": "2026-12-24T19:54+02:00",
-      "tema": "geopolitika ir makro",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "Reuters",
-      "pavadinimas": "Bass Oil Ltd (BAS.AX) | Stock Price & Latest News",
-      "nuoroda": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBHQTlPSm43cFlLRzVfQ1UxR1lWQ2R6bTVIOVA4VDI0cmdfUUJGLWthTkNfdTdoeWdQVEdpa29DcFd0T0htU3hGYUx3bnd6aEhxdEUyOWVLWFp5TnRVV3N5bGUxdGExNjY2N1o0?oc=5",
-      "laikas": "2026-12-24T19:42+02:00",
-      "tema": "nafta",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "Energy Intelligence",
-      "pavadinimas": "Aktor LNG Finalizes Acquisition of 50% in Greek FSRU Project",
-      "nuoroda": "https://news.google.com/rss/articles/CBMickFVX3lxTE8zWkpwTk5UejNVNHR3OTFEODQ5cEVoRWxTMjdVMTEwYXdMdHBXNWZZU1QzaDdJUVJoNXc2eDlrMHBuTUphc2ctRFpPWXZIQzBqZ1BVUWUyekRXQjVhZUJjd0tUTEYxOTFPSHdzQTA3RmJHZw?oc=5",
-      "laikas": "2026-12-24T19:11+02:00",
-      "tema": "dujos",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "Bloomberg",
-      "pavadinimas": "Bitcoin Climbs Above $48,000 as Oil Drops, Quantum Concerns Ease",
-      "nuoroda": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOZW1IZzRhUjBQYThMOEtyOGhKTEd2Zkk2QWw2R3ViNG9xZE9ISHJXNU9ZeXlEckFwMzc4aHNjNE1lSGtZaVhIY0hWWFN1MW8yTlJaNkRMYlBJOGFIOVlnY29qaEk1NlRLaGNXdjliQWw0SGZGMXFQR0owRDhZZURtV1JJNDNjRlAzZFlfb2ZpSlN5aFhLX1ZjQ2ZkOWRKcU1XYjBkNGVrTi1MX1QyWTJObVdYMA?oc=5",
-      "laikas": "2026-12-24T19:10+02:00",
-      "tema": "nafta",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "Reuters",
-      "pavadinimas": "Surge Energy Inc. (41Z0.SG) | Stock Price & Latest News",
-      "nuoroda": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1ldGRDMDdIb29vcm5YMkJUTFNnaEVicFQzdy1VNU9fM1ZFVms2WE5hZ01fM1R3dFRoN2JGQVh5UDZEZmE0NU94VzFmYXJMOFkxV1FoekxNd0w4cFZESEQyQmJmWnZaTnRfQVJrVGFhdw?oc=5",
-      "laikas": "2026-12-24T19:03+02:00",
-      "tema": "geopolitika ir makro",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "Bloomberg",
-      "pavadinimas": "Jan S Van Etten, Van Etten Oil Co Inc: Profile and Biography",
-      "nuoroda": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5kVjh0VVY5bEN2ZUI1SlNEY3p3clhJc3p3V3oxeWZES2xsbE5LbFozTmZfSUswa291ZUtWQmFVNE9Jc2tIVERwRVhpUGhDZG5hRi1kWVNSTVNfb1psQWc?oc=5",
-      "laikas": "2026-12-24T18:49+02:00",
-      "tema": "nafta",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "Bloomberg",
-      "pavadinimas": "Trader Mercuria Hires Former BP CEO Auchincloss as Chairman",
-      "nuoroda": "https://www.bloomberg.com/news/articles/2026-12-24/trader-mercuria-hires-former-bp-ceo-auchincloss-as-chairman",
-      "laikas": "2026-12-24T18:49+02:00",
-      "tema": "geopolitika ir makro",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "EnergyNow",
-      "pavadinimas": "US Natgas Prices Climb 4% as LNG Export Flows Hit One-Month High",
-      "nuoroda": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQZkI0VGEweXNnajNIdXJXXzNWbnBvSDY5U0I1bWE5dG1ZMFRSdDlnd21TWjlDU3R4clVGdmw0bThYZENQU2tFTmVFaWE3Sl9pQmhCUTAyNmFiQnNTb3VOckctdkZ1cnRRckVqcG5yMWJVRWZZMzFIZUJfcFpxTHRpdGNIeG9vaUFGT0QyNkhIWkZycjNHYmNhSjN3?oc=5",
-      "laikas": "2026-12-24T18:28+02:00",
-      "tema": "dujos",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "Reuters",
-      "pavadinimas": "iShares US Oil Equipment & Services ETF (IEZ) | Stock Price & Latest News",
-      "nuoroda": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1ibC1YdER2eDJmTlZjRXFWX3ZCc0txVDE4UFlkajFiX1JPMFZLQlUwRERrY09nX3phMDl3TUxmeUYwb05YZl9wWDlHQ1IxSm9UWHhzY1FaYlBnWkxLNGhTZGpHQU1WY1NY?oc=5",
-      "laikas": "2026-12-24T18:27+02:00",
-      "tema": "nafta",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "EnergyNow",
-      "pavadinimas": "QatarEnergy Seeks US LNG Deals Through to 2031, Sources Say",
-      "nuoroda": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNS19oeW9oM2FVRnA1YVQtTnVvSmhQenZVeXVsRzBIcGw5T0QxWVJBaTQyME9nT3ZRZFlmQkV0MVBxeUhiYWZ2WmZXR09yVFp0Y1N0X0RKOHNyOFhFd3VwWER1YmRFVzhGOU9PX2VMZmlBZnlJMTU5WVY4bFBMWWpPMGthajlIaEdQMFdHc2hqMkpYYjQ?oc=5",
-      "laikas": "2026-12-24T18:27+02:00",
-      "tema": "dujos",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "Financial Times",
-      "pavadinimas": "Former BP boss lined up as chair of trading house Mercuria",
-      "nuoroda": "https://www.ft.com/content/8c38d7f5-a25e-48e8-bc9b-d7db1e73fbb1?syn-25a6b1a6=1",
-      "laikas": "2026-12-24T18:27+02:00",
-      "tema": "nafta",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "Rigzone",
-      "pavadinimas": "US Expects $45B LNG Sales to Europe Long Term",
-      "nuoroda": "https://www.rigzone.com/news/wire/us_expects_45b_lng_sales_to_europe_long_term-24-dec-2026-185401-article/?rss=true",
-      "laikas": "2026-12-24T18:24+02:00",
-      "tema": "dujos",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "Reuters",
-      "pavadinimas": "Hindustan Oil Exploration Company Ltd (HOEX.NS) | Stock Price & Latest News",
-      "nuoroda": "https://news.google.com/rss/articles/CBMib0FVX3lxTE0xbUQ5eE94N2FwNDdHYm9uN25pNDZfQzJiZi1Qc0p0UGFkUWtjd3lrVVVzVUNacUZQUGV1N2NtajVKWHduQmkwbk9QTk1BQ3ZIRl9ONGJlbEpVVXhISVBlellrMXVHNFZHVGdSUEFjZw?oc=5",
-      "laikas": "2026-12-24T18:22+02:00",
-      "tema": "nafta",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "Reuters",
-      "pavadinimas": "Carbon Energy Corp (CRBO.PK) | Stock Price & Latest News",
-      "nuoroda": "https://news.google.com/rss/articles/CBMib0FVX3lxTFB3OUx5ZWVsWGxxLUpmV280VHkzdEVfSGxTeE82TUlUS3BPT250by1xSi1wUTF3R0JvcmtyV1lrVVNsSU5wd3hHWkx3RGY4bFFqT2JrY0Q3RTJBTVRCTzVsdjJrMWRSRlhHalg3U19vaw?oc=5",
-      "laikas": "2026-12-24T18:15+02:00",
-      "tema": "elektra ir CO2",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "Rigzone",
-      "pavadinimas": "Venture Global Secures 40 MMt LNG Sales to Asian Buyers",
-      "nuoroda": "https://www.rigzone.com/news/venture_global_secures_40_mmt_lng_sales_to_asian_buyers-24-dec-2026-185400-article/?rss=true",
-      "laikas": "2026-12-24T18:13+02:00",
-      "tema": "dujos",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "EnergyNow",
-      "pavadinimas": "JUST ACCEPT IT – Trump Urges Americans to Accept Higher Gas Prices as he Escalates Iran Rhetoric",
-      "nuoroda": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNanNwS2dTZ0c0SmdsZlFKaHVXR1dneXh3YmJMdXZKd3Z2enBIZGswN2xNOVB4ODByblJudl8yczY3UHhNempWdHBrWkw1LWV4TVBkZzVEWEhkUDlMNjlmeVltcG5vYjhfVXZmRFh6bTdwYS1HNEoxZ0pVUmhCcjZ0bHRtSjlackFNTGw4bHlvbmhlNGJhc1hocjBsYjU1emRLQXJyc0ZzMmV2dE9yM05n?oc=5",
-      "laikas": "2026-12-24T18:12+02:00",
-      "tema": "dujos",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "Reuters",
-      "pavadinimas": "Spectrum Oil Corp (SPOC.PK) | Stock Price & Latest News",
-      "nuoroda": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1JNkFPbGdhc29uTGxYbHphaHFoU1plV3BQakRaVENNNm9yWFpoaDN5bE9wQW9wVngycTI0LWdFOWJ2WWNkcEEzM2htRVZKTGg4VmlRRkYzYVZqa2Y1clVuNG1iWTM1anB1OVN6TA?oc=5",
-      "laikas": "2026-12-24T18:10+02:00",
-      "tema": "nafta",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "15min",
-      "pavadinimas": "Nelaimė Šilutės rajone: sudegė šimtametis medinis namas",
-      "nuoroda": "https://www.15min.lt/naujiena/aktualu/nusikaltimaiirnelaimes/nelaime-silutes-rajone-sudege-simtametis-medinis-namas-59-2836212?utm_source=rssfeed_default&utm_medium=rss&utm_campaign=rssfeed",
-      "laikas": "2026-12-24T18:03+02:00",
-      "tema": "dujos",
-      "kalba": "lt"
-    },
-    {
-      "leidinys": "OilPrice.com",
-      "pavadinimas": "Syria’s Energy Comeback Threatens Russia’s Middle Eastern Ambitions",
-      "nuoroda": "https://oilprice.com/Geopolitics/Middle-East/Syrias-Energy-Comeback-Threatens-Russias-Middle-Eastern-Ambitions.html",
-      "laikas": "2026-12-24T18:00+02:00",
-      "tema": "dujos",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "Reuters",
-      "pavadinimas": "Australian Oil & Gas Corp (AOGC.PK) | Stock Price & Latest News",
-      "nuoroda": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBSZ0ltUHUzMnNudkhFeFJmZGJ4VEtRak9UVjlSOVk4Z1gwcU9SdFd2NUVQc1RMSzYybThYZnFEbWVxbDVjOUJKejFNdzJtR1A0Z1MtaTY2dl9JOHV0UGViVS1DZGJyLTBSbjRhdEtoMA?oc=5",
-      "laikas": "2026-12-24T17:48+02:00",
-      "tema": "dujos",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "EnergyNow",
-      "pavadinimas": "INSIGHT: How the Great Gas Crisis of 2030 Will Play Out",
-      "nuoroda": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOYWgyWkxyVFhPSzJINlljZ3I3OXlKSDF3UzV4MzdqOWxQUkxBN2VWbnppd180ZGZ2cjlaeTB0QlQ1ZTRYZmtGU0drSFNtVlg0eVV2TWhPQVZ3SnVvUGlmNEVzZzNBVzBpd1g0OVFDWWM0dUdzVm9iUUFIVW9vVzBGeVAyVQ?oc=5",
-      "laikas": "2026-12-24T17:40+02:00",
-      "tema": "dujos",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "Bloomberg",
-      "pavadinimas": "Mohammed Abd El-Fataah Abd El-Aziz Khudair, Natural Gas & Mining Project: Profile and Biography",
-      "nuoroda": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNaGZ1UV9RT0VXMTkwTm43V0luU3pKanlDNDMwUXJ1T1JLeTAya0tGQTFKTEZJWjdXS1lscFJaWS1wRnR2U0t0MFJ1VjZzV2ZKanNoRldMLUpMbndUcEZkYXdvcnZndkx6a1pUUEZjdzJkLWtVamJFSUVFTHNBR0tib1FxZ1M4VFdjMWJTeTRXbjVjVko1Q0w3UA?oc=5",
-      "laikas": "2026-12-24T17:39+02:00",
-      "tema": "dujos",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "EnergyNow",
-      "pavadinimas": "RANKED: The Top Crude Oil Producers in 2025 – Visual Capitalist – See How Countries Rank",
-      "nuoroda": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQc043cHk1ZjIxLWc2RVJUX2p1NnRHMmpRamNpNkVJNTBkNjliR1Z4amtCdkdVUzkzUnBRQ2ZpWFhHdGRUUWtybzFieTY2ek9qazdPaG5Ec0d3akx6a24wMlYzaDdnbjZrbmNVdTdZdXZSYlhGTVFUOHJoTGZhQ1RJR2tyaDNGckF0OWM0QW1ta2lVbnFoOFE?oc=5",
-      "laikas": "2026-12-24T17:33+02:00",
-      "tema": "nafta",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "Energy Intelligence",
-      "pavadinimas": "EU Gas Market Braces for Russian LNG Ban, Low Storage",
-      "nuoroda": "https://news.google.com/rss/articles/CBMickFVX3lxTE80cTBkTHVuWVFQOC02bVhEWmJpMHhCYWxmRG4wX3NPWENEZ19Qc25Wa0pVd3NSa0hxUlVyMFRxVUhfTGxiejRSRkpYbG8yazVycGw2QU1VMldJSlpWRVAtMl93N2hPNThnMi1udjRwRU9XZw?oc=5",
-      "laikas": "2026-12-24T17:31+02:00",
-      "tema": "dujos",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "Bloomberg",
-      "pavadinimas": "EDP Gas Servico Universal SA",
-      "nuoroda": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1ncVB3R2oxWmx5MlA4WXZXOUcyWkdxOThrY05McHZkaTFjdjd4dzN4aDQ5MjBIa1B4Zy1qSFVNb2tMdWtza1cxMUxfQ3hyT3FlWHJZSDBBOGM0bFctQnNZdGN6OA?oc=5",
-      "laikas": "2026-12-24T17:31+02:00",
-      "tema": "dujos",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "CNBC",
-      "pavadinimas": "Gas prices may not go up but they likely won't go lower, says GasBuddy's Patrick De Haan",
-      "nuoroda": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOQUFWeHBTMHBZejZXNUJvZFhWWUU4c1B1S1pqMEVlMzgxVWZ1Yy1VNTc1S1VYVVhzSkRsSWxxMlhoRGZjdkhCQzhXUjFMMVdVZDE3ZjhTSUZsNGRuOEJaZjl6djJubDJfNlhIek1NZVhFdS1pb0FNX2lhSndMRDYtSWpCMGYxSzJ1cm5mMVlYblZ5ODJtd2tiTW04Ti1PU0l2a3p1UE40UHIwVklWNTdXSHBaY0dtRldCVndrRV95OFpUM0NUS3I4?oc=5",
-      "laikas": "2026-12-24T17:27+02:00",
-      "tema": "dujos",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "Reuters",
-      "pavadinimas": "Pembina Pipeline Corporation (PBA.N) | Stock Price & Latest News",
-      "nuoroda": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBWb2V5XzBnQVpOLThnSTI0ZVcyZEZybVV1bENMU3pFOERpdWVibnFfVmMxQlpfTmlkWFZ3RXlWY1hGdUFxaU5CalVrTks4elVxaXFHYktQbzJnUUNEZ2d1SDZjdTY4a2ZvNlYzWg?oc=5",
-      "laikas": "2026-12-24T17:24+02:00",
-      "tema": "geopolitika ir makro",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "OilPrice.com",
-      "pavadinimas": "Oil Gives Back War Premium After Tanker Attacks Spark Rally",
-      "nuoroda": "https://oilprice.com/Energy/Oil-Prices/Oil-Gives-Back-War-Premium-After-Tanker-Attacks-Spark-Rally.html",
-      "laikas": "2026-12-24T17:08+02:00",
-      "tema": "nafta",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "Reuters",
-      "pavadinimas": "China Natural Gas Inc (CHNGQ.PK) | Stock Price & Latest News",
-      "nuoroda": "https://news.google.com/rss/articles/CBMibkFVX3lxTFAyanhubzZxRmtqNzVvWkhCam96MEtTdThkTFdMMTViRjh1VTNlYXM2TWZxeVBkSW5IVzVYZWhDUFJiNHhkSUlXOUVXNTZYdWhCblM1ZFVBd1NTSDI0VWFyWngzNWNyYlVRX0pkZnpB?oc=5",
-      "laikas": "2026-12-24T17:03+02:00",
-      "tema": "dujos",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "Reuters",
-      "pavadinimas": "Europa Oil & Gas (Holdings) PLC (EOG.L) | Stock Price & Latest News",
-      "nuoroda": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1SMXUxTUJKVGlhUmpyOGwxRGdsM1A5QkIwTmpTcU1aaV9neXQySmNqc0FJREZsc2ZndHJpaEZybUdOTkpZTmpGaXJfU1Vsb1BfNWh5b0N1aFNnNFZOajFjbEtJUHM0RWFNNF9Cbw?oc=5",
-      "laikas": "2026-12-24T16:58+02:00",
-      "tema": "dujos",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "Bloomberg",
-      "pavadinimas": "Katherine L Bandych, Natl Fuel Gas Co: Profile and Biography",
-      "nuoroda": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1wYmJjOFZTU1FnVmpKdHFiY3doTWVUV2xWRnJITDRoU0xwR0xjZDl5NjFWNXlmSE9MNUpTOWNQSmdtMHpKT2d4dnExOE5POTFwOGFuRzdhakJFX0duNnc?oc=5",
-      "laikas": "2026-12-24T16:44+02:00",
-      "tema": "dujos",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "Reuters",
-      "pavadinimas": "ProShares Ultra Bloomberg Natural Gas ETF (BOIL.N) | Stock Price & Latest News",
-      "nuoroda": "https://news.google.com/rss/articles/CBMibEFVX3lxTFAwQWxkblp0N3NuUGExLVNCbkd1YV8yTTRRQ3FBRVVDVkRsVkxVaUJwbEdxN0swbTRfQW1WX0RTWXBGM2VFX1VLQ0Z5YjZQcjJfY004RmU4V09DNXNVWDc2TDN5OHRZSjZ1Tld0Mw?oc=5",
-      "laikas": "2026-12-24T16:41+02:00",
-      "tema": "dujos",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "Reuters",
-      "pavadinimas": "Poona Dal and Oil Industries Ltd (PONA.BO) | Stock Price & Latest News",
-      "nuoroda": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1EZDdKOTZ5TUI4VGhkenBOdkFRYjM1bmt1dXE5bEhOQmUza1BMNnFqc3B2UHRPNWFnUWhQcE16U1ZsdE5KM2pPV1RoRkhDbjdobUtacUZ6Z2RMN3YyTmZKaHFJbThKRkhMc3VzSlRjcw?oc=5",
-      "laikas": "2026-12-24T16:38+02:00",
-      "tema": "nafta",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "Bloomberg",
-      "pavadinimas": "Dan Gray, Turan Petroleum, Inc: Profile and Biography",
-      "nuoroda": "https://news.google.com/rss/articles/CBMia0FVX3lxTE16cEo0SlRXcjkyVk5rUUQ1TGFGZHRTeFJ1SVZBWmdzX0dMN1BqNlJ6TmhlTjFEZHh6WU0xWjFWTHFDbkpvQi1wdXNiV3hfeGQtdTY0QVpPd0xtZHhkRWRsNFJFUEhVbVRhd1V3?oc=5",
-      "laikas": "2026-12-24T15:55+02:00",
-      "tema": "geopolitika ir makro",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "Energy Intelligence",
-      "pavadinimas": "XRG Buys $400 Million Browse Stake, Bolsters NWS LNG Alignment",
-      "nuoroda": "https://news.google.com/rss/articles/CBMickFVX3lxTFBsdlJ3bUhDXzZZUEJqbmdSbnhYME1OblJiMm1VeUh2Tm80VWtkNnJuckdDLXpocGc2RDVkWlZweDBieWFpYkFxUGJVZGQyUXRQRVM3cUprN05sMWtjcDlsM3hjd1p5S2J2RHZWVzJaaV9xdw?oc=5",
-      "laikas": "2026-12-24T15:01+02:00",
-      "tema": "dujos",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "Rigzone",
-      "pavadinimas": "KMG Brings Chevron, Shell, China Oil Majors to Probe Pre-Caspian Potential",
-      "nuoroda": "https://www.rigzone.com/news/kmg_brings_chevron_shell_china_oil_majors_to_probe_precaspian_potential-24-dec-2026-185398-article/?rss=true",
-      "laikas": "2026-12-24T14:47+02:00",
-      "tema": "nafta",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "EnergyNow",
-      "pavadinimas": "Adnoc Gas Exploring New LNG Export Plant to Avoid Hormuz",
-      "nuoroda": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPdWx1RFpvTnpJei1USFNPWWVzcmRHVlE5WVQzb3cyYzN0S3RSOW1YM1ItdTdUVGo5Skp3VjZka2JucXV5UUNSeXNJMThBQzZkUHIwWkgwTkIxM0RpV0FFY3QwSEVqN2ZESmR3cFJndVZmLWdla2NsaVRhYms2VEVfbFFfMFhVbUdNNWNOLWxDYzA?oc=5",
-      "laikas": "2026-12-24T13:44+02:00",
-      "tema": "dujos",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "EnergyNow",
-      "pavadinimas": "Trump Demands Lower Gas Prices From Oil Companies, Chides Chevron CEO",
-      "nuoroda": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPTFJ6YmgybVVRNmhHYmszYmhFVkw0T1JFQVFNUWk0SlRVMk12T3dZQzl5UmcxX1U0TGVqajI2WUJfRnhJOVhzdWt1XzBoQ3BXQXNuREhoZTg0eExLQjNLenYzd3pJeXZiZkExbG92UGFEbEU3Z2FmbWRTdGRYVURfVVl2NC1EYkIwaDl4V3JaQmRtb3ZHX05yYmRYZklwUEpy?oc=5",
-      "laikas": "2026-12-24T13:40+02:00",
-      "tema": "dujos",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "EnergyNow",
-      "pavadinimas": "Australia’s Santos Signs Two Separate LNG Agreements With POSCO Steel and Western LNG",
-      "nuoroda": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNY2NTZHBibEE0MDJ1MlNSLXhjdGkxMlJkNmRXTjFvcVgza3J0Mk05bllQMXA0SkNQN293cHJuX09jN0ltZWhiNXZfaEVsUTd0VTlhcVBrVTFMNEM2UEFfYV9oWld2WWlodFE1YWJJdzdhSFdpM19Ld3VEU2F1b24xSU1teEwtWkZTakEzRWlUYkNyQVppanUzbEFHSDdOT0tiYThpcExGTXZjLUoybV84c2JmNzhjQQ?oc=5",
-      "laikas": "2026-12-24T13:36+02:00",
-      "tema": "dujos",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "LNG Prime",
-      "pavadinimas": "Woodside to sell Browse LNG stake to XRG",
-      "nuoroda": "https://lngprime.com/australia-and-oceania/woodside-to-sell-browse-lng-stake-to-xrg/202135/",
-      "laikas": "2026-12-24T13:09+02:00",
-      "tema": "dujos",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "LNG Prime",
-      "pavadinimas": "Charif Souki in Lake Charles LNG move",
-      "nuoroda": "https://lngprime.com/americas/charif-souki-in-lake-charles-lng-move/202157/",
-      "laikas": "2026-12-24T13:08+02:00",
-      "tema": "dujos",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "Offshore Energy",
-      "pavadinimas": "Another 20-year LNG supply deal in Venture Global’s bag",
-      "nuoroda": "https://news.google.com/rss/articles/CBMingFBVV95cUxQakp2S2wzZWROUDVwN2hwemM0blNaeVpLWS0zemI4NjE4emNHOTNjT0tfTjZKVWd0Tk9wb3MyaWJOTzJYenB4azJySTNQcWpnSV9INDBUTG1GY0xJWnJRcDBiRkZndTduZ05uWHhUaWQyVEZKQVlwNy02dWdOYWRQSURuMjF0bDNfNGl2NGhvU29TMk44dnhNZXBYZUdOZw?oc=5",
-      "laikas": "2026-12-24T12:52+02:00",
-      "tema": "dujos",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "Rigzone",
-      "pavadinimas": "Uniper Completes Sale of OPAL Pipeline Stake to Hy24",
-      "nuoroda": "https://www.rigzone.com/news/uniper_completes_sale_of_opal_pipeline_stake_to_hy24-24-dec-2026-185397-article/?rss=true",
-      "laikas": "2026-12-24T12:33+02:00",
-      "tema": "dujos",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "Verslo žinios",
-      "pavadinimas": "Dar kartą. Ginčai prie šventinio stalo: ar įmanoma išvengti",
-      "nuoroda": "https://www.vz.lt/laisvalaikis/2026/12/24/dar-karta-gincai-prie-sventinio-stalo-ar-imanoma-isvengti-594569",
-      "laikas": "2026-12-24T11:12+02:00",
-      "tema": "dujos",
-      "kalba": "lt"
-    },
-    {
-      "leidinys": "Rigzone",
-      "pavadinimas": "XRG to Acquire Stake in Browse Gas Project",
-      "nuoroda": "https://www.rigzone.com/news/wire/xrg_to_acquire_stake_in_browse_gas_project-24-dec-2026-185395-article/?rss=true",
-      "laikas": "2026-12-24T10:21+02:00",
-      "tema": "dujos",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "CNBC",
-      "pavadinimas": "The controversial Rosebank oil field in Britain highlights a global energy tension",
-      "nuoroda": "https://www.cnbc.com/2026/12/24/rosebank-oil-field-uk-approval-north-sea.html",
-      "laikas": "2026-12-24T08:07+02:00",
-      "tema": "nafta",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "LNG Prime",
-      "pavadinimas": "Venture Global inks 20-year LNG SPA with Marubeni",
-      "nuoroda": "https://lngprime.com/asia/venture-global-inks-20-year-lng-spa-with-marubeni/202126/",
-      "laikas": "2026-12-24T07:51+02:00",
-      "tema": "dujos",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "LNG Prime",
-      "pavadinimas": "Australian LNG export revenue up in November",
-      "nuoroda": "https://lngprime.com/australia-and-oceania/australian-lng-export-revenue-up-in-november/202145/",
-      "laikas": "2026-12-24T07:45+02:00",
-      "tema": "dujos",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "LNG Prime",
-      "pavadinimas": "GEMAK strengthens its LNG carrier maintenance capabilities",
-      "nuoroda": "https://lngprime.com/corporate/sponsored-content/gemak-strengthens-its-lng-carrier-maintenance-capabilities/202171/",
-      "laikas": "2026-12-24T07:06+02:00",
-      "tema": "dujos",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "Financial Times",
-      "pavadinimas": "US eyes $45bn windfall from EU ban on Russian LNG",
-      "nuoroda": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQQ2RHM0ppeWctTU5JdHZ6dndDU2s1ZTB0YnhsS29DZ0lKNUNaRy03cnBjZkV3Ulhmc2xhaldrZmxxWHVlMTZQbWF1R0RpY2lYVjgxVTJac2NmRHBhNldHY0RmakgzckZCZEZSTnlaS3JSci04VWV5M0loSHNtaXZ4eGFmb0s?oc=5",
-      "laikas": "2026-12-24T07:00+02:00",
-      "tema": "dujos",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "Financial Times",
-      "pavadinimas": "Steel coil to welded pipes: what linking UK and EU carbon markets will mean for British industry",
-      "nuoroda": "https://www.ft.com/content/a3404d6e-10f3-4eac-8058-de79986a183e?syn-25a6b1a6=1",
-      "laikas": "2026-12-24T07:00+02:00",
-      "tema": "elektra ir CO2",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "Financial Times",
-      "pavadinimas": "Britain’s grid operator pays the price for unrealistic green targets",
-      "nuoroda": "https://www.ft.com/content/451786a5-da02-4384-aa60-fe2f7ac84bba?syn-25a6b1a6=1",
-      "laikas": "2026-12-24T07:00+02:00",
-      "tema": "elektra ir CO2",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "CNBC",
-      "pavadinimas": "Oil slips as Trump eases Iran fears, but set for big annual gain",
-      "nuoroda": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5QNnF2blFxaXlkRkxQdlhfb0NTNlR2SXZGc3k1ZFpNUnVvaW9iUTUtN2tvOVdRN0VDajNhakFkanliY1dDakdRdDc3R05oV293dVpoYkZZRnFMdE85ZUFHUmdzdWpUQ0U2LUQxMDJKWXBFX3gzNFNpZNIBfkFVX3lxTE5KY0dpOXlyQ29TRG90WW9KTlhSSE8xZWFnTlpLZkw1RmZrVXRIZld2V3M5SUFtM1FodlgyemdBdGpGT2g3d09CeDdRWFV4dDlqLVVQdHRnQWV0RVZqVWFubWV0eEUtaHhwTTlTMjVNZ3gxV3pObEN2b1lvVjFjQQ?oc=5",
-      "laikas": "2026-12-24T06:29+02:00",
-      "tema": "nafta",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "OilPrice.com",
-      "pavadinimas": "Gas Demand After 2027 Depends on Whether Will AI Pay for Itself",
-      "nuoroda": "https://oilprice.com/Energy/Natural-Gas/Gas-Demand-After-2027-Depends-on-Whether-Will-AI-Pay-for-Itself.html",
-      "laikas": "2026-12-24T03:00+02:00",
-      "tema": "dujos",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "OilPrice.com",
-      "pavadinimas": "$320 Billion LNG Investment Boom Revives Oversupply Fears",
-      "nuoroda": "https://oilprice.com/Energy/Natural-Gas/320-Billion-LNG-Investment-Boom-Revives-Oversupply-Fears.html",
-      "laikas": "2026-12-24T01:00+02:00",
-      "tema": "dujos",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "Rigzone",
-      "pavadinimas": "Oil Falls as Trump Eases Iran Strike Fears",
-      "nuoroda": "https://www.rigzone.com/news/wire/oil_falls_as_trump_eases_iran_strike_fears-23-dec-2026-185394-article/?rss=true",
-      "laikas": "2026-12-23T23:42+02:00",
-      "tema": "nafta",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "OilPrice.com",
-      "pavadinimas": "LNG Glut Pushed Back as Qatar’s Export Disruptions Drag Into 2027",
-      "nuoroda": "https://oilprice.com/Energy/Natural-Gas/LNG-Glut-Pushed-Back-as-Qatars-Export-Disruptions-Drag-Into-2027.html",
-      "laikas": "2026-12-23T23:00+02:00",
-      "tema": "dujos",
-      "kalba": "en"
-    },
-    {
-      "leidinys": "Rigzone",
-      "pavadinimas": "Trump Taps Agen as New Comms Chief",
-      "nuoroda": "https://www.rigzone.com/news/wire/trump_taps_agen_as_new_comms_chief-23-dec-2026-185390-article/?rss=true",
-      "laikas": "2026-12-23T22:00+02:00",
-      "tema": "geopolitika ir makro",
-      "kalba": "en"
     }
   ],
   "įspėjimai": [],
   "naujienų_statistika": {
-    "Reuters": 15,
-    "Bloomberg": 15,
-    "Rigzone": 8,
+    "Bloomberg": 12,
+    "Reuters": 10,
     "EnergyNow": 8,
-    "OilPrice.com": 7,
-    "Energy Intelligence": 5,
-    "LNG Prime": 5,
-    "Financial Times": 4,
-    "CNBC": 3,
-    "WSJ": 1,
-    "15min": 1,
-    "Offshore Energy": 1,
-    "Verslo žinios": 1
+    "Rigzone": 7,
+    "LNG Prime": 4,
+    "OilPrice.com": 2,
+    "Offshore Energy": 2,
+    "Nikkei": 1,
+    "LRT": 1,
+    "Alfa": 1,
+    "Financial Times": 1
   },
-  "analizė_md": "### Santrauka\nBrent ir TTF paskutinę prekybos dieną, ketvirtadienį (12-24), atpigo, nes D. Trumpas sumažino baimę dėl smūgio Iranui. Vis dėlto išpuoliai prieš tanklaivius dalį rizikos premijos išlaiko. Šiandien LT vakaro piko kaina (139,66 €/MWh) yra dujų zonoje ir 9,1 €/MWh mažesnė už CCGT SRMC (148,8 €/MWh), todėl dujų pigimas tiesiogiai mažina elektros kainą.\n\n### 🛢️ Nafta\nBrent ateities sandoris 2026-12-24 užsidarė ties 88,22 USD/bbl (82,49 €/bbl): per dieną −2,7 %, per 7 d. −1,6 %, per metus +41,7 %. Naujienos taip pat mini apie 40 % metinį prieaugį (Reuters; CNBC). Kainą spaudė D. Trumpo signalas, kad smūgio Iranui artimiausiu metu neplanuojama (Rigzone; CNBC), o srautai per Hormuzo sąsiaurį išlieka stabilūs (Rigzone). Kita vertus, po išpuolių prieš tanklaivius ir pranešimų apie smūgius Saudo Arabijos energetikos objektams prekiautojai dalį rizikos premijos atkūrė (Energy Intelligence; OilPrice.com; Bloomberg). Fizinė Brent 2026-12-22 kainavo 93,05 USD/bbl, t. y. 0,85 USD/bbl mažiau už ateities sandorį. Tokia nedidelė nuolaida fizinės rinkos įtampos nerodo.\n\n### 🔥 Dujos ir SGD\nTTF 2026-12-24 nukrito 4,0 % iki 63,84 €/MWh (per 30 d. −30,4 %, per metus +127,2 %). Ryšys su nafta vidutinis: 60 d. koreliacija 0,53, β 0,72. ES saugyklos užpildytos 54,8 % (prieš metus 66,1 %), Inčukalnio – 47,5 % (prieš metus 49,9 %). ES rinka ruošiasi Rusijos SGD draudimui esant mažoms atsargoms (Energy Intelligence), o JAV tikisi per 13 metų parduoti Europai SGD už 45 mlrd. USD (FT; Rigzone). Dėl SGD pasiūlos vertinimai skiriasi: 320 mlrd. USD investicijų banga kelia pertekliaus baimę, tačiau Kataro eksporto sutrikimai per Hormuzo sąsiaurį perteklių atideda į 2027 m. (OilPrice.com). Henry Hub duomenyse 12-24 krito 11,8 % iki 3,12 USD/MMBtu, nors EnergyNow pranešė apie 4 % kilimą dėl išaugusio SGD eksporto. Naujienų apie Klaipėdos SGD terminalą ar Baltijos dujų rinką šiandien nėra.\n\n### ⚡ Poveikis Lietuvai\nŠiandienos LT vidutinė kaina – 127,91 €/MWh, mažesnė už 7 d. vidurkį (162,65 €/MWh). Per 31 d. kaina dujų zonoje buvo 77,9 % laiko, o vakaro valandomis – 88,3 %. Jautrumas: TTF pakilus 10 €/MWh, vidutinė kaina kyla ≈ 14,16 €/MWh, dujų zonos intervalais – ≈ 18,2 €/MWh. Netiesioginis poveikis per PL, SE4 importą ir CO2 į šį rodiklį neįtrauktas. Vakaro piko kaina (139,66 €/MWh) šiandien 5,46 €/MWh mažesnė už vidurdienio kainą (145,11 €/MWh), todėl BESS arbitražas tarp šių intervalų nuostolingas. Vertę teikia tik paros svyravimai nuo 77,02 iki 156,67 €/MWh. Saulės elektrinėms aukštesnė už paros vidurkį vidurdienio kaina palanki. SRMC skaičiuojamas pagal 2026-12-14 CO2 aukciono kainą – 80,86 €/t.\n\n### 👀 Ką stebėti\n- JAV ir Irano įtampa bei išpuoliai prieš laivybą: griežtėjanti D. Trumpo retorika (EnergyNow) gali grąžinti rizikos premiją naftai ir SGD.\n- ES draudimas Rusijos SGD ir mažos saugyklų atsargos (Energy Intelligence; FT).\n- Kataro SGD eksporto sutrikimų trukmė (OilPrice.com).\n- Prekyba baigėsi prieš šventinį savaitgalį (WSJ), todėl naujos rinkos kainos pasirodys tik po švenčių.",
+  "analizė_md": "### Santrauka\nŠią savaitę nafta ir dujos judėjo priešingomis kryptimis: Brent per 7 d. pakilo 1,3 %, o TTF nukrito 8,5 %. Šeštadienio LT elektros kainos vidurkis yra 20,56 €/MWh, o dujinės elektrinės SRMC (η 55 %) – 148,8 €/MWh, todėl dujos šiandien kainos nenustato. Naujausios rinkos kainos yra ketvirtadienio (12-24) uždarymo.\n\n### 🛢️ Nafta\nBrent 12-24 užsidarė ties 90,80 USD/bbl (84,90 €/bbl): per dieną +0,2 %, per metus +45,9 %. Vertinimai išsiskiria. Pasak Bloomberg, užsitęsęs karas Irane nepakėlė kainų virš laukto 150 USD/bbl lygio, o naftos kainos atvėso. Financial Times pabrėžia, kad importuotojos 2026 m. už kurą permokėjo 680 mlrd. USD dėl karo Irane ir Ukrainos atakų prieš Rusijos naftos infrastruktūrą. Kainą palaiko kelios priežastys: mažėjančios JAV naftos ir benzino atsargos dėl stiprios paklausos, rekordinis Azijos jūrinis naftos importas ir strateginių atsargų pirkimai iki 2028 m. (EnergyNow). Fizinės Brent kaina (12-22) – 93,05 USD/bbl, ji 0,85 USD/bbl mažesnė už ateities sandorį. Tai nedidelė nuolaida, o ne premija, todėl didelės fizinės rinkos įtampos ji nerodo.\n\n### 🔥 Dujos ir SGD\nTTF 12-24 nukrito 4,0 % iki 63,84 €/MWh: per 30 d. −30,4 %, tačiau per metus +127,2 %. ES saugyklos užpildytos 54,7 % (prieš metus – 65,7 %), Inčukalnio saugykla – 45,9 % (prieš metus – 49,6 %). SGD pasiūla didėja: Woodside išsiuntė pirmąjį krovinį iš Scarborough projekto (Rigzone). Atlanto SGD frachto tarifai nepakito, o Ramiojo vandenyno – sumažėjo (LNG Prime). Pasak EnergyNow, JAV dujų kaina krito 4 % iki 8 savaičių žemumos dėl švelnesnių orų ir mažesnio SGD eksporto. Duomenimis, Henry Hub 12-24 sumažėjo 2,8 % iki 3,44 USD/MMBtu.\n\n### ⚡ Poveikis Lietuvai\nŠiandienos vakaro piko kaina – 16,45 €/MWh, 132,4 €/MWh mažesnė už CCGT SRMC (148,8 €/MWh; iš jo CO2 dalis – 29,7 €/MWh, EUA kaina – 80,86 €/t, 12-14). Paros vidurkis (20,56 €/MWh) yra 134,4 €/MWh mažesnis už 7 d. vidurkį (154,96 €/MWh). Per 31 d. kaina buvo dujų zonoje 74,7 % laiko, vakare – 85,1 %. Jautrumas: TTF pakilus 10 €/MWh, vidutinė LT kaina išauga ≈ 13,58 €/MWh. BESS vakaro ir vidurdienio arbitražas šiandien nuostolingas: vakaro piko kaina (16,45 €/MWh) 2,81 €/MWh mažesnė už vidurdienio (19,25 €/MWh). Paros minimumas – 7,00 €/MWh, maksimumas – 97,00 €/MWh, skirtumas tarp jų – 90 €/MWh. Saulės elektrinėms aktuali vidurdienio kaina (19,25 €/MWh) yra 1,31 €/MWh mažesnė už paros vidurkį.\n\n### 👀 Ką stebėti\n- Prekybą po Kalėdų: ar išliks naftos ir dujų išsiskyrimas, nors įprastai TTF Brent pokyčius atkartoja su β 0,71.\n- ES ir Inčukalnio saugyklų mažėjimo tempą, nes atsargos mažesnės nei pernai.\n- Riziką Rusijos dujų eksportui iš Arkties (LRT) ir kuro rinkos įtampą Azijoje (EnergyNow).\n- JAV strateginio rezervo paskolas rinkai: antroje partijoje nuo karo Irane pradžios – 8,5 mln. barelių (EnergyNow).",
   "modelis": "claude-opus-5-5",
-  "analizė_md_en": "### Summary\nBrent and TTF fell on the last trading day, Thursday (12-24), as D. Trump eased fears of a strike on Iran. However, attacks on tankers keep part of the risk premium in place. Today's LT evening peak price (139.66 €/MWh) is in the gas bidding zone and 9.1 €/MWh below the CCGT SRMC (148.8 €/MWh), so cheaper gas directly lowers the electricity price.\n\n### 🛢️ Oil\nThe Brent futures contract closed on 2026-12-24 at 88.22 USD/bbl (82.49 €/bbl): −2.7% on the day, −1.6% over 7 days and +41.7% over the year. News reports also mention an annual increase of about 40% (Reuters; CNBC). The price was pressured by D. Trump's signal that no strike on Iran is planned in the near term (Rigzone; CNBC) and by flows through the Strait of Hormuz remaining stable (Rigzone). On the other hand, after the attacks on tankers and reports of strikes on Saudi Arabian energy facilities, traders restored part of the risk premium (Energy Intelligence; OilPrice.com; Bloomberg). Physical Brent on 2026-12-22 cost 93.05 USD/bbl, i.e. 0.85 USD/bbl less than the futures contract. Such a small discount does not indicate tension in the physical market.\n\n### 🔥 Gas and LNG\nOn 2026-12-24 TTF fell by 4.0% to 63.84 €/MWh (−30.4% over 30 days and +127.2% over the year). The link with oil is moderate: 60-day correlation of 0.53, β of 0.72. EU storage is 54.8% full (66.1% a year ago) and Inčukalns 47.5% (49.9% a year ago). The EU market is preparing for the Russian LNG ban with low inventories (Energy Intelligence), while the US expects to sell LNG worth 45 billion USD to Europe over 13 years (FT; Rigzone). Assessments of LNG supply differ: a wave of 320 billion USD in investment raises fears of oversupply, but Qatar's export disruptions via the Strait of Hormuz push the surplus back to 2027 (OilPrice.com). In Henry Hub data, on 12-24 the price fell by 11.8% to 3.12 USD/MMBtu, although EnergyNow reported a 4% rise due to increased LNG exports. There is no news today on the Klaipėda LNG terminal or the Baltic gas market.\n\n### ⚡ Impact on Lithuania\nToday's LT average price is 127.91 €/MWh, below the 7-day average (162.65 €/MWh). Over 31 days the price was in the gas bidding zone 77.9% of the time, and during evening hours 88.3%. Sensitivity: when TTF rises by 10 €/MWh, the average price rises by ≈14.16 €/MWh, and in gas-zone intervals by ≈18.2 €/MWh. The indirect impact via PL, SE4 imports and CO2 is not included in this indicator. Today the evening peak price (139.66 €/MWh) is 5.46 €/MWh below the midday price (145.11 €/MWh), so BESS arbitrage between these intervals is loss-making. Value comes only from intraday swings from 77.02 to 156.67 €/MWh. For solar power plants, a midday price above the daily average is favourable. SRMC is calculated using the CO2 auction price of 2026-12-14 – 80.86 €/t.\n\n### 👀 What to watch\n- US–Iran tensions and attacks on shipping: D. Trump's tightening rhetoric (EnergyNow) may bring back the risk premium for oil and LNG.\n- The EU ban on Russian LNG and low storage inventories (Energy Intelligence; FT).\n- The duration of Qatar's LNG export disruptions (OilPrice.com).\n- Trading ended before the holiday weekend (WSJ), so new market prices will appear only after the holidays."
+  "analizė_md_en": "### Summary\nThis week oil and gas moved in opposite directions: Brent rose by 1.3% over 7 days, while TTF fell by 8.5%. The Saturday LT electricity price average is 20.56 €/MWh and the gas-fired power plant SRMC (η 55%) is 148.8 €/MWh, so gas does not set the price today. The latest market prices are from Thursday's (12-24) close.\n\n### 🛢️ Oil\nBrent closed on 12-24 at 90.80 USD/bbl (84.90 €/bbl): +0.2% on the day and +45.9% on the year. Assessments differ. According to Bloomberg, the prolonged war in Iran did not push prices above the expected level of 150 USD/bbl, and oil prices have cooled. The Financial Times stresses that in 2026 importers overpaid 680 billion USD for fuel because of the war in Iran and Ukrainian attacks on Russian oil infrastructure. Prices are supported by several factors: falling US crude and gasoline stocks amid strong demand, record Asian seaborne oil imports and strategic stock purchases through 2028 (EnergyNow). The physical Brent price (12-22) is 93.05 USD/bbl, which is 0.85 USD/bbl lower than the futures contract. This is a small discount rather than a premium, so it does not indicate significant tension in the physical market.\n\n### 🔥 Gas and LNG\nTTF fell by 4.0% on 12-24 to 63.84 €/MWh: −30.4% over 30 days, but +127.2% over the year. EU storage is 54.7% full (65.7% a year ago) and Inčukalns storage is 45.9% full (49.6% a year ago). LNG supply is growing: Woodside shipped the first cargo from the Scarborough project (Rigzone). Atlantic LNG freight rates were unchanged, while Pacific rates decreased (LNG Prime). According to EnergyNow, the US gas price fell by 4% to an 8-week low because of milder weather and lower LNG exports. According to the data, Henry Hub fell by 2.8% on 12-24 to 3.44 USD/MMBtu.\n\n### ⚡ Impact on Lithuania\nToday's evening peak price is 16.45 €/MWh, which is 132.4 €/MWh lower than the CCGT SRMC (148.8 €/MWh; of which the CO2 component is 29.7 €/MWh, with the EUA price at 80.86 €/t, 12-14). The daily average (20.56 €/MWh) is 134.4 €/MWh lower than the 7-day average (154.96 €/MWh). Over 31 days the price was in the gas zone 74.7% of the time, and in the evening 85.1%. Sensitivity: when TTF rises by 10 €/MWh, the average LT price increases by ≈ 13.58 €/MWh. Evening and midday BESS arbitrage is loss-making today: the evening peak price (16.45 €/MWh) is 2.81 €/MWh lower than the midday price (19.25 €/MWh). The daily minimum is 7.00 €/MWh, the maximum is 97.00 €/MWh and the difference between them is 90 €/MWh. For solar power plants, the relevant midday price (19.25 €/MWh) is 1.31 €/MWh lower than the daily average.\n\n### 👀 What to watch\n- Trading after Christmas: whether the divergence between oil and gas will persist, although TTF usually mirrors Brent changes with a β of 0.71.\n- The rate of decline in EU and Inčukalns storage, as stocks are lower than last year.\n- The risk to Russian gas exports from the Arctic (LRT) and fuel market tension in Asia (EnergyNow).\n- US strategic reserve loans to the market: the second batch since the start of the war in Iran is 8.5 million barrels (EnergyNow)."
 }

@@ -1,9 +1,12 @@
-Renku duomenis: 2026-12-25 (penktadienis)...
+Renku duomenis: 2026-12-26 (šeštadienis)...
   → Kainos...
-    LT (ENTSO-E)... 24 val.
+    LT (ENTSO-E)...   ⚠ A44 10YLT-1001A0: HTTP 599
+    Atsakymas: {"uuAppErrorMap":{"uu-gateway-router/connectTimeout":{"id":"5fa85a119891bd9bc69b052571c01acd","timestamp":"2026-12-26T03:30:35.636Z","type":"error","message":"Unable to access service within time limit."}}}
+1 val.
     LV (ENTSO-E)... 24 val.
     PL (ENTSO-E)... 24 val.
     SE4 (ENTSO-E)... 24 val.
+    Elering fallback... LT→24 val., LV→24 val.
     LT ≠ LV → rodoma atskirai
   → Tarpsisteminiai srautai...
     LT→SE4... 6 val.
