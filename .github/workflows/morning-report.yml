@@ -27,6 +27,9 @@ jobs:
   energijos-brifingas:
     runs-on: ubuntu-latest
     timeout-minutes: 90      # su Brevo pakartojimais (iki 30 min. dienos laiškui ir iki 30 min. savaitės apžvalgai)
+    env:
+      # Brevo kampanijų rezultatai (be adresų) rytinei būsenos suvestinei – žr. žingsnį „Būsenos suvestinė“
+      SIUNTIMO_ZURNALAS: data/siuntimo-žurnalas.jsonl
     steps:
       # naujausia šakos versija, ne paleidimo metu buvusi: jei paleidimas laukė eilėje,
       # jis mato ankstesnio paleidimo rezultatą ir išsaugodamas nesusiduria su juo
@@ -85,8 +88,9 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
-          timeout 300 python "scripts/naujienų brifingas.py" "$DATE" > /dev/null 2> data/naujienų-debug.log || true
-          echo "--- naujienos ---"; tail -n 30 data/naujienų-debug.log
+          # 420 s: prie portalų RSS pridėtos institucijų svetainės (Litgrid, EPSO-G, ILTE) su pauzėmis tarp užklausų
+          timeout 420 python "scripts/naujienų brifingas.py" "$DATE" > /dev/null 2> data/naujienų-debug.log || true
+          echo "--- naujienos ---"; tail -n 40 data/naujienų-debug.log
 
       - name: Teisės aktai
         if: env.SKIP != 'true'
@@ -96,6 +100,16 @@ jobs:
           python "scripts/teisės aktai.py" --json --data "$DATE" --is-failo data/šaltiniai/tar.json > data/teisės-aktai.json 2> data/teisės-aktai-debug.log || true
           python "scripts/teisės aktai.py" --data "$DATE" --is-failo data/šaltiniai/tar.json > data/teisės-aktai.txt 2>> data/teisės-aktai-debug.log || true
           echo "--- teisės aktai ---"; tail -n 10 data/teisės-aktai-debug.log
+
+      # Viena eilutė „apie ką“ kiekvienam ataskaitose rodomam aktui (Jono užduotis 2026-12-29): iš pavadinimo ir, jei rytinis
+      # surinkimas ją pateikė, akto teksto ištraukos. Talpykla – data/šaltiniai/aktų-aprašai.json; nepavykus rodomas pavadinimas.
+      - name: Teisės aktų aprašai
+        if: env.SKIP != 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          timeout 240 python "scripts/teisės aktų aprašai.py" "$DATE" 2> data/aktų-aprašai-debug.log || true
+          echo "--- teisės aktų aprašai ---"; tail -n 10 data/aktų-aprašai-debug.log
 
       - name: Pasaulio rinkos
         if: env.SKIP != 'true'
@@ -153,6 +167,7 @@ jobs:
         run: |
           git config user.name "Morning Report Bot"
           git config user.email "bot@enerconsult.lt"
+          : > "$SIUNTIMO_ZURNALAS"        # siuntimo žurnalas – tik šio paleidimo
           git add data public
           if git diff --cached --quiet; then echo "Pakeitimų nėra."; exit 0; fi
           git commit -q -m "Morning report $DATE"
@@ -219,3 +234,32 @@ jobs:
             python scripts/brevo.py kampanija "$DATE" --savaitė --sarasas "$SAVAITES_SARASAS" --laikas 07:00 --kalba en || RC=$?
           fi
           exit $RC
+
+      # Rytinė būsenos suvestinė Jonui: kas pavyko, kas nesurinkta ir kodėl (Jono užduotis 2026-12-29).
+      # Parengiama ir tada, kai ankstesni žingsniai nepavyko. Įrašoma į data/būsena.json ir eigos santrauką; adresų joje nėra.
+      # Laiškas tik Jonui (Brevo sąrašas #2, kuriame vienas kontaktas) siunčiamas tik tada, kai faile
+      # data/nustatymai/būsenos-laiškas.txt įrašyta „brevo“ – kol Jonas nepasirinko siuntimo būdo, failo nėra ir laiškas nesiunčiamas.
+      - name: Būsenos suvestinė
+        if: ${{ !cancelled() && env.SKIP != 'true' }}
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+        run: |
+          python scripts/būsena.py "$DATE" || { echo "Būsenos suvestinės parengti nepavyko." >&2; exit 0; }
+          { echo '```'; cat data/būsena.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY" || true
+          if [ "$DATE" = "$(TZ=Europe/Vilnius date +%F)" ] && [ "$(cat data/nustatymai/būsenos-laiškas.txt 2>/dev/null)" = "brevo" ]; then
+            python scripts/brevo.py būsena "$DATE" --sarasas 2 || echo "Būsenos laiško išsiųsti nepavyko." >&2
+          fi
+          git config user.name "Morning Report Bot"
+          git config user.email "bot@enerconsult.lt"
+          for f in data/būsena.json data/būsena.txt "$SIUNTIMO_ZURNALAS"; do
+            if [ -e "$f" ]; then git add "$f"; fi
+          done
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -q -m "Būsena $DATE"
+          for i in 1 2 3; do
+            # --autostash: jei ankstesnis žingsnis nutrūko, darbo kataloge gali būti neįrašytų failų
+            if git pull -q --rebase --autostash origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
+          echo "Būsenos įkelti nepavyko." >&2

@@ -382,7 +382,8 @@ def legal_acts(w: Week) -> tuple[list, str]:
     if not isinstance(t, dict):
         return [], tr("Teisės aktų registro duomenų šiai savaitei negauta.", "No data from the Register of Legal Acts was received for this week.")
     nuo, iki = d_iso(t.get("nuo")), d_iso(t.get("iki"))
-    acts = [a for a in t.get("aktai") or [] if (d := d_iso(a.get("paskelbta_tar"))) and w.start <= d <= w.end]
+    acts = [a for a in t.get("aktai") or [] if (d := d_iso(a.get("paskelbta_tar"))) and w.start <= d <= w.end
+            and A.act_relevant(a)]                        # šilumos ūkio aktai nerodomi (Jono sprendimas 2026-12-29)
     note = ""
     if not nuo or not iki or nuo > w.start or iki <= w.end:
         span = f"{range_lt(nuo, iki - timedelta(days=1))}" if nuo and iki and iki > nuo else "–"
@@ -523,7 +524,8 @@ def essence_rows(w: Week, acts, acts_note, gr, news) -> list[tuple[str, str, str
     if acts:
         n = len(acts)
         rows.append((tr("Teisės aktai", "Legislation"), e(word_n(n, ("energetikai aktualus aktas", "energetikai aktualūs aktai", "energetikai aktualių aktų"),
-                                                                 ("energy-related act", "energy-related acts")) + f": {vert(acts[0].get('pavadinimas', '').rstrip('.'))}."),
+                                                                 ("energy-related act", "energy-related acts"))
+                                                          + f": {A.act_about_lang(acts[0], w.data_dir) or vert(acts[0].get('pavadinimas', '').rstrip('.'))}."),
                      "mr-savaites-aktai"))
     elif acts_note:
         rows.append((tr("Teisės aktai", "Legislation"), e(dot(acts_note)), "mr-savaites-aktai"))
@@ -717,9 +719,15 @@ def act_inst(a) -> str:
     return vert(a.get("priemusi_inst") or "") if A.LANG == "en" else A.inst_short(a.get("priemusi_inst"))
 
 
+def act_about(w: Week, a) -> str:
+    """Viena eilutė, apie ką aktas (data/šaltiniai/aktų-aprašai.json); angliškai – iš vertimų talpyklos (žr. A.act_about_lang)."""
+    return A.act_about_lang(a, w.data_dir)
+
+
 def mail_legal(w: Week, acts, note) -> str:
     if acts:
-        inner = bullets([ml(a.get("url") or a.get("nuoroda"), e(vert((a.get("pavadinimas") or "").strip())))
+        # nuorodos tekstas – eilutė „apie ką“ (jei jos nėra – pavadinimas)
+        inner = bullets([ml(a.get("url") or a.get("nuoroda"), e(act_about(w, a) or vert((a.get("pavadinimas") or "").strip())))
                          + (f' <span style="color:{INK3};">({e(act_inst(a))})</span>' if act_inst(a) else "") for a in acts[:3]])
         if len(acts) > 3:
             n = len(acts) - 3
@@ -986,8 +994,8 @@ def w_legal(w: Week, acts, note) -> str:
             title = w_link(a.get("url") or a.get("nuoroda"), e(vert((a.get("pavadinimas") or "").strip())))
             area = vert(a.get("sritis") or "")
             pub = (a.get("paskelbta_tar") or "")[:10]
-            rows.append([title + (f"<br>{e(area)}" if area else ""), e(f"{act_inst(a)}, {pub}".strip(", ")), e((a.get("isigalioja") or "–")[:10])])
-        body = [w_table([tr("Aktas", "Act"), tr("Institucija, paskelbta", "Institution, published"), tr("Įsigalioja", "In force from")], rows)]
+            rows.append([e(act_about(w, a) or "–"), title + (f"<br>{e(area)}" if area else ""), e(f"{act_inst(a)}, {pub}".strip(", ")), e((a.get("isigalioja") or "–")[:10])])
+        body = [w_table([tr("Apie ką", "What it is about"), tr("Aktas", "Act"), tr("Institucija, paskelbta", "Institution, published"), tr("Įsigalioja", "In force from")], rows)]
     else:
         body = [f'<p class="mr-text">{e(tr("Šią savaitę energetikai aktualių teisės aktų Teisės aktų registre nepaskelbta.", "No energy-related legal acts were published in the Register of Legal Acts this week.") if not note else tr("Energetikai aktualių teisės aktų nerasta.", "No energy-related legal acts were found."))}</p>']
     if note:

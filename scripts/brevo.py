@@ -7,6 +7,11 @@ Raktas – tik aplinkos kintamasis BREVO_API_KEY (GitHub Secrets). Į išvestį 
   python scripts/brevo.py kampanija DATA --sarasas 3      – sukuria dienos kampaniją iš public/laiskas-brevo.html
                                                             ir suplanuoja 7:00 Vilniaus laiku (jei vėliau – siunčia iš karto)
   python scripts/brevo.py kalbos                          – KALBA atributas ir angliški sąrašai „… EN“ (žr. kalbos())
+  python scripts/brevo.py būsena DATA --sarasas 2         – rytinė būsenos suvestinė (data/būsena.json) vienam gavėjui:
+                                                            sąraše turi būti lygiai vienas kontaktas (#2 – tik Jonas), kitaip nesiunčiama
+
+Kampanijų rezultatai (be adresų) papildomai rašomi į failą, nurodytą aplinkos kintamajame SIUNTIMO_ZURNALAS
+(data/siuntimo-žurnalas.jsonl) – iš jo „būsena.py“ parengia rytinę suvestinę.
 
 Kalbos (2026-11-23): prenumeratorius formoje pasirenka kalbą (atributas KALBA: Lietuvių / English).
 Sąrašai #4–#10 (dienos) ir #11 (savaitės apžvalga) bendri abiem kalboms; kalbos() kas rytą prieš
@@ -237,6 +242,42 @@ def kampanija(day: str, list_id: int, public: str = "public", test: bool = False
     return out
 
 
+def zurnalas(day: str, lang: str, weekly: bool, res: dict) -> None:
+    """Kampanijos rezultatas (be adresų) – į SIUNTIMO_ZURNALAS failą rytinei būsenos suvestinei."""
+    path = os.environ.get("SIUNTIMO_ZURNALAS", "").strip()
+    if not path:
+        return
+    try:
+        keep = {k: v for k, v in res.items() if k in ("kampanija", "suplanuota", "siųsta_iškart", "praleista", "jau_yra", "būsena")}
+        if "klaida" in res:
+            keep["klaida"] = str(res["klaida"])[:300]
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(json.dumps({"data": day, "laikas": datetime.now(LT).strftime("%H:%M"), "kalba": lang, "savaitė": weekly, "rezultatas": keep},
+                               ensure_ascii=False) + "\n")
+    except OSError:
+        pass
+
+
+def busena(day: str, list_id: int, path: str = "data/būsena.json") -> dict:
+    """Rytinė būsenos suvestinė vienam gavėjui (Jono užduotis 2026-12-29). Siunčiama kaip atskiras laiškas, ne kampanija.
+    Saugiklis: sąraše turi būti lygiai vienas neužblokuotas kontaktas – kitaip nesiunčiama. Adresas į išvestį nerašomas."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            b = json.load(f)
+    except (OSError, ValueError) as exc:
+        return {"klaida": f"nėra suvestinės ({exc})"}
+    if b.get("data") != day or not b.get("html") or not b.get("tema"):
+        return {"klaida": f"suvestinė ne {day} arba tuščia"}
+    to = [e for e, c in members(list_id).items() if not c["blacklisted"]]
+    if len(to) != 1:
+        return {"klaida": f"sąraše #{list_id} turi būti lygiai vienas gavėjas, yra {len(to)} – nesiunčiama"}
+    st, r = call("POST", "/smtp/email", json={"sender": SENDER, "to": [{"email": to[0]}], "subject": b["tema"],
+                                              "htmlContent": b["html"], "textContent": b.get("tekstas") or ""})
+    if st not in (200, 201, 202):
+        return {"klaida": f"laiško siuntimas HTTP {st}", "atsakymas": {k: v for k, v in r.items() if k in ("code", "message")} if isinstance(r, dict) else None}
+    return {"išsiųsta": True, "gavėjų": 1, "tema": b["tema"]}
+
+
 def laikina(res: dict) -> bool:
     """Ar klaida laikina (verta kartoti): ryšio klaidos, HTTP 5xx, 429 ir 0. Turinio klaidos (nėra ataskaitos, HTTP 4xx) nekartojamos."""
     if res.get("laikina"):
@@ -278,6 +319,17 @@ if __name__ == "__main__":
             print(f"Bandymas {attempt} iš {tries} nepavyko ({res['klaida']}) – po {pause} s kartojama.", file=sys.stderr, flush=True)
             time.sleep(pause)
         res.pop("laikina", None)
+        print(json.dumps(res, ensure_ascii=False, indent=1))
+        zurnalas(day, lang, weekly, res)
+        if "klaida" in res:
+            sys.exit(1)
+    elif cmd in ("būsena", "busena"):
+        day = sys.argv[2]
+        lid = int(sys.argv[sys.argv.index("--sarasas") + 1]) if "--sarasas" in sys.argv else 2
+        try:
+            res = busena(day, lid)
+        except (requests.RequestException, RuntimeError) as exc:
+            res = {"klaida": f"Brevo neatsako: {type(exc).__name__}: {str(exc)[:200]}"}
         print(json.dumps(res, ensure_ascii=False, indent=1))
         if "klaida" in res:
             sys.exit(1)

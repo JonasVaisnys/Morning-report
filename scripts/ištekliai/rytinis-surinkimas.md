@@ -27,7 +27,8 @@ lauke `šaltinis` įrašoma, iš kur paimta. data.gov.lt teisės aktų rinkinys 
    (`savaitės ataskaita.py` ima tik šį failą).
    Jei esamo `data/šaltiniai/tar.json` laukas `iki` jau lygus D ir `surinkta` yra šios dienos (D, Vilniaus laiku), šį skyrių praleisti.
 2. Skriptas: `const R = ` + `scripts/ištekliai/teisės-aktų-atranka.json` turinys + `;`, `const NUO = "…";`, `const IKI = "…";`,
-   `const SALTINIS = "data.gov.lt";` (arba `"e-tar"`) ir po jų visas `scripts/ištekliai/tar-surinkimas.js` turinys.
+   `const SALTINIS = "data.gov.lt";` (arba `"e-tar"`), eilutė `const TURI = […];`, kurią išspausdina
+   `python3 "scripts/ištekliai/tar-įrašymas.py" --turi` (aktai, kurių teksto ištraukų nebereikia; nuo 2026-12-29), ir po jų visas `scripts/ištekliai/tar-surinkimas.js` turinys.
 3. **Bandymas A – data.gov.lt.** Kortelėje atidaryti `https://get.data.gov.lt/`, vykdyti skriptą su `SALTINIS = "data.gov.lt"` per `javascript_tool`.
    Skriptas iškart grąžina „paleista“ ir dirba fone. Būseną tikrinti kas ~10 s trumpu kvietimu `JSON.stringify(window.__tar)`
    (ilgo kvietimo nelaukti: po 45 s jis nutrūksta ir kortelė „užšąla“). Skriptas pats nutraukia užklausą po 150 s.
@@ -38,9 +39,11 @@ lauke `šaltinis` įrašoma, iš kur paimta. data.gov.lt teisės aktų rinkinys 
    Skriptas skaito „Valstybės institucijų ir įstaigų“ ir „Savivaldybių“ teisės aktų lenteles: verčia puslapius (po 20 aktų, naujausi viršuje),
    kol registracijos data tampa ankstesnė už NUO. Tai tik puslapių vertimas – datų laukų ir paieškos formos nekeisti.
    Lentelės dydžio per `rows` nekeisti – e-TAR tada grąžina „Vidinė sistemos klaida (500)“ (patikrinta 2026-12-22).
-5. Tos pačios kortelės tekstą perskaityti įrankiu `get_page_text` – jame yra visas JSON (nuo pirmo `{` iki paskutinio `}`). Per `javascript_tool` JSON neskaityti: ilgą atsakymą šis įrankis nukerta (~1000 simbolių), o tekstą su e-TAR nuorodų kodais blokuoja (patikrinta 2026-12-20).
-   Perskaitytą tekstą be jokių pakeitimų įrašyti į laikiną failą ne saugykloje (pvz. `/tmp/tar-puslapis.txt`): nieko netaisyti, netrumpinti ir neversti.
-6. Paleisti `python3 "scripts/ištekliai/tar-įrašymas.py" /tmp/tar-puslapis.txt '<kvitas>'`. Jis patikrina kontrolinę sumą ir tik tada perrašo `data/šaltiniai/tar.json`.
+5. Tos pačios kortelės tekstą perskaityti įrankiu `get_page_text` – jame yra visas JSON (nuo pirmo `{` iki paskutinio `}`), o po jo, jei aktai imti iš e-TAR,
+   žymė `=====TEKSTAI=====` ir aktų teksto ištraukos (eilutės „TAR kodas >>> ištrauka“, nuo 2026-12-29). Per `javascript_tool` JSON neskaityti: ilgą atsakymą šis įrankis nukerta (~1000 simbolių), o tekstą su e-TAR nuorodų kodais blokuoja (patikrinta 2026-12-20).
+   Perskaitytą tekstą – JSON ir visas eilutes po žymės – be jokių pakeitimų įrašyti į laikiną failą ne saugykloje (pvz. `/tmp/tar-puslapis.txt`): nieko netaisyti, netrumpinti ir neversti.
+6. Paleisti `python3 "scripts/ištekliai/tar-įrašymas.py" /tmp/tar-puslapis.txt '<kvitas>'`. Jis patikrina JSON kontrolinę sumą ir tik tada perrašo `data/šaltiniai/tar.json`;
+   ištraukas įrašo į `data/šaltiniai/tar-tekstai.json` (be kontrolinės sumos – iš jų GitHub eiga sukuria eilutę „apie ką“; jei ištraukų nėra ar jos netikslios, `tar.json` vis tiek įrašomas).
    Jei praneša „Neįrašyta“ – dar kartą perskaityti puslapį (`get_page_text`), iš naujo įrašyti laikiną failą ir pakartoti, daugiausia du kartus. Rankomis `tar.json` nerašyti ir netaisyti.
 7. Jei nepavyko nė vienas šaltinis – failo nekeisti ir eiti prie paramų. Pabaigos pranešime nurodyti, kuris šaltinis panaudotas arba kodėl nepavyko abu.
    Šiam skyriui skirti ne daugiau kaip 10 min., kad liktų laiko paramoms.
@@ -53,12 +56,12 @@ lauke `šaltinis` įrašoma, iš kur paimta. data.gov.lt teisės aktų rinkinys 
 - APVA energetikos priemonės: https://apva.lrv.lt/lt/veiklos-sritys/projektu-finansavimas/energetika-1852/ ir naujienos https://apva.lrv.lt/lt/naujienos/ (kvietimų skelbimai per paskutines 7 d.)
 - ES investicijos, energetika: paskelbti https://esinvesticijos.lt/kvietimai?activity_scopes[]=67&status[]=45 ir planuojami https://esinvesticijos.lt/kvietimai?activity_scopes[]=67&status[]=44. CSV parsisiuntimas saugomas captcha – jo nenaudoti.
 - Lietuvos energetikos agentūra: https://www.ena.lt/kvietimai-teikti-paraiskas/ (saulės elektrinės sausumoje, kaupikliai, EV įkrovimo prieigos, katilų keitimas; kiekvienos priemonės puslapyje – „galiojantys kvietimai“ ir kito kvietimo data)
-- ILTE: https://ilte.lt/ (pradžios puslapio ir naujienų energetikos, AEI, renovacijos, energetikos bendrijų priemonės ir paskolos)
+- ILTE: https://ilte.lt/ ir naujienos https://ilte.lt/naujienos/47 (pradžios puslapio ir paskutinių 14 d. naujienų energetikos, AEI, renovacijos, energetikos bendrijų priemonės ir paskolos; taip pat investicinių ir infrastruktūros fondų priemonės – fondų valdytojų atrankos, kvietimai fondams – jei tarp finansuojamų sričių yra energetika)
 - Inovacijų agentūra: https://www.inovacijuagentura.lt/finansavimas/ (kvietimai energetikai, žaliajam kursui)
 - Energetikos ministerija: https://enmin.lrv.lt/lt/naujienos/ (planuojamos ar paskelbtos paramos priemonės per paskutines 7 d.)
 
 ### Kas įtraukiama
-Paramos, kompensacijos, kvietimai ir lengvatinės paskolos energetikai: AEI (saulė, vėjas, geoterminė), energijos kaupimas, elektros tinklai, EV ir įkrovimo infrastruktūra, katilų keitimas ir šiluma, energinis efektyvumas ir renovacija, biometanas ir vandenilis, pramonės dekarbonizacija. Visiems pareiškėjų tipams. Tik paskelbti (priimamos paraiškos) ir planuojami. Ne energetikos kvietimų (vandentvarka, socialinis būstas ir pan.) neįtraukti.
+Paramos, kompensacijos, kvietimai ir lengvatinės paskolos energetikai: AEI (saulė, vėjas, geoterminė), energijos kaupimas, elektros tinklai, EV ir įkrovimo infrastruktūra, katilų keitimas ir šiluma, energinis efektyvumas ir renovacija, biometanas ir vandenilis, pramonės dekarbonizacija. Taip pat investicinių fondų priemonės, tarp kurių finansuojamų sričių yra energetika (pvz. ILTE infrastruktūros fondų valdytojų atranka): pavadinime palikti priemonės vardą ir žodžius „infrastruktūros fondų“ ar „energetikos fondų“, pvz. „ILTE Infra Funds I – infrastruktūros fondų valdytojų atranka“ (Jono pastaba 2026-12-29). Visiems pareiškėjų tipams. Tik paskelbti (priimamos paraiškos) ir planuojami. Ne energetikos kvietimų (vandentvarka, socialinis būstas ir pan.) neįtraukti.
 
 ### Palyginimas su vakarykšte būsena
 `data/šaltiniai/paramos-būsena.json` – visų žinomų kvietimų sąrašas: `{"atnaujinta": D, "kvietimai": [{"raktas", "pavadinimas", "institucija", "būklė": "paskelbtas" | "planuojamas", "pradžia", "pabaiga", "suma", "pareiškėjai", "nuoroda", "pirmą_kartą": data}]}`. `raktas` – kvietimo numeris, jei yra, kitaip institucija + pavadinimas mažosiomis raidėmis.
@@ -73,7 +76,7 @@ Būsena ataskaitai:
 Jei būsenos failo dar nėra (pirmas paleidimas), visiems `be pokyčių`, išskyrus paskelbtus per paskutines 7 d. – jiems `nauja`.
 
 Svarba:
-- `didelė` – AEI, kaupimas, tinklai, pramonės dekarbonizacija juridiniams asmenims.
+- `didelė` – AEI, kaupimas, tinklai, pramonės dekarbonizacija juridiniams asmenims; energetikos ir infrastruktūros investicinių fondų priemonės.
 - `vidutinė` – EV ir įkrovimas, šiluma ir katilai, efektyvumas ir renovacija, biometanas, vandenilis, energetikos bendrijos.
 - `maža` – kita, taip pat priemonės tik fiziniams asmenims.
 - `kritinė` – `didelė`, kurios būsena `nauja` arba `baigiasi` per ≤ 7 d.
@@ -85,7 +88,19 @@ Svarba:
 - `esmė` – viena trumpa eilutė: kam, kas finansuojama, suma (pvz. „Juridiniams asmenims – saulės ir vėjo elektrinės savo reikmėms, 20 mln. Eur“). `nuoroda` – tikslus kvietimo puslapis (https).
 - Rašyti tik tai, kas puslapiuose parašyta. Nežinomą lauką palikti tuščią.
 
-## 3. Įkėlimas
+## 3. Surinkimo būsena → `data/šaltiniai/surinkimo-būsena.json`
+
+Prieš įkeliant įrašyti trumpą būsenos failą – iš jo GitHub eiga parengia Jonui rytinę suvestinę, kas pavyko ir kas ne (Jono užduotis 2026-12-29).
+Failas rašomas visada, kai įkeliamas bent vienas kitas failas, taip pat tada, kai nepavyko nė vienas šaltinis, bet Chrome veikė:
+
+`{"data": D, "baigta": "HH:MM" (Vilniaus laiku), "naršyklė": "<pasirinktos naršyklės pavadinimas>",
+  "teisės_aktai": {"pavyko": true | false, "šaltinis": "data.gov.lt" | "e-TAR" | "", "aktų": <viso>, "energetikos": <aktu>, "ištraukų": <kiek teksto ištraukų įrašyta>, "priežastis": ""},
+  "paramos": {"pavyko": true | false, "kvietimų": <kiek būsenos faile>, "nepavykę_šaltiniai": ["…"], "priežastis": ""}}`
+
+- `priežastis` – vienas trumpas sakinys su tikslia klaida, kai kas nors nepavyko (pvz. „data.gov.lt neatsakė per 150 s, e-TAR lentelė neįsikėlė per 20 s“); kai pavyko – tuščia. Nieko nespėlioti: rašyti tik tai, ką parodė įrankis ar puslapis.
+- Jei teisės aktų skyrius praleistas, nes šios dienos `tar.json` jau buvo (1 skyriaus 1 punktas), `pavyko: true` ir `priežastis: "surinkta anksčiau"`.
+
+## 4. Įkėlimas
 
 1. `git add data/šaltiniai data/paramos.json`, `git commit -m "Rytinis surinkimas D"` (su sesijos priskyrimo eilutėmis), `git pull --rebase origin main`, `git push origin HEAD:main`. Nepavykus – pakartoti iki 3 kartų.
 2. Uždaryti Chrome kortelę.
