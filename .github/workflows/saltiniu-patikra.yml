@@ -1,0 +1,34 @@
+name: Šaltinių patikra
+
+# Vienkartinė patikra šakoje „saltiniu-bandymas“: kurie naujienų ir teisės aktų šaltiniai pasiekiami iš GitHub serverių.
+# Rezultatą įrašo į tą pačią šaką – pagrindinės šakos ir rytinės ataskaitos neliečia. Laiškų nesiunčia.
+
+on:
+  push:
+    branches: [saltiniu-bandymas]
+    paths:
+      - "scripts/analizė/šaltinių patikra.py"
+      - ".github/workflows/saltiniu-patikra.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  patikra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "requests>=2.31"
+      - name: Patikra
+        run: python "scripts/analizė/šaltinių patikra.py"
+      - name: Išsaugoti
+        run: |
+          git config user.name "Morning Report Bot"
+          git config user.email "bot@enerconsult.lt"
+          git add data/bandymai
+          git diff --cached --quiet || git commit -m "Šaltinių patikra"
+          git push origin HEAD:${{ github.ref_name }}
