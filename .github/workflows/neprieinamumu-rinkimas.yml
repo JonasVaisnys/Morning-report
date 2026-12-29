@@ -1,0 +1,39 @@
+name: Neprieinamumų bandomasis rinkimas
+
+# Šaka „neprieinamumai“: vertinimas, ar verta pridėti kainos veiksnį „Elektrinių neprieinamumai“ (2026-12-29).
+# Surenka ENTSO-E A80 ir A77 pranešimus ir išsaugo juos tik kaip trumpai laikomą artefaktą (ne saugykloje).
+# Pagrindinės šakos, rytinės ataskaitos ir modelio neliečia.
+
+on:
+  push:
+    branches: [neprieinamumai]
+    paths:
+      - "scripts/analizė/neprieinamumai/rinkimas.py"
+      - ".github/workflows/neprieinamumu-rinkimas.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  rinkimas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Rinkimas
+        env:
+          ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}
+        run: |
+          python scripts/analizė/neprieinamumai/rinkimas.py --nuo 2026-11-25 --iki 2026-12-08 --versijos-nuo 2026-11-30 --versijos-iki 2026-12-03 --out /tmp/neprieinamumai
+          sed -i -E 's/securityToken=[^& )]+/securityToken=***/g' /tmp/neprieinamumai/žurnalas.txt || true
+          tail -n 40 /tmp/neprieinamumai/žurnalas.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: neprieinamumai
+          path: /tmp/neprieinamumai
+          retention-days: 5
