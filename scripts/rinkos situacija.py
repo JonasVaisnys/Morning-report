@@ -35,9 +35,18 @@ Modelis
     pagrindinio modelio skirtumas – jungčių apkrovos įtaka (pvz. pilnai
     apkrauta NordBalt neperduoda brangios Švedijos kainos); ji priskiriama
     kaimynų rinkoms (kaimynų kainos ir tai, ar jungtys jas perduoda).
-    „Kita" – faktinės kainos ir antrojo
-    modelio skirtumas; kai ji ≥ 10 €/MWh, nurodomos valandos, kuriomis kaina
-    labiausiai skyrėsi nuo modelio, ir tų valandų rinkos duomenys.
+    Kainos kilmė (nuo 2026-12-29): valandą, kai Lietuvos kaina sutampa su
+    Švedijos (SE4), Lenkijos ar Suomijos kaina (skirtumas ≤ 2 %, ne mažiau kaip
+    0,5 €/MWh – ta pati taisyklė kaip savaitės kainos šaknų bloke), jungtys
+    kainų neatskiria ir Lietuvos kaina yra tos rinkos kaina. Tokiomis
+    valandomis imama kaimynės kaina, kitomis – antrojo modelio įvertis. Šio
+    įverčio ir antrojo modelio skirtumas – kainų sutapimo įtaka; ji, kaip ir
+    jungčių apkrova, priskiriama kaimynų rinkoms. Modelių apmokymas, norma ir
+    kitų veiksnių skaidymas nesikeičia.
+    „Kita" – faktinės kainos ir šio įverčio skirtumas (iki 2026-12-28 – faktinės
+    kainos ir antrojo modelio skirtumas); kai ji ≥ 10 €/MWh, nurodomos
+    valandos, kuriomis kaina labiausiai skyrėsi nuo modelio (tik tos, kuriomis
+    kaina nesutapo su kaimynių), ir tų valandų rinkos duomenys.
     Šuoliai (nuo 2026-11-28): valanda (ar kelios iš eilės), kurios kaina bent
     100 €/MWh ir 1,5 karto didesnė už aplinkinių valandų lygį (didesnė iš 3
     ankstesnių ir 3 vėlesnių valandų medianų); tai valandai – kaimynų kainos,
@@ -125,6 +134,17 @@ FEATS_C = FEATS_N + CONG
 MONO_C = MONO_N + [0] * len(CONG)
 GAS_METHOD = "šiandienos sąlygomis"          # „shapley“ – dujos kaip viena iš Shapley grupių (iki 2026-11-20)
 KITA_RIBA = 10.0                             # €/MWh: didesnę „kitą“ ataskaita paaiškina
+
+# kainos kilmė (nuo 2026-12-29): valandą, kai Lietuvos kaina sutampa su vienos iš šių rinkų kaina, imama tos rinkos kaina
+KILME_ZONOS = ("SE4", "PL", "FI")
+KILME_TOL, KILME_MIN = 0.02, 0.5             # sutampa, kai skirtumas ≤ 2 % (ne mažiau kaip 0,5 €/MWh) – kaip „kainos šaknys.py“
+KILME = True                                 # False – „kita“ skaičiuojama kaip iki 2026-12-28 (be kainos kilmės)
+
+def same_price(a, b):
+    """Ar kainos sutampa (KILME_TOL, KILME_MIN); tuščios reikšmės nesutampa."""
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    with np.errstate(invalid="ignore"):
+        return np.abs(a - b) <= np.maximum(KILME_MIN, KILME_TOL * np.maximum(np.abs(a), np.abs(b)))
 
 def add_congestion(df, j):
     """Kurios jungtys valandą pilnai išnaudotos. Pralaidumo spragos užpildomos tos krypties mediana."""
@@ -396,6 +416,13 @@ class Situation:
         mc = fit_n(df[df.date < d], FEATS_C, MONO_C)
         pc_h = mc.predict(T[FEATS_C]) * T.srmc.to_numpy()
         p_c = float(pc_h.mean())
+        # kainos kilmė: valandomis, kai LT kaina sutampa su SE4, PL ar FI kaina, imama kaimynės kaina, kitomis – antrojo modelio įvertis
+        lt_h = T.p.to_numpy(float)
+        nb_h = np.column_stack([T[f"p_{z}"].to_numpy(float) for z in KILME_ZONOS])
+        eq = same_price(lt_h[:, None], nb_h) if KILME else np.zeros(nb_h.shape, bool)
+        susieta = eq.any(axis=1)
+        ps_h = np.where(susieta, np.where(eq, nb_h, 0.0).sum(axis=1) / np.maximum(eq.sum(axis=1), 1), pc_h)
+        p_s = float(ps_h.mean())
         if GAS_METHOD == "shapley":
             contrib, scale = dict(contrib6), 1.0
         else:
@@ -415,9 +442,10 @@ class Situation:
             scale = srmc_n / float(T.srmc.mean())
             contrib["dujos"] = price * (1 - scale)
         apkrova = (p_c - p_model) * scale
+        sutapimas = (p_s - p_c) * scale
         kain = contrib["kaimynai"]
-        contrib["kaimynai"] = kain + apkrova          # kaimynų kainos ir tai, ar jungtys jas perduoda
-        contrib["kita"] = (price - p_c) * scale
+        contrib["kaimynai"] = kain + apkrova + sutapimas          # kaimynų kainos ir tai, ar jungtys jas perduoda
+        contrib["kita"] = (price - p_s) * scale
         contrib = {k_: contrib[k_] for k_ in ("dujos", "vartojimas", "vėjas", "saulė", "pralaidumai", "kaimynai", "kita")}
         # įprastas kainų intervalas: normos dienų kainos pagal modelį (normalios dujos, neriboti pralaidumai)
         base = pd.DataFrame({"t": ti, "b": bi, "v": val[tuple([0] * n)]})
@@ -431,10 +459,10 @@ class Situation:
         out["kaina"] = {"lt": round(price, 1), "norma": round(p_norm, 1), "intervalas": [round(float(np.percentile(sim, 33.3))), round(float(np.percentile(sim, 66.7)))],
                         "norma_su_šiandienos_dujomis": round(p_norm_gas_today, 1), "būsena": st, "min": round(float(T.p.min()), 1), "max": round(float(T.p.max()), 1),
                         "min_val": int(T.hour[T.p.idxmin()]), "max_val": int(T.hour[T.p.idxmax()]), "modelis": round(p_model, 1),
-                        "modelis_su_jungtimis": round(p_c, 1)}
+                        "modelis_su_jungtimis": round(p_c, 1), "modelis_su_kilme": round(p_s, 1)}
         out["indėliai"] = {k_: round(v_, 1) for k_, v_ in contrib.items()}
         out["dujų_metodas"] = GAS_METHOD
-        out["kaimynų_detalės"] = {"kainos": round(kain, 1), "jungčių_apkrova": round(apkrova, 1)}
+        out["kaimynų_detalės"] = {"kainos": round(kain, 1), "jungčių_apkrova": round(apkrova, 1), "kainų_sutapimas": round(sutapimas, 1)}
         # kaimynai
         kk_ = self.k[self.kdate == d]
         out["kaimynai"] = {z: round(float(kk_[f"kaina_{z}"].mean()), 1) for z in ("LV", "SE4", "PL", "EE", "FI")}
@@ -466,9 +494,21 @@ class Situation:
         out["pralaidumai"] = caps
         out["sąlygos"] = {"srmc": round(srmc, 1), "srmc_norma": round(srmc_n, 1), "cap_def": round(float(T.cap_def.mean()))}
         # valandų duomenys jungtims ir „kitai“ paaiškinti
-        H24 = pd.DataFrame({"hour": T.hour.to_numpy(), "LT": T.p.to_numpy(), "modelis": pc_h}, index=T.index)
+        H24 = pd.DataFrame({"hour": T.hour.to_numpy(), "LT": T.p.to_numpy(), "modelis": ps_h, "sutampa": susieta}, index=T.index)
         for z in ("LV", "EE", "FI", "SE4", "PL"):
             H24[z] = self.k[f"kaina_{z}"].reindex(T.index).to_numpy()
+        # kainos kilmė: kiek valandų kaina sutapo su kuria rinka ir kiek valandų ji buvo atskira
+        kil = {"paros_val": int(len(T)), "sutampa_val": int(susieta.sum()), "atskira_val": int((~susieta).sum()), "zonos": {}}
+        for i_, z in enumerate(KILME_ZONOS):
+            if eq[:, i_].any():
+                kil["zonos"][z] = {"val": int(eq[:, i_].sum()), "kaina": round(float(nb_h[eq[:, i_], i_].mean()), 1), "lt": round(float(lt_h[eq[:, i_]].mean()), 1)}
+        if susieta.any():
+            kil["sutampa_kaina"] = round(float(lt_h[susieta].mean()), 1)
+        if (~susieta).any():
+            kil["atskira_kaina"] = round(float(lt_h[~susieta].mean()), 1)
+            kil["atskira_modelis"] = round(float(pc_h[~susieta].mean()), 1)
+            kil["atskira_lygu_lv_val"] = int(same_price(lt_h[~susieta], H24.LV.to_numpy(float)[~susieta]).sum())
+        out["kainos_kilmė"] = kil
         for c_ in CONG:
             H24[c_] = T[c_].to_numpy()
         out["jungtys_būsena"] = {z: {"eksportas_pilnas_val": int(np.nansum(H24[f"x_{z.lower()}"])), "importas_pilnas_val": int(np.nansum(H24[f"i_{z.lower()}"]))}
@@ -482,7 +522,7 @@ class Situation:
                 out["kaimynų_valandos"][z] = {"min": round(float(s_.min()), 1), "max": round(float(s_.max()), 1), "max_val": int(H24.hour[s_.idxmax()])}
         kita_v = contrib["kita"]
         if abs(kita_v) >= KITA_RIBA:
-            res = (H24.LT - H24.modelis).to_numpy()
+            res = np.where(H24.sutampa.to_numpy(), 0.0, (H24.LT - H24.modelis).to_numpy())      # sutapusių valandų skirtumas (≤ 2 %) lango neplečia
             sign = 1 if kita_v > 0 else -1
             tot, a_, b_ = max_window(res, sign)
             day_res = float(np.nansum(res))
@@ -556,6 +596,13 @@ def render(S, r):
     if dn: s += f" Kainą mažina: {ph(dn)}."
     L.append(s)
     L.append("   indėliai: " + ", ".join(f"{f} {v:+.1f}" for f, v in c.items()) + f" | modelis {k['modelis']}, ref. dienų {r['ref_dienų']}")
+    kd, kl = r.get("kaimynų_detalės") or {}, r.get("kainos_kilmė")
+    if kl:
+        zs = "; ".join(f"{z} {x['val']} val. ({lt(x['kaina'],1)} €/MWh)" for z, x in kl["zonos"].items()) or "–"
+        sep = f"; atskira kaina {kl['atskira_val']} val.: {lt(kl['atskira_kaina'],1)} €/MWh, modelis {lt(kl['atskira_modelis'],1)}, LT=LV {kl['atskira_lygu_lv_val']} val." if kl["atskira_val"] else ""
+        L.append(f"KAINOS KILMĖ: kaina sutapo su kaimynės kaina {kl['sutampa_val']} iš {kl['paros_val']} val. – {zs}{sep}")
+        L.append(f"   kaimynų rinkos: kainos {kd.get('kainos', 0):+.1f}, jungčių apkrova {kd.get('jungčių_apkrova', 0):+.1f}, kainų sutapimas {kd.get('kainų_sutapimas', 0):+.1f}"
+                 f" | modelis su jungtimis {k['modelis_su_jungtimis']}, su kainos kilme {k.get('modelis_su_kilme')}")
     for e in r.get("šuoliai") or []:
         imp = "; ".join(f"{z} {x['srautas']}/{x['pralaidumas']} MW{' pilna' if x['pilna'] else ''} (aplink {x['aplink']}, nom. {x['nominalas']})" for z, x in e["importas"].items())
         L.append(f"ŠUOLIS {e['nuo']}–{e['iki']} val.: {lt(e['kaina'],1)} €/MWh {e['val']} val. (aplink {lt(e['aplink'],1)}, ×{e['kartai']}); "

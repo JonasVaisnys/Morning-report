@@ -91,8 +91,9 @@ def reason(inp, key: str, sign: int, intense: bool = True) -> str:
 def neighbours_reason(inp, sign: int) -> str:
     det = (inp.sit or {}).get("kaimynų_detalės") or {}
     apk, kain = float(det.get("jungčių_apkrova", 0)), float(det.get("kainos", 0))
+    sut = float(det.get("kainų_sutapimas", 0))          # nuo 2026-12-29: valandos, kai kaina sutampa su kaimynės kaina
     exp, imp = A.lines_full(inp)
-    if abs(apk) >= abs(kain):
+    if abs(apk) >= abs(kain) and abs(apk) >= abs(sut):
         if sign < 0 and exp:
             return f"fully loaded interconnectors to {join([ZONE[z] for z in exp])}"
         if sign > 0 and imp:

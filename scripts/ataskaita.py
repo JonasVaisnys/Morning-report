@@ -416,8 +416,9 @@ def lines_full(inp: Inputs) -> tuple[list, list]:
 def neighbours_reason(inp: Inputs, sign: int, gen: bool = False) -> str:
     det = (inp.sit or {}).get("kaimynų_detalės") or {}
     apk, kain = float(det.get("jungčių_apkrova", 0)), float(det.get("kainos", 0))
+    sut = float(det.get("kainų_sutapimas", 0))          # nuo 2026-12-29: valandos, kai kaina sutampa su kaimynės kaina
     exp, imp = lines_full(inp)
-    if abs(apk) >= abs(kain):
+    if abs(apk) >= abs(kain) and abs(apk) >= abs(sut):
         if sign < 0 and exp:
             w = join_lt([ZN[z][2] for z in exp])
             return f"pilnai apkrautų jungčių į {w}" if gen else f"pilnai apkrautos jungtys į {w}"
