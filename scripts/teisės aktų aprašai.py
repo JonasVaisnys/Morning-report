@@ -78,6 +78,15 @@ def clean(text: str) -> str:
     return t
 
 
+def hidden(a: dict, rules: dict) -> bool:
+    """Ar aktas ataskaitose nerodomas (ta pati taisyklė kaip ataskaita.act_hidden): sritis, pavadinimo žodžiai, institucija."""
+    t = str(a.get("pavadinimas") or "").lower()
+    inst = str(a.get("priemusi_inst") or "").lower()
+    return ((a.get("sritis") or "") in (rules.get("nerodyti_sričių") or [])
+            or any(k in t for k in rules.get("nerodyti_pavadinime") or [])
+            or any(k in inst for k in rules.get("nerodyti_institucijų") or []))
+
+
 def prompt_for(acts: list[dict], texts: dict) -> str:
     rows = []
     for i, a in enumerate(acts, 1):
@@ -140,9 +149,8 @@ def main() -> None:
     out_path = os.path.join(src, "aktų-aprašai.json")
 
     rules = load(os.path.join(HERE, "ištekliai", "teisės-aktų-atranka.json")) or {}
-    hidden = set(rules.get("nerodyti_sričių") or [])
     tar = load(os.path.join(src, "tar.json")) or {}
-    acts = [a for a in tar.get("aktai") or [] if isinstance(a, dict) and a.get("tar_kodas") and (a.get("sritis") or "") not in hidden]
+    acts = [a for a in tar.get("aktai") or [] if isinstance(a, dict) and a.get("tar_kodas") and not hidden(a, rules)]
     tx = load(os.path.join(src, "tar-tekstai.json")) or {}
     texts = {k: re.sub(r"\s+", " ", str(v)).strip()[:1500] for k, v in (tx.get("tekstai") or {}).items() if v} if isinstance(tx, dict) else {}
     cache = load(out_path) or {}

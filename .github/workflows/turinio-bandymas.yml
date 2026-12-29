@@ -1,6 +1,7 @@
 name: Turinio pakeitimų bandymas
 
-# Bandymas šakoje „turinio-pataisos“: tie patys žingsniai kaip rytinėje eigoje (naujienos su Litgrid, EPSO-G, ILTE ir LRT,
+# Bandymas šakoje „turinio-pataisos“: tie patys žingsniai kaip rytinėje eigoje (naujienos su Litgrid, EPSO-G, ILTE, LRT ir per Chrome
+# surinktomis ESO, VERT, Energetikos ministerijos ir APVA naujienomis iš data/šaltiniai/institucijų-naujienos.json,
 # teisės aktai ir eilutė „apie ką“, vertimai, ataskaita lietuviškai ir angliškai, praėjusio pirmadienio savaitės apžvalga,
 # būsenos suvestinė) su tikru Claude API. Rezultatą įrašo tik į data/bandymai/ toje pačioje šakoje.
 # Pagrindinės šakos, svetainės ir laiškų neliečia; Brevo nenaudoja.
@@ -51,11 +52,11 @@ jobs:
           import json
           p = "data/šaltiniai/aktų-aprašai.json"
           d = json.load(open(p, encoding="utf-8"))
-          for k in ("2026-20919", "2026-20997"):
+          for k in ("2026-20995", "2026-20997"):
               d["aprašai"].pop(k, None)
           json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
           t = json.load(open("data/bandymai/tar-tekstai-bandymui.json", encoding="utf-8"))
-          json.dump({"tekstai": {k: v for k, v in t.get("tekstai", {}).items() if k == "2026-20919"}}, open("data/šaltiniai/tar-tekstai.json", "w", encoding="utf-8"), ensure_ascii=False)
+          json.dump({"tekstai": {k: v for k, v in t.get("tekstai", {}).items() if k == "2026-20995"}}, open("data/šaltiniai/tar-tekstai.json", "w", encoding="utf-8"), ensure_ascii=False)
           PY
           timeout 240 python "scripts/teisės aktų aprašai.py" "$DATE" 2> data/aktų-aprašai-debug.log || true
           echo "--- teisės aktų aprašai ---"; tail -n 10 data/aktų-aprašai-debug.log

@@ -73,6 +73,15 @@ def short(text, n: int = 160) -> str:
     return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + "…"
 
 
+def act_hidden(a: dict, rules: dict) -> bool:
+    """Ar aktas ataskaitose nerodomas (ta pati taisyklė kaip ataskaita.act_hidden): sritis, pavadinimo žodžiai, institucija."""
+    t = str(a.get("pavadinimas") or "").lower()
+    inst = str(a.get("priemusi_inst") or "").lower()
+    return ((a.get("sritis") or "") in (rules.get("nerodyti_sričių") or [])
+            or any(k in t for k in rules.get("nerodyti_pavadinime") or [])
+            or any(k in inst for k in rules.get("nerodyti_institucijų") or []))
+
+
 def build(day: str, data: str, public: str) -> dict:
     parts: list[dict] = []
 
@@ -106,8 +115,11 @@ def build(day: str, data: str, public: str) -> dict:
     srcs = ns.get("šaltiniai") if ns.get("data") == day and isinstance(ns.get("šaltiniai"), list) else []
     failed = [f"{x.get('šaltinis')} ({short(x.get('klaida'), 60)})" for x in srcs if x.get("klaida")]
     picked = [f"{x.get('šaltinis')} {x.get('atrinkta')}" for x in srcs if x.get("atrinkta")]
+    inst = [f"{x.get('šaltinis')} {x.get('šviežių')}" for x in srcs if "šviežių" in x]      # institucijų svetainės: nauji pranešimai
     if nw.get("data") == day and nw.get("naujienos"):
         t = f"atrinkta {len(nw['naujienos'])} iš {nw.get('kandidatų', '?')} kandidatų" + (f" ({', '.join(picked)})" if picked else "")
+        if inst:
+            t += f"; institucijų naujų pranešimų: {', '.join(inst)}"
         if failed:
             t += f"; neatsakė: {', '.join(failed)}"
         add("Naujienos", WARN if failed else OK, t)
@@ -122,16 +134,15 @@ def build(day: str, data: str, public: str) -> dict:
     sb = load(os.path.join(src, "surinkimo-būsena.json")) or {}
     sb = sb if sb.get("data") == day else {}
     rules = load(os.path.join(HERE, "ištekliai", "teisės-aktų-atranka.json")) or {}
-    hidden = set(rules.get("nerodyti_sričių") or [])
     acts = [a for a in tar.get("aktai") or [] if isinstance(a, dict)]
-    shown = [a for a in acts if (a.get("sritis") or "") not in hidden]
+    shown = [a for a in acts if not act_hidden(a, rules)]
     tar_today = tar.get("iki") == day and vln_date(tar.get("surinkta")) == day
     st = sb.get("teisės_aktai") if isinstance(sb.get("teisės_aktai"), dict) else {}
     if tar_today:
         about = (load(os.path.join(src, "aktų-aprašai.json")) or {}).get("aprašai") or {}
         no_about = [a.get("tar_kodas") for a in shown if not (about.get(a.get("tar_kodas") or "") or {}).get("apie")]
         t = (f"surinkta {vln_time(tar.get('surinkta'))} iš {tar.get('šaltinis') or '?'}: per 7 d. paskelbta aktų – {tar.get('viso', '?')}, energetikos – {len(acts)}, "
-             f"rodomų (be šilumos ūkio) – {len(shown)}")
+             f"rodomų (be šilumos ūkio ir branduolinės saugos) – {len(shown)}")
         if no_about:
             t += f"; be eilutės „apie ką“ – {len(no_about)}"
         add("Teisės aktai", WARN if no_about else OK, t)

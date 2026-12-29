@@ -529,6 +529,7 @@ def today_entries(inp) -> list[dict]:
     g = A.load(os.path.join(base, "šaltiniai", "paramos-būsena.json")) or {}
     t = A.load(os.path.join(base, "šaltiniai", "tar.json")) or {}
     out = []
+    announce = A.new_calls_ok(g, iso)
     for x in g.get("kvietimai") or []:
         if not A.grant_relevant(x):
             continue
@@ -536,16 +537,19 @@ def today_entries(inp) -> list[dict]:
               "institucija": A.vertimas(x.get("institucija") or ""), "nuoroda": x.get("nuoroda") if A.https(x.get("nuoroda")) else None}
         end, start = (x.get("pabaiga") or "")[:10], (x.get("pradžia") or "")[:10]
         if x.get("būklė") == "paskelbtas" and end == iso:
-            out.append(dict(it, įvadas="Applications close today"))
+            out.append(dict(it, įvadas="Applications close today", eilė=0))
         elif x.get("būklė") == "paskelbtas" and end == tom:
-            out.append(dict(it, įvadas="Applications close tomorrow"))
+            out.append(dict(it, įvadas="Applications close tomorrow", eilė=3))
         if start == iso:
-            out.append(dict(it, įvadas="Applications open today"))
+            out.append(dict(it, įvadas="Applications open today", eilė=2))
+        elif announce and A.new_call(x, iso) and end not in (iso, tom):
+            out.append(dict(it, įvadas="New call" if x.get("būklė") == "paskelbtas" else "New planned call", eilė=1))
     for a in t.get("aktai") or []:
         if (a.get("isigalioja") or "")[:10] == iso and A.act_relevant(a):
             out.append({"rūšis": "aktas", "įvadas": "Taking effect today", "pavadinimas": A.vertimas((a.get("pavadinimas") or "").rstrip(".")),
                         "apie": A.act_about_lang(a, base),
                         "institucija": "", "nuoroda": a.get("nuoroda") if A.https(a.get("nuoroda")) else None})
+    out.sort(key=lambda x: x.get("eilė", 5))          # ta pati tvarka kaip lietuviškai
     return out
 
 
@@ -605,7 +609,7 @@ def hooks(inp) -> list[tuple[str, str]]:
 def today_overview(inp) -> str:
     it = A.today_items(inp)
     n = len(it) - 1
-    return it[0] + (f" {n} more {'deadline' if n == 1 else 'deadlines'} below." if n > 0 else "")
+    return it[0] + (f" {n} more {'item' if n == 1 else 'items'} below." if n > 0 else "")
 
 
 def news_overview(inp) -> str:
