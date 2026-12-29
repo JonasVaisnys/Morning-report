@@ -274,13 +274,23 @@ _ACT_RULES = None
 _ACT_ABOUT: dict = {}
 
 
+def act_hidden(a: dict, rules: dict) -> bool:
+    """Ar aktas ataskaitose nerodomas pagal teisės-aktų-atranka.json: sritis („nerodyti_sričių“), pavadinimo žodžiai
+    („nerodyti_pavadinime“) arba priėmusi institucija („nerodyti_institucijų“)."""
+    t = str(a.get("pavadinimas") or "").lower()
+    inst = str(a.get("priemusi_inst") or "").lower()
+    return ((a.get("sritis") or "") in (rules.get("nerodyti_sričių") or [])
+            or any(k in t for k in rules.get("nerodyti_pavadinime") or [])
+            or any(k in inst for k in rules.get("nerodyti_institucijų") or []))
+
+
 def act_relevant(a: dict) -> bool:
-    """Ar teisės aktas rodomas ataskaitose: šilumos ūkio aktai be elektros – ne (Jono sprendimas 2026-12-29).
-    Taisyklė – scripts/ištekliai/teisės-aktų-atranka.json, laukas „nerodyti_sričių“; surinkimas per Chrome lieka platus."""
+    """Ar teisės aktas rodomas ataskaitose (Jono sprendimai 2026-12-29): šilumos ūkio aktai be elektros ir branduolinės bei
+    radiacinės saugos aktai – ne. Taisyklės – scripts/ištekliai/teisės-aktų-atranka.json; surinkimas per Chrome lieka platus."""
     global _ACT_RULES
     if _ACT_RULES is None:
         _ACT_RULES = load(os.path.join(HERE, "ištekliai", "teisės-aktų-atranka.json")) or {}
-    return (a.get("sritis") or "") not in (_ACT_RULES.get("nerodyti_sričių") or [])
+    return not act_hidden(a, _ACT_RULES)
 
 
 def act_about(a: dict, data_dir: str | None = None) -> str:

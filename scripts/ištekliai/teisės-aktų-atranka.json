@@ -4,8 +4,10 @@
   "neįtraukti_institucijos": ["lietuvos bankas"],
   "vert_ne_energetika": ["vandens tiekimo", "nuotekų", "atliekų tvarkymo", "atliekų deginimo"],
   "visada_institucijos": ["energetikos ministerija", "valstybinė energetikos reguliavimo taryba", "energetikos agentūra"],
-  "nerodyti_sričių_aprašas": "Sritys, kurių aktai ataskaitose nerodomi (Jono sprendimas 2026-12-29: šilumos ūkis ir šiluma be elektros neaktualūs). Surinkimas per Chrome lieka platus – atranka taikoma tik ataskaitose (ataskaita.py, funkcija act_relevant).",
-  "nerodyti_sričių": ["Šiluma"],
+  "nerodyti_sričių_aprašas": "Aktai, kurie ataskaitose nerodomi (Jono sprendimai 2026-12-29): šilumos ūkis ir šiluma be elektros; branduolinės ir radiacinės saugos aktai (VATESI, Radiacinės saugos centras). Tikrinama sritis („nerodyti_sričių“), pavadinimo žodžiai („nerodyti_pavadinime“) ir priėmusi institucija („nerodyti_institucijų“). Surinkimas per Chrome lieka platus – atranka taikoma tik ataskaitose (ataskaita.py, funkcija act_relevant; tą pačią taisyklę naudoja „teisės aktų aprašai.py“ ir „būsena.py“).",
+  "nerodyti_sričių": ["Šiluma", "Branduolinė ir radiacinė sauga"],
+  "nerodyti_pavadinime": ["branduolinės saugos", "radiacinės saugos", "radiacinę saugą", "radioaktyv"],
+  "nerodyti_institucijų": ["atominės energetikos saugos inspekcij", "radiacinės saugos centr"],
   "sritys": [
     ["AEI ir kaupimas", ["atsinaujinan", "vėjo", "saulės", "geoterm", "hidroelektr", "kaupikl", "energijos kaupim", "kaupimo įrengin", "gaminančių vartotojų"]],
     ["Elektra", ["elektros energ", "elektros tinkl", "elektros įrengin", "elektros rink", "elektros oro linij", "elektros linij", "persiuntimo paslaug", "perdavimo paslaug", "skirstymo paslaug", "elektrin", "visuomeninio tiekimo", "viešuosius interesus atitinkančių paslaugų", "litgrid"]],
@@ -14,6 +16,7 @@
     ["Transportas", ["elektromobil", "įkrovimo prieig", "alternatyviųjų degalų", "degalų"]],
     ["Efektyvumas", ["energinio efektyvumo", "energijos vartojimo efektyv", "energinio naudingumo", "renovac"]],
     ["Klimatas", ["šiltnamio efektą", "apyvartinių taršos leidim", "prisitaikymo prie klimato"]],
-    ["Kita energetika", ["energet", "energijos išteklių", "branduolin", "radioaktyv", "naftos", "biokuro", "kuro ir energijos"]]
+    ["Branduolinė ir radiacinė sauga", ["branduolin", "radioaktyv", "radiacin", "jonizuojanč", "atominės energetikos saugos"]],
+    ["Kita energetika", ["energet", "energijos išteklių", "naftos", "biokuro", "kuro ir energijos"]]
   ]
 }

@@ -254,6 +254,67 @@ def fetch_sites(today) -> list[dict]:
     return items
 
 
+# ── Institucijų naujienos, surinktos per Jono Chrome ─────────────────────────
+# ESO, VERT, Energetikos ministerijos ir APVA svetainių GitHub serveriai nepasiekia (Cloudflare tikrinimas), todėl jų naujienas
+# kas rytą paima suplanuota užduotis per Chrome (Jono sprendimas 2026-12-29; rytinis-surinkimas.md, 5 skyrius) ir įrašo į
+# data/šaltiniai/institucijų-naujienos.json. Šaltinis, kurio šiandien faile nėra, būsenos suvestinėje rodomas kaip nesurinktas.
+COLLECTED = ("ESO", "VERT", "Energetikos ministerija", "APVA")
+
+
+def fetch_collected(day) -> list[dict]:
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "šaltiniai", "institucijų-naujienos.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            d = json.load(f)
+    except (OSError, ValueError):
+        d = {}
+    ok = isinstance(d, dict) and d.get("data") == day.isoformat()
+    src = d.get("šaltiniai") if ok and isinstance(d.get("šaltiniai"), dict) else {}
+    items = []
+    for name in COLLECTED:
+        st = src.get(name)
+        if not isinstance(st, dict):
+            print(f"  ⚠  {name}: rytinė Chrome užduotis šiandien nesurinko", file=sys.stderr)
+            SOURCE_STATUS.append({"šaltinis": name, "rasta": 0, "klaida": "rytinė Chrome užduotis šiandien nesurinko"})
+            continue
+        if st.get("klaida"):
+            print(f"  ⚠  {name}: {st['klaida']}", file=sys.stderr)
+            SOURCE_STATUS.append({"šaltinis": name, "rasta": 0, "klaida": str(st["klaida"])[:120]})
+            continue
+        fresh, newest = [], None
+        for n in d.get("naujienos") or []:
+            if not isinstance(n, dict) or n.get("šaltinis") != name:
+                continue
+            dt = site_date(str(n.get("data") or ""))
+            title, link = str(n.get("pavadinimas") or "").strip(), str(n.get("nuoroda") or "")
+            if not dt or not title or not link.startswith("https://"):
+                continue
+            newest = max(newest, dt) if newest else dt
+            if 0 <= (day - dt).days <= SITE_DAYS:
+                fresh.append({"source": name, "title": title, "link": link, "desc": str(n.get("įžanga") or "")[:500],
+                              "date": dt.isoformat(), "site": True})
+        print(f"  ✓ {name} (per Chrome): {st.get('rasta', 0)} sąraše, šviežių {len(fresh)}", file=sys.stderr)
+        SOURCE_STATUS.append({"šaltinis": name, "rasta": int(st.get("rasta") or 0), "šviežių": len(fresh),
+                              "naujausias": newest.isoformat() if newest else None, "klaida": None})
+        items += fresh
+    return items
+
+
+_QUOTED = re.compile(r"[„\"]([^„“”\"]{2,48})[“”\"]")
+
+
+def unquote_names(text: str) -> str:
+    """Kabutės nuo įmonių, institucijų ir projektų pavadinimų nuimamos (Jono sprendimas 2026-12-29: Litgrid, ne „Litgrid“).
+    Pavadinimu laikomas trumpas (iki 4 žodžių) didžiąja raide ar skaitmeniu prasidedantis tekstas kabutėse be skyrybos ženklų;
+    ilgesnės citatos ir dokumentų pavadinimai paliekami su kabutėmis."""
+    def rep(m):
+        t = m.group(1).strip()
+        if t and len(t.split()) <= 4 and (t[0].isupper() or t[0].isdigit()) and not re.search(r"[,.;:!?]", t):
+            return t
+        return m.group(0)
+    return _QUOTED.sub(rep, text or "")
+
+
 MONTEL_ITEM_RE = re.compile(
     r'<li class="search-results__item">.*?'
     r'href="(?P<href>/news/[^"]+)".*?'
@@ -392,7 +453,7 @@ def collect(day=None) -> list[dict]:
     # raktažodžių filtras netaikomas; dedama pirmiau, kad nebūtų nukirpta.
     montel = fetch_montel() if MONTEL_ON else []
     # Institucijų svetainės – taip pat be raktažodžių filtro (atrenka Claude); pirmos, kad nebūtų nukirptos.
-    sites = fetch_sites(day)
+    sites = fetch_sites(day) + fetch_collected(day)
     old = shown_before(day)
     out, seen2 = [], set()
     for it in sites + montel + energy:
@@ -477,8 +538,8 @@ def generate_json(news: list[dict], date_lt: str) -> dict:
         for i, it in enumerate(cand)
     )
     prompt = f"""Tu esi MB Enerconsult energetikos rinkos analitikas. Šiandien {date_lt}.
-Pateikiu naujienų sąrašą iš Lietuvos portalų RSS srautų, institucijų svetainių (šaltinis „Litgrid“, „EPSO-G“, „ILTE“)
-ir Montel News (angliškai).
+Pateikiu naujienų sąrašą iš Lietuvos portalų RSS srautų ir institucijų svetainių (šaltiniai Litgrid, EPSO-G, ILTE, ESO, VERT,
+Energetikos ministerija, APVA).
 
 Atrink iki 8 svarbiausių energetikos naujienų rytinei ataskaitai Lietuvos energetikos verslui
 (elektra, saulė, vėjas, kaupikliai, tinklai, reguliavimas, kainos, dujos, nafta).
@@ -486,16 +547,17 @@ Nesusijusias naujienas praleisk. Šilumos ūkio naujienų (centralizuotas šildy
 biokuras šilumai, pastatų šildymas) neįtrauk, nebent jos tiesiogiai susijusios su elektra (kogeneracija,
 šilumos siurbliai, elektrodiniai katilai, kaupimas).
 Svarbios ir energetikos bendrovių bei institucijų naujienos: vadovų
-pasikeitimai, strateginiai sprendimai, finansiniai rezultatai, investicijos („Ignitis grupė“, ESO, „Litgrid“,
-EPSO-G, „Amber Grid“, „KN Energies“, „Orlen Lietuva“, VERT, Energetikos ministerija ir pan.).
+pasikeitimai, strateginiai sprendimai, finansiniai rezultatai, investicijos (Ignitis grupė, ESO, Litgrid,
+EPSO-G, Amber Grid, KN Energies, Orlen Lietuva, VERT, Energetikos ministerija ir pan.).
 Pirminių šaltinių pranešimai skaitytojui ypač svarbūs: perdavimo tinklo plėtra ir rekonstrukcijos, lankstumo ir
-balansavimo rinka, pralaidumai, prijungimo sąlygos, rinkos apžvalgos. „Litgrid“ savaitės rinkos apžvalgą (kaip per
+balansavimo rinka, pralaidumai, prijungimo sąlygos ir metodikos, viešosios konsultacijos, suderintos tinklų investicijos,
+įstatymų pakeitimai, rinkos apžvalgos. Litgrid savaitės rinkos apžvalgą (kaip per
 savaitę keitėsi elektros kaina, poreikis ir gamyba) įtrauk visada, kai ji yra sąraše, ir santraukoje pasakyk, kiek
 keitėsi kaina ir dėl ko. Jei ta pati žinia yra ir portale, ir institucijos svetainėje, rinkis institucijos pranešimą.
+VERT ir APVA skelbia ir vandens, šilumos, atliekų bei aplinkos naujienas – jų neįtrauk; buitiniams vartotojams skirtų
+priminimų ir patarimų (deklaruoti rodmenis, taupyti elektrą ir pan.) taip pat neįtrauk.
 Finansavimo naujienas (ILTE ir pan.) įtrauk tik tada, kai jos apie energetikos ar infrastruktūros projektų ir
 investicinių fondų finansavimą; žemės ūkio, būsto ir kitų sričių – ne.
-Montel straipsniuose „Baltic“ kartais reiškia tik Baltijos jūrą –
-tokius praleisk, jei nėra ryšio su Lietuva ar Baltijos šalimis.
 Pageidaujama apimtis: apie 70 % Lietuva, 15 % kaimynai, 10 % Europa, 5 % pasaulis;
 energetikoje apie 70 % elektra, 30 % iškastinis kuras. Jei tinkamų naujienų mažiau – pateik mažiau.
 Ta pati tema neturi kartotis.
@@ -512,6 +574,8 @@ Vieną naujieną pažymėk kaip svarbiausią laukelyje "svarbiausia" (jos nr).
 
 Rašyba: lietuviški skaičiai (dešimtainis kablelis, tarpas prieš %), jokio teksto didžiosiomis
 raidėmis, prieš vienintelį jungtuką „ir“ kablelio nedėk. Kabutėms tekste naudok tik „ ir “.
+Įmonių, institucijų, projektų ir produktų pavadinimų į kabutes nedėk, net jei šaltinyje jie kabutėse:
+rašyk Litgrid, Ignitis grupė, Amber Grid, Harmony Link – ne „Litgrid“, „Ignitis grupė“.
 
 Rezultatą pateik vieną kartą iškviesdamas įrankį pateikti_naujienas. Jei įrankio panaudoti
 negali, grąžink tik JSON be paaiškinimų, pvz.:
@@ -533,8 +597,8 @@ NAUJIENOS:
             top = len(items)
         items.append({
             "regionas": reg,
-            "pavadinimas": row["pavadinimas"].strip(),
-            "santrauka": row["santrauka"].strip(),
+            "pavadinimas": unquote_names(row["pavadinimas"].strip()),
+            "santrauka": unquote_names(row["santrauka"].strip()),
             "svarba": row.get("svarba") if row.get("svarba") in ("didelė", "vidutinė", "maža") else None,
             "šaltinis": src["source"],
             "nuoroda": src.get("link") or None,
