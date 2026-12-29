@@ -254,7 +254,7 @@ def zurnalas(day: str, lang: str, weekly: bool, res: dict) -> None:
         with open(path, "a", encoding="utf-8") as f:
             f.write(json.dumps({"data": day, "laikas": datetime.now(LT).strftime("%H:%M"), "kalba": lang, "savaitė": weekly, "rezultatas": keep},
                                ensure_ascii=False) + "\n")
-    except OSError:
+    except Exception:                 # noqa: BLE001 – žurnalas niekada neturi sutrikdyti siuntimo
         pass
 
 
