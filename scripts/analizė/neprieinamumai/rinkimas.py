@@ -221,8 +221,15 @@ def fetch_window(zone: str, typ: str, a: datetime, b: datetime, status, out_dir:
     return rows
 
 
-def fetch_versions(zone: str, typ: str, mrid: str) -> tuple[list[list], str]:
-    content, st = get({"documentType": typ, "biddingZone_Domain": EIC[zone], "mRID": mrid})
+VSTAT = {"n": 0}
+
+
+def fetch_versions(zone: str, typ: str, mrid: str, p0: datetime, p1: datetime) -> tuple[list[list], str]:
+    # API reikalauja laikotarpio ir su mRID; imamas pranešimo laikotarpis (ne ilgesnis nei 360 d.)
+    a = p0.replace(minute=0)
+    b = min(p1 + timedelta(hours=1), a + timedelta(days=360)).replace(minute=0)
+    content, st = get({"documentType": typ, "biddingZone_Domain": EIC[zone], "mRID": mrid,
+                       "periodStart": a.strftime("%Y%m%d%H%M"), "periodEnd": b.strftime("%Y%m%d%H%M")})
     if content is None:
         return [], st
     try:
@@ -232,7 +239,12 @@ def fetch_versions(zone: str, typ: str, mrid: str) -> tuple[list[list], str]:
     rows = []
     for n in z.namelist():
         rows += parse(z.read(n), zone, "versijos")
-    return rows, "ok"
+    with _lock:
+        VSTAT["n"] += 1
+        k = VSTAT["n"]
+    if k <= 8:
+        log(f"  versijų užklausa {typ} {zone}: failų {len(z.namelist())}, versijos {sorted({r[3] for r in rows})}, mrid sutampa {all(r[2] == mrid for r in rows)}")
+    return [r for r in rows if r[2] == mrid], "ok"
 
 
 def arg(name: str, default: str) -> str:
@@ -252,7 +264,7 @@ def main() -> None:
     t0 = time.time()
     jobs = [(z, t, x, y, s) for z in zones for t in TYPES for x, y in months(a, b) for s in STATUSES]
     rows: list[list] = []
-    with ThreadPoolExecutor(max_workers=4) as ex:
+    with ThreadPoolExecutor(max_workers=8) as ex:
         for z, t, x, s, got in ex.map(lambda j: (j[0], j[1], j[2], j[4], fetch_window(*j, out_dir)), jobs):
             rows += got
     # tas pats pranešimas grįžta keliuose mėnesių languose – paliekama po vieną (mrid, versija, būsenos šaltinis nesvarbus)
@@ -281,12 +293,12 @@ def main() -> None:
             rev = 1
         p0, p1 = pdt(r[14]), pdt(r[15])
         if rev > 1 and p0 and p1 and p1 > v_from and p0 < v_to:
-            need[(r[1], r[0], r[2])] = rev
+            need[(r[1], r[0], r[2])] = (p0, p1)
     need_l = sorted(need)[:8000]
     log(f"Versijų istorija: pranešimų {len(need)} (imama {len(need_l)})")
     t1, okc, bad = time.time(), 0, {}
-    with ThreadPoolExecutor(max_workers=4) as ex:
-        for (z, t, m), (got, st) in zip(need_l, ex.map(lambda k: fetch_versions(*k), need_l)):
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for (z, t, m), (got, st) in zip(need_l, ex.map(lambda k: fetch_versions(*k, *need[k]), need_l)):
             if st == "ok":
                 okc += 1
                 rows += got

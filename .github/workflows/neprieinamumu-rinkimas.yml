@@ -18,7 +18,7 @@ permissions:
 jobs:
   rinkimas:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 175
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -29,7 +29,7 @@ jobs:
         env:
           ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}
         run: |
-          python scripts/analizė/neprieinamumai/rinkimas.py --nuo 2026-11-25 --iki 2026-12-08 --versijos-nuo 2026-11-30 --versijos-iki 2026-12-03 --out /tmp/neprieinamumai
+          python scripts/analizė/neprieinamumai/rinkimas.py --nuo 2025-01-01 --iki 2027-01-12 --versijos-nuo 2026-11-01 --versijos-iki 2026-12-29 --out /tmp/neprieinamumai
           sed -i -E 's/securityToken=[^& )]+/securityToken=***/g' /tmp/neprieinamumai/žurnalas.txt || true
           tail -n 40 /tmp/neprieinamumai/žurnalas.txt
       - name: Užšifruoti ir išsaugoti šakoje
