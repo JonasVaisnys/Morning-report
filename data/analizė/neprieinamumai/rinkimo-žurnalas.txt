@@ -1,16 +1,24 @@
-Langai: užklausų 74, pranešimų (mrid+versija) 708, eilučių 742, 263 s
-  A80 LT: pranešimų 11, būsenos A09 3, aktyvus 8
-  A77 LT: pranešimų 0, būsenos 
-  A80 LV: pranešimų 0, būsenos 
-  A77 LV: pranešimų 2, būsenos aktyvus 2
-  A80 EE: pranešimų 3, būsenos A13 1, aktyvus 2
+Langai: užklausų 1005, pranešimų (mrid+versija) 22962, eilučių 23767, 1778 s
+  A80 LT: pranešimų 103, būsenos A09 16, A13 1, aktyvus 86
+  A77 LT: pranešimų 5, būsenos A09 1, aktyvus 4
+  A80 LV: pranešimų 12, būsenos aktyvus 12
+  A77 LV: pranešimų 37, būsenos A09 2, aktyvus 35
+  A80 EE: pranešimų 149, būsenos A09 4, A13 2, aktyvus 143
   A77 EE: pranešimų 0, būsenos 
-  A80 FI: pranešimų 11, būsenos aktyvus 11
-  A77 FI: pranešimų 3, būsenos aktyvus 3
-  A80 SE4: pranešimų 2, būsenos A09 1, aktyvus 1
-  A77 SE4: pranešimų 1, būsenos aktyvus 1
-  A80 PL: pranešimų 675, būsenos A09 111, A13 9, aktyvus 555
-  A77 PL: pranešimų 0, būsenos 
-Versijų istorija: pranešimų 116 (imama 116)
-Versijų istorija: pavyko 0, nepavyko 116 {'klaida:HTTP 400 Mandatory parameter PeriodStart is missing.': 116}, 345 s, iš viso užklausų 190
-Įrašyta eilučių 742; pranešimų versijų 708
+  A80 FI: pranešimų 164, būsenos A09 6, aktyvus 158
+  A77 FI: pranešimų 258, būsenos A09 10, A13 1, aktyvus 247
+  A80 SE4: pranešimų 36, būsenos A09 3, aktyvus 33
+  A77 SE4: pranešimų 34, būsenos A09 5, A13 1, aktyvus 28
+  A80 PL: pranešimų 21037, būsenos A09 2684, A13 252, aktyvus 18101
+  A77 PL: pranešimų 1127, būsenos A09 495, A13 344, aktyvus 288
+Versijų istorija: pranešimų 1182 (imama 1182)
+  versijų užklausa A80 EE: failų 1, versijos ['1'], mrid sutampa True
+  versijų užklausa A80 EE: failų 2, versijos ['1', '2'], mrid sutampa True
+  versijų užklausa A80 EE: failų 3, versijos ['1', '2', '3'], mrid sutampa True
+  versijų užklausa A80 EE: failų 1, versijos ['1'], mrid sutampa True
+  versijų užklausa A80 EE: failų 5, versijos ['1', '2', '3', '4', '5'], mrid sutampa True
+  versijų užklausa A77 FI: failų 2, versijos ['1', '2'], mrid sutampa True
+  versijų užklausa A77 FI: failų 2, versijos ['1', '2'], mrid sutampa True
+  versijų užklausa A80 EE: failų 2, versijos ['1', '2'], mrid sutampa True
+Versijų istorija: pavyko 1182, nepavyko 0 {}, 2172 s, iš viso užklausų 2217
+Įrašyta eilučių 25689; pranešimų versijų 24509
