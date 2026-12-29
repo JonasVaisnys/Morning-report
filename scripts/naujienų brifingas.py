@@ -468,7 +468,8 @@ def generate_json(news: list[dict], date_lt: str) -> dict:
         return out
     cand = news[:150]
     block = "\n".join(
-        f"[{i+1}] [{it['source']} · {it.get('date', '')}] {it['title']}\n    {it['desc'][:300]}"
+        # institucijų pranešimų įžanga ilgesnė (iki 500 simbolių) – joje būna rinkos apžvalgos skaičiai
+        f"[{i+1}] [{it['source']} · {it.get('date', '')}] {it['title']}\n    {it['desc'][:500 if it.get('site') else 300]}"
         for i, it in enumerate(cand)
     )
     prompt = f"""Tu esi MB Enerconsult energetikos rinkos analitikas. Šiandien {date_lt}.

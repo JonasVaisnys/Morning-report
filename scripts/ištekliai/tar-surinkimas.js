@@ -126,7 +126,10 @@ window.__tar = { "būsena": "vyksta", "šaltinis": SALTINIS, "pradėta": new Dat
   try {
     if (SALTINIS === "e-tar") {
       const hidden = R["nerodyti_sričių"] || [];
-      const want = aktai.filter(a => a.tar_kodas && !hidden.includes(a.sritis)).slice(-24);  // naujausi – sąrašo gale
+      // TURI (neprivaloma) – aktų kodai, kuriems eilutė „apie ką“ jau sukurta iš teksto: jų ištraukų nebereikia,
+      // todėl kasdien perrašomos tik naujų aktų ištraukos (konstantą išspausdina „tar-įrašymas.py --turi“)
+      const turi = (typeof TURI !== "undefined" && Array.isArray(TURI)) ? TURI : [];
+      const want = aktai.filter(a => a.tar_kodas && !hidden.includes(a.sritis) && !turi.includes(a.tar_kodas)).slice(-16);  // naujausi – sąrašo gale
       const t0 = Date.now();
       for (const a of want) {
         if (Date.now() - t0 > 40000) break;

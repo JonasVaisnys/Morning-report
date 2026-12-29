@@ -95,6 +95,8 @@ Taisyklės:
 - Rašyk tik tai, kas yra pateiktame pavadinime, laukuose ar teksto ištraukoje. Nieko nespėliok ir nepridėk žinių iš kitur.
 - Pasakyk esmę: kas nustatoma, keičiama, tvirtinama ar skiriama ir kam tai taikoma. Ilgo pavadinimo neperrašinėk – iš jo paimk tai, kas svarbiausia (vietovę, objektą, sritį).
 - Jei iš turimos informacijos esmės nustatyti negalima, parašyk tik tiek, kiek žinoma (pvz. „Keičiamas Energetikos įstatymo 19-3 straipsnis“).
+- Rašyk paprasta kalba, kaip trumpai pasakytum kolegai. Straipsnių, dalių ir punktų numerių, įsakymų numerių ir jų datų nerašyk; keičiamo dokumento pavadinimą (įstatymo, taisyklių, reglamento, plano) palik.
+- Įsigaliojimo datos nerašyk – ji ataskaitoje rodoma atskirai. Kitas datas ir skaičius (kainas, sumas, terminus) rašyk tik tada, kai jie yra esmė.
 - Be įvadinių žodžių („Šis aktas…“, „Dėl…“), be vertinimų, be taško pabaigoje. Pirmoji raidė didžioji, toliau – įprasta rašyba; jokio teksto vien didžiosiomis raidėmis.
 - Įmonių ir institucijų pavadinimų į kabutes nedėk. Lietuviški skaičiai: dešimtainis kablelis, tarpas prieš %.
 - Prieš vienintelį jungtuką „ir“ kablelio nedėk.

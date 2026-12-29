@@ -27,7 +27,8 @@ lauke `šaltinis` įrašoma, iš kur paimta. data.gov.lt teisės aktų rinkinys 
    (`savaitės ataskaita.py` ima tik šį failą).
    Jei esamo `data/šaltiniai/tar.json` laukas `iki` jau lygus D ir `surinkta` yra šios dienos (D, Vilniaus laiku), šį skyrių praleisti.
 2. Skriptas: `const R = ` + `scripts/ištekliai/teisės-aktų-atranka.json` turinys + `;`, `const NUO = "…";`, `const IKI = "…";`,
-   `const SALTINIS = "data.gov.lt";` (arba `"e-tar"`) ir po jų visas `scripts/ištekliai/tar-surinkimas.js` turinys.
+   `const SALTINIS = "data.gov.lt";` (arba `"e-tar"`), eilutė `const TURI = […];`, kurią išspausdina
+   `python3 "scripts/ištekliai/tar-įrašymas.py" --turi` (aktai, kurių teksto ištraukų nebereikia; nuo 2026-12-29), ir po jų visas `scripts/ištekliai/tar-surinkimas.js` turinys.
 3. **Bandymas A – data.gov.lt.** Kortelėje atidaryti `https://get.data.gov.lt/`, vykdyti skriptą su `SALTINIS = "data.gov.lt"` per `javascript_tool`.
    Skriptas iškart grąžina „paleista“ ir dirba fone. Būseną tikrinti kas ~10 s trumpu kvietimu `JSON.stringify(window.__tar)`
    (ilgo kvietimo nelaukti: po 45 s jis nutrūksta ir kortelė „užšąla“). Skriptas pats nutraukia užklausą po 150 s.

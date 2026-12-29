@@ -11,6 +11,10 @@ Kitaip failas nekeičiamas ir grąžinamas klaidos kodas 1.
 Nuo 2026-12-29 po JSON tekste gali būti žymė =====TEKSTAI===== ir aktų teksto ištraukos („<TAR kodas> >>> <ištrauka>“).
 Jos įrašomos į data/šaltiniai/tar-tekstai.json (šalia tar.json) be kontrolinės sumos: tai tik medžiaga eilutei „apie ką“
 („teisės aktų aprašai.py“), todėl netikslumas ar klaida čia tar.json įrašymo nestabdo.
+
+  python3 "scripts/ištekliai/tar-įrašymas.py" --turi [data/šaltiniai/aktų-aprašai.json]
+išspausdina eilutę `const TURI = [...];` – aktų kodus, kuriems eilutė „apie ką“ jau sukurta iš teksto (ne vien iš pavadinimo).
+Ji dedama į surinkimo skriptą, kad tų aktų ištraukos nebūtų renkamos ir perrašinėjamos iš naujo.
 """
 import hashlib
 import json
@@ -54,7 +58,20 @@ def tekstai(extra: str, obj: dict, out: str) -> None:
         print(f"[tar-įrašymas] Teksto ištraukos neįrašytos: {e}", file=sys.stderr)
 
 
+def turi(path: str) -> None:
+    try:
+        ap = json.load(open(path, encoding="utf-8")).get("aprašai") or {}
+        kodai = sorted(k for k, v in ap.items() if isinstance(v, dict) and v.get("apie") and v.get("iš") != "pavadinimas")
+    except (OSError, ValueError, AttributeError):
+        kodai = []
+    print("const TURI = " + json.dumps(kodai) + ";")
+
+
 def main() -> None:
+    if "--turi" in sys.argv:
+        rest = [a for a in sys.argv[1:] if a != "--turi"]
+        turi(rest[0] if rest else "data/šaltiniai/aktų-aprašai.json")
+        return
     args = [a for a in sys.argv[1:] if a != "--i"]
     out = "data/šaltiniai/tar.json"
     if "--i" in sys.argv:
@@ -77,9 +94,14 @@ def main() -> None:
     if a < 0 or b <= a:
         klaida("tekste nerasta JSON")
     try:
-        obj = json.loads(text[a:b + 1])
-    except ValueError as e:
-        klaida(f"JSON sugadintas: {e}")
+        # pirmas pilnas JSON objektas; kas po jo (ištraukos be žymės, įrankio prierašai) – JSON nebepriklauso
+        obj, end = json.JSONDecoder().raw_decode(text, a)
+        extra = extra or text[end:]
+    except ValueError:
+        try:
+            obj = json.loads(text[a:b + 1])
+        except ValueError as e:
+            klaida(f"JSON sugadintas: {e}")
     if not isinstance(obj, dict) or not isinstance(obj.get("aktai"), list):
         klaida("JSON be lauko „aktai“")
     for k in ("nuo", "iki", "viso"):
