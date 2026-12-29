@@ -29,7 +29,7 @@ jobs:
         env:
           ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}
         run: |
-          python scripts/analizė/neprieinamumai/rinkimas.py --nuo 2025-01-01 --iki 2027-01-12 --versijos-nuo 2026-11-01 --versijos-iki 2026-12-29 --out /tmp/neprieinamumai
+          python scripts/analizė/neprieinamumai/rinkimas.py --nuo 2022-01-01 --iki 2025-01-01 --versijos-nuo 2022-01-01 --versijos-iki 2022-01-01 --out /tmp/neprieinamumai
           sed -i -E 's/securityToken=[^& )]+/securityToken=***/g' /tmp/neprieinamumai/žurnalas.txt || true
           tail -n 40 /tmp/neprieinamumai/žurnalas.txt
       - name: Užšifruoti ir išsaugoti šakoje
@@ -39,12 +39,12 @@ jobs:
           mkdir -p "$OUT"
           cd /tmp && tar czf npr.tgz neprieinamumai && cd -
           openssl rand -hex 32 > /tmp/k.txt
-          openssl enc -aes-256-cbc -pbkdf2 -salt -in /tmp/npr.tgz -out "$OUT/pranešimai.tgz.enc" -pass file:/tmp/k.txt
-          openssl pkeyutl -encrypt -pubin -inkey "scripts/analizė/neprieinamumai/viešas-raktas.pem" -pkeyopt rsa_padding_mode:oaep -in /tmp/k.txt -out "$OUT/raktas.enc"
-          cp /tmp/neprieinamumai/žurnalas.txt "$OUT/rinkimo-žurnalas.txt" || true
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in /tmp/npr.tgz -out "$OUT/pranešimai-2022-2024.tgz.enc" -pass file:/tmp/k.txt
+          openssl pkeyutl -encrypt -pubin -inkey "scripts/analizė/neprieinamumai/viešas-raktas.pem" -pkeyopt rsa_padding_mode:oaep -in /tmp/k.txt -out "$OUT/raktas-2022-2024.enc"
+          cp /tmp/neprieinamumai/žurnalas.txt "$OUT/rinkimo-žurnalas-2022-2024.txt" || true
           git config user.name "Morning Report Bot"
           git config user.email "bot@enerconsult.lt"
           git add "$OUT"
-          git diff --cached --quiet || git commit -q -m "Neprieinamumų vertinimas: surinkti pranešimai (užšifruota) ir žurnalas"
+          git diff --cached --quiet || git commit -q -m "Neprieinamumų vertinimas: 2022–2024 m. pranešimai sezono lygiui (užšifruota) ir žurnalas"
           git pull -q --rebase origin ${{ github.ref_name }} || true
           git push -q origin HEAD:${{ github.ref_name }}
