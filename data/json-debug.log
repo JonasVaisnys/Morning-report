@@ -1,27 +1,20 @@
-Renku duomenis: 2026-12-28 (pirmadienis)...
+Renku duomenis: 2026-12-29 (antradienis)...
   → Kainos...
     LT (ENTSO-E)... 24 val.
-    LV (ENTSO-E)...   ⚠ A44 10YLV-1001A0: HTTP 599
-    Atsakymas: {"uuAppErrorMap":{"uu-gateway-router/connectTimeout":{"id":"23e8a81dd6e44fb12ec59131f527bb5e","timestamp":"2026-12-28T03:31:36.641Z","type":"error","message":"Unable to access service within time limit."}}}
-1 val.
+    LV (ENTSO-E)... 24 val.
     PL (ENTSO-E)... 24 val.
     SE4 (ENTSO-E)... 24 val.
-    Elering fallback... LT→24 val., LV→24 val.
-    LT/LV kainos vienodos → sujungta
+    LT ≠ LV → rodoma atskirai
   → Tarpsisteminiai srautai...
-    LT→SE4...   ⚠ A11 10Y1001A1001: HTTP 599
-    Atsakymas: {"uuAppErrorMap":{"uu-gateway-router/connectTimeout":{"id":"8710bbf45d2ed465620f7833cd30e4a5","timestamp":"2026-12-28T03:34:13.958Z","type":"error","message":"Unable to access service within time limit."}}}
-5 val.
+    LT→SE4... 6 val.
     SE4→LT... 6 val.
-    LT→PL...   ⚠ A11 10YPL-AREA--: HTTP 527
-    Atsakymas: {"uuAppErrorMap":{"uu-gateway-router/interruptedConnection":{"id":"51adf49e32123ec02a49cb74302117a1","timestamp":"2026-12-28T03:35:33.086Z","type":"error","message":"Unexpected interruption of server connection."}}}
-  ⚠ A11 10YPL-AREA--: HTTP 527
-    Atsakymas: {"uuAppErrorMap":{"uu-gateway-router/interruptedConnection":{"id":"963b963a4de4f6aa893602edf9588bdf","timestamp":"2026-12-28T03:35:46.924Z","type":"error","message":"Unexpected interruption of server connection."}}}
-0 val.
+    LT→PL...   ⚠ A11 10YPL-AREA--: HTTP 599
+    Atsakymas: {"uuAppErrorMap":{"uu-gateway-router/connectTimeout":{"id":"75808829ebd52b5f318d7eb2d80f097e","timestamp":"2026-12-29T03:33:52.879Z","type":"error","message":"Unable to access service within time limit."}}}
+1 val.
     PL→LT... 6 val.
     LT→LV... 5 val.
-    LV→LT... 6 val.
+    LV→LT... 5 val.
   → LT vartojimas/gamyba...
-    Vartojimas... 6 val.
-    Gamyba pagal tipą... 6 val.
+    Vartojimas... 5 val.
+    Gamyba pagal tipą... 5 val.
   → Analizė...
