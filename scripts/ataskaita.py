@@ -1519,8 +1519,23 @@ DAILY_SLOW = False      # teisės aktų ir paramų sąrašai kasdieniame laiške
 # teisės aktų sąraše reikėtų palikti tik naujus (pagal paskelbta_tar), kitaip kasdien kartotųsi visos savaitės aktai.
 
 
+NEW_CALLS_MAX = 4        # jei „naujų“ kvietimų tą dieną daugiau – būsenos failas greičiausiai perrašytas iš naujo, ne tikros naujienos
+
+
+def new_call(x: dict, iso: str) -> bool:
+    """Kvietimas ar priemonė, rytinio surinkimo pirmą kartą pamatyta šiandien (paramos-būsena.json, laukas „pirmą_kartą“)."""
+    return (x.get("pirmą_kartą") or "")[:10] == iso and x.get("būklė") in ("paskelbtas", "planuojamas")
+
+
+def new_calls_ok(g: dict, iso: str) -> bool:
+    """Ar šiandien pirmą kartą pamatytus kvietimus skelbti kaip naujus (Jono pastaba 2026-12-29: apie naują ILTE priemonę
+    ataskaitoje nebuvo nė žodžio – iki tol nauji kvietimai būdavo tik pirmadienio savaitės apžvalgoje)."""
+    n = sum(1 for x in (g.get("kvietimai") or []) if isinstance(x, dict) and new_call(x, iso))
+    return 0 < n <= NEW_CALLS_MAX and (g.get("atnaujinta") or "")[:10] == iso
+
+
 def today_entries(inp: Inputs) -> list[dict]:
-    """Kas vyksta šiandien ar rytoj: paramų terminai ir pradžios, teisės aktų įsigaliojimas.
+    """Kas vyksta šiandien ar rytoj: paramų terminai ir pradžios, nauji kvietimai, teisės aktų įsigaliojimas.
     Įrašas: rūšis („parama“ / „aktas“), įvadas, pavadinimas, institucija, nuoroda (kvietimas ar e-TAR)."""
     if getattr(inp, "_today", None) is not None:
         return inp._today
@@ -1533,6 +1548,7 @@ def today_entries(inp: Inputs) -> list[dict]:
     g = load(os.path.join(base, "šaltiniai", "paramos-būsena.json")) or {}
     t = load(os.path.join(base, "šaltiniai", "tar.json")) or {}
     out = []
+    announce = new_calls_ok(g, iso)
     for x in g.get("kvietimai") or []:
         if not grant_relevant(x):
             continue
@@ -1540,16 +1556,20 @@ def today_entries(inp: Inputs) -> list[dict]:
               "institucija": x.get("institucija") or "", "nuoroda": x.get("nuoroda") if https(x.get("nuoroda")) else None}
         end, start = (x.get("pabaiga") or "")[:10], (x.get("pradžia") or "")[:10]
         if x.get("būklė") == "paskelbtas" and end == iso:
-            out.append(dict(it, įvadas="Šiandien baigiasi paraiškų priėmimas"))
+            out.append(dict(it, įvadas="Šiandien baigiasi paraiškų priėmimas", eilė=0))
         elif x.get("būklė") == "paskelbtas" and end == tom:
-            out.append(dict(it, įvadas="Rytoj baigiasi paraiškų priėmimas"))
+            out.append(dict(it, įvadas="Rytoj baigiasi paraiškų priėmimas", eilė=3))
         if start == iso:
-            out.append(dict(it, įvadas="Šiandien prasideda paraiškų priėmimas"))
+            out.append(dict(it, įvadas="Šiandien prasideda paraiškų priėmimas", eilė=2))
+        elif announce and new_call(x, iso) and end not in (iso, tom):
+            out.append(dict(it, įvadas="Naujas kvietimas" if x.get("būklė") == "paskelbtas" else "Naujas planuojamas kvietimas", eilė=1))
     for a in t.get("aktai") or []:
         if (a.get("isigalioja") or "")[:10] == iso and act_relevant(a):
             out.append({"rūšis": "aktas", "įvadas": "Šiandien įsigalioja", "pavadinimas": (a.get("pavadinimas") or "").rstrip("."),
                         "apie": act_about(a, base),          # viena eilutė, apie ką aktas – rodoma vietoje ilgo pavadinimo
                         "institucija": "", "nuoroda": a.get("nuoroda") if https(a.get("nuoroda")) else None})
+    # tvarka: šiandien besibaigiantys kvietimai, nauji kvietimai, šiandien prasidedantys, rytoj besibaigiantys, teisės aktai
+    out.sort(key=lambda x: x.get("eilė", 5))
     inp._today = out
     return out
 
@@ -1593,7 +1613,8 @@ def today_overview(inp: Inputs) -> str:
         return en().today_overview(inp)
     it = today_items(inp)
     n = len(it) - 1
-    return it[0] + (f" Dar {n} {plural(n, 'terminas', 'terminai', 'terminų')} – žemiau." if n > 0 else "")
+    # „įrašas“, ne „terminas“: tarp jų – ir įsigaliojantys teisės aktai, ir nauji kvietimai
+    return it[0] + (f" Dar {n} {plural(n, 'įrašas', 'įrašai', 'įrašų')} – žemiau." if n > 0 else "")
 
 
 def block_today(inp: Inputs) -> str:
@@ -1605,7 +1626,7 @@ def block_today(inp: Inputs) -> str:
     # kvietimo ar teisės akto pavadinimas – nuoroda į šaltinį (Jono užduotis 2026-12-20)
     li = "\n".join(f'<p class="mr-text">{"– " if len(it) > 1 else ""}{today_html(x)}</p>' for x in it)
     return (f'<section class="mr-block" id="mr-siandien">\n<h2 class="mr-h">{tr("Šiandien", "Today")}</h2>\n<p class="mr-sub">'
-            + tr("Paramų terminai ir teisės aktų įsigaliojimas", "Grant deadlines and legislation taking effect")
+            + tr("Paramų terminai, nauji kvietimai ir teisės aktų įsigaliojimas", "Grant deadlines, new calls and legislation taking effect")
             + f'</p>\n{li}\n</section>')
 
 
