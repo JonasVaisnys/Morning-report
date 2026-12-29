@@ -185,7 +185,7 @@ def cache_candidates(day: date) -> list[str]:
     for a in t.get("aktai") or []:
         x = ap.get(a.get("tar_kodas") or "")
         if isinstance(x, dict) and x.get("apie"):
-            out.append(re.sub(r"\s+", " ", str(x["apie"])).strip().rstrip("."))
+            out.append(re.sub(r"\s+", " ", str(x["apie"])).strip())
     # savaitės apžvalgai: papildomos naujienos ir praėjusių dienų naujienos be angliškų laukų
     pn = load(os.path.join(DATA, "savaitė", "papildomos-naujienos.json")) or {}
     for n in pn.get("naujienos") or []:

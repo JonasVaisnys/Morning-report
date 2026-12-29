@@ -73,7 +73,9 @@ def clean(text: str) -> str:
     t = re.sub(r"\s+", " ", str(text or "")).strip()
     if len(t) > 1 and t[0] in "„\"“" and t[-1] in "“\"”" and t.count(t[0]) == 1:
         t = t[1:-1].strip()
-    return t.rstrip(".").strip()
+    if t.endswith(".") and not re.search(r"(?:^|[\s(])(?:m|d|str|p|d\.d|kt|pan|mln|mlrd|tūkst|proc|val|pvz|Nr|r)\.$", t):
+        t = t.rstrip(".").strip()                       # taškas po santrumpos („2022 m.“) paliekamas
+    return t
 
 
 def prompt_for(acts: list[dict], texts: dict) -> str:

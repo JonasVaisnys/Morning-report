@@ -55,12 +55,12 @@ lauke `šaltinis` įrašoma, iš kur paimta. data.gov.lt teisės aktų rinkinys 
 - APVA energetikos priemonės: https://apva.lrv.lt/lt/veiklos-sritys/projektu-finansavimas/energetika-1852/ ir naujienos https://apva.lrv.lt/lt/naujienos/ (kvietimų skelbimai per paskutines 7 d.)
 - ES investicijos, energetika: paskelbti https://esinvesticijos.lt/kvietimai?activity_scopes[]=67&status[]=45 ir planuojami https://esinvesticijos.lt/kvietimai?activity_scopes[]=67&status[]=44. CSV parsisiuntimas saugomas captcha – jo nenaudoti.
 - Lietuvos energetikos agentūra: https://www.ena.lt/kvietimai-teikti-paraiskas/ (saulės elektrinės sausumoje, kaupikliai, EV įkrovimo prieigos, katilų keitimas; kiekvienos priemonės puslapyje – „galiojantys kvietimai“ ir kito kvietimo data)
-- ILTE: https://ilte.lt/ (pradžios puslapio ir naujienų energetikos, AEI, renovacijos, energetikos bendrijų priemonės ir paskolos)
+- ILTE: https://ilte.lt/ ir naujienos https://ilte.lt/naujienos/47 (pradžios puslapio ir paskutinių 14 d. naujienų energetikos, AEI, renovacijos, energetikos bendrijų priemonės ir paskolos; taip pat investicinių ir infrastruktūros fondų priemonės – fondų valdytojų atrankos, kvietimai fondams – jei tarp finansuojamų sričių yra energetika)
 - Inovacijų agentūra: https://www.inovacijuagentura.lt/finansavimas/ (kvietimai energetikai, žaliajam kursui)
 - Energetikos ministerija: https://enmin.lrv.lt/lt/naujienos/ (planuojamos ar paskelbtos paramos priemonės per paskutines 7 d.)
 
 ### Kas įtraukiama
-Paramos, kompensacijos, kvietimai ir lengvatinės paskolos energetikai: AEI (saulė, vėjas, geoterminė), energijos kaupimas, elektros tinklai, EV ir įkrovimo infrastruktūra, katilų keitimas ir šiluma, energinis efektyvumas ir renovacija, biometanas ir vandenilis, pramonės dekarbonizacija. Visiems pareiškėjų tipams. Tik paskelbti (priimamos paraiškos) ir planuojami. Ne energetikos kvietimų (vandentvarka, socialinis būstas ir pan.) neįtraukti.
+Paramos, kompensacijos, kvietimai ir lengvatinės paskolos energetikai: AEI (saulė, vėjas, geoterminė), energijos kaupimas, elektros tinklai, EV ir įkrovimo infrastruktūra, katilų keitimas ir šiluma, energinis efektyvumas ir renovacija, biometanas ir vandenilis, pramonės dekarbonizacija. Taip pat investicinių fondų priemonės, tarp kurių finansuojamų sričių yra energetika (pvz. ILTE infrastruktūros fondų valdytojų atranka): pavadinime palikti priemonės vardą ir žodžius „infrastruktūros fondų“ ar „energetikos fondų“, pvz. „ILTE Infra Funds I – infrastruktūros fondų valdytojų atranka“ (Jono pastaba 2026-12-29). Visiems pareiškėjų tipams. Tik paskelbti (priimamos paraiškos) ir planuojami. Ne energetikos kvietimų (vandentvarka, socialinis būstas ir pan.) neįtraukti.
 
 ### Palyginimas su vakarykšte būsena
 `data/šaltiniai/paramos-būsena.json` – visų žinomų kvietimų sąrašas: `{"atnaujinta": D, "kvietimai": [{"raktas", "pavadinimas", "institucija", "būklė": "paskelbtas" | "planuojamas", "pradžia", "pabaiga", "suma", "pareiškėjai", "nuoroda", "pirmą_kartą": data}]}`. `raktas` – kvietimo numeris, jei yra, kitaip institucija + pavadinimas mažosiomis raidėmis.
@@ -75,7 +75,7 @@ Būsena ataskaitai:
 Jei būsenos failo dar nėra (pirmas paleidimas), visiems `be pokyčių`, išskyrus paskelbtus per paskutines 7 d. – jiems `nauja`.
 
 Svarba:
-- `didelė` – AEI, kaupimas, tinklai, pramonės dekarbonizacija juridiniams asmenims.
+- `didelė` – AEI, kaupimas, tinklai, pramonės dekarbonizacija juridiniams asmenims; energetikos ir infrastruktūros investicinių fondų priemonės.
 - `vidutinė` – EV ir įkrovimas, šiluma ir katilai, efektyvumas ir renovacija, biometanas, vandenilis, energetikos bendrijos.
 - `maža` – kita, taip pat priemonės tik fiziniams asmenims.
 - `kritinė` – `didelė`, kurios būsena `nauja` arba `baigiasi` per ≤ 7 d.

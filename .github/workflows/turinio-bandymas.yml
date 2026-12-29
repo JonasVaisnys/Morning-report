@@ -1,7 +1,9 @@
 name: Turinio pakeitimų bandymas
 
-# Bandymas šakoje „turinio-pataisos“: naujienų šaltiniai (Litgrid, EPSO-G, ILTE, LRT) ir teisės aktų aprašai su tikru Claude API.
-# Rezultatą įrašo į data/bandymai/ toje pačioje šakoje. Pagrindinės šakos, svetainės ir laiškų neliečia; Brevo nenaudoja.
+# Bandymas šakoje „turinio-pataisos“: tie patys žingsniai kaip rytinėje eigoje (naujienos su Litgrid, EPSO-G, ILTE ir LRT,
+# teisės aktai ir eilutė „apie ką“, vertimai, ataskaita lietuviškai ir angliškai, praėjusio pirmadienio savaitės apžvalga,
+# būsenos suvestinė) su tikru Claude API. Rezultatą įrašo tik į data/bandymai/ toje pačioje šakoje.
+# Pagrindinės šakos, svetainės ir laiškų neliečia; Brevo nenaudoja.
 
 on:
   push:
@@ -15,7 +17,9 @@ permissions:
 jobs:
   bandymas:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
+    env:
+      SIUNTIMO_ZURNALAS: data/siuntimo-žurnalas.jsonl
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,32 +27,87 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
+      - name: Data
+        run: |
+          echo "DATE=$(TZ=Europe/Vilnius date +%F)" >> "$GITHUB_ENV"
+          echo "MONDAY=$(TZ=Europe/Vilnius date -d 'last monday' +%F)" >> "$GITHUB_ENV"
+          rm -rf data/bandymai/rezultatas && mkdir -p data/bandymai/rezultatas
       - name: Naujienos
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
-          D=$(TZ=Europe/Vilnius date +%F)
-          timeout 420 python "scripts/naujienų brifingas.py" "$D" > /dev/null 2> data/bandymai/naujienų-debug.log || true
-          tail -n 40 data/bandymai/naujienų-debug.log
-          cp data/naujienos.json data/bandymai/naujienos.json
-          cp data/naujienų-šaltiniai.json data/bandymai/naujienų-šaltiniai.json
-          git checkout -- data/naujienos.json data/naujienų-brifingas.md 2>/dev/null || true
-          rm -f data/naujienų-šaltiniai.json
+          timeout 420 python "scripts/naujienų brifingas.py" "$DATE" > /dev/null 2> data/naujienų-debug.log || true
+          echo "--- naujienos ---"; tail -n 40 data/naujienų-debug.log
+      - name: Teisės aktai
+        run: |
+          python "scripts/teisės aktai.py" --json --data "$DATE" --is-failo data/šaltiniai/tar.json > data/teisės-aktai.json 2> data/teisės-aktai-debug.log || true
+          echo "--- teisės aktai ---"; tail -n 10 data/teisės-aktai-debug.log
       - name: Teisės aktų aprašai
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
-          D=$(TZ=Europe/Vilnius date +%F)
-          rm -rf /tmp/d2 && mkdir -p /tmp/d2/šaltiniai
-          cp data/šaltiniai/tar.json /tmp/d2/šaltiniai/
-          cp data/bandymai/tar-tekstai-bandymui.json /tmp/d2/šaltiniai/tar-tekstai.json
-          python "scripts/teisės aktų aprašai.py" "$D" --data-dir /tmp/d2 2> data/bandymai/aktų-aprašai-debug.log || true
-          cat data/bandymai/aktų-aprašai-debug.log
-          cp /tmp/d2/šaltiniai/aktų-aprašai.json data/bandymai/aktų-aprašai-bandymas.json 2>/dev/null || true
+          # du aktai iš talpyklos pašalinami, kad būtų patikrintas ir aprašų kūrimas (vienas – su teksto ištrauka, kitas – tik iš pavadinimo)
+          python - <<'PY'
+          import json
+          p = "data/šaltiniai/aktų-aprašai.json"
+          d = json.load(open(p, encoding="utf-8"))
+          for k in ("2026-20919", "2026-20997"):
+              d["aprašai"].pop(k, None)
+          json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          t = json.load(open("data/bandymai/tar-tekstai-bandymui.json", encoding="utf-8"))
+          json.dump({"tekstai": {k: v for k, v in t.get("tekstai", {}).items() if k == "2026-20919"}}, open("data/šaltiniai/tar-tekstai.json", "w", encoding="utf-8"), ensure_ascii=False)
+          PY
+          timeout 240 python "scripts/teisės aktų aprašai.py" "$DATE" 2> data/aktų-aprašai-debug.log || true
+          echo "--- teisės aktų aprašai ---"; tail -n 10 data/aktų-aprašai-debug.log
+      - name: Vertimai
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          timeout 300 python scripts/vertimai.py "$DATE" 2> data/vertimai-debug.log || true
+          echo "--- vertimai ---"; tail -n 20 data/vertimai-debug.log
+      - name: Savaitės apžvalga (praėjęs pirmadienis)
+        run: |
+          python "scripts/savaitės ataskaita.py" "$MONDAY" || echo "Savaitės apžvalgos pagaminti nepavyko." >&2
+          python "scripts/savaitės ataskaita.py" "$MONDAY" --kalba en || echo "Angliškos savaitės apžvalgos pagaminti nepavyko." >&2
+          R=data/bandymai/rezultatas
+          cp public/savaitė/laiskas.html $R/savaitė-laiškas.html || true
+          cp public/savaitė/skiltis.html $R/savaitė-skiltis.html || true
+          cp public/en/savaitė/laiskas.html $R/savaitė-laiškas-en.html || true
+          cp public/en/savaitė/skiltis.html $R/savaitė-skiltis-en.html || true
+          git checkout -- public data/archyvas 2>/dev/null || true
+      - name: Ataskaita
+        run: |
+          python scripts/ataskaita.py "$DATE"
+          python scripts/ataskaita.py "$DATE" --kalba en || echo "Angliškos ataskaitos pagaminti nepavyko." >&2
+          R=data/bandymai/rezultatas
+          cp public/laiskas.html $R/laiškas.html
+          cp public/skiltis.html $R/skiltis.html
+          cp public/tema.txt $R/tema.txt
+          cp public/en/laiskas.html $R/laiškas-en.html || true
+          cp public/en/skiltis.html $R/skiltis-en.html || true
+      - name: Būsenos suvestinė
+        if: ${{ !cancelled() }}
+        run: |
+          printf '%s\n' "{\"data\": \"$DATE\", \"laikas\": \"05:44\", \"kalba\": \"lt\", \"savaitė\": false, \"rezultatas\": {\"kampanija\": 0, \"suplanuota\": \"${DATE}T07:00:00+02:00\"}}" > "$SIUNTIMO_ZURNALAS"
+          python scripts/būsena.py "$DATE" || echo "Būsenos suvestinės parengti nepavyko." >&2
+          { echo '```'; cat data/būsena.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY" || true
+          R=data/bandymai/rezultatas
+          for f in būsena.json būsena.txt naujienos.json naujienų-šaltiniai.json naujienų-debug.log aktų-aprašai-debug.log vertimai-debug.log teisės-aktai-debug.log; do
+            if [ -e "data/$f" ]; then cp "data/$f" "$R/$f"; fi
+          done
+          cp data/šaltiniai/aktų-aprašai.json $R/aktų-aprašai.json || true
+          python - <<'PY'
+          import json
+          v = json.load(open("data/vertimai.json", encoding="utf-8"))
+          a = json.load(open("data/šaltiniai/aktų-aprašai.json", encoding="utf-8"))["aprašai"]
+          out = {x["apie"]: v.get(x["apie"]) for x in a.values()}
+          json.dump(out, open("data/bandymai/rezultatas/aprašų-vertimai.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          PY
       - name: Išsaugoti
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "Morning Report Bot"
           git config user.email "bot@enerconsult.lt"
           git add data/bandymai
-          git diff --cached --quiet || git commit -m "Turinio pakeitimų bandymo rezultatai"
+          git diff --cached --quiet || git commit -q -m "Turinio pakeitimų bandymo rezultatai"
           git push origin HEAD:${{ github.ref_name }}

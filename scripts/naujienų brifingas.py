@@ -58,7 +58,10 @@ SITES = [
     {"name": "EPSO-G",  "url": "https://epsog.lt/naujienos",       "kind": "cards", "lead": True, "all": True},
     {"name": "ILTE",    "url": "https://ilte.lt/naujienos/47",     "kind": "ilte",  "lead": False, "all": True},
 ]
-SITE_DAYS = 1            # institucijų pranešimai: paskelbti vakar ar šiandien (sąraše yra tik data, be laiko)
+# Institucijų pranešimai: paskelbti šiandien, vakar ar užvakar (sąraše yra tik data, be laiko). Dvi dienos, ne viena:
+# institucijos skelbia retai, o pranešimas, kurio vakar ataskaita neparodė (eiga nepavyko ar jis nebuvo atrinktas), dar gali
+# būti parodytas šiandien. Kartojimosi nėra – jau rodytos nuorodos atmetamos (shown_before).
+SITE_DAYS = 2
 SITE_LEADS = 4           # daugiausia tiek pranešimų puslapių vienam šaltiniui
 MONTHS_LT = {m: i for i, m in enumerate(("sausio", "vasario", "kovo", "balandžio", "gegužės", "birželio", "liepos", "rugpjūčio",
                                           "rugsėjo", "spalio", "lapkričio", "gruodžio"), 1)}
@@ -92,7 +95,8 @@ KEYWORD_WORDS = re.compile(r"\b(eso|vert|lea|ast|bess|sgd|skgd|co2|ppa|aei)\b", 
 def fetch_rss(name: str, url: str) -> list[dict]:
     headers = {
         "User-Agent": "Mozilla/5.0 (compatible; EnerconsultBot/1.0; +https://enerconsult.lt)",
-        "Accept":     "application/rss+xml, application/xml, application/atom+xml, text/xml;q=0.9",
+        "Accept":     "application/rss+xml, application/xml, application/atom+xml, text/xml;q=0.9, text/html;q=0.8, */*;q=0.5",
+        "Accept-Language": "lt,en;q=0.8",
     }
     try:
         req  = Request(url, headers=headers)
@@ -209,7 +213,7 @@ def parse_site(kind: str, base: str, page: str) -> list[dict]:
 
 
 def fetch_sites(today) -> list[dict]:
-    """Institucijų svetainių pranešimai, paskelbti per paskutines SITE_DAYS d. (vakar ir šiandien)."""
+    """Institucijų svetainių pranešimai, paskelbti per paskutines SITE_DAYS d."""
     import time
     items = []
     for site in SITES:
@@ -266,6 +270,7 @@ def fetch_montel() -> list[dict]:
     }
     cutoff = datetime.now(timezone.utc) - timedelta(days=MONTEL_DAYS)
     found: dict[str, dict] = {}
+    answered, errors = 0, []
 
     for q in MONTEL_QUERIES:
         url = f"https://montelnews.com/search?q={quote(q)}"
@@ -273,12 +278,15 @@ def fetch_montel() -> list[dict]:
             html_text = urlopen(Request(url, headers=headers), timeout=20).read().decode("utf-8", "replace")
         except Exception as exc:
             print(f"  ⚠  Montel ({q}): {exc}", file=sys.stderr)
+            errors.append(str(exc)[:60])
             continue
 
         matches = list(MONTEL_ITEM_RE.finditer(html_text))
         if not matches:
             print(f"  ⚠  Montel ({q}): paieškos rezultatų struktūra neatpažinta", file=sys.stderr)
+            errors.append("struktūra neatpažinta")
             continue
+        answered += 1
 
         fresh = 0
         for m in matches:
@@ -306,7 +314,8 @@ def fetch_montel() -> list[dict]:
 
     items = sorted(found.values(), key=lambda it: it["date"], reverse=True)
     print(f"  ✓ Montel iš viso: {len(items)}", file=sys.stderr)
-    SOURCE_STATUS.append({"šaltinis": "Montel News", "rasta": len(items), "klaida": None})
+    SOURCE_STATUS.append({"šaltinis": "Montel News", "rasta": len(items),
+                          "klaida": None if answered else "paieška neatsako: " + ", ".join(sorted(set(errors)))[:100]})
     return items
 
 

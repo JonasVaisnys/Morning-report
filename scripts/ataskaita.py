@@ -290,7 +290,20 @@ def act_about(a: dict, data_dir: str | None = None) -> str:
         d = load(os.path.join(base, "šaltiniai", "aktų-aprašai.json")) or {}
         _ACT_ABOUT[base] = d.get("aprašai") if isinstance(d, dict) and isinstance(d.get("aprašai"), dict) else {}
     x = _ACT_ABOUT[base].get(a.get("tar_kodas") or "")
-    return re.sub(r"\s+", " ", str(x.get("apie") or "")).strip().rstrip(".") if isinstance(x, dict) else ""
+    return re.sub(r"\s+", " ", str(x.get("apie") or "")).strip() if isinstance(x, dict) else ""
+
+
+def act_about_lang(a: dict, data_dir: str | None = None) -> str:
+    """Eilutė „apie ką“ ataskaitos kalba. Angliškai – iš vertimų talpyklos; jei vertimo dar nėra, o akto pavadinimas išverstas,
+    grąžinama tuščia – tada rodomas išverstas pavadinimas, ne lietuviška eilutė."""
+    t = act_about(a, data_dir)
+    if not t or LANG != "en":
+        return t
+    v = vertimas(t)
+    if v != t:
+        return v
+    title = (a.get("pavadinimas") or "").strip()
+    return "" if vertimas(title) != title or vertimas(title.rstrip(".")) != title.rstrip(".") else t
 
 
 def https(url) -> bool:
@@ -559,6 +572,39 @@ def adverse_sentences(inp: Inputs) -> list[str]:
     return out
 
 
+ORIGIN_MIN = 10.0         # €/MWh: sakinys apie kainos kilmę rodomas, kai kainų sutapimo dalis bent tokia (Jonui pritarus 2026-12-29)
+
+
+def origin_zones(inp: Inputs) -> list[tuple[str, int, float]]:
+    """Rinkos, su kuriomis Lietuvos kaina sutapo (rinkos situacija.py, laukas „kainos_kilmė“): [(zona, valandų, vid. kaina)],
+    daugiausia dvi, pagal valandų skaičių. Tuščia, kai kainų sutapimo dalis mažesnė nei ORIGIN_MIN arba duomenų nėra."""
+    s = inp.sit or {}
+    if abs(float((s.get("kaimynų_detalės") or {}).get("kainų_sutapimas") or 0)) < ORIGIN_MIN:
+        return []
+    zs = [(z, int(x.get("val") or 0), float(x.get("kaina") or 0)) for z, x in ((s.get("kainos_kilmė") or {}).get("zonos") or {}).items()
+          if z in ZN and isinstance(x, dict)]
+    zs = sorted([z for z in zs if z[1] >= 3], key=lambda t: -t[1])
+    return zs[:1] + [z for z in zs[1:2] if z[1] >= 6]          # antroji rinka minima tik tada, kai sutapo bent 6 val.
+
+
+def origin_sentences(inp: Inputs) -> list[str]:
+    """„23 valandas Lietuvos kaina sutapo su Suomijos (vidutiniškai 396 €/MWh).“ – kai kainą lėmė kaimynės rinkos kaina."""
+    if LANG == "en":
+        return en().origin_sentences(inp)
+    zs = origin_zones(inp)
+    if not zs:
+        return []
+    total = int(((inp.sit or {}).get("kainos_kilmė") or {}).get("paros_val") or 24)
+    def hrs(n):
+        return "visą parą" if n >= total else f"{n} {plural(n, 'valandą', 'valandas', 'valandų')}"
+    z, n, p = zs[0]
+    t = f"{cap(hrs(n))} Lietuvos kaina sutapo su {ZN[z][1]} (vidutiniškai {num(p, 0)}{NB}€/MWh)"
+    if len(zs) > 1:
+        z2, n2, p2 = zs[1]
+        t += f", {hrs(n2)} – su {ZN[z2][1]} ({num(p2, 0)}{NB}€/MWh)"
+    return [t + "."]
+
+
 def trade_sentences(inp: Inputs, with_number: bool) -> list[str]:
     """Jungtys ir kaimynai: kur eksportuojama ar importuojama visa jungties galia, kiek tai lemia kainą."""
     s = inp.sit
@@ -794,7 +840,7 @@ def energy_paragraphs(inp: Inputs) -> list[str]:
             P.append(f"Kainą {bit}{'mažina' if sign > 0 else 'kelia'} {reason(inp, f, -sign, intense=False)} ({sgn(v)}{NB}€/MWh): {fact(inp, f, -sign)}.")
             mentioned.add(f)
     out = [" ".join(P)]
-    t = trade_sentences(inp, with_number="kaimynai" not in mentioned)
+    t = origin_sentences(inp) + trade_sentences(inp, with_number="kaimynai" not in mentioned)
     if t:
         out.append(" ".join(t))
     sx = spike_sentences(inp)
@@ -1515,7 +1561,8 @@ def today_name(x: dict) -> str:
 
 def today_text(x: dict) -> str:
     inst = f" ({x['institucija']})" if x.get("institucija") else ""
-    return f"{x['įvadas']}: {today_name(x)}{inst}."
+    t = f"{x['įvadas']}: {today_name(x)}{inst}"
+    return t if t.endswith(".") else t + "."             # aprašas gali baigtis santrumpa („2022 m.“)
 
 
 def shorten(text: str, limit: int) -> str:
@@ -1533,7 +1580,7 @@ def today_html(x: dict, link_style: str = "", limit: int | None = None) -> str:
     if x.get("nuoroda"):
         name = f'<a href="{ea(clean_url(x["nuoroda"]))}"' + (f' style="{link_style}"' if link_style else "") + f">{name}</a>"
     inst = f" ({e(x['institucija'])})" if x.get("institucija") else ""
-    cut = bool(limit) and len(full) > limit and not inst       # po daugtaškio taško nebereikia
+    cut = (bool(limit) and len(full) > limit and not inst) or (full.endswith(".") and not inst)       # po daugtaškio ar santrumpos taško nebereikia
     return f"{e(x['įvadas'])}: {name}{inst}" + ("" if cut else ".")
 
 

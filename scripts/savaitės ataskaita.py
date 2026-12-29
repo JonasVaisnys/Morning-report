@@ -524,7 +524,8 @@ def essence_rows(w: Week, acts, acts_note, gr, news) -> list[tuple[str, str, str
     if acts:
         n = len(acts)
         rows.append((tr("Teisės aktai", "Legislation"), e(word_n(n, ("energetikai aktualus aktas", "energetikai aktualūs aktai", "energetikai aktualių aktų"),
-                                                                 ("energy-related act", "energy-related acts")) + f": {vert(acts[0].get('pavadinimas', '').rstrip('.'))}."),
+                                                                 ("energy-related act", "energy-related acts"))
+                                                          + f": {A.act_about_lang(acts[0], w.data_dir) or vert(acts[0].get('pavadinimas', '').rstrip('.'))}."),
                      "mr-savaites-aktai"))
     elif acts_note:
         rows.append((tr("Teisės aktai", "Legislation"), e(dot(acts_note)), "mr-savaites-aktai"))
@@ -719,9 +720,8 @@ def act_inst(a) -> str:
 
 
 def act_about(w: Week, a) -> str:
-    """Viena eilutė, apie ką aktas (data/šaltiniai/aktų-aprašai.json); angliškai – iš vertimų talpyklos."""
-    t = A.act_about(a, w.data_dir)
-    return vert(t) if t else ""
+    """Viena eilutė, apie ką aktas (data/šaltiniai/aktų-aprašai.json); angliškai – iš vertimų talpyklos (žr. A.act_about_lang)."""
+    return A.act_about_lang(a, w.data_dir)
 
 
 def mail_legal(w: Week, acts, note) -> str:

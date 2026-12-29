@@ -206,6 +206,22 @@ def adverse_sentences(inp) -> list[str]:
     return out
 
 
+def origin_sentences(inp) -> list[str]:
+    """Kaip ataskaita.origin_sentences: “For 23 hours the Lithuanian price matches the Finnish price (396 €/MWh on average).”"""
+    zs = A.origin_zones(inp)
+    if not zs:
+        return []
+    total = int(((inp.sit or {}).get("kainos_kilmė") or {}).get("paros_val") or 24)
+    def hrs(n):
+        return "all day" if n >= total else f"for {hours(n)}"
+    z, n, p = zs[0]
+    t = f"{A.cap(hrs(n))} the Lithuanian price matches the {ADJ[z]} price ({A.num(p, 0)}{NB}€/MWh on average)"
+    if len(zs) > 1:
+        z2, n2, p2 = zs[1]
+        t += f" and {hrs(n2)} the {ADJ[z2]} price ({A.num(p2, 0)}{NB}€/MWh)"
+    return [t + "."]
+
+
 def trade_sentences(inp, with_number: bool) -> list[str]:
     s, num, sgn = inp.sit, A.num, A.sgn
     m, kn, caps = s.get("mainai") or {}, s.get("kaimynai") or {}, s.get("pralaidumai") or {}
@@ -431,7 +447,7 @@ def energy_paragraphs(inp) -> list[str]:
             P.append(f"It is {bit}pushed {back} by {reason(inp, f, -sign, intense=False)} ({sgn(v)}{NB}€/MWh): {fact(inp, f, -sign)}.")
             mentioned.add(f)
     out = [" ".join(P)]
-    t = trade_sentences(inp, with_number="kaimynai" not in mentioned)
+    t = origin_sentences(inp) + trade_sentences(inp, with_number="kaimynai" not in mentioned)
     if t:
         out.append(" ".join(t))
     sx = spike_sentences(inp)
@@ -528,7 +544,7 @@ def today_entries(inp) -> list[dict]:
     for a in t.get("aktai") or []:
         if (a.get("isigalioja") or "")[:10] == iso and A.act_relevant(a):
             out.append({"rūšis": "aktas", "įvadas": "Taking effect today", "pavadinimas": A.vertimas((a.get("pavadinimas") or "").rstrip(".")),
-                        "apie": A.vertimas(A.act_about(a, base)),
+                        "apie": A.act_about_lang(a, base),
                         "institucija": "", "nuoroda": a.get("nuoroda") if A.https(a.get("nuoroda")) else None})
     return out
 
@@ -559,7 +575,8 @@ def hero_parts(inp) -> tuple[str, str]:
     if opp:
         f, v = opp[0]
         bit = "slightly " if same and abs(v) < 0.4 * abs(same[0][1]) else ""
-        txt += (" " if txt else "") + f"{cap(e(reason(inp, f, -sign, intense=False)))} {bit}pushes it {'down' if sign > 0 else 'up'} ({sgn(v)}{NB}€/MWh)."
+        verb = "push" if f == "kaimynai" else "pushes"          # „markets“ ir „interconnectors“ – daugiskaita
+        txt += (" " if txt else "") + f"{cap(e(reason(inp, f, -sign, intense=False)))} {bit}{verb} it {'down' if sign > 0 else 'up'} ({sgn(v)}{NB}€/MWh)."
     return head, txt
 
 
