@@ -1,0 +1,54 @@
+name: Turinio pakeitimų bandymas
+
+# Bandymas šakoje „turinio-pataisos“: naujienų šaltiniai (Litgrid, EPSO-G, ILTE, LRT) ir teisės aktų aprašai su tikru Claude API.
+# Rezultatą įrašo į data/bandymai/ toje pačioje šakoje. Pagrindinės šakos, svetainės ir laiškų neliečia; Brevo nenaudoja.
+
+on:
+  push:
+    branches: [turinio-pataisos]
+    paths:
+      - "data/bandymai/paleisti.txt"
+
+permissions:
+  contents: write
+
+jobs:
+  bandymas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Naujienos
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          D=$(TZ=Europe/Vilnius date +%F)
+          timeout 420 python "scripts/naujienų brifingas.py" "$D" > /dev/null 2> data/bandymai/naujienų-debug.log || true
+          tail -n 40 data/bandymai/naujienų-debug.log
+          cp data/naujienos.json data/bandymai/naujienos.json
+          cp data/naujienų-šaltiniai.json data/bandymai/naujienų-šaltiniai.json
+          git checkout -- data/naujienos.json data/naujienų-brifingas.md 2>/dev/null || true
+          rm -f data/naujienų-šaltiniai.json
+      - name: Teisės aktų aprašai
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          D=$(TZ=Europe/Vilnius date +%F)
+          rm -rf /tmp/d2 && mkdir -p /tmp/d2/šaltiniai
+          cp data/šaltiniai/tar.json /tmp/d2/šaltiniai/
+          cp data/bandymai/tar-tekstai-bandymui.json /tmp/d2/šaltiniai/tar-tekstai.json
+          python "scripts/teisės aktų aprašai.py" "$D" --data-dir /tmp/d2 2> data/bandymai/aktų-aprašai-debug.log || true
+          cat data/bandymai/aktų-aprašai-debug.log
+          cp /tmp/d2/šaltiniai/aktų-aprašai.json data/bandymai/aktų-aprašai-bandymas.json 2>/dev/null || true
+      - name: Išsaugoti
+        run: |
+          git config user.name "Morning Report Bot"
+          git config user.email "bot@enerconsult.lt"
+          git add data/bandymai
+          git diff --cached --quiet || git commit -m "Turinio pakeitimų bandymo rezultatai"
+          git push origin HEAD:${{ github.ref_name }}

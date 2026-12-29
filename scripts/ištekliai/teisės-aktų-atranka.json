@@ -4,6 +4,8 @@
   "neįtraukti_institucijos": ["lietuvos bankas"],
   "vert_ne_energetika": ["vandens tiekimo", "nuotekų", "atliekų tvarkymo", "atliekų deginimo"],
   "visada_institucijos": ["energetikos ministerija", "valstybinė energetikos reguliavimo taryba", "energetikos agentūra"],
+  "nerodyti_sričių_aprašas": "Sritys, kurių aktai ataskaitose nerodomi (Jono sprendimas 2026-12-29: šilumos ūkis ir šiluma be elektros neaktualūs). Surinkimas per Chrome lieka platus – atranka taikoma tik ataskaitose (ataskaita.py, funkcija act_relevant).",
+  "nerodyti_sričių": ["Šiluma"],
   "sritys": [
     ["AEI ir kaupimas", ["atsinaujinan", "vėjo", "saulės", "geoterm", "hidroelektr", "kaupikl", "energijos kaupim", "kaupimo įrengin", "gaminančių vartotojų"]],
     ["Elektra", ["elektros energ", "elektros tinkl", "elektros įrengin", "elektros rink", "elektros oro linij", "elektros linij", "persiuntimo paslaug", "perdavimo paslaug", "skirstymo paslaug", "elektrin", "visuomeninio tiekimo", "viešuosius interesus atitinkančių paslaugų", "litgrid"]],

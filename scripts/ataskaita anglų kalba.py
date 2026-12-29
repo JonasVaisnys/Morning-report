@@ -526,8 +526,9 @@ def today_entries(inp) -> list[dict]:
         if start == iso:
             out.append(dict(it, įvadas="Applications open today"))
     for a in t.get("aktai") or []:
-        if (a.get("isigalioja") or "")[:10] == iso:
+        if (a.get("isigalioja") or "")[:10] == iso and A.act_relevant(a):
             out.append({"rūšis": "aktas", "įvadas": "Taking effect today", "pavadinimas": A.vertimas((a.get("pavadinimas") or "").rstrip(".")),
+                        "apie": A.vertimas(A.act_about(a, base)),
                         "institucija": "", "nuoroda": a.get("nuoroda") if A.https(a.get("nuoroda")) else None})
     return out
 

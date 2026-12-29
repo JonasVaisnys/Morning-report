@@ -12,6 +12,9 @@
 //   Būseną tikrinti trumpu javascript_tool kvietimu `JSON.stringify(window.__tar)` kas ~10 s
 //   (ilgai laukiantis javascript_tool kvietimas po 45 s nutrūksta ir „užšaldo“ kortelę – patikrinta 2026-12-22).
 // Rezultatas (JSON) įrašomas į patį puslapį (<pre id="tar">) – jį reikia perskaityti įrankiu get_page_text.
+// Nuo 2026-12-29 po JSON puslapyje dar yra žymė =====TEKSTAI===== ir aktų teksto ištraukos (eilutė „<TAR kodas> >>> <ištrauka>“) –
+// iš jų „teisės aktų aprašai.py“ sukuria eilutę „apie ką“. Ištraukos imamos tik e-TAR kortelėje (/rs/legalact/<id>/, tas pats tinklalapis),
+// tik ataskaitose rodomų sričių aktams. Tai neprivaloma dalis: jos klaidos pagrindinio rezultato ir kvito nekeičia.
 // Kvitas {nuo, iki, viso, aktu, baitai, sha} trumpas: javascript_tool ilgą atsakymą nukerta (~1000 simb.),
 // o tekstą su ilgais šešioliktainiais kodais (e-TAR nuorodos) blokuoja. Pagal kvitą scripts/ištekliai/tar-įrašymas.py patikrina,
 // ar perskaitytas tekstas nepakito, ir tik tada įrašo data/šaltiniai/tar.json.
@@ -118,6 +121,40 @@ window.__tar = { "būsena": "vyksta", "šaltinis": SALTINIS, "pradėta": new Dat
       priimtas: d.priimtas, paskelbta_tar: d.paskelbta_tar, isigalioja: d.isigalioja,
       tar_kodas: d.tar_kodas, atv_dok_nr: d.atv_dok_nr, nuoroda: d.nuoroda,
     }));
+  // ── teksto ištraukos eilutei „apie ką“ (neprivaloma; žr. antraštę) ──
+  const tekstai = [];
+  try {
+    if (SALTINIS === "e-tar") {
+      const hidden = R["nerodyti_sričių"] || [];
+      const want = aktai.filter(a => a.tar_kodas && !hidden.includes(a.sritis)).slice(-24);  // naujausi – sąrašo gale
+      const t0 = Date.now();
+      for (const a of want) {
+        if (Date.now() - t0 > 40000) break;
+        const ctl = new AbortController();
+        const timer = setTimeout(() => ctl.abort(), 6000);
+        try {
+          const hash = a.nuoroda.split("/legalAct/")[1];
+          const r = await fetch(`/rs/legalact/${hash}/`, { signal: ctl.signal, credentials: "same-origin" });
+          if (!r.ok) continue;
+          const doc = new DOMParser().parseFromString(await r.text(), "text/html");
+          doc.querySelectorAll("script,style").forEach(e => e.remove());
+          let t = (doc.body ? doc.body.textContent : "").replace(/\s+/g, " ").trim();
+          // antraštė (pavadinimas, data, numeris, vieta) praleidžiama – ji jau yra pavadinime
+          const m = t.match(/\d{4} m\. \S+ \d{1,2} d\. Nr\. \S+(?: [A-ZĄČĘĖĮŠŲŪŽ][a-ząčęėįšųūž]+)?/);
+          if (m && m.index < 1200) t = t.slice(m.index + m[0].length).trim();
+          // įžanga („Vadovaudamasis … įstatymo … straipsniu“) praleidžiama: ištrauka pradedama nuo to, kas nusprendžiama
+          if (/^(Vadovaudam|Įgyvendindam|Atsižvelgdam|Siekdam|Remdam)/.test(t)) {
+            const v = t.slice(0, 4000).search(/n ?u ?s ?p ?r ?e ?n ?d ?ž ?i ?[au]|n ?u ?t ?a ?r ?i ?a|į ?s ?a ?k ?a ?u|t ?v ?i ?r ?t ?i ?n ?[ua]|p ?a ?k ?e ?i ?č ?i ?[ua]/i);
+            if (v > 60) t = t.slice(v).trim();
+          }
+          t = t.replace(/>>>/g, "").slice(0, 520).trim();
+          if (t.length >= 40) tekstai.push(`${a.tar_kodas} >>> ${t}`);
+        } catch (e) { /* neprivaloma */ } finally {
+          clearTimeout(timer);
+        }
+      }
+    }
+  } catch (e) { /* neprivaloma */ }
   const perDay = {};
   for (const d of rows) perDay[d.paskelbta_tar] = (perDay[d.paskelbta_tar] || 0) + 1;
   const obj = { "šaltinis": pavadinimas, nuo: NUO, iki: IKI, surinkta: new Date().toISOString(), viso: rows.length, pagal_dieną: perDay, aktai };
@@ -131,6 +168,12 @@ window.__tar = { "būsena": "vyksta", "šaltinis": SALTINIS, "pradėta": new Dat
   pre.id = "tar";
   pre.textContent = JSON.stringify(obj, null, 1);
   document.body.appendChild(pre);
+  if (tekstai.length) {
+    const pre2 = document.createElement("pre");
+    pre2.id = "tekstai";
+    pre2.textContent = "=====TEKSTAI=====\n" + tekstai.join("\n");
+    document.body.appendChild(pre2);
+  }
   return JSON.stringify({ nuo: NUO, iki: IKI, viso: rows.length, aktu: aktai.length, baitai: bytes.length, sha });
 })().then(
   k => { window.__tar = { "būsena": "baigta", "šaltinis": SALTINIS, kvitas: k }; },

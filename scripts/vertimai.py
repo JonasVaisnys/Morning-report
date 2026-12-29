@@ -180,6 +180,12 @@ def cache_candidates(day: date) -> list[str]:
     for a in (t.get("aktai") or []) + (ta.get("energy_relevant") or []):
         out += [(a.get("pavadinimas") or "").strip().rstrip("."), (a.get("pavadinimas") or "").strip(), a.get("priemusi_inst") or "",
                 a.get("sritis") or ""]
+    # teisės aktų eilutės „apie ką“ (teisės aktų aprašai.py) – tik šiuo metu surinktų aktų
+    ap = (load(os.path.join(DATA, "šaltiniai", "aktų-aprašai.json")) or {}).get("aprašai") or {}
+    for a in t.get("aktai") or []:
+        x = ap.get(a.get("tar_kodas") or "")
+        if isinstance(x, dict) and x.get("apie"):
+            out.append(re.sub(r"\s+", " ", str(x["apie"])).strip().rstrip("."))
     # savaitės apžvalgai: papildomos naujienos ir praėjusių dienų naujienos be angliškų laukų
     pn = load(os.path.join(DATA, "savaitė", "papildomos-naujienos.json")) or {}
     for n in pn.get("naujienos") or []:

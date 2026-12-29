@@ -270,6 +270,29 @@ def grant_relevant(x: dict) -> bool:
     return any(w in t for w in inc) and not any(w.lower() in t for w in _GRANT_RULES.get("neįtraukti") or [])
 
 
+_ACT_RULES = None
+_ACT_ABOUT: dict = {}
+
+
+def act_relevant(a: dict) -> bool:
+    """Ar teisės aktas rodomas ataskaitose: šilumos ūkio aktai be elektros – ne (Jono sprendimas 2026-12-29).
+    Taisyklė – scripts/ištekliai/teisės-aktų-atranka.json, laukas „nerodyti_sričių“; surinkimas per Chrome lieka platus."""
+    global _ACT_RULES
+    if _ACT_RULES is None:
+        _ACT_RULES = load(os.path.join(HERE, "ištekliai", "teisės-aktų-atranka.json")) or {}
+    return (a.get("sritis") or "") not in (_ACT_RULES.get("nerodyti_sričių") or [])
+
+
+def act_about(a: dict, data_dir: str | None = None) -> str:
+    """Viena eilutė, apie ką aktas (data/šaltiniai/aktų-aprašai.json – „teisės aktų aprašai.py“); jei jos nėra – tuščia."""
+    base = data_dir or DATA_DIR
+    if base not in _ACT_ABOUT:
+        d = load(os.path.join(base, "šaltiniai", "aktų-aprašai.json")) or {}
+        _ACT_ABOUT[base] = d.get("aprašai") if isinstance(d, dict) and isinstance(d.get("aprašai"), dict) else {}
+    x = _ACT_ABOUT[base].get(a.get("tar_kodas") or "")
+    return re.sub(r"\s+", " ", str(x.get("apie") or "")).strip().rstrip(".") if isinstance(x, dict) else ""
+
+
 def https(url) -> bool:
     return isinstance(url, str) and url.startswith(("https://", "http://"))
 
@@ -312,6 +335,8 @@ class Inputs:
             and all(isinstance(pr["rodikliai"].get(k), dict) for k in ("brent", "ttf", "eua"))
         self.world = pr if ok else None
         ta = load(os.path.join(data_dir, "teisės-aktai.json"))
+        if isinstance(ta, dict) and isinstance(ta.get("energy_relevant"), list):      # šilumos ūkio aktai nerodomi (act_relevant)
+            ta = dict(ta, energy_relevant=[a for a in ta["energy_relevant"] if isinstance(a, dict) and act_relevant(a)])
         self.legal = ta if isinstance(ta, dict) and not ta.get("error") and ta.get("data") == iso and ta.get("energy_relevant") else None
         pa = load(os.path.join(data_dir, "paramos.json"))
         if isinstance(pa, dict) and isinstance(pa.get("kvietimai"), list):
@@ -1401,14 +1426,14 @@ def block_legal(inp: Inputs) -> str:
     acts = inp.legal["energy_relevant"]
     o = ['<section class="mr-block">', '<h2 class="mr-h">Teisės aktai</h2>',
          '<p class="mr-sub">Teisės aktų registre paskelbti energetikai aktualūs aktai · e-tar.lt</p>',
-         '<table class="mr-table">', '<thead><tr><th>Sritis</th><th>Aktas</th><th>Institucija, paskelbta</th><th>Įsigalioja</th></tr></thead>', "<tbody>"]
+         '<table class="mr-table">', '<thead><tr><th>Sritis</th><th>Apie ką</th><th>Aktas</th><th>Institucija, paskelbta</th><th>Įsigalioja</th></tr></thead>', "<tbody>"]
     for a in acts:
         title = e(a.get("pavadinimas") or "")
         if https(a.get("url")):
             title = f'<a href="{ea(a["url"])}">{title}</a>'
         pub = a.get("paskelbta_tar") or a.get("priimtas") or ""
         eff = a.get("isigalioja") or ""
-        o.append(f'<tr><td><span class="mr-status mr-sev-medium">{e(a.get("sritis") or "Paskelbta")}</span></td><td>{title}</td>'
+        o.append(f'<tr><td><span class="mr-status mr-sev-medium">{e(a.get("sritis") or "Paskelbta")}</span></td><td>{e(act_about(a, inp.data_dir) or "–")}</td><td>{title}</td>'
                  f'<td>{e(inst_short(a.get("priemusi_inst")))}{", " if pub else ""}{f"<time datetime={chr(34)}{ea(pub[:10])}{chr(34)}>{e(pub[:10])}</time>" if pub else ""}</td>'
                  f'<td>{f"<time datetime={chr(34)}{ea(eff[:10])}{chr(34)}>{e(eff[:10])}</time>" if eff else "–"}</td></tr>')
     o += ["</tbody>", "</table>", "</section>"]
@@ -1475,16 +1500,22 @@ def today_entries(inp: Inputs) -> list[dict]:
         if start == iso:
             out.append(dict(it, įvadas="Šiandien prasideda paraiškų priėmimas"))
     for a in t.get("aktai") or []:
-        if (a.get("isigalioja") or "")[:10] == iso:
+        if (a.get("isigalioja") or "")[:10] == iso and act_relevant(a):
             out.append({"rūšis": "aktas", "įvadas": "Šiandien įsigalioja", "pavadinimas": (a.get("pavadinimas") or "").rstrip("."),
+                        "apie": act_about(a, base),          # viena eilutė, apie ką aktas – rodoma vietoje ilgo pavadinimo
                         "institucija": "", "nuoroda": a.get("nuoroda") if https(a.get("nuoroda")) else None})
     inp._today = out
     return out
 
 
+def today_name(x: dict) -> str:
+    """Teisės aktui – eilutė „apie ką“ (jei ji yra), kitaip pavadinimas."""
+    return x.get("apie") or x["pavadinimas"]
+
+
 def today_text(x: dict) -> str:
     inst = f" ({x['institucija']})" if x.get("institucija") else ""
-    return f"{x['įvadas']}: {x['pavadinimas']}{inst}."
+    return f"{x['įvadas']}: {today_name(x)}{inst}."
 
 
 def shorten(text: str, limit: int) -> str:
@@ -1497,11 +1528,12 @@ def shorten(text: str, limit: int) -> str:
 
 def today_html(x: dict, link_style: str = "", limit: int | None = None) -> str:
     """Kaip today_text, bet pavadinimas – nuoroda į kvietimą ar e-TAR (jei ji žinoma); limit – ilgiausias rodomas pavadinimas."""
-    name = e(shorten(x["pavadinimas"], limit) if limit else x["pavadinimas"])
+    full = today_name(x)
+    name = e(shorten(full, limit) if limit else full)
     if x.get("nuoroda"):
         name = f'<a href="{ea(clean_url(x["nuoroda"]))}"' + (f' style="{link_style}"' if link_style else "") + f">{name}</a>"
     inst = f" ({e(x['institucija'])})" if x.get("institucija") else ""
-    cut = bool(limit) and len(x["pavadinimas"]) > limit and not inst       # po daugtaškio taško nebereikia
+    cut = bool(limit) and len(full) > limit and not inst       # po daugtaškio taško nebereikia
     return f"{e(x['įvadas'])}: {name}{inst}" + ("" if cut else ".")
 
 

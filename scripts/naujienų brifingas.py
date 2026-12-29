@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """
 Rytinis naujienų brifingas — MB Enerconsult
-Nuskaito RSS srautus ir Montel News, atrenka ir apibendrina su Claude API.
+Nuskaito RSS srautus, institucijų svetaines (Litgrid, EPSO-G, ILTE) ir Montel News, atrenka ir apibendrina su Claude API.
 Rezultatas: data/naujienos.json (Morning Report ataskaitai: regionas, pavadinimas,
-santrauka, šaltinis, nuoroda) ir data/naujienų-brifingas.md (skaityti žmogui).
+santrauka, šaltinis, nuoroda), data/naujienų-brifingas.md (skaityti žmogui) ir
+data/naujienų-šaltiniai.json (kiek kuris šaltinis pateikė ir kuris neatsakė – rytinei būsenos suvestinei).
 """
 
 import html
@@ -40,14 +41,28 @@ RSS_FEEDS = [
     ("15min verslas",    "https://www.15min.lt/rss/verslas"),
     # Verslo žinios – geriausias energetikos padengimas
     ("Verslo žinios",    "https://www.vz.lt/rss/"),
-    # Baltpool (Baltijos energijos birža) – kartais tuščias, bet vertingas
+    # LRT verslas – ELTA ir BNS pranešimai (pvz. „Litgrid“ savaitės apžvalgos); veikia nuo 2026-12-29 patikros
+    ("LRT verslas",      "https://www.lrt.lt/naujienos/verslas?rss"),
+    # Baltpool (Baltijos energijos birža) – dažniausiai tuščias, bet vertingas
     ("Baltpool",         "https://www.baltpool.eu/lt/rss/"),
-    # Specializuotas energetikos portalas – WordPress /feed/ (testuojama)
-    ("Energetika.lt",    "https://energetika.lt/category/naujienos/feed/"),
-    # Atsarginiai URL'ai:
-    # ("LRT naujienos",  "https://www.lrt.lt/rss/naujienos"),  # Kol kas 404
-    # ("Litgrid",        "https://litgrid.eu/lt/rss.xml"),     # Reikia patikrinti
+    # Nebeveikia (2026-12-29 patikra): energetika.lt /feed/ – 404; „Litgrid“ RSS nėra – žr. SITES
 ]
+
+# ── Institucijų svetainės (be RSS) ───────────────────────────────────────────
+# Pirminiai šaltiniai (Jono pastaba 2026-12-29: į ataskaitą nepateko nė vienas iš šešių paskutinių „Litgrid“ pranešimų –
+# iki tol šaltiniai buvo tik portalų RSS). Naujienų sąrašo puslapis skaitomas kaip HTML; „lead“ – šviežių pranešimų
+# puslapiuose papildomai imama įžanga (og:description) ir tikslus paskelbimo laikas.
+# Pasiekiami iš GitHub serverių (patikrinta 2026-12-29). ESO, VERT, Energetikos ministerija ir APVA – ne (Cloudflare tikrinimas).
+SITES = [
+    {"name": "Litgrid", "url": "https://www.litgrid.eu/naujienos", "kind": "cards", "lead": True, "all": True},
+    {"name": "EPSO-G",  "url": "https://epsog.lt/naujienos",       "kind": "cards", "lead": True, "all": True},
+    {"name": "ILTE",    "url": "https://ilte.lt/naujienos/47",     "kind": "ilte",  "lead": False, "all": True},
+]
+SITE_DAYS = 1            # institucijų pranešimai: paskelbti vakar ar šiandien (sąraše yra tik data, be laiko)
+SITE_LEADS = 4           # daugiausia tiek pranešimų puslapių vienam šaltiniui
+MONTHS_LT = {m: i for i, m in enumerate(("sausio", "vasario", "kovo", "balandžio", "gegužės", "birželio", "liepos", "rugpjūčio",
+                                          "rugsėjo", "spalio", "lapkričio", "gruodžio"), 1)}
+SOURCE_STATUS: list[dict] = []          # kiekvieno šaltinio rezultatas šiam paleidimui
 
 # ── Montel News ──────────────────────────────────────────────────────────────
 # Montel neturi RSS, bet paieškos puslapis generuojamas serveryje (HTML),
@@ -59,8 +74,8 @@ MONTEL_DAYS    = 3   # pirmadienį apima ir savaitgalį
 # Atranka pagal žodžių kamienus (tinka visiems linksniams: „energetika“, „energetikos“…)
 # ir energetikos bendrovių bei institucijų pavadinimus. Galutinai atrenka Claude.
 KEYWORDS = [
-    "energet", "energij", "elektr", "šilum", "dujų", "dujos", "dujom", "dujotiek", "suskystint",
-    "naft", "degal", "biokur", "biodujų", "biometan", "vandenil", "branduolin", "atomin",
+    "energet", "energij", "elektr", "dujų", "dujos", "dujom", "dujotiek", "suskystint",
+    "naft", "degal", "biodujų", "biometan", "vandenil", "branduolin", "atomin",
     "vėjo", "saulės", "kaupikl", "baterij", "akumuliator", "tinkl", "prijungim", "sinchroniz",
     "aukcion", "tarif", "emisij", "taršos leidim", "atsinaujinanči", "renovacij", "efektyvum",
     # bendrovės, operatoriai, rinkos
@@ -85,6 +100,7 @@ def fetch_rss(name: str, url: str) -> list[dict]:
         raw  = resp.read()
     except Exception as exc:
         print(f"  ⚠  {name}: {exc}", file=sys.stderr)
+        SOURCE_STATUS.append({"šaltinis": name, "rasta": 0, "klaida": f"{type(exc).__name__}: {str(exc)[:120]}"})
         return []
 
     try:
@@ -92,6 +108,7 @@ def fetch_rss(name: str, url: str) -> list[dict]:
     except ET.ParseError as exc:
         preview = raw[:200].decode("utf-8", errors="replace").replace("\n", " ")
         print(f"  ⚠  {name}: XML klaida ({exc}); pradžia: {preview}", file=sys.stderr)
+        SOURCE_STATUS.append({"šaltinis": name, "rasta": 0, "klaida": f"XML klaida: {str(exc)[:100]}"})
         return []
 
     ns    = {"atom": "http://www.w3.org/2005/Atom"}
@@ -123,7 +140,110 @@ def fetch_rss(name: str, url: str) -> list[dict]:
                         "link": link, "desc": desc[:400], "date": pub[:30]})
 
     print(f"  ✓ {name}: {len(out)}", file=sys.stderr)
+    SOURCE_STATUS.append({"šaltinis": name, "rasta": len(out), "klaida": None})
     return out
+
+
+# ── Institucijų svetainės ────────────────────────────────────────────────────
+
+def _txt(s: str) -> str:
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s or ""))).strip()
+
+
+def _get(url: str, timeout: int = 20) -> str:
+    headers = {"User-Agent": "Mozilla/5.0 (compatible; EnerconsultBot/1.0; +https://enerconsult.lt)",
+               "Accept": "text/html,application/xhtml+xml", "Accept-Language": "lt,en;q=0.8"}
+    return urlopen(Request(url, headers=headers), timeout=timeout).read().decode("utf-8", "replace")
+
+
+def site_date(s: str):
+    """„2026-12-28“ arba „2026 m. gruodžio 28 d.“ → data; neatpažinus – None."""
+    s = _txt(s).lower()
+    m = re.search(r"(20\d\d)-(\d\d)-(\d\d)", s)
+    if m:
+        y, mo, d = (int(x) for x in m.groups())
+    else:
+        m = re.search(r"(20\d\d) m\. ([a-ząčęėįšųūž]+) (\d{1,2}) d", s)
+        if not m or m.group(2) not in MONTHS_LT:
+            return None
+        y, mo, d = int(m.group(1)), MONTHS_LT[m.group(2)], int(m.group(3))
+    try:
+        return datetime(y, mo, d).date()
+    except ValueError:
+        return None
+
+
+def parse_site(kind: str, base: str, page: str) -> list[dict]:
+    """Naujienų sąrašas iš HTML: [{title, link, date (data arba None), desc}]."""
+    out = []
+    if kind == "cards":
+        # „Litgrid“: <article class=article-card><a href=…>…<p class=article-card__date>2026 m. gruodžio 28 d.</p>…<h3 …>Pavadinimas</h3>
+        # „EPSO-G“:  <a class="article-card" href="…">…<time class="article-card__date">2026-12-28</time>…<h3 class="article-card__title">…</h3></a>
+        for blk in re.split(r"<(?:article|a)\s[^>]*class=[\"']?article-card[\"'\s>]", page)[1:]:
+            blk = blk[:12000]
+            h = re.search(r"<h3[^>]*>(.*?)</h3>", blk, re.S)
+            l = re.search(r"href=[\"']?(https?://[^\"'\s>]+/naujienos/[^\"'\s>]+)", blk)
+            if not l:                                       # nuoroda gali būti pačioje <a class="article-card" href=…> žymoje
+                l = re.search(r"^[^>]*href=[\"']?(https?://[^\"'\s>]+)", blk)
+            d = re.search(r"article-card__date[\"']?[^>]*>(.*?)<", blk, re.S)
+            if h and l and _txt(h.group(1)):
+                out.append({"title": _txt(h.group(1)), "link": html.unescape(l.group(1)), "date": site_date(d.group(1)) if d else None, "desc": ""})
+    elif kind == "ilte":
+        # <a class="one_new list_item" href="/naujienos/47/…:2202">…<div class="date">2026-12-22</div>…<div class="h6" role="heading">Pavadinimas</div>…<div class="short">Įžanga…</div>
+        for m in re.finditer(r'<a class="one_new[^"]*" href="([^"]+)">(.*?)</a>', page, re.S):
+            blk = m.group(2)
+            h = re.search(r'role="heading"[^>]*>(.*?)</div>', blk, re.S)
+            d = re.search(r'class="date"[^>]*>(.*?)</div>', blk, re.S)
+            sh = re.search(r'class="short"[^>]*>(.*?)</div>', blk, re.S)
+            if h and _txt(h.group(1)):
+                link = html.unescape(m.group(1))
+                if link.startswith("/"):
+                    link = re.match(r"https?://[^/]+", base).group(0) + link
+                out.append({"title": _txt(h.group(1)), "link": link, "date": site_date(d.group(1)) if d else None,
+                            "desc": _txt(sh.group(1))[:400] if sh else ""})
+    seen, uniq = set(), []
+    for it in out:
+        if it["link"] not in seen:
+            seen.add(it["link"]); uniq.append(it)
+    return uniq
+
+
+def fetch_sites(today) -> list[dict]:
+    """Institucijų svetainių pranešimai, paskelbti per paskutines SITE_DAYS d. (vakar ir šiandien)."""
+    import time
+    items = []
+    for site in SITES:
+        name = site["name"]
+        try:
+            rows = parse_site(site["kind"], site["url"], _get(site["url"]))
+        except Exception as exc:                          # šaltinis neatsakė – tęsiama su kitais
+            print(f"  ⚠  {name}: {exc}", file=sys.stderr)
+            SOURCE_STATUS.append({"šaltinis": name, "rasta": 0, "klaida": f"{type(exc).__name__}: {str(exc)[:120]}"})
+            continue
+        if not rows:
+            print(f"  ⚠  {name}: puslapio struktūra neatpažinta (0 pranešimų)", file=sys.stderr)
+            SOURCE_STATUS.append({"šaltinis": name, "rasta": 0, "klaida": "puslapio struktūra neatpažinta"})
+            continue
+        fresh = [r for r in rows if r["date"] and 0 <= (today - r["date"]).days <= SITE_DAYS]
+        for r in fresh[:SITE_LEADS] if site.get("lead") else []:
+            try:
+                time.sleep(2)                              # „Litgrid“ riboja dažnas užklausas
+                art = _get(r["link"])
+                m = re.search(r'<meta[^>]+property=["\']?og:description["\']?[^>]*content="([^"]*)"', art)
+                if m:
+                    r["desc"] = _txt(m.group(1))[:500]
+                m = re.search(r'<meta[^>]+property=["\']?article:published_time["\']?[^>]*content="([^"]+)"', art)
+                if m:
+                    r["time"] = datetime.fromisoformat(m.group(1).replace("Z", "+00:00")).astimezone(LT_TZ).strftime("%Y-%m-%d %H:%M")
+            except Exception as exc:                      # įžanga neprivaloma
+                print(f"  ⚠  {name}: įžangos nepavyko paimti ({str(exc)[:80]})", file=sys.stderr)
+        for r in fresh:
+            items.append({"source": name, "title": r["title"], "link": r["link"], "desc": r.get("desc", ""),
+                          "date": r.get("time") or r["date"].isoformat(), "site": True})
+        newest = max((r["date"] for r in rows if r["date"]), default=None)
+        print(f"  ✓ {name}: {len(rows)} sąraše, šviežių {len(fresh)}, naujausias {newest}", file=sys.stderr)
+        SOURCE_STATUS.append({"šaltinis": name, "rasta": len(rows), "šviežių": len(fresh), "naujausias": newest.isoformat() if newest else None, "klaida": None})
+    return items
 
 
 MONTEL_ITEM_RE = re.compile(
@@ -186,6 +306,7 @@ def fetch_montel() -> list[dict]:
 
     items = sorted(found.values(), key=lambda it: it["date"], reverse=True)
     print(f"  ✓ Montel iš viso: {len(items)}", file=sys.stderr)
+    SOURCE_STATUS.append({"šaltinis": "Montel News", "rasta": len(items), "klaida": None})
     return items
 
 
@@ -197,7 +318,24 @@ def filter_energy(items: list[dict]) -> list[dict]:
     return [it for it in items if hit(it)]
 
 
-def collect() -> list[dict]:
+def shown_before(day, days: int = 3) -> set[str]:
+    """Nuorodos, kurios jau buvo ankstesnių dienų ataskaitose (data/archyvas) – kad ta pati naujiena nesikartotų."""
+    base = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "archyvas")
+    out: set[str] = set()
+    for k in range(1, days + 1):
+        try:
+            with open(os.path.join(base, f"{(day - timedelta(days=k)).isoformat()}.json"), encoding="utf-8") as f:
+                a = json.load(f)
+        except (OSError, ValueError):
+            continue
+        for n in ((a.get("naujienos") or {}).get("naujienos") or []):
+            if n.get("nuoroda"):
+                out.add(n["nuoroda"])
+    return out
+
+
+def collect(day=None) -> list[dict]:
+    day = day or datetime.now(LT_TZ).date()
     raw_items: list[dict] = []
     for name, url in RSS_FEEDS:
         raw_items.extend(fetch_rss(name, url))
@@ -240,7 +378,19 @@ def collect() -> list[dict]:
     # Montel – jau atrinkta pagal paiešką (angliškai), todėl lietuviškų
     # raktažodžių filtras netaikomas; dedama pirmiau, kad nebūtų nukirpta.
     montel = fetch_montel()
-    return montel + energy
+    # Institucijų svetainės – taip pat be raktažodžių filtro (atrenka Claude); pirmos, kad nebūtų nukirptos.
+    sites = fetch_sites(day)
+    old = shown_before(day)
+    out, seen2 = [], set()
+    for it in sites + montel + energy:
+        key = it.get("link") or it["title"]
+        if key in seen2 or (it.get("link") and it["link"] in old):
+            continue
+        seen2.add(key)
+        out.append(it)
+    if len(out) < len(sites) + len(montel) + len(energy):
+        print(f"  Praleista jau rodytų ar pasikartojančių: {len(sites) + len(montel) + len(energy) - len(out)}", file=sys.stderr)
+    return out
 
 
 # ── Claude API ────────────────────────────────────────────────────────────────
@@ -313,13 +463,23 @@ def generate_json(news: list[dict], date_lt: str) -> dict:
         for i, it in enumerate(cand)
     )
     prompt = f"""Tu esi MB Enerconsult energetikos rinkos analitikas. Šiandien {date_lt}.
-Pateikiu naujienų sąrašą iš Lietuvos portalų RSS srautų ir Montel News (angliškai).
+Pateikiu naujienų sąrašą iš Lietuvos portalų RSS srautų, institucijų svetainių (šaltinis „Litgrid“, „EPSO-G“, „ILTE“)
+ir Montel News (angliškai).
 
 Atrink iki 8 svarbiausių energetikos naujienų rytinei ataskaitai Lietuvos energetikos verslui
-(elektra, saulė, vėjas, kaupikliai, tinklai, reguliavimas, kainos, dujos, nafta, šiluma).
-Nesusijusias naujienas praleisk. Svarbios ir energetikos bendrovių bei institucijų naujienos: vadovų
+(elektra, saulė, vėjas, kaupikliai, tinklai, reguliavimas, kainos, dujos, nafta).
+Nesusijusias naujienas praleisk. Šilumos ūkio naujienų (centralizuotas šildymas, šilumos kainos, katilinės,
+biokuras šilumai, pastatų šildymas) neįtrauk, nebent jos tiesiogiai susijusios su elektra (kogeneracija,
+šilumos siurbliai, elektrodiniai katilai, kaupimas).
+Svarbios ir energetikos bendrovių bei institucijų naujienos: vadovų
 pasikeitimai, strateginiai sprendimai, finansiniai rezultatai, investicijos („Ignitis grupė“, ESO, „Litgrid“,
 EPSO-G, „Amber Grid“, „KN Energies“, „Orlen Lietuva“, VERT, Energetikos ministerija ir pan.).
+Pirminių šaltinių pranešimai skaitytojui ypač svarbūs: perdavimo tinklo plėtra ir rekonstrukcijos, lankstumo ir
+balansavimo rinka, pralaidumai, prijungimo sąlygos, rinkos apžvalgos. „Litgrid“ savaitės rinkos apžvalgą (kaip per
+savaitę keitėsi elektros kaina, poreikis ir gamyba) įtrauk visada, kai ji yra sąraše, ir santraukoje pasakyk, kiek
+keitėsi kaina ir dėl ko. Jei ta pati žinia yra ir portale, ir institucijos svetainėje, rinkis institucijos pranešimą.
+Finansavimo naujienas (ILTE ir pan.) įtrauk tik tada, kai jos apie energetikos ar infrastruktūros projektų ir
+investicinių fondų finansavimą; žemės ūkio, būsto ir kitų sričių – ne.
 Montel straipsniuose „Baltic“ kartais reiškia tik Baltijos jūrą –
 tokius praleisk, jei nėra ryšio su Lietuva ar Baltijos šalimis.
 Pageidaujama apimtis: apie 70 % Lietuva, 15 % kaimynai, 10 % Europa, 5 % pasaulis;
@@ -394,7 +554,11 @@ def main() -> None:
     date_str = args[0] if args else datetime.now(LT_TZ).strftime("%Y-%m-%d")
     print(f"📡 Naujienų brifingas {date_str}", file=sys.stderr)
 
-    news = collect()
+    try:
+        day = datetime.strptime(date_str, "%Y-%m-%d").date()
+    except ValueError:
+        day = datetime.now(LT_TZ).date()
+    news = collect(day)
     try:
         res = generate_json(news, date_str)
     except Exception as exc:              # ataskaita gaminama ir be naujienų bloko
@@ -407,6 +571,14 @@ def main() -> None:
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "naujienos.json"), "w", encoding="utf-8") as f:
         json.dump(res, f, ensure_ascii=False, indent=1)
+    # šaltinių būsena rytinei suvestinei: kuris šaltinis kiek pateikė, kuris neatsakė, iš kurių atrinkta
+    picked: dict[str, int] = {}
+    for n in res["naujienos"]:
+        picked[n["šaltinis"]] = picked.get(n["šaltinis"], 0) + 1
+    with open(os.path.join(out_dir, "naujienų-šaltiniai.json"), "w", encoding="utf-8") as f:
+        json.dump({"data": date_str, "kandidatų": len(news), "atrinkta": len(res["naujienos"]), "klaida": res.get("klaida"),
+                   "šaltiniai": [dict(x, atrinkta=picked.get(x["šaltinis"], 0)) for x in SOURCE_STATUS]}, f, ensure_ascii=False, indent=1)
+        f.write("\n")
     md = render_md(res)
     with open(os.path.join(out_dir, "naujienų-brifingas.md"), "w", encoding="utf-8") as f:
         f.write(md)

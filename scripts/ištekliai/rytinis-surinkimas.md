@@ -38,9 +38,11 @@ lauke `šaltinis` įrašoma, iš kur paimta. data.gov.lt teisės aktų rinkinys 
    Skriptas skaito „Valstybės institucijų ir įstaigų“ ir „Savivaldybių“ teisės aktų lenteles: verčia puslapius (po 20 aktų, naujausi viršuje),
    kol registracijos data tampa ankstesnė už NUO. Tai tik puslapių vertimas – datų laukų ir paieškos formos nekeisti.
    Lentelės dydžio per `rows` nekeisti – e-TAR tada grąžina „Vidinė sistemos klaida (500)“ (patikrinta 2026-12-22).
-5. Tos pačios kortelės tekstą perskaityti įrankiu `get_page_text` – jame yra visas JSON (nuo pirmo `{` iki paskutinio `}`). Per `javascript_tool` JSON neskaityti: ilgą atsakymą šis įrankis nukerta (~1000 simbolių), o tekstą su e-TAR nuorodų kodais blokuoja (patikrinta 2026-12-20).
-   Perskaitytą tekstą be jokių pakeitimų įrašyti į laikiną failą ne saugykloje (pvz. `/tmp/tar-puslapis.txt`): nieko netaisyti, netrumpinti ir neversti.
-6. Paleisti `python3 "scripts/ištekliai/tar-įrašymas.py" /tmp/tar-puslapis.txt '<kvitas>'`. Jis patikrina kontrolinę sumą ir tik tada perrašo `data/šaltiniai/tar.json`.
+5. Tos pačios kortelės tekstą perskaityti įrankiu `get_page_text` – jame yra visas JSON (nuo pirmo `{` iki paskutinio `}`), o po jo, jei aktai imti iš e-TAR,
+   žymė `=====TEKSTAI=====` ir aktų teksto ištraukos (eilutės „TAR kodas >>> ištrauka“, nuo 2026-12-29). Per `javascript_tool` JSON neskaityti: ilgą atsakymą šis įrankis nukerta (~1000 simbolių), o tekstą su e-TAR nuorodų kodais blokuoja (patikrinta 2026-12-20).
+   Perskaitytą tekstą – JSON ir visas eilutes po žymės – be jokių pakeitimų įrašyti į laikiną failą ne saugykloje (pvz. `/tmp/tar-puslapis.txt`): nieko netaisyti, netrumpinti ir neversti.
+6. Paleisti `python3 "scripts/ištekliai/tar-įrašymas.py" /tmp/tar-puslapis.txt '<kvitas>'`. Jis patikrina JSON kontrolinę sumą ir tik tada perrašo `data/šaltiniai/tar.json`;
+   ištraukas įrašo į `data/šaltiniai/tar-tekstai.json` (be kontrolinės sumos – iš jų GitHub eiga sukuria eilutę „apie ką“; jei ištraukų nėra ar jos netikslios, `tar.json` vis tiek įrašomas).
    Jei praneša „Neįrašyta“ – dar kartą perskaityti puslapį (`get_page_text`), iš naujo įrašyti laikiną failą ir pakartoti, daugiausia du kartus. Rankomis `tar.json` nerašyti ir netaisyti.
 7. Jei nepavyko nė vienas šaltinis – failo nekeisti ir eiti prie paramų. Pabaigos pranešime nurodyti, kuris šaltinis panaudotas arba kodėl nepavyko abu.
    Šiam skyriui skirti ne daugiau kaip 10 min., kad liktų laiko paramoms.
@@ -85,7 +87,19 @@ Svarba:
 - `esmė` – viena trumpa eilutė: kam, kas finansuojama, suma (pvz. „Juridiniams asmenims – saulės ir vėjo elektrinės savo reikmėms, 20 mln. Eur“). `nuoroda` – tikslus kvietimo puslapis (https).
 - Rašyti tik tai, kas puslapiuose parašyta. Nežinomą lauką palikti tuščią.
 
-## 3. Įkėlimas
+## 3. Surinkimo būsena → `data/šaltiniai/surinkimo-būsena.json`
+
+Prieš įkeliant įrašyti trumpą būsenos failą – iš jo GitHub eiga parengia Jonui rytinę suvestinę, kas pavyko ir kas ne (Jono užduotis 2026-12-29).
+Failas rašomas visada, kai įkeliamas bent vienas kitas failas, taip pat tada, kai nepavyko nė vienas šaltinis, bet Chrome veikė:
+
+`{"data": D, "baigta": "HH:MM" (Vilniaus laiku), "naršyklė": "<pasirinktos naršyklės pavadinimas>",
+  "teisės_aktai": {"pavyko": true | false, "šaltinis": "data.gov.lt" | "e-TAR" | "", "aktų": <viso>, "energetikos": <aktu>, "ištraukų": <kiek teksto ištraukų įrašyta>, "priežastis": ""},
+  "paramos": {"pavyko": true | false, "kvietimų": <kiek būsenos faile>, "nepavykę_šaltiniai": ["…"], "priežastis": ""}}`
+
+- `priežastis` – vienas trumpas sakinys su tikslia klaida, kai kas nors nepavyko (pvz. „data.gov.lt neatsakė per 150 s, e-TAR lentelė neįsikėlė per 20 s“); kai pavyko – tuščia. Nieko nespėlioti: rašyti tik tai, ką parodė įrankis ar puslapis.
+- Jei teisės aktų skyrius praleistas, nes šios dienos `tar.json` jau buvo (1 skyriaus 1 punktas), `pavyko: true` ir `priežastis: "surinkta anksčiau"`.
+
+## 4. Įkėlimas
 
 1. `git add data/šaltiniai data/paramos.json`, `git commit -m "Rytinis surinkimas D"` (su sesijos priskyrimo eilutėmis), `git pull --rebase origin main`, `git push origin HEAD:main`. Nepavykus – pakartoti iki 3 kartų.
 2. Uždaryti Chrome kortelę.
