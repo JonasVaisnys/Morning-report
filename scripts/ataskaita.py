@@ -21,6 +21,7 @@ Be to, data/archyvas/MMMM-MM-DD.json – glaustas dienos duomenų įrašas savai
 Duomenys (visi nebūtini):
   data/elektros-rinka.json      „rinkos situacija.py“ (kainos, srautai, normos, veiksniai)
   data/energijos-brifingas.json „kainų brifingas.py“ (valandinės kainos; atsarginis variantas)
+  data/neprieinamumai.json      „neprieinamumai.py“ (elektrinių neprieinamumai Baltijos šalyse; nesant – eilutės nėra)
   data/naujienos.json           „naujienų brifingas.py“
   data/pasaulio-rinkos.json     „pasaulio rinkos.py“
   data/teisės-aktai.json        „teisės aktai.py“
