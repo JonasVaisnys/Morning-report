@@ -1,6 +1,6 @@
 {
  "data": "2026-12-30",
- "surinkta": "2026-12-30T11:11:21+02:00",
+ "surinkta": "2026-12-30T13:25:17+02:00",
  "šaltinis": "ENTSO-E (A80, A77)",
  "iš_viso": {
   "mw": 777,
@@ -11,7 +11,6 @@
    300,
    720
   ],
-  "norma_dienų": 124,
   "būsena": "didesnė nei įprasta"
  },
  "šalys": {
@@ -38,7 +37,13 @@
    "neplanuota": 252,
    "kuras": {
     "dujos": 552
-   }
+   },
+   "norma": 411,
+   "intervalas": [
+    290,
+    650
+   ],
+   "būsena": "įprasta"
   },
   "kaupikliai": {
    "mw": 225,
@@ -46,7 +51,33 @@
    "neplanuota": 0,
    "kuras": {
     "hidroakumuliacinės": 225
-   }
+   },
+   "norma": 0,
+   "intervalas": [
+    0,
+    0
+   ],
+   "būsena": "didesnė nei įprasta"
+  }
+ },
+ "priežastys": {
+  "remontai": {
+   "mw": 525,
+   "norma": 299,
+   "intervalas": [
+    140,
+    340
+   ],
+   "būsena": "didesnė nei įprasta"
+  },
+  "neplanuoti": {
+   "mw": 252,
+   "norma": 127,
+   "intervalas": [
+    100,
+    200
+   ],
+   "būsena": "didesnė nei įprasta"
   }
  },
  "po_aukciono": 252
