@@ -392,6 +392,19 @@ def filter_energy(items: list[dict]) -> list[dict]:
     return [it for it in items if hit(it)]
 
 
+_GAS = re.compile(r"\b(?:duj|sgd|skgd)", re.I)
+_ELECTRICITY = re.compile(r"\belektr(?!ėn|on)", re.I)          # „elektros“, „elektrinė“, bet ne „Elektrėnai“ ar „elektroninis“
+
+
+def gas_tariff_only(title, text="") -> bool:
+    """Ar naujiena tik apie dujų tarifus ar dujų kainas vartotojams (be elektros). Tokios atmetamos dar prieš atranką, kad tai
+    nepriklausytų nuo modelio (Jono sprendimas 2026-12-30). Ta pati taisyklė – ataskaita.gas_tariff_news."""
+    t = str(title or "")
+    if not _GAS.search(t) or _ELECTRICITY.search(t + " " + str(text or "")):
+        return False
+    return bool(re.search(r"\btarif", t, re.I) or (re.search(r"\bkain", t, re.I) and re.search(r"buitin|skirstym|vartotoj|gyventoj", t, re.I)))
+
+
 def shown_before(day, days: int = 3) -> set[str]:
     """Nuorodos, kurios jau buvo ankstesnių dienų ataskaitose (data/archyvas) – kad ta pati naujiena nesikartotų."""
     base = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "archyvas")
@@ -464,7 +477,10 @@ def collect(day=None) -> list[dict]:
         out.append(it)
     if len(out) < len(sites) + len(montel) + len(energy):
         print(f"  Praleista jau rodytų ar pasikartojančių: {len(sites) + len(montel) + len(energy) - len(out)}", file=sys.stderr)
-    return out
+    kept = [it for it in out if not gas_tariff_only(it.get("title"), it.get("desc"))]
+    if len(kept) < len(out):
+        print(f"  Praleista dujų tarifų naujienų: {len(out) - len(kept)}", file=sys.stderr)
+    return kept
 
 
 # ── Claude API ────────────────────────────────────────────────────────────────
@@ -542,13 +558,17 @@ Pateikiu naujienų sąrašą iš Lietuvos portalų RSS srautų ir institucijų s
 Energetikos ministerija, APVA).
 
 Atrink iki 8 svarbiausių energetikos naujienų rytinei ataskaitai Lietuvos energetikos verslui
-(elektra, saulė, vėjas, kaupikliai, tinklai, reguliavimas, kainos, dujos, nafta).
+(elektra, saulė, vėjas, kaupikliai, tinklai, reguliavimas, elektros kainos). Skaitytojai daugiausia dirba su
+atsinaujinančia energetika ir kaupikliais.
 Nesusijusias naujienas praleisk. Šilumos ūkio naujienų (centralizuotas šildymas, šilumos kainos, katilinės,
 biokuras šilumai, pastatų šildymas) neįtrauk, nebent jos tiesiogiai susijusios su elektra (kogeneracija,
 šilumos siurbliai, elektrodiniai katilai, kaupimas).
+Dujų naujienų (dujų tarifai ir skirstymo kainos, dujų tinklai ir saugyklos, tiekimo sutartys, telkiniai, SGD terminalai,
+dujų bendrovių projektai ir rezultatai) taip pat neįtrauk. Išimtys – tik tada, kai naujiena tiesiogiai susijusi su elektra:
+dujinės elektrinės arba didmeninės dujų kainos ar tiekimo pokytis, galintis keisti elektros kainą Lietuvoje.
 Svarbios ir energetikos bendrovių bei institucijų naujienos: vadovų
 pasikeitimai, strateginiai sprendimai, finansiniai rezultatai, investicijos (Ignitis grupė, ESO, Litgrid,
-EPSO-G, Amber Grid, KN Energies, Orlen Lietuva, VERT, Energetikos ministerija ir pan.).
+EPSO-G, VERT, Energetikos ministerija ir pan.).
 Pirminių šaltinių pranešimai skaitytojui ypač svarbūs: perdavimo tinklo plėtra ir rekonstrukcijos, lankstumo ir
 balansavimo rinka, pralaidumai, prijungimo sąlygos ir metodikos, viešosios konsultacijos, suderintos tinklų investicijos,
 įstatymų pakeitimai, rinkos apžvalgos. Litgrid savaitės rinkos apžvalgą (kaip per
@@ -559,7 +579,8 @@ priminimų ir patarimų (deklaruoti rodmenis, taupyti elektrą ir pan.) taip pat
 Finansavimo naujienas (ILTE ir pan.) įtrauk tik tada, kai jos apie energetikos ar infrastruktūros projektų ir
 investicinių fondų finansavimą; žemės ūkio, būsto ir kitų sričių – ne.
 Pageidaujama apimtis: apie 70 % Lietuva, 15 % kaimynai, 10 % Europa, 5 % pasaulis;
-energetikoje apie 70 % elektra, 30 % iškastinis kuras. Jei tinkamų naujienų mažiau – pateik mažiau.
+energetikoje – daugiausia elektra, iškastiniam kurui (nafta, dujos) – ne daugiau kaip viena naujiena ir tik tada, kai ji
+svarbi. Jei tinkamų naujienų mažiau – pateik mažiau.
 Ta pati tema neturi kartotis.
 
 Kiekvienai atrinktai naujienai:

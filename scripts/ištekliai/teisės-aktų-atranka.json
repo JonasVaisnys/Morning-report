@@ -4,19 +4,20 @@
   "neįtraukti_institucijos": ["lietuvos bankas"],
   "vert_ne_energetika": ["vandens tiekimo", "nuotekų", "atliekų tvarkymo", "atliekų deginimo"],
   "visada_institucijos": ["energetikos ministerija", "valstybinė energetikos reguliavimo taryba", "energetikos agentūra"],
-  "nerodyti_sričių_aprašas": "Aktai, kurie ataskaitose nerodomi (Jono sprendimai 2026-12-29): šilumos ūkis ir šiluma be elektros; branduolinės ir radiacinės saugos aktai (VATESI, Radiacinės saugos centras). Tikrinama sritis („nerodyti_sričių“), pavadinimo žodžiai („nerodyti_pavadinime“) ir priėmusi institucija („nerodyti_institucijų“). Surinkimas per Chrome lieka platus – atranka taikoma tik ataskaitose (ataskaita.py, funkcija act_relevant; tą pačią taisyklę naudoja „teisės aktų aprašai.py“ ir „būsena.py“).",
-  "nerodyti_sričių": ["Šiluma", "Branduolinė ir radiacinė sauga"],
+  "nerodyti_sričių_aprašas": "Aktai, kurie ataskaitose nerodomi (Jono sprendimai 2026-12-29): šilumos ūkis ir šiluma be elektros; branduolinės ir radiacinės saugos aktai (VATESI, Radiacinės saugos centras); 2026-12-30 – dujos (gamtinės, SGD, naftos dujos: tarifai, skirstymo kainos, taisyklės). Aktas, kuriame minima ir elektra, priskiriamas sričiai „Elektra“ (ji tikrinama anksčiau) ir rodomas. Vandenilis, biometanas ir biodujos – atskira rodoma sritis. Tikrinama sritis („nerodyti_sričių“), pavadinimo žodžiai („nerodyti_pavadinime“) ir priėmusi institucija („nerodyti_institucijų“). Surinkimas per Chrome lieka platus – atranka taikoma tik ataskaitose (ataskaita.py, funkcija act_relevant; tą pačią taisyklę naudoja „teisės aktų aprašai.py“ ir „būsena.py“).",
+  "nerodyti_sričių": ["Šiluma", "Dujos", "Branduolinė ir radiacinė sauga"],
   "nerodyti_pavadinime": ["branduolinės saugos", "radiacinės saugos", "radiacinę saugą", "radioaktyv"],
   "nerodyti_institucijų": ["atominės energetikos saugos inspekcij", "radiacinės saugos centr"],
   "sritys": [
     ["AEI ir kaupimas", ["atsinaujinan", "vėjo", "saulės", "geoterm", "hidroelektr", "kaupikl", "energijos kaupim", "kaupimo įrengin", "gaminančių vartotojų"]],
-    ["Elektra", ["elektros energ", "elektros tinkl", "elektros įrengin", "elektros rink", "elektros oro linij", "elektros linij", "persiuntimo paslaug", "perdavimo paslaug", "skirstymo paslaug", "elektrin", "visuomeninio tiekimo", "viešuosius interesus atitinkančių paslaugų", "litgrid"]],
-    ["Dujos", ["gamtinių dujų", "suskystintų gamtinių", "dujų perdav", "dujų skirst", "dujų tiekim", "biometan", "vandenil", "dujinimo", "biodujų"]],
-    ["Šiluma", ["šilumos", "šilumin", "karšto vandens", "šildym", "kogeneracin"]],
+    ["Elektra", ["elektros energ", "elektros tinkl", "elektros įrengin", "elektros rink", "elektros oro linij", "elektros linij", "persiuntimo paslaug", "perdavimo paslaug", "skirstymo paslaug", "elektrin", "visuomeninio tiekimo", "viešuosius interesus atitinkančių paslaugų", "litgrid", "elektros vartotoj", "elektros perdavim", "elektros skirst", "elektros persiunt", "elektros ir dujų", "elektros ir gamtinių", "elektros ir šilum", "dujų ir elektros", "šilumos ir elektros", "elektros, dujų", "elektros, gamtinių", "elektros, šilum"]],
+    ["Vandenilis ir biodujos", ["vandenil", "biometan", "biodujų"]],
+    ["Dujos", ["gamtinių dujų", "suskystintų gamtinių", "naftos dujų", "dujų perdav", "dujų skirst", "dujų tiekim", "dujų terminal", "dujotiek", "dujinimo", "amber grid", "get baltic", "kn energies"]],
+    ["Šiluma", ["šilumos", "šilumin", "karšto vandens", "šildym", "kogeneracin", "vandens garo", "perkaitinto vandens", "biokuro"]],
     ["Transportas", ["elektromobil", "įkrovimo prieig", "alternatyviųjų degalų", "degalų"]],
     ["Efektyvumas", ["energinio efektyvumo", "energijos vartojimo efektyv", "energinio naudingumo", "renovac"]],
     ["Klimatas", ["šiltnamio efektą", "apyvartinių taršos leidim", "prisitaikymo prie klimato"]],
     ["Branduolinė ir radiacinė sauga", ["branduolin", "radioaktyv", "radiacin", "jonizuojanč", "atominės energetikos saugos"]],
-    ["Kita energetika", ["energet", "energijos išteklių", "naftos", "biokuro", "kuro ir energijos"]]
+    ["Kita energetika", ["energet", "energijos išteklių", "naftos", "kuro ir energijos"]]
   ]
 }
