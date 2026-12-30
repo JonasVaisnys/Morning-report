@@ -285,12 +285,35 @@ def act_hidden(a: dict, rules: dict) -> bool:
 
 
 def act_relevant(a: dict) -> bool:
-    """Ar teisės aktas rodomas ataskaitose (Jono sprendimai 2026-12-29): šilumos ūkio aktai be elektros ir branduolinės bei
-    radiacinės saugos aktai – ne. Taisyklės – scripts/ištekliai/teisės-aktų-atranka.json; surinkimas per Chrome lieka platus."""
+    """Ar teisės aktas rodomas ataskaitose (Jono sprendimai 2026-12-29 ir 12-30): šilumos ūkio ir dujų aktai be elektros,
+    branduolinės bei radiacinės saugos aktai – ne. Taisyklės – scripts/ištekliai/teisės-aktų-atranka.json; surinkimas per Chrome lieka platus."""
     global _ACT_RULES
     if _ACT_RULES is None:
         _ACT_RULES = load(os.path.join(HERE, "ištekliai", "teisės-aktų-atranka.json")) or {}
     return not act_hidden(a, _ACT_RULES)
+
+
+_GAS = re.compile(r"\b(?:duj|sgd|skgd)", re.I)
+_ELECTRICITY = re.compile(r"\belektr(?!ėn|on)", re.I)          # „elektros“, „elektrinė“, bet ne „Elektrėnai“ ar „elektroninis“
+
+
+def gas_tariff_news(title, text="") -> bool:
+    """Ar naujiena tik apie dujų tarifus ar dujų kainas vartotojams. Tokios nerodomos, kaip ir dujų teisės aktai (Jono sprendimas
+    2026-12-30); jei minima ir elektra – rodoma. Ta pati taisyklė prieš atranką – naujienų brifingas.py (gas_tariff_only)."""
+    t = str(title or "")
+    if not _GAS.search(t) or _ELECTRICITY.search(t + " " + str(text or "")):
+        return False
+    return bool(re.search(r"\btarif", t, re.I) or (re.search(r"\bkain", t, re.I) and re.search(r"buitin|skirstym|vartotoj|gyventoj", t, re.I)))
+
+
+def news_shown(nw: dict) -> dict | None:
+    """Dienos naujienos be tų, kurios ataskaitose nerodomos (gas_tariff_news); „svarbiausia“ perskaičiuojama."""
+    items = [x for x in nw["naujienos"] if isinstance(x, dict)]
+    keep = [i for i, x in enumerate(items) if not gas_tariff_news(x.get("pavadinimas"), x.get("santrauka"))]
+    if len(keep) == len(nw["naujienos"]):
+        return nw
+    top = nw.get("svarbiausia")
+    return dict(nw, naujienos=[items[i] for i in keep], svarbiausia=keep.index(top) if top in keep else None) if keep else None
 
 
 def act_about(a: dict, data_dir: str | None = None) -> str:
@@ -351,6 +374,8 @@ class Inputs:
         self.eb = eb if self.hours else None
         nw = load(os.path.join(data_dir, "naujienos.json"))
         self.news = nw if isinstance(nw, dict) and nw.get("data") == iso and nw.get("naujienos") else None
+        if self.news:
+            self.news = news_shown(self.news)
         if self.news and LANG == "en":
             self.news = news_en(self.news)
         pr = load(os.path.join(data_dir, "pasaulio-rinkos.json"))
@@ -358,7 +383,7 @@ class Inputs:
             and all(isinstance(pr["rodikliai"].get(k), dict) for k in ("brent", "ttf", "eua"))
         self.world = pr if ok else None
         ta = load(os.path.join(data_dir, "teisės-aktai.json"))
-        if isinstance(ta, dict) and isinstance(ta.get("energy_relevant"), list):      # šilumos ūkio aktai nerodomi (act_relevant)
+        if isinstance(ta, dict) and isinstance(ta.get("energy_relevant"), list):      # šilumos ūkio, dujų ir branduolinės saugos aktai nerodomi (act_relevant)
             ta = dict(ta, energy_relevant=[a for a in ta["energy_relevant"] if isinstance(a, dict) and act_relevant(a)])
         self.legal = ta if isinstance(ta, dict) and not ta.get("error") and ta.get("data") == iso and ta.get("energy_relevant") else None
         pa = load(os.path.join(data_dir, "paramos.json"))

@@ -142,7 +142,7 @@ def build(day: str, data: str, public: str) -> dict:
         about = (load(os.path.join(src, "aktų-aprašai.json")) or {}).get("aprašai") or {}
         no_about = [a.get("tar_kodas") for a in shown if not (about.get(a.get("tar_kodas") or "") or {}).get("apie")]
         t = (f"surinkta {vln_time(tar.get('surinkta'))} iš {tar.get('šaltinis') or '?'}: per 7 d. paskelbta aktų – {tar.get('viso', '?')}, energetikos – {len(acts)}, "
-             f"rodomų (be šilumos ūkio ir branduolinės saugos) – {len(shown)}")
+             f"rodomų (be šilumos ūkio, dujų ir branduolinės saugos) – {len(shown)}")
         if no_about:
             t += f"; be eilutės „apie ką“ – {len(no_about)}"
         add("Teisės aktai", WARN if no_about else OK, t)

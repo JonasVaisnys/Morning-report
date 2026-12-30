@@ -445,7 +445,8 @@ def week_news(w: Week) -> list[dict]:
     for d in w.days:
         n = (w.arch.get(d) or {}).get("naujienos") or {}
         for x in n.get("naujienos") or []:
-            items.append(x)
+            if not A.gas_tariff_news(x.get("pavadinimas"), x.get("santrauka")):      # dujų tarifų naujienos nerodomos (Jono sprendimas 2026-12-30)
+                items.append(x)
     if A.LANG == "en":                  # angliškai – tik išverstos (naujienų laukai *_en arba vertimų talpykla)
         items = [x for x in items if A.nf(x, "pavadinimas") != (x.get("pavadinimas") or "") and A.nf(x, "santrauka") != (x.get("santrauka") or "")]
     out = []
