@@ -132,8 +132,10 @@ def nustatymai(failas=None):
     n = dict(NUST_PAGR)
     try:
         with open(failas or NUST_FAILAS, encoding="utf-8") as f:
-            x = (json.load(f) or {}).get("nustatymai") or {}
-    except (OSError, ValueError, AttributeError):
+            x = json.load(f)["nustatymai"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return n
+    if not isinstance(x, dict):
         return n
     h = x.get("pusamžis_d")
     if isinstance(h, (int, float)) and not isinstance(h, bool) and 30 <= h <= 1000: n["pusamžis_d"] = h
