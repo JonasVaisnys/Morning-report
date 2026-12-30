@@ -1,0 +1,33 @@
+name: Modelio korekcijų bandymas
+# Tik šakoje „modelio-korekcijos“ – į main nekeliama. Užpildo Estijos jungčių duomenų spragą; laiškai nesiunčiami, ataskaita negaminama.
+on:
+  push:
+    branches: [modelio-korekcijos]
+    paths: ["data/bandymai/paleisti-jungtis.txt"]
+permissions:
+  contents: write
+jobs:
+  jungtys:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - name: Spraga
+        env:
+          ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}
+        run: |
+          python "scripts/istorijos papildymas.py" 2026-12-30 --estijos-jungtys-nuo 2026-11-10
+          python - <<'P'
+          import requests, json
+          for path in ("cross-border-capacity", "cross-border-planned-trade"):
+              r = requests.get(f"https://dashboard.elering.ee/api/transmission/{path}", params={"start": "2026-12-28T22:00:00.000Z", "end": "2026-12-29T01:59:00.000Z"}, timeout=60)
+              print(path, r.status_code, r.text[:700])
+          P
+      - name: Rezultatas
+        run: |
+          git config user.name "Morning Report Bot"; git config user.email "bot@enerconsult.lt"
+          git add data/istorija/papildymai && git commit -q -m "Estijos jungčių duomenys nuo 2026-11-10" && git push -q origin HEAD:modelio-korekcijos
