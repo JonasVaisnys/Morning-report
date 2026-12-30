@@ -1,0 +1,172 @@
+{
+ "data": "2026-12-28",
+ "atlikta": "2026-12-30T11:01:23+02:00",
+ "galiojo": {
+  "pusamžis_d": null,
+  "estijos_jungtys": false,
+  "medžių": 300,
+  "lapų": 15
+ },
+ "galiojo_pavadinimas": "visi duomenys vienodo svorio",
+ "praėjusi_savaitė": {
+  "dienų": 7,
+  "vidutinė": 16.8,
+  "virš_ribos": 5,
+  "poslinkis": -11.6,
+  "didžiausia": {
+   "data": "2026-12-22",
+   "kita": -36.0
+  }
+ },
+ "variantai": [
+  {
+   "nustatymai": {
+    "pusamžis_d": null,
+    "estijos_jungtys": false,
+    "medžių": 300,
+    "lapų": 15
+   },
+   "pavadinimas": "visi duomenys vienodo svorio",
+   "8_sav": 11.43,
+   "2_sav": 8.73,
+   "26_sav": 8.91,
+   "savaičių_geriau": 0,
+   "tinka": false,
+   "balas": 1.0
+  },
+  {
+   "nustatymai": {
+    "pusamžis_d": 90,
+    "estijos_jungtys": false,
+    "medžių": 300,
+    "lapų": 15
+   },
+   "pavadinimas": "naujesni duomenys svaresni (pusamžis 90 d.)",
+   "8_sav": 10.45,
+   "2_sav": 7.28,
+   "26_sav": 8.05,
+   "savaičių_geriau": 6,
+   "tinka": true,
+   "balas": 0.9091
+  },
+  {
+   "nustatymai": {
+    "pusamžis_d": 120,
+    "estijos_jungtys": false,
+    "medžių": 300,
+    "lapų": 15
+   },
+   "pavadinimas": "naujesni duomenys svaresni (pusamžis 120 d.)",
+   "8_sav": 10.89,
+   "2_sav": 7.64,
+   "26_sav": 8.26,
+   "savaičių_geriau": 6,
+   "tinka": false,
+   "balas": 0.9403
+  },
+  {
+   "nustatymai": {
+    "pusamžis_d": 180,
+    "estijos_jungtys": false,
+    "medžių": 300,
+    "lapų": 15
+   },
+   "pavadinimas": "naujesni duomenys svaresni (pusamžis 180 d.)",
+   "8_sav": 11.28,
+   "2_sav": 8.84,
+   "26_sav": 8.61,
+   "savaičių_geriau": 5,
+   "tinka": false,
+   "balas": 0.9765
+  },
+  {
+   "nustatymai": {
+    "pusamžis_d": null,
+    "estijos_jungtys": true,
+    "medžių": 300,
+    "lapų": 15
+   },
+   "pavadinimas": "visi duomenys vienodo svorio, su Estijos jungtimis",
+   "8_sav": 12.25,
+   "2_sav": 9.26,
+   "26_sav": 9.31,
+   "savaičių_geriau": 1,
+   "tinka": false,
+   "balas": 1.0586
+  },
+  {
+   "nustatymai": {
+    "pusamžis_d": 90,
+    "estijos_jungtys": true,
+    "medžių": 300,
+    "lapų": 15
+   },
+   "pavadinimas": "naujesni duomenys svaresni (pusamžis 90 d.), su Estijos jungtimis",
+   "8_sav": 10.54,
+   "2_sav": 7.67,
+   "26_sav": 8.34,
+   "savaičių_geriau": 6,
+   "tinka": true,
+   "balas": 0.9292
+  },
+  {
+   "nustatymai": {
+    "pusamžis_d": 120,
+    "estijos_jungtys": true,
+    "medžių": 300,
+    "lapų": 15
+   },
+   "pavadinimas": "naujesni duomenys svaresni (pusamžis 120 d.), su Estijos jungtimis",
+   "8_sav": 10.91,
+   "2_sav": 7.93,
+   "26_sav": 8.42,
+   "savaičių_geriau": 6,
+   "tinka": false,
+   "balas": 0.9495
+  },
+  {
+   "nustatymai": {
+    "pusamžis_d": 180,
+    "estijos_jungtys": true,
+    "medžių": 300,
+    "lapų": 15
+   },
+   "pavadinimas": "naujesni duomenys svaresni (pusamžis 180 d.), su Estijos jungtimis",
+   "8_sav": 11.45,
+   "2_sav": 9.2,
+   "26_sav": 8.71,
+   "savaičių_geriau": 4,
+   "tinka": false,
+   "balas": 0.99
+  }
+ ],
+ "sprendimas": "pakeista",
+ "geriausias": {
+  "pavadinimas": "naujesni duomenys svaresni (pusamžis 90 d.)",
+  "8_sav": 10.45,
+  "2_sav": 7.28,
+  "26_sav": 8.05,
+  "savaičių_geriau": 6
+ },
+ "galiojančio_8_sav": 11.43,
+ "norma": {
+  "buvo": {
+   "norma": 126.1,
+   "būsena": "gerokai mažesnė nei įprasta",
+   "kita": 0.0
+  },
+  "bus": {
+   "norma": 115.6,
+   "būsena": "gerokai mažesnė nei įprasta",
+   "kita": -1.4
+  }
+ },
+ "naujas": {
+  "pusamžis_d": 90,
+  "estijos_jungtys": false,
+  "medžių": 300,
+  "lapų": 15
+ },
+ "tekstas": "praėjusią savaitę nepaaiškinta vid. 16,8 €/MWh, virš 10 – 5 d. iš 7 (daugiausia 12-22: −36,0); nuo rytojaus įjungtas tikslesnis variantas – naujesni duomenys svaresni (pusamžis 90 d.): 8 sav. paklaida 11,4 → 10,4 €/MWh; „įprasta kaina“ šiai dienai būtų 116 vietoj 126 €/MWh",
+ "trukmė_s": 35
+}
