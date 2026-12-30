@@ -23,7 +23,7 @@ Skaičiavimas (toks pat kaip vertinime):
   7. įprastas lygis – tų pačių kalendorinių dienų ±15 d. reikšmės nuo 2022 m. iki praėjusių metų: vidurinis trečdalis (P33–P67,
      dešimčių tikslumu). Skaičiuojamas ir iš viso, ir kiekvienam tipui, ir priežasčiai (Jono prašymas 2026-12-30: matyti, ar
      padidėję, ar sumažėję). Ribos – kaip kitų sąlygų („rinkos situacija.py“ status: P10, P33, P67, P90); skirtumas iki 25 MW
-     nuo įprasto lygio pokyčiu nelaikomas.
+     nuo įprasto lygio pokyčiu nelaikomas, o „gerokai“ rašoma tik nuo 100 MW skirtumo.
 „Po aukciono“ – kiek neplanuotų MW paskelbta po D−1 12:00 CET: kitos paros aukciono dalyviai šių pranešimų dar negalėjo matyti.
 
 Išvestis:
@@ -63,7 +63,7 @@ PLANNED = "A53"                             # A54 – neplanuotas
 PAGE = 200
 VLN, CET, UTC = ZoneInfo("Europe/Vilnius"), ZoneInfo("Europe/Brussels"), timezone.utc
 FIRST_YEAR, HALF_WINDOW, REWRITE = 2022, 15, 7
-TOLERANCE = 25                              # MW – mažesnis skirtumas nuo įprasto lygio pokyčiu nelaikomas
+TOLERANCE, FAR = 25, 100                    # MW – mažesnis skirtumas nuo įprasto lygio pokyčiu nelaikomas; „gerokai“ – tik nuo tokio skirtumo
 WORDS = ("gerokai mažesnė nei įprasta", "mažesnė nei įprasta", "įprasta", "didesnė nei įprasta", "gerokai didesnė nei įprasta")
 HEAD = ["data", "iš_viso", "lt", "lv", "ee", "planuota", "neplanuota", "kitos", "kaupikliai", "vėjas", "saulė"]
 BUDGET = 170                                # s – po tiek laiko versijų istorijos nebeklausiama
@@ -321,7 +321,12 @@ def level(d: date, hist: dict[str, dict], col: str, x: float) -> dict:
         lo = hi = round(med)                                      # beveik visada tiek pat (pvz. 0 arba 225) – rodomas vienas skaičius
     else:
         lo, hi = int(math.floor(p33 / 10) * 10), int(math.ceil(p67 / 10) * 10)
-    k = 2 if lo - TOLERANCE <= x <= hi + TOLERANCE else 0 if x < min(p10, lo) - TOLERANCE else 1 if x < lo else 4 if x > max(p90, hi) + TOLERANCE else 3
+    if x < lo - TOLERANCE:
+        k = 0 if x < p10 - TOLERANCE and lo - x >= FAR else 1
+    elif x > hi + TOLERANCE:
+        k = 4 if x > p90 + TOLERANCE and x - hi >= FAR else 3
+    else:
+        k = 2
     return {"norma": round(med), "intervalas": [lo, hi], "būsena": WORDS[k]}
 
 
@@ -339,7 +344,8 @@ def summary(d: date, v, hist: dict[str, dict]) -> dict:
             types[k] = t | ({"kuras": {f: round(m) for f, m in sorted(fuels.items(), key=lambda q: -q[1]) if round(m) >= 1}} if k in ("kitos", "kaupikliai") else {}) \
                 | (level(d, hist, k, r[k]) if k in ("kitos", "kaupikliai") else {})
     return {"iš_viso": mw() | level(d, hist, "iš_viso", r["iš_viso"]), "šalys": {z: mw(zone=z) for z in EIC}, "tipai": types,
-            "priežastys": {k: {"mw": round(r[c])} | level(d, hist, c, r[c]) for k, c in (("remontai", "planuota"), ("neplanuoti", "neplanuota"))}}
+            "priežastys": {k: {"mw": round(r[c])} | level(d, hist, c, r[c]) for k, c in (("remontai", "planuota"), ("neplanuoti", "neplanuota"))},
+            "norma_metai": [FIRST_YEAR, d.year - 1]}
 
 
 # ─── kas paskelbta po aukciono ───────────────────────────────────────────────
