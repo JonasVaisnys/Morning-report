@@ -74,6 +74,16 @@ jobs:
           timeout 600 python "scripts/istorijos papildymas.py" "$DATE" 2> data/istorijos-papildymas.log || true
           echo "--- istorijos papildymas ---"; tail -n 40 data/istorijos-papildymas.log
 
+      # Elektrinių neprieinamumai Baltijos šalyse (ENTSO-E): sąlygų eilutė be eurų, tik MW pagal šalį (Jono sprendimas 2026-12-30).
+      # Kainos modelis jų nenaudoja. Nepavykus eilutės ataskaitoje nėra, priežastis – būsenos suvestinėje; kita eiga nesustoja.
+      - name: Elektrinių neprieinamumai
+        if: env.SKIP != 'true'
+        env:
+          ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}
+        run: |
+          timeout 240 python scripts/neprieinamumai.py "$DATE" 2> data/neprieinamumai-debug.log || true
+          echo "--- elektrinių neprieinamumai ---"; tail -n 12 data/neprieinamumai-debug.log
+
       - name: Rinkos situacija ir kainos veiksniai
         if: env.SKIP != 'true'
         run: |
