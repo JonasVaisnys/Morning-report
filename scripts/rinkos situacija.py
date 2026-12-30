@@ -119,10 +119,43 @@ RAW = [c for cs in GROUPS.values() for c in cs]
 OWNER = {c: g for g, cs in GROUPS.items() for c in cs}
 FEATS_N = ["rl", "cap_def", "r_se4", "r_pl", "r_fi", "hour", "wknd"]
 MONO_N = [1, 1, 1, 1, 1, 0, 0]
-def fit_n(train, feats=FEATS_N, mono=MONO_N):
+
+# Modelio nustatymai (nuo 2026-12-30): juos renkasi savaitinė peržiūra („modelio peržiūra.py“) ir įrašo į data/modelis/nustatymai.json.
+# Failo nesant ar jam sugedus – pagrindiniai, t. y. modelis iki 2026-12-30.
+NUST_FAILAS = os.path.join(HERE, "..", "data", "modelis", "nustatymai.json")
+NUST_PAGR = {"pusamžis_d": None,             # laiko svoriai: per tiek dienų duomenų svoris sumažėja perpus; None – visi vienodi
+             "estijos_jungtys": False,       # ar antrasis modelis žino, kurios Estijos jungtys (su FI ir LV) pilnai apkrautos
+             "medžių": 300, "lapų": 15}
+
+def nustatymai(failas=None):
+    """Galiojantys modelio nustatymai; netinkamos reikšmės keičiamos pagrindinėmis."""
+    n = dict(NUST_PAGR)
+    try:
+        with open(failas or NUST_FAILAS, encoding="utf-8") as f:
+            x = json.load(f)["nustatymai"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return n
+    if not isinstance(x, dict):
+        return n
+    h = x.get("pusamžis_d")
+    if isinstance(h, (int, float)) and not isinstance(h, bool) and 30 <= h <= 1000: n["pusamžis_d"] = h
+    if isinstance(x.get("estijos_jungtys"), bool): n["estijos_jungtys"] = x["estijos_jungtys"]
+    for k_, lo, hi in (("medžių", 100, 1000), ("lapų", 7, 63)):
+        if isinstance(x.get(k_), int) and not isinstance(x.get(k_), bool) and lo <= x[k_] <= hi: n[k_] = x[k_]
+    return n
+
+def laiko_svoriai(dates, pusamžis):
+    """Svoris pagal amžių (naujausia diena – 1); be pusamžio – visi 1."""
+    if not pusamžis:
+        return np.ones(len(dates))
+    o = pd.to_datetime(pd.Series(dates).reset_index(drop=True))
+    return (0.5 ** ((o.max() - o).dt.days.to_numpy(float) / pusamžis))
+
+def fit_n(train, feats=FEATS_N, mono=MONO_N, nust=None):
     from sklearn.ensemble import HistGradientBoostingRegressor
-    m = HistGradientBoostingRegressor(max_iter=300, learning_rate=0.06, max_leaf_nodes=15, min_samples_leaf=40, l2_regularization=1.0, monotonic_cst=mono, random_state=0)
-    return m.fit(train[feats], train["p"] / train["srmc"], sample_weight=train["srmc"] ** 2)
+    nust = nust or NUST_PAGR
+    m = HistGradientBoostingRegressor(max_iter=nust["medžių"], learning_rate=0.06, max_leaf_nodes=nust["lapų"], min_samples_leaf=40, l2_regularization=1.0, monotonic_cst=mono, random_state=0)
+    return m.fit(train[feats], train["p"] / train["srmc"], sample_weight=train["srmc"].to_numpy() ** 2 * laiko_svoriai(train["date"], nust["pusamžis_d"]))
 
 # jungčių apkrova: valanda, kai kitos paros prekybos grafikas ≥ 95 % rinkai skirto pralaidumo
 FULL = 0.95
@@ -132,6 +165,14 @@ CONG_PAIRS = {"x_se4": ("prekyba_LT_SE4", "siulomas_LT_SE4"), "i_se4": ("prekyba
 CONG = list(CONG_PAIRS)
 FEATS_C = FEATS_N + CONG
 MONO_C = MONO_N + [0] * len(CONG)
+# Estijos jungtys (nuo 2026-12-30): kai jos pilnos, Baltijos kaina atsiskiria nuo Suomijos. Tekstai jų nemini, jas mato tik antrasis modelis.
+EE_PAIRS = {"e_fi_ee": ("prekyba_FI_EE", "siulomas_FI_EE"), "e_ee_fi": ("prekyba_EE_FI", "siulomas_EE_FI"),
+            "e_ee_lv": ("prekyba_EE_LV", "siulomas_EE_LV"), "e_lv_ee": ("prekyba_LV_EE", "siulomas_LV_EE")}
+
+def feats_c(nust):
+    """Antrojo modelio požymiai pagal nustatymus."""
+    ee = list(EE_PAIRS) if nust["estijos_jungtys"] else []
+    return FEATS_C + ee, MONO_C + [0] * len(ee)
 GAS_METHOD = "šiandienos sąlygomis"          # „shapley“ – dujos kaip viena iš Shapley grupių (iki 2026-11-20)
 KITA_RIBA = 10.0                             # €/MWh: didesnę „kitą“ ataskaita paaiškina
 
@@ -148,7 +189,10 @@ def same_price(a, b):
 
 def add_congestion(df, j):
     """Kurios jungtys valandą pilnai išnaudotos. Pralaidumo spragos užpildomos tos krypties mediana."""
-    for k_, (fc, cc) in CONG_PAIRS.items():
+    for k_, (fc, cc) in {**CONG_PAIRS, **EE_PAIRS}.items():
+        if fc not in j.columns or cc not in j.columns:
+            df[k_] = np.nan
+            continue
         flow = j[fc].reindex(df.index)
         cap = j[cc].reindex(df.index).fillna(float(j[cc].median()))
         df[k_] = np.where(flow.isna(), np.nan, ((flow >= FULL * cap) & (cap > 20)).astype(float))
@@ -314,7 +358,8 @@ class Situation:
             np_["date"] = np_["utc_pradžia"].dt.tz_convert("Europe/Vilnius").dt.date
             self.np = np_
         except Exception:
-            self.np = None
+                self.np = None
+        self.nust = nustatymai()                                          # modelio nustatymai (savaitinė peržiūra)
 
     def recent_days(self, d, n=42):
         dl = self.dload; t = pd.Timestamp(d)
@@ -382,7 +427,7 @@ class Situation:
         gs = "gerokai pigesnės nei įprasta" if r < 0.75 else "pigesnės nei įprasta" if r < 0.9 else "įprastos" if r <= 1.1 else "brangesnės nei įprasta" if r <= 1.33 else "gerokai brangesnės nei įprasta"
         out["dujos"] = {"ttf": round(ttf, 1), "norma_12mėn": round(ttf_n, 1), "santykis": round(r, 2), "būsena": gs, "prieš_metus": round(float(g.ttf_eur_mwh.asof(prev - pd.Timedelta(days=365))), 1)}
         # modelis (mato tik praeitį) ir Shapley prieš sezoninę normą
-        m = fit_n(df[df.date < d])
+        m = fit_n(df[df.date < d], nust=self.nust)
         tt = T.reset_index(drop=True); B = R.reset_index(drop=True)
         ti, bi = [], []
         byh = {h: np.flatnonzero(B.hour.to_numpy() == h) for h in range(24)}
@@ -413,8 +458,9 @@ class Situation:
         p_norm_gas_today = per_target(val[gas_only])
         price = float(T.p.mean())
         # antrasis modelis papildomai žino, kurios jungtys pilnai išnaudotos
-        mc = fit_n(df[df.date < d], FEATS_C, MONO_C)
-        pc_h = mc.predict(T[FEATS_C]) * T.srmc.to_numpy()
+        f_c, m_c = feats_c(self.nust)
+        mc = fit_n(df[df.date < d], f_c, m_c, nust=self.nust)
+        pc_h = mc.predict(T[f_c]) * T.srmc.to_numpy()
         p_c = float(pc_h.mean())
         # kainos kilmė: valandomis, kai LT kaina sutampa su SE4, PL ar FI kaina, imama kaimynės kaina, kitomis – antrojo modelio įvertis
         lt_h = T.p.to_numpy(float)
@@ -452,8 +498,13 @@ class Situation:
         base["rdate"] = B.date.to_numpy()[bi]
         sim = base.groupby("rdate").v.mean()
         tr = df[df.date < d]
-        e = ((tr.p - m.predict(tr[FEATS_N]) * tr.srmc) / tr.srmc).groupby(tr.date).mean().to_numpy()
-        e = e[np.random.default_rng(0).integers(len(e), size=min(300, len(e)))]
+        e_d = ((tr.p - m.predict(tr[FEATS_N]) * tr.srmc) / tr.srmc).groupby(tr.date).mean()
+        e, rng_e = e_d.to_numpy(), np.random.default_rng(0)
+        if self.nust["pusamžis_d"]:                                       # naujesnių dienų likučiai sveria tiek pat daugiau, kiek ir mokant modelį
+            w_e = laiko_svoriai(e_d.index, self.nust["pusamžis_d"])
+            e = e[rng_e.choice(len(e), size=min(300, len(e)), p=w_e / w_e.sum())]
+        else:
+            e = e[rng_e.integers(len(e), size=min(300, len(e)))]
         sim = pd.Series((sim.to_numpy()[:, None] + e[None, :] * srmc_n).ravel())      # modelio kaina + įprasta likučių sklaida
         st, pct = status(price, sim, W_F)
         out["kaina"] = {"lt": round(price, 1), "norma": round(p_norm, 1), "intervalas": [round(float(np.percentile(sim, 33.3))), round(float(np.percentile(sim, 66.7)))],
@@ -462,6 +513,7 @@ class Situation:
                         "modelis_su_jungtimis": round(p_c, 1), "modelis_su_kilme": round(p_s, 1)}
         out["indėliai"] = {k_: round(v_, 1) for k_, v_ in contrib.items()}
         out["dujų_metodas"] = GAS_METHOD
+        out["modelio_nustatymai"] = self.nust
         out["kaimynų_detalės"] = {"kainos": round(kain, 1), "jungčių_apkrova": round(apkrova, 1), "kainų_sutapimas": round(sutapimas, 1)}
         # kaimynai
         kk_ = self.k[self.kdate == d]

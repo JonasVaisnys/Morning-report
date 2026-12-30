@@ -376,8 +376,8 @@ class Inputs:
                 self.hours = [float(v) for v in hrs]
         self.eb = eb if self.hours else None
         ou = load(os.path.join(data_dir, "neprieinamumai.json"))
-        self.outages = ou if isinstance(ou, dict) and ou.get("data") == iso and not ou.get("klaida") and isinstance(ou.get("baltijos"), dict) \
-            and isinstance(ou.get("šalys"), dict) else None
+        self.outages = ou if isinstance(ou, dict) and ou.get("data") == iso and not ou.get("klaida") and isinstance(ou.get("iš_viso"), dict) \
+            and isinstance(ou.get("šalys"), dict) and isinstance(ou.get("tipai"), dict) else None
         nw = load(os.path.join(data_dir, "naujienos.json"))
         self.news = nw if isinstance(nw, dict) and nw.get("data") == iso and nw.get("naujienos") else None
         if self.news:
@@ -1241,12 +1241,11 @@ def block_energy(inp: Inputs) -> str:
                     kp.append(_kpi(lbl_cap, "–", "", tr("pralaidumų duomenys negauti", "capacity data not received")))
             else:
                 kp.append(_kpi(lbl, val, unit, f"{norm} · {state}"))
-        if inp.outages:
-            kp.append(_kpi(tr("Neprieinamumai", "Unavailability"), num(inp.outages["baltijos"]["mw"], 0), "MW",
-                           f"{tr('Baltijos šalių elektrinės', 'Baltic power plants')}, {outage_norm(inp)}"))
         o.append('<div class="mr-kpis">\n' + "\n".join(kp) + "\n</div>")
         if inp.outages:
-            o.append(f'<p class="mr-text">{e(outage_text(inp))}</p>')
+            o.append(f'<h3 class="mr-h3">{tr("Elektrinių neprieinamumai", "Power plant unavailability")}</h3>')
+            o.append(f'<p class="mr-sub">{tr("Baltijos šalys, paros vidurkis", "Baltic states, daily average")}</p>')
+            o.append('<div class="mr-kpis">\n' + "\n".join(_kpi(l, num(v, 0), "MW", e(n)) for l, v, n in outage_cards(inp)) + "\n</div>")
     if inp.hours:
         h = inp.hours
         band = s["kaina"]["intervalas"] if s else None
@@ -1306,76 +1305,86 @@ def conditions(inp: Inputs) -> list[tuple[str, str, str, str, str, str]]:
     return out
 
 
-# ─── elektrinių neprieinamumai (Jono sprendimas 2026-12-30: MW pagal šalį ir įprastas lygis, be eurų ir be elektrinių pavadinimų) ───
+# ─── elektrinių neprieinamumai ──────────────────────────────────────────────
+# Jono sprendimai 2026-12-30: MW ir įprastas lygis be eurų; skaidyti pagal tipą (kaupikliai, vėjas, saulė, kitos) ir priežastį
+# (remontai, neplanuota); be elektrinių pavadinimų; glaustai. Vėjo ir saulės ENTSO-E Baltijos šalims neskelbia – atsiradus, rodoma savaime.
 
-OUT_LV = {"LT": ("Lietuva", "Lietuvoje", "Lithuania"), "LV": ("Latvija", "Latvijoje", "Latvia"), "EE": ("Estija", "Estijoje", "Estonia")}
-OUT_MIN = 10             # MW – mažesnė planinė, neplanuota ar vėliau paskelbta dalis atskirai neminima
+OUT_LV = {"LT": ("Lietuva", "Lithuania"), "LV": ("Latvija", "Latvia"), "EE": ("Estija", "Estonia")}
+OUT_KIND = {"kitos": ("Elektrinės", "Power plants"), "kaupikliai": ("Kaupikliai", "Storage"), "vėjas": ("Vėjo parkai", "Wind farms"), "saulė": ("Saulės parkai", "Solar parks")}
+OUT_FUEL = {"dujos": ("dujinės", "gas"), "skalūnai": ("skalūnų", "oil shale"), "hidro": ("hidroelektrinės", "hydro"), "anglis": ("anglinės", "coal"),
+            "mazutas": ("mazuto", "oil"), "biomasė": ("biomasės", "biomass"), "atliekos": ("atliekų", "waste"), "branduolinės": ("branduolinės", "nuclear"),
+            "hidroakumuliacinės": ("hidroakumuliacinės", "pumped storage"), "baterijos": ("baterijos", "batteries"), "kita": ("kitos", "other")}
+OUT_MIN = 10             # MW – mažesnė remontų ar neplanuota dalis atskirai neminima
 OUT_LATE_MIN = 50        # MW – nuo tiek rašoma, kad pranešta jau po kitos paros aukciono
 
 
-def outage_range(inp: Inputs) -> str:
-    """„290–650“ – įprastas lygis šiuo metų laiku; nežinomas – tuščia."""
-    iv = inp.outages["baltijos"].get("intervalas")
-    return f"{num(iv[0], 0)}–{num(iv[1], 0)}" if isinstance(iv, list) and len(iv) == 2 else ""
-
-
-def outage_state(inp: Inputs) -> str:
-    """Būsena prieveiksmiu („daugiau nei įprasta“); angliškai – kaip kitų sąlygų („above normal“)."""
-    st = inp.outages["baltijos"].get("būsena") or ""
-    return st_txt(st) if LANG == "en" and st else st.replace("mažesnė", "mažiau").replace("didesnė", "daugiau")
-
-
 def outage_norm(inp: Inputs) -> str:
-    """„įprasta 290–650“ arba „daugiau nei įprasta (510–1 170)“."""
-    r = outage_range(inp)
-    if not r:
+    """„įprasta 300–720“ arba „daugiau nei įprasta (510–1 310)“."""
+    b = inp.outages["iš_viso"]
+    iv, st = b.get("intervalas"), b.get("būsena") or ""
+    if not (isinstance(iv, list) and len(iv) == 2):
         return tr("įprastas lygis nežinomas", "normal level unknown")
-    return f"{tr('įprasta', 'normal')} {r}" if inp.outages["baltijos"].get("būsena") == "įprasta" else f"{outage_state(inp)} ({r})"
+    r = f"{num(iv[0], 0)}–{num(iv[1], 0)}"
+    if st == "įprasta":
+        return f"{tr('įprasta', 'normal')} {r}"
+    return f"{st_txt(st) if LANG == 'en' else st.replace('mažesnė', 'mažiau').replace('didesnė', 'daugiau')} ({r})"
 
 
 def outage_countries(inp: Inputs) -> str:
-    """„Lietuva 300, Latvija 0, Estija 0“."""
-    return ", ".join(f"{OUT_LV[z][2 if LANG == 'en' else 0]} {num(inp.outages['šalys'][z]['mw'], 0)}" for z in OUT_LV)
+    """„Lietuva 525, Latvija 0, Estija 0“."""
+    return ", ".join(f"{tr(*OUT_LV[z])} {num(inp.outages['šalys'][z]['mw'], 0)}" for z in OUT_LV)
 
 
-def outage_parts(inp: Inputs) -> dict:
-    """Skaičiai sakiniams (abiem kalboms): iš viso, šalys su neprieinama galia, neplanuota, paskelbta po aukciono, hidroakumuliacinė."""
-    o = inp.outages
-    val = lambda x: round(float(x or 0))
-    return {"mw": val(o["baltijos"]["mw"]), "šalys": [(z, val(o["šalys"][z]["mw"])) for z in OUT_LV if val(o["šalys"][z]["mw"]) >= 1],
-            "neplanuota": val(o["baltijos"].get("neplanuota")), "po_aukciono": val(o.get("po_aukciono")),
-            "ha": val((o.get("hidroakumuliacinės") or {}).get("mw")), "įprasta": outage_range(inp)}
+def outage_kinds(inp: Inputs) -> list[tuple[str, int, str]]:
+    """Tipai, kuriuose yra neprieinama galia: (pavadinimas, MW, kuras – „dujinės“ arba „dujinės 745, skalūnų 434“)."""
+    out = []
+    for k, name in OUT_KIND.items():
+        t = inp.outages["tipai"].get(k) or {}
+        mw = round(float(t.get("mw") or 0))
+        if mw >= 1:
+            f = [(tr(*OUT_FUEL.get(x, OUT_FUEL["kita"])), round(float(v))) for x, v in (t.get("kuras") or {}).items()]
+            out.append((tr(*name), mw, f[0][0] if len(f) == 1 else ", ".join(f"{n} {num(v, 0)}" for n, v in f)))
+    return out
 
 
-def outage_text(inp: Inputs) -> str:
-    """Sakiniai po sąlygų kortelėmis: kiek neprieinama ir kiek įprasta, kuriose šalyse, kiek neplanuota, kiek paskelbta po aukciono."""
-    if LANG == "en":
-        return en().outage_text(inp)
-    x = outage_parts(inp)
-    mw, on, un, rng = x["mw"], x["šalys"], x["neplanuota"], x["įprasta"]
-    if mw < 1 or not on:
-        P = ["Baltijos šalių elektrinėse šiandien 100 MW ir didesnių neprieinamumų nepaskelbta" + (f" (šiuo metų laiku įprasta {rng}{NB}MW)." if rng else ".")]
-    else:
-        level = outage_state(inp)
-        P = [f"Baltijos šalių elektrinėse šiandien neprieinama {num(mw, 0)}{NB}MW" + (f", tai {level} šiuo metų laiku ({rng}{NB}MW)." if level and rng else ".")]
-        kind = ("planiniai remontai" if un < OUT_MIN else "neplanuoti atsijungimai" if mw - un < OUT_MIN
-                else f"{num(un, 0)}{NB}MW iš jų – neplanuoti atsijungimai, kita – planiniai remontai")
-        mixed = OUT_MIN <= un <= mw - OUT_MIN
-        if len(on) == 1:
-            P.append(f"Visa ši galia – {OUT_LV[on[0][0]][1]}{'; ' if mixed else ', '}{kind}.")
-        else:
-            P.append(", ".join(f"{OUT_LV[z][1]} – {num(v, 0)}{NB}MW" for z, v in on) + f"; {'' if mixed else 'tai '}{kind}.")
-        if x["po_aukciono"] >= OUT_LATE_MIN:
-            P.append(f"Apie {num(x['po_aukciono'], 0)}{NB}MW pranešta jau po vakarykščio kitos paros aukciono, todėl į šiandienos kainas tai neįskaičiuota.")
-    if x["ha"] >= OUT_MIN:
-        P.append(f"{'Dar ' if on else ''}{num(x['ha'], 0)}{NB}MW neprieinama Lietuvos hidroakumuliacinėje elektrinėje.")
-    return " ".join(P)
+def outage_cause(inp: Inputs) -> tuple[int, str]:
+    """(neplanuota MW, kas visa kita)."""
+    b = inp.outages["iš_viso"]
+    mw, un = round(float(b["mw"])), round(float(b.get("neplanuota") or 0))
+    if un < OUT_MIN:
+        return un, tr("visa galia – remontai", "all of it is maintenance")
+    if mw - un < OUT_MIN:
+        return un, tr("remontų nėra", "no maintenance")
+    return un, tr(f"kita – remontai ({num(mw - un, 0)})", f"the rest is maintenance ({num(mw - un, 0)})")
+
+
+def outage_late(inp: Inputs) -> str:
+    v = round(float(inp.outages.get("po_aukciono") or 0))
+    return tr(f"{num(v, 0)}{NB}MW pranešta jau po aukciono", f"{num(v, 0)}{NB}MW announced after the auction") if v >= OUT_LATE_MIN else ""
+
+
+def outage_cards(inp: Inputs, with_total: bool = True) -> list[tuple[str, int, str]]:
+    """Kortelės: iš viso (svetainėje), po vieną tipui, neplanuota dalis."""
+    mw = round(float(inp.outages["iš_viso"]["mw"]))
+    cards = [(tr("Iš viso", "Total"), mw, f"{outage_norm(inp)} · {outage_countries(inp)}")] if with_total else []
+    cards += outage_kinds(inp)
+    if mw >= 1:
+        un, rest = outage_cause(inp)
+        cards.append((tr("Neplanuota", "Unplanned"), un, " · ".join(x for x in (rest, outage_late(inp)) if x)))
+    return cards
+
+
+def outage_caption(inp: Inputs) -> str:
+    """Laiško paantraštė: „Baltijos šalys, iš viso 525 MW (įprasta 300–720)“."""
+    mw, n = num(inp.outages["iš_viso"]["mw"], 0), outage_norm(inp)
+    n = f"({n})" if inp.outages["iš_viso"].get("būsena") == "įprasta" or "(" not in n else f"– {n}"
+    return tr(f"Baltijos šalys, iš viso {mw}{NB}MW {n}", f"Baltic states, {mw}{NB}MW in total {n}")
 
 
 def outage_note() -> str:
     """Kas įskaičiuota – į pastabą po skyriumi."""
-    return tr("Elektrinių neprieinamumai – ENTSO-E paskelbti 100 MW ir didesni pokyčiai, be vėjo ir saulės elektrinių; jų poveikis kainai atskirai neskaičiuojamas. ",
-              "Unavailability of power plants covers changes of 100 MW or more published on ENTSO-E, excluding wind and solar; its effect on the price is not calculated separately. ")
+    return tr("Elektrinių neprieinamumai – ENTSO-E paskelbti 100 MW ir didesni pokyčiai; vėjo ir saulės parkų ENTSO-E Baltijos šalims neskelbia. Poveikis kainai atskirai neskaičiuojamas. ",
+              "Power plant unavailability covers changes of 100 MW or more published on ENTSO-E, which has none for Baltic wind and solar parks. Its effect on the price is not calculated separately. ")
 
 
 def news_sorted(inp: Inputs) -> list[dict]:
@@ -2295,12 +2304,10 @@ def mail_causes(inp: Inputs) -> tuple[str, str] | None:
         inner += m_sub(tr("Sąlygos šiandien", "Conditions today"), tr("paros vidurkiai ir kas įprasta šiuo metų laiku", "daily averages and what is normal for the time of year")) \
             + m_tiles(cells)
         if inp.outages:
-            x = outage_parts(inp)
-            det = outage_norm(inp) + " · " + outage_countries(inp) \
-                + (tr(f"; neplanuota {num(x['neplanuota'], 0)}", f"; unplanned {num(x['neplanuota'], 0)}") if x["neplanuota"] >= OUT_MIN else "") \
-                + (tr(f" · dar {num(x['ha'], 0)}{NB}MW – Lietuvos hidroakumuliacinė", f" · another {num(x['ha'], 0)}{NB}MW – Lithuanian pumped storage") if x["ha"] >= OUT_MIN else "")
-            inner += '<div style="height:3px; line-height:3px; font-size:0;">&nbsp;</div>' \
-                + m_tiles([(tr("Elektrinių neprieinamumai, Baltijos šalys", "Unavailable generation, Baltic states"), num(inp.outages["baltijos"]["mw"], 0), "MW", e(det))])
+            tiles = [(l, num(v, 0), "MW", e(n)) for l, v, n in outage_cards(inp, with_total=False)]
+            inner += m_sub(tr("Elektrinių neprieinamumai", "Power plant unavailability"), outage_caption(inp))
+            for i in range(0, len(tiles), 3):                  # po tris eilutėje – daugiau telefone netilptų
+                inner += ('<div style="height:3px; line-height:3px; font-size:0;">&nbsp;</div>' if i else "") + m_tiles(tiles[i:i + 3])
     inner += m_more(mr_day_url(d, "mr-elektra"), tr("Visa analizė: kaimynų kainos, jungčių apkrova ir sąlygos – svetainėje",
                                                      "The full analysis: neighbouring prices, interconnector loading and conditions – on the website"))
     return tr("Kas kelia ir kas mažina kainą: nuokrypis nuo kainos įprastomis sąlygomis, €/MWh",

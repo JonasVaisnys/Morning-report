@@ -11,6 +11,7 @@ Skriptas nieko nerenka – tik perskaito tai, ką paliko kiti žingsniai, ir sur
   data/naujienos.json, data/naujienų-šaltiniai.json             naujienos ir kiekvieno šaltinio būsena
   data/šaltiniai/tar.json, surinkimo-būsena.json, aktų-aprašai.json   rytinis surinkimas per Chrome (teisės aktai)
   data/paramos.json, data/šaltiniai/paramos-būsena.json         paramos
+  data/modelis/peržiūra.json                                    pirmadieniais – savaitinė kainos modelio peržiūra
   data/pasaulio-rinkos.json, public/data.txt, public/en/data.txt, public/savaitė/data.txt
   data/siuntimo-žurnalas.jsonl                                  Brevo kampanijų rezultatai (brevo.py, be adresų)
 
@@ -112,11 +113,12 @@ def build(day: str, data: str, public: str) -> dict:
 
     # ── elektrinių neprieinamumai (ENTSO-E; nepavykus ataskaitoje eilutės nėra)
     ou = load(os.path.join(data, "neprieinamumai.json")) or {}
-    if ou.get("data") == day and isinstance(ou.get("baltijos"), dict) and not ou.get("klaida"):
-        c = ou.get("šalys") or {}
-        mw = lambda x: round(float((x or {}).get("mw") or 0))
-        add("Elektrinių neprieinamumai", OK, f"Baltijos šalyse {mw(ou['baltijos'])} MW (Lietuva {mw(c.get('LT'))}, Latvija {mw(c.get('LV'))}, Estija {mw(c.get('EE'))}), "
-                                             f"hidroakumuliacinė {mw(ou.get('hidroakumuliacinės'))} MW")
+    if ou.get("data") == day and isinstance(ou.get("iš_viso"), dict) and not ou.get("klaida"):
+        c, tp = ou.get("šalys") or {}, ou.get("tipai") or {}
+        mw = lambda x, k="mw": round(float((x or {}).get(k) or 0))
+        kinds = ", ".join(f"{n} {mw(tp[k])}" for k, n in (("kitos", "elektrinės"), ("kaupikliai", "kaupikliai"), ("vėjas", "vėjas"), ("saulė", "saulė")) if tp.get(k))
+        add("Elektrinių neprieinamumai", OK, f"Baltijos šalyse {mw(ou['iš_viso'])} MW (Lietuva {mw(c.get('LT'))}, Latvija {mw(c.get('LV'))}, Estija {mw(c.get('EE'))})"
+            + (f": {kinds}; neplanuota {mw(ou['iš_viso'], 'neplanuota')}" if kinds else ""))
     else:
         why = short(ou.get("klaida"), 140) if ou.get("data") == day and ou.get("klaida") else f"šios dienos duomenų nėra (faile – {ou.get('data') or 'nieko'})"
         add("Elektrinių neprieinamumai", WARN, f"nesurinkta, todėl ataskaitoje eilutės nėra: {why}")
@@ -200,6 +202,11 @@ def build(day: str, data: str, public: str) -> dict:
     if monday:
         wk = read(os.path.join(public, "savaitė", "data.txt")) == day
         add("Savaitės apžvalga", OK if wk else BAD, "pagaminta" if wk else "nepagaminta – žr. eigos žurnalą, žingsnis „Savaitės apžvalga“")
+        rv = load(os.path.join(data, "modelis", "peržiūra.json")) or {}
+        if rv.get("data") == day and rv.get("tekstas"):
+            add("Kainos modelio peržiūra", WARN if rv.get("sprendimas") == "neatlikta" else OK, short(rv["tekstas"], 600))
+        else:
+            add("Kainos modelio peržiūra", WARN, "šį pirmadienį neatlikta, modelis nekeistas; priežastis – eigos žurnale, žingsnis „Savaitinė modelio peržiūra“")
 
     # ── siuntimas per Brevo (brevo.py rašo po vieną eilutę kampanijai)
     sent = []

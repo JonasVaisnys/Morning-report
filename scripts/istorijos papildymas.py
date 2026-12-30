@@ -13,6 +13,7 @@ Ką paima (valandomis, UTC):
   • LT jungtys su SE4, PL ir LV: kitos paros prekybos grafikai ir rinkai siūlomi pralaidumai
     (ENTSO-E) bei Litgrid skelbiami kitos paros pralaidumai prekybai (litgrid-pralaidumai.csv,
     kuriuos modelis naudoja pirmiausia);
+  • Estijos jungtys su FI ir LV (nuo 2026-12-30): tie patys grafikai ir pralaidumai (ENTSO-E);
   • dujos (TTF) ir CO2 (EUA) – dienos reikšmės iki vakar.
 
 Didieji istoriniai failai (*.csv.gz) nekeičiami: naujos valandos rašomos į
@@ -22,6 +23,7 @@ neaugtų po kelis MB per dieną. Modelis juos sujungia skaitydamas.
 Naudojimas:
     python "scripts/istorijos papildymas.py"              # ataskaitos diena – šiandien (Vilniaus laiku)
     python "scripts/istorijos papildymas.py" 2026-11-16   # nurodyta ataskaitos diena
+    python "scripts/istorijos papildymas.py" 2026-12-31 --estijos-jungtys-nuo 2026-11-10   # vienkartinis spragos užpildymas
 
 Aplinkos kintamasis: ENTSOE_TOKEN
 """
@@ -49,6 +51,7 @@ MAX_BACK_DAYS = 30          # jei papildymų ilgai nebuvo – daugiausia tiek di
 
 ZONES_PRICE = ("LT", "LV", "EE", "FI", "SE4", "PL")
 LT_BORDERS = [("LT", "SE4"), ("LT", "PL"), ("LT", "LV")]
+EE_BORDERS = [("EE", "FI"), ("EE", "LV")]       # Estijos jungtys (nuo 2026-12-30): kainos modeliui – ar jos pilnai apkrautos
 
 
 def tasks() -> list[tuple[str, dict, str]]:
@@ -61,7 +64,13 @@ def tasks() -> list[tuple[str, dict, str]]:
     t.append(("apkrova_progn_LT", {"documentType": "A65", "processType": "A01", "outBiddingZone_Domain": E["LT"]}, "none"))
     t.append(("gamyba_LT", {"documentType": "A75", "processType": "A16", "in_Domain": E["LT"]}, "psr"))
     t.append(("progn_LT", {"documentType": "A69", "processType": "A01", "in_Domain": E["LT"]}, "psr"))
-    for a, b in LT_BORDERS:
+    return t + border_tasks(LT_BORDERS + EE_BORDERS)
+
+
+def border_tasks(borders: list[tuple[str, str]]) -> list[tuple[str, dict, str]]:
+    """Kitos paros prekybos grafikai (A09) ir rinkai siūlomi pralaidumai (A31), abi kryptys."""
+    E, t = ir.EIC, []
+    for a, b in borders:
         for frm, to in ((a, b), (b, a)):
             dom = {"in_Domain": E[to], "out_Domain": E[frm]}
             t.append((f"prekyba_{frm}_{to}", dict(dom, documentType="A09", **{"contract_MarketAgreement.Type": "A01"}), "none"))
@@ -196,8 +205,16 @@ def main() -> None:
     if not ir.TOKEN:
         print("Klaida: nenustatytas ENTSOE_TOKEN.", file=sys.stderr)
         sys.exit(1)
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    fill_from = sys.argv[sys.argv.index("--estijos-jungtys-nuo") + 1] if "--estijos-jungtys-nuo" in sys.argv else None
+    args = [a for a in sys.argv[1:] if not a.startswith("--") and a != fill_from]
     day = date.fromisoformat(args[0]) if args else datetime.now(VLN).date()
+    if fill_from:
+        a, b = datetime.fromisoformat(fill_from), datetime(day.year, day.month, day.day) + timedelta(days=1)
+        got: dict[str, dict[datetime, float]] = {}
+        for lbl, prm, split in border_tasks(EE_BORDERS):
+            got.update(ir.fetch_series(lbl, prm, [(a, b)], split))
+        write_pap("jungtys", got)
+        return
 
     # laikotarpis UTC: nuo 3 dienų prieš ataskaitos dieną iki jos pabaigos (+ atsarga)
     start = datetime(day.year, day.month, day.day) - timedelta(days=4)
