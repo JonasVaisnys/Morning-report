@@ -296,6 +296,59 @@
   100.34,
   97.16
  ],
+ "neprieinamumai": {
+  "data": "2026-12-30",
+  "surinkta": "2026-12-30T11:11:21+02:00",
+  "šaltinis": "ENTSO-E (A80, A77)",
+  "iš_viso": {
+   "mw": 777,
+   "planuota": 525,
+   "neplanuota": 252,
+   "norma": 411,
+   "intervalas": [
+    300,
+    720
+   ],
+   "norma_dienų": 124,
+   "būsena": "didesnė nei įprasta"
+  },
+  "šalys": {
+   "LT": {
+    "mw": 777,
+    "planuota": 525,
+    "neplanuota": 252
+   },
+   "LV": {
+    "mw": 0,
+    "planuota": 0,
+    "neplanuota": 0
+   },
+   "EE": {
+    "mw": 0,
+    "planuota": 0,
+    "neplanuota": 0
+   }
+  },
+  "tipai": {
+   "kitos": {
+    "mw": 552,
+    "planuota": 300,
+    "neplanuota": 252,
+    "kuras": {
+     "dujos": 552
+    }
+   },
+   "kaupikliai": {
+    "mw": 225,
+    "planuota": 225,
+    "neplanuota": 0,
+    "kuras": {
+     "hidroakumuliacinės": 225
+    }
+   }
+  },
+  "po_aukciono": 252
+ },
  "naujienos": {
   "data": "2026-12-30",
   "sugeneruota": "2026-12-30T05:42:15+02:00",
@@ -344,17 +397,6 @@
     "paskelbta": "2026-12-28 16:17",
     "pavadinimas_en": "Updated state expectations for the EPSO-G group",
     "santrauka_en": "The Ministry of Energy has approved an updated state expectations letter for the EPSO-G group. The main priorities are the transformation of the energy sector and grids, the development of international interconnectors and strengthening the security, resilience and flexibility of the energy system."
-   },
-   {
-    "regionas": "Lietuva",
-    "pavadinimas": "VERT sumažino 2027 m. I pusmečio dujų tarifus buitiniams vartotojams",
-    "santrauka": "Atsižvelgdama į sumažėjusias gamtinių dujų kainas tarptautinėse rinkose, VERT sumažino anksčiau patvirtintus Ignitis 2027 m. I pusmečio dujų tarifus buitiniams vartotojams. Palyginti su lapkričio 27 d. patvirtintais tarifais, kintamoji tarifo dalis sumažėjo visoms trims vartotojų grupėms.",
-    "svarba": "vidutinė",
-    "šaltinis": "VERT",
-    "nuoroda": "https://www.vert.lt/Puslapiai/naujienos/2026-metai/2026-12-29/VERT-pavirtino-mazesnius-2027-m-I-pusm--gamtiniu-duju-tarifus-buitiniams-vartotojams.aspx",
-    "paskelbta": "2026-12-29",
-    "pavadinimas_en": "VERT reduced gas tariffs for household consumers for the first half of 2027",
-    "santrauka_en": "Taking into account the lower natural gas prices on international markets, VERT reduced the previously approved Ignitis gas tariffs for household consumers for the first half of 2027. Compared with the tariffs approved on 27 November, the variable component of the tariff decreased for all three consumer groups."
    },
    {
     "regionas": "Lietuva",
@@ -512,71 +554,6 @@
    "tar_kodas": "2026-21138",
    "atv_dok_nr": "XV-1406",
    "url": "https://e-tar.lt/portal/lt/legalAct/00b1fd80039211f29a72d689fff05cbf"
-  },
-  {
-   "pavadinimas": "Dėl Valstybinės energetikos reguliavimo tarybos 2026 m. lapkričio 27 d. nutarimo Nr. O3-1557 „Dėl UAB „Ignitis“ gamtinių dujų tarifų buitiniams vartotojams nuo 2027 m. sausio 1 d. tvirtinimo“ pakeitimo",
-   "sritis": "Dujos",
-   "rusis": "Nutarimas",
-   "priimtas": "2026-12-29",
-   "paskelbta_tar": "2026-12-29",
-   "isigalioja": "2026-12-30",
-   "galioj_busena": null,
-   "priemusi_inst": "Valstybinė energetikos reguliavimo taryba",
-   "tar_kodas": "2026-21106",
-   "atv_dok_nr": "O3-1766",
-   "url": "https://e-tar.lt/portal/lt/legalAct/718753c1038311f29a72d689fff05cbf"
-  },
-  {
-   "pavadinimas": "Dėl Valstybinės energetikos reguliavimo tarybos 2026 m. lapkričio 30 d. nutarimo Nr. O3-1603 „Dėl akcinės bendrovės agrofirmos „Josvainiai“ gamtinių dujų skirstymo kainų 2027 metams ir gamtinių dujų tarifų buitiniams vartotojams nuo 2027 m. sausio 1 d. tvirtinimo“ pakeitimo",
-   "sritis": "Dujos",
-   "rusis": "Nutarimas",
-   "priimtas": "2026-12-29",
-   "paskelbta_tar": "2026-12-29",
-   "isigalioja": "2026-12-30",
-   "galioj_busena": null,
-   "priemusi_inst": "Valstybinė energetikos reguliavimo taryba",
-   "tar_kodas": "2026-21091",
-   "atv_dok_nr": "O3-1749",
-   "url": "https://e-tar.lt/portal/lt/legalAct/342c6a91038011f29a72d689fff05cbf"
-  },
-  {
-   "pavadinimas": "Dėl Valstybinės energetikos reguliavimo tarybos 2026 m. lapkričio 27 d. nutarimo Nr. O3-1558 „Dėl uždarosios akcinės bendrovės „Intergas“ gamtinių dujų skirstymo kainų 2027 metams ir gamtinių dujų tarifų buitiniams vartotojams nuo 2027 m. sausio 1 d. tvirtinimo“ pakeitimo",
-   "sritis": "Dujos",
-   "rusis": "Nutarimas",
-   "priimtas": "2026-12-29",
-   "paskelbta_tar": "2026-12-29",
-   "isigalioja": "2026-12-30",
-   "galioj_busena": null,
-   "priemusi_inst": "Valstybinė energetikos reguliavimo taryba",
-   "tar_kodas": "2026-21090",
-   "atv_dok_nr": "O3-1748",
-   "url": "https://e-tar.lt/portal/lt/legalAct/7537ae60037f11f29a72d689fff05cbf"
-  },
-  {
-   "pavadinimas": "Dėl Valstybinės energetikos reguliavimo tarybos 2026 m. lapkričio 30 d. nutarimo Nr. O3-1602 „Dėl UAB Gren Lietuva gamtinių dujų skirstymo kainų ir tarifų buitiniams vartotojams 2027 metų I pusmečiui tvirtinimo“ pakeitimo",
-   "sritis": "Dujos",
-   "rusis": "Nutarimas",
-   "priimtas": "2026-12-29",
-   "paskelbta_tar": "2026-12-29",
-   "isigalioja": "2026-12-30",
-   "galioj_busena": null,
-   "priemusi_inst": "Valstybinė energetikos reguliavimo taryba",
-   "tar_kodas": "2026-21089",
-   "atv_dok_nr": "O3-1747",
-   "url": "https://e-tar.lt/portal/lt/legalAct/53d514b0037f11f29a72d689fff05cbf"
-  },
-  {
-   "pavadinimas": "Dėl energetikos ministro 2012 m. gegužės 2 d. įsakymo Nr. 1-82 „Dėl Gamtinių dujų skirstymo ir vartotojų sistemų eksploatavimo taisyklių patvirtinimo“ pakeitimo",
-   "sritis": "Dujos",
-   "rusis": "Įsakymas",
-   "priimtas": "2026-12-29",
-   "paskelbta_tar": "2026-12-29",
-   "isigalioja": "2027-01-01",
-   "galioj_busena": null,
-   "priemusi_inst": "Lietuvos Respublikos energetikos ministerija",
-   "tar_kodas": "2026-21051",
-   "atv_dok_nr": "1-314",
-   "url": "https://e-tar.lt/portal/lt/legalAct/4f2afb21035f11f29a72d689fff05cbf"
   },
   {
    "pavadinimas": "Dėl piko mažinimo produktų įsigijimo tvarkos aprašo tvirtinimo",
