@@ -1,0 +1,35 @@
+name: Neprieinamumų eilutės bandymas
+# Tik šakoje „neprieinamumai-ataskaitoje“ – į main nekeliama. Gamybinis skriptas su tikra ENTSO-E sąsaja; laiškai nesiunčiami.
+on:
+  push:
+    branches: [neprieinamumai-ataskaitoje]
+    paths: ["scripts/neprieinamumai.py", ".github/workflows/neprieinamumu-eilutes-bandymas.yml"]
+permissions:
+  contents: write
+jobs:
+  bandymas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - name: Bandymai
+        env:
+          ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}
+        run: |
+          mkdir -p data/bandymai/npr
+          for D in 2026-12-30 2026-12-01 2026-12-02 2026-12-10; do
+            T=$(mktemp -d); mkdir -p "$T/istorija"; cp data/istorija/neprieinamumai.csv "$T/istorija/"
+            echo "=== $D"
+            timeout 240 python scripts/neprieinamumai.py "$D" --data "$T" 2> "$T/log.txt" || echo "išėjimo kodas $?"
+            cat "$T/log.txt"
+            cp "$T/neprieinamumai.json" "data/bandymai/npr/$D.json"; cp "$T/istorija/neprieinamumai.csv" "data/bandymai/npr/istorija-$D.csv"; cp "$T/log.txt" "data/bandymai/npr/$D.txt"
+          done
+          echo "=== blogas raktas"; T=$(mktemp -d); mkdir -p "$T/istorija"; ENTSOE_TOKEN=blogas timeout 240 python scripts/neprieinamumai.py 2026-12-30 --data "$T" || echo "išėjimo kodas $?"
+      - name: Rezultatas
+        run: |
+          git config user.name "Morning Report Bot"; git config user.email "bot@enerconsult.lt"
+          git add data/bandymai/npr && git commit -q -m "Neprieinamumų eilutės bandymo rezultatas" && git push -q origin HEAD:neprieinamumai-ataskaitoje

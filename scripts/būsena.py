@@ -7,6 +7,7 @@ Jono užduotis 2026-12-29: kas rytą gauti atskirą pranešimą, kas ataskaitoje
 
 Skriptas nieko nerenka – tik perskaito tai, ką paliko kiti žingsniai, ir surašo vienoje vietoje:
   data/energijos-brifingas.json, data/elektros-rinka.json       kainos ir kainos analizė
+  data/neprieinamumai.json                                      elektrinių neprieinamumai Baltijos šalyse
   data/naujienos.json, data/naujienų-šaltiniai.json             naujienos ir kiekvieno šaltinio būsena
   data/šaltiniai/tar.json, surinkimo-būsena.json, aktų-aprašai.json   rytinis surinkimas per Chrome (teisės aktai)
   data/paramos.json, data/šaltiniai/paramos-būsena.json         paramos
@@ -108,6 +109,17 @@ def build(day: str, data: str, public: str) -> dict:
     else:
         log = read(os.path.join(data, "elektros-rinka-debug.log"))
         add("Kainos analizė", BAD, "modelis kainos nepaaiškino – ataskaitoje tik kainos" + (f"; paskutinė žurnalo eilutė: {short(log.splitlines()[-1], 140)}" if log else ""))
+
+    # ── elektrinių neprieinamumai (ENTSO-E; nepavykus ataskaitoje eilutės nėra)
+    ou = load(os.path.join(data, "neprieinamumai.json")) or {}
+    if ou.get("data") == day and isinstance(ou.get("baltijos"), dict) and not ou.get("klaida"):
+        c = ou.get("šalys") or {}
+        mw = lambda x: round(float((x or {}).get("mw") or 0))
+        add("Elektrinių neprieinamumai", OK, f"Baltijos šalyse {mw(ou['baltijos'])} MW (Lietuva {mw(c.get('LT'))}, Latvija {mw(c.get('LV'))}, Estija {mw(c.get('EE'))}), "
+                                             f"hidroakumuliacinė {mw(ou.get('hidroakumuliacinės'))} MW")
+    else:
+        why = short(ou.get("klaida"), 140) if ou.get("data") == day and ou.get("klaida") else f"šios dienos duomenų nėra (faile – {ou.get('data') or 'nieko'})"
+        add("Elektrinių neprieinamumai", WARN, f"nesurinkta, todėl ataskaitoje eilutės nėra: {why}")
 
     # ── naujienos
     nw = load(os.path.join(data, "naujienos.json")) or {}
