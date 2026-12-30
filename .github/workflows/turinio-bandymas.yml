@@ -39,6 +39,10 @@ jobs:
         run: |
           timeout 420 python "scripts/naujienų brifingas.py" "$DATE" > /dev/null 2> data/naujienų-debug.log || true
           echo "--- naujienos ---"; tail -n 40 data/naujienų-debug.log
+      - name: Dujų naujienų atrankos bandymas
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: timeout 300 python data/bandymai/dujų-atranka.py || echo "Dujų atrankos bandymas nepavyko." >&2
       - name: Teisės aktai
         run: |
           python "scripts/teisės aktai.py" --json --data "$DATE" --is-failo data/šaltiniai/tar.json > data/teisės-aktai.json 2> data/teisės-aktai-debug.log || true
@@ -47,17 +51,6 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
-          # du aktai iš talpyklos pašalinami, kad būtų patikrintas ir aprašų kūrimas (vienas – su teksto ištrauka, kitas – tik iš pavadinimo)
-          python - <<'PY'
-          import json
-          p = "data/šaltiniai/aktų-aprašai.json"
-          d = json.load(open(p, encoding="utf-8"))
-          for k in ("2026-20995", "2026-20997"):
-              d["aprašai"].pop(k, None)
-          json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-          t = json.load(open("data/bandymai/tar-tekstai-bandymui.json", encoding="utf-8"))
-          json.dump({"tekstai": {k: v for k, v in t.get("tekstai", {}).items() if k == "2026-20995"}}, open("data/šaltiniai/tar-tekstai.json", "w", encoding="utf-8"), ensure_ascii=False)
-          PY
           timeout 240 python "scripts/teisės aktų aprašai.py" "$DATE" 2> data/aktų-aprašai-debug.log || true
           echo "--- teisės aktų aprašai ---"; tail -n 10 data/aktų-aprašai-debug.log
       - name: Vertimai
