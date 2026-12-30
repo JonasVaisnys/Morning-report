@@ -117,7 +117,9 @@ def build(day: str, data: str, public: str) -> dict:
         c, tp = ou.get("šalys") or {}, ou.get("tipai") or {}
         mw = lambda x, k="mw": round(float((x or {}).get(k) or 0))
         kinds = ", ".join(f"{n} {mw(tp[k])}" for k, n in (("kitos", "elektrinės"), ("kaupikliai", "kaupikliai"), ("vėjas", "vėjas"), ("saulė", "saulė")) if tp.get(k))
-        add("Elektrinių neprieinamumai", OK, f"Baltijos šalyse {mw(ou['iš_viso'])} MW (Lietuva {mw(c.get('LT'))}, Latvija {mw(c.get('LV'))}, Estija {mw(c.get('EE'))})"
+        iv = ou["iš_viso"].get("intervalas") or []
+        usual = f", įprasta {iv[0]}–{iv[1]}" if len(iv) == 2 else ""
+        add("Elektrinių neprieinamumai", OK, f"Baltijos šalyse {mw(ou['iš_viso'])} MW{usual} (Lietuva {mw(c.get('LT'))}, Latvija {mw(c.get('LV'))}, Estija {mw(c.get('EE'))})"
             + (f": {kinds}; neplanuota {mw(ou['iš_viso'], 'neplanuota')}" if kinds else ""))
     else:
         why = short(ou.get("klaida"), 140) if ou.get("data") == day and ou.get("klaida") else f"šios dienos duomenų nėra (faile – {ou.get('data') or 'nieko'})"

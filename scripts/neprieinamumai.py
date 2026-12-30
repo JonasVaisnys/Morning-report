@@ -21,8 +21,10 @@ Skaičiavimas (toks pat kaip vertinime):
   5. priežastis: planuota (A53) – remontai, neplanuota (A54) – atsijungimai ir užsitęsę remontai, todėl „avarija“ nevadinama;
   6. para – Vilniaus laiku, paros reikšmė – valandų vidurkis;
   7. įprastas lygis – tų pačių kalendorinių dienų ±15 d. reikšmės nuo 2022 m. iki praėjusių metų: vidurinis trečdalis (P33–P67,
-     dešimčių tikslumu); būsena – pagal tas pačias ribas kaip kitų sąlygų („rinkos situacija.py“ status: P10, P33, P67, P90).
-„Po aukciono“ – kiek MW paskelbta po D−1 12:00 CET: kitos paros aukciono dalyviai šių pranešimų dar negalėjo matyti.
+     dešimčių tikslumu). Skaičiuojamas ir iš viso, ir kiekvienam tipui, ir priežasčiai (Jono prašymas 2026-12-30: matyti, ar
+     padidėję, ar sumažėję). Ribos – kaip kitų sąlygų („rinkos situacija.py“ status: P10, P33, P67, P90); skirtumas iki 25 MW
+     nuo įprasto lygio pokyčiu nelaikomas.
+„Po aukciono“ – kiek neplanuotų MW paskelbta po D−1 12:00 CET: kitos paros aukciono dalyviai šių pranešimų dar negalėjo matyti.
 
 Išvestis:
   data/neprieinamumai.json            šios dienos suvestinė; nepavykus – „klaida“, ataskaitoje jos tada nėra
@@ -61,6 +63,7 @@ PLANNED = "A53"                             # A54 – neplanuotas
 PAGE = 200
 VLN, CET, UTC = ZoneInfo("Europe/Vilnius"), ZoneInfo("Europe/Brussels"), timezone.utc
 FIRST_YEAR, HALF_WINDOW, REWRITE = 2022, 15, 7
+TOLERANCE = 25                              # MW – mažesnis skirtumas nuo įprasto lygio pokyčiu nelaikomas
 WORDS = ("gerokai mažesnė nei įprasta", "mažesnė nei įprasta", "įprasta", "didesnė nei įprasta", "gerokai didesnė nei įprasta")
 HEAD = ["data", "iš_viso", "lt", "lv", "ee", "planuota", "neplanuota", "kitos", "kaupikliai", "vėjas", "saulė"]
 BUDGET = 170                                # s – po tiek laiko versijų istorijos nebeklausiama
@@ -307,31 +310,42 @@ def normal(d: date, hist: dict[str, dict], col: str = "iš_viso") -> list[float]
     return out
 
 
+def level(d: date, hist: dict[str, dict], col: str, x: float) -> dict:
+    """Įprastas lygis ir būsena: {„norma“, „intervalas“, „būsena“}; per mažai istorijos – tuščia."""
+    ref = normal(d, hist, col)
+    if len(ref) < 60:
+        return {}
+    p10, p33, p67, p90 = (percentile(ref, p) for p in (10, 33.3, 66.7, 90))
+    med = statistics.median(ref)
+    if p67 - p33 < 10:
+        lo = hi = round(med)                                      # beveik visada tiek pat (pvz. 0 arba 225) – rodomas vienas skaičius
+    else:
+        lo, hi = int(math.floor(p33 / 10) * 10), int(math.ceil(p67 / 10) * 10)
+    k = 2 if lo - TOLERANCE <= x <= hi + TOLERANCE else 0 if x < min(p10, lo) - TOLERANCE else 1 if x < lo else 4 if x > max(p90, hi) + TOLERANCE else 3
+    return {"norma": round(med), "intervalas": [lo, hi], "būsena": WORDS[k]}
+
+
 def summary(d: date, v, hist: dict[str, dict]) -> dict:
-    ref, x = normal(d, hist), total(v)
     mw = lambda **k: {"mw": round(total(v, **k)), "planuota": round(total(v, planned=True, **k)), "neplanuota": round(total(v, **k) - total(v, planned=True, **k))}
-    b = mw()
-    if len(ref) >= 60:
-        p10, p33, p67, p90 = (percentile(ref, p) for p in (10, 33.3, 66.7, 90))
-        lo, hi = int(math.floor(p33 / 10) * 10), int(math.ceil(p67 / 10) * 10)      # rodomos ribos; būsena – pagal jas, kad neprieštarautų skaičiams
-        b |= {"norma": round(statistics.median(ref)), "intervalas": [lo, hi], "norma_dienų": len(ref),
-              "būsena": WORDS[2 if lo <= x <= hi else 0 if x < min(p10, lo) else 1 if x < lo else 4 if x > max(p90, hi) else 3]}
+    r = record(d, v)
     types = {}
     for k in KINDS:
         t = mw(kind=k)
-        if t["mw"] >= 1:
+        if t["mw"] >= 1 or k in ("kitos", "kaupikliai"):          # elektrinės ir kaupikliai – visada, kad matytųsi ir sumažėjimas iki nulio
             fuels: dict = {}
             for _, kind, fuel, m, _p in v:
                 if kind == k:
                     fuels[fuel] = fuels.get(fuel, 0.0) + m
-            types[k] = t | ({"kuras": {f: round(m) for f, m in sorted(fuels.items(), key=lambda q: -q[1]) if round(m) >= 1}} if k in ("kitos", "kaupikliai") else {})
-    return {"iš_viso": b, "šalys": {z: mw(zone=z) for z in EIC}, "tipai": types}
+            types[k] = t | ({"kuras": {f: round(m) for f, m in sorted(fuels.items(), key=lambda q: -q[1]) if round(m) >= 1}} if k in ("kitos", "kaupikliai") else {}) \
+                | (level(d, hist, k, r[k]) if k in ("kitos", "kaupikliai") else {})
+    return {"iš_viso": mw() | level(d, hist, "iš_viso", r["iš_viso"]), "šalys": {z: mw(zone=z) for z in EIC}, "tipai": types,
+            "priežastys": {k: {"mw": round(r[c])} | level(d, hist, c, r[c]) for k, c in (("remontai", "planuota"), ("neplanuoti", "neplanuota"))}}
 
 
 # ─── kas paskelbta po aukciono ───────────────────────────────────────────────
 
 def after_auction(rows: list[dict], d: date, token: str, started: float) -> float | None:
-    """Kiek MW šios paros neprieinamumų paskelbta po D−1 12:00 CET. None – nustatyti nepavyko."""
+    """Kiek šios paros neplanuotų MW paskelbta po D−1 12:00 CET. None – nustatyti nepavyko."""
     y = d - timedelta(days=1)
     cutoff = datetime(y.year, y.month, y.day, 12, tzinfo=CET).astimezone(UTC)
     t0, t1 = day_bounds(d)
@@ -368,7 +382,8 @@ def after_auction(rows: list[dict], d: date, token: str, started: float) -> floa
     known = [r for r in latest(pool, cutoff) if key(r) not in unclear] + [r for r in now if key(r) in unclear]
     a, b = day_values(now, t0, t1), day_values(known, t0, t1)
     log(f"Po aukciono keistų pranešimų {len(late)}, iš jų neaiškių {len(unclear)}; žinota iki aukciono {total(b):.0f} MW, dabar {total(a):.0f} MW")
-    return sum(max(0.0, total(a, z, k) - total(b, z, k)) for z in EIC for k in KINDS)
+    un = lambda v, z, k: total(v, z, k) - total(v, z, k, planned=True)
+    return sum(max(0.0, un(a, z, k) - un(b, z, k)) for z in EIC for k in KINDS)
 
 
 # ─── pagrindinis ─────────────────────────────────────────────────────────────
