@@ -245,6 +245,15 @@ jobs:
           fi
           exit $RC
 
+      # Savaitinė kainos modelio peržiūra pirmadieniais (Jono prašymas 2026-12-24, pritarimas 2026-12-30). Vykdoma, kai laiškai jau
+      # suplanuoti; tikslesnis variantas įsijungia pats ir galioja nuo kitos dienos. Klaida ar laiko riba nustatymų nekeičia.
+      - name: Savaitinė modelio peržiūra
+        if: ${{ !cancelled() && env.SKIP != 'true' && steps.issaugoti.outcome == 'success' }}
+        continue-on-error: true
+        run: |
+          if [ "$DATE" != "$(TZ=Europe/Vilnius date +%F)" ] || [ "$(TZ=Europe/Vilnius date +%u)" != "1" ]; then echo "Ne šios dienos pirmadienis – peržiūros nėra."; exit 0; fi
+          timeout 1200 python "scripts/modelio peržiūra.py" "$DATE"
+
       # Rytinė būsenos suvestinė Jonui: kas pavyko, kas nesurinkta ir kodėl (Jono užduotis 2026-12-29).
       # Parengiama ir tada, kai ankstesni žingsniai nepavyko. Įrašoma į data/būsena.json ir eigos santrauką; adresų joje nėra.
       # Laiškas tik Jonui (Brevo sąrašas #2, kuriame vienas kontaktas) siunčiamas tik tada, kai faile
@@ -261,7 +270,7 @@ jobs:
           fi
           git config user.name "Morning Report Bot"
           git config user.email "bot@enerconsult.lt"
-          for f in data/būsena.json data/būsena.txt "$SIUNTIMO_ZURNALAS"; do
+          for f in data/būsena.json data/būsena.txt "$SIUNTIMO_ZURNALAS" data/modelis/nustatymai.json data/modelis/peržiūra.json data/modelis/peržiūros.jsonl; do
             if [ -e "$f" ]; then git add "$f"; fi
           done
           if git diff --cached --quiet; then exit 0; fi

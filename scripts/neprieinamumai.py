@@ -2,28 +2,30 @@
 """
 Elektrinių neprieinamumai Baltijos šalyse — MB Enerconsult
 ===========================================================
-Kiek elektrinių galios (MW) šiandien neprieinama Lietuvoje, Latvijoje ir Estijoje dėl remontų ir atsijungimų ir kiek
-įprasta šiuo metų laiku. Ataskaitoje tai sąlygų eilutė be eurų: kainos modelis šių duomenų nenaudoja (2026-12-29 vertinimas
-parodė, kad jo tikslumo jie nepagerina – projekto dokumentas „neprieinamumų-veiksnio-vertinimas“).
+Kiek elektrinių galios (MW) šiandien neprieinama Lietuvoje, Latvijoje ir Estijoje, kokio tipo elektrinėse ir dėl ko
+(remontai ar neplanuoti atsijungimai) bei kiek įprasta šiuo metų laiku. Ataskaitoje – be eurų: kainos modelis šių duomenų
+nenaudoja (2026-12-29 vertinimas parodė, kad jo tikslumo jie nepagerina – projekto dokumentas
+„neprieinamumų-veiksnio-vertinimas“). Skaidymas pagal tipą ir priežastį – Jono prašymas 2026-12-30.
 
 Šaltinis – ENTSO-E Transparency Platform: A80 (generavimo blokai) ir A77 (visa elektrinė). Ten skelbiami 100 MW ir didesni
-pokyčiai, todėl mažesnių (pvz., pavienių Dauguvos agregatų) čia nėra.
-Į saugyklą rašomos TIK suvestinės – MW pagal šalį. Elektrinių pavadinimų nėra nei failuose, nei žurnale: ar ENTSO-E sąlygos
-leidžia juos skelbti, nepatikrinta (Jono nurodymas 2026-12-29).
+pokyčiai; vėjo ir saulės parkų pranešimų Baltijos šalims 2022–2026 m. nebuvo nė vieno. Nord Pool UMM juos turi, bet jo sąlygos
+(REMIT UMM Services General Terms, 11 sk.; API General Terms, 9.2 p.) be raštiško sutikimo duomenų viešinti neleidžia.
+Į saugyklą rašomos TIK suvestinės – MW pagal šalį ir tipą. Elektrinių pavadinimų nėra nei failuose, nei žurnale (Jono nurodymas).
 
 Skaičiavimas (toks pat kaip vertinime):
   1. imama paskutinė kiekvieno pranešimo versija; atšaukti (A09) ir atsiimti (A13) pranešimai išmetami;
   2. blokas kiekvieną valandą: neprieinama = įrengta − prieinama galia; keli to paties bloko pranešimai nesumuojami –
      imamas didžiausias; nepilna valanda sveriama pagal trukmę;
   3. elektrinė: blokų suma arba visos elektrinės pranešimas – kuris didesnis, bet ne daugiau nei elektrinės galia;
-  4. be vėjo (B18, B19), saulės (B16) ir branduolinių (B14) elektrinių; hidroakumuliacinės (B10) – atskirai;
-  5. para – Vilniaus laiku, paros reikšmė – valandų vidurkis;
-  6. įprastas lygis – tų pačių kalendorinių dienų ±15 d. reikšmės nuo 2022 m. iki praėjusių metų: vidurinis trečdalis (P33–P67,
+  4. tipai: kaupikliai (hidroakumuliacinės B10 ir baterijos B25), vėjas (B18, B19), saulė (B16), kitos (dujinės, skalūnų ir pan.);
+  5. priežastis: planuota (A53) – remontai, neplanuota (A54) – atsijungimai ir užsitęsę remontai, todėl „avarija“ nevadinama;
+  6. para – Vilniaus laiku, paros reikšmė – valandų vidurkis;
+  7. įprastas lygis – tų pačių kalendorinių dienų ±15 d. reikšmės nuo 2022 m. iki praėjusių metų: vidurinis trečdalis (P33–P67,
      dešimčių tikslumu); būsena – pagal tas pačias ribas kaip kitų sąlygų („rinkos situacija.py“ status: P10, P33, P67, P90).
 „Po aukciono“ – kiek MW paskelbta po D−1 12:00 CET: kitos paros aukciono dalyviai šių pranešimų dar negalėjo matyti.
 
 Išvestis:
-  data/neprieinamumai.json            šios dienos suvestinė; nepavykus – „klaida“, ataskaitoje eilutės tada nėra
+  data/neprieinamumai.json            šios dienos suvestinė; nepavykus – „klaida“, ataskaitoje jos tada nėra
   data/istorija/neprieinamumai.csv    paros reikšmės nuo 2022-01-01; kas rytą perrašomos paskutinės 7 dienos ir šiandiena
 
 Naudojimas:
@@ -51,14 +53,16 @@ URL = "https://web-api.tp.entsoe.eu/api"
 EIC = {"LT": "10YLT-1001A0008Q", "LV": "10YLV-1001A00074", "EE": "10Y1001A1001A39I"}
 TYPES = ("A80", "A77")                      # blokai, visa elektrinė
 CANCELLED = ("A09", "A13")                  # atšaukta, atsiimta
-SKIP_FUEL = ("B14", "B16", "B18", "B19")    # branduolinės, saulė, vėjas jūroje ir sausumoje
-PUMPED = "B10"
+GROUP = {"B10": "kaupikliai", "B25": "kaupikliai", "B16": "saulė", "B18": "vėjas", "B19": "vėjas"}      # visa kita – „kitos“
+KINDS = ("kitos", "kaupikliai", "vėjas", "saulė")
+FUEL = {"B01": "biomasė", "B02": "anglis", "B03": "dujos", "B04": "dujos", "B05": "anglis", "B06": "mazutas", "B07": "skalūnai",
+        "B10": "hidroakumuliacinės", "B25": "baterijos", "B11": "hidro", "B12": "hidro", "B14": "branduolinės", "B17": "atliekos"}
 PLANNED = "A53"                             # A54 – neplanuotas
 PAGE = 200
 VLN, CET, UTC = ZoneInfo("Europe/Vilnius"), ZoneInfo("Europe/Brussels"), timezone.utc
 FIRST_YEAR, HALF_WINDOW, REWRITE = 2022, 15, 7
 WORDS = ("gerokai mažesnė nei įprasta", "mažesnė nei įprasta", "įprasta", "didesnė nei įprasta", "gerokai didesnė nei įprasta")
-HEAD = ["data", "lt", "lv", "ee", "baltijos", "planuota", "neplanuota", "hidroakumuliacinės"]
+HEAD = ["data", "iš_viso", "lt", "lv", "ee", "planuota", "neplanuota", "kitos", "kaupikliai", "vėjas", "saulė"]
 BUDGET = 170                                # s – po tiek laiko versijų istorijos nebeklausiama
 
 
@@ -208,16 +212,15 @@ def day_bounds(d: date, tz=VLN) -> tuple[datetime, datetime]:
     return datetime(d.year, d.month, d.day, tzinfo=tz).astimezone(UTC), datetime(n.year, n.month, n.day, tzinfo=tz).astimezone(UTC)
 
 
-def day_values(rows: list[dict], t0: datetime, t1: datetime) -> dict:
-    """Paros vidurkiai MW: {„LT“: (iš viso, planuota), …, „hidroakumuliacinės“: (iš viso, planuota)}. rows – jau atrinktos versijos."""
+def day_values(rows: list[dict], t0: datetime, t1: datetime) -> list[tuple[str, str, str, float, float]]:
+    """Paros vidurkiai MW pagal elektrinę: (šalis, tipas, kuras, iš viso, planuota). rows – jau atrinktos versijos."""
     n = round((t1 - t0).total_seconds() / 3600)
     plants: dict = {}
     for r in rows:
-        if r["trūksta"] is None or r["iki"] <= t0 or r["nuo"] >= t1 or r["kuras"] in SKIP_FUEL:
+        if r["trūksta"] is None or r["iki"] <= t0 or r["nuo"] >= t1:
             continue
         plants.setdefault((r["zona"], r["elektrinė"]), []).append(r)
-    out = {z: [0.0, 0.0] for z in EIC}
-    out["hidroakumuliacinės"] = [0.0, 0.0]
+    out = []
     for (zone, _), rs in plants.items():
         units: dict = {}
         for r in rs:
@@ -249,16 +252,20 @@ def day_values(rows: list[dict], t0: datetime, t1: datetime) -> dict:
             T = [min(t, cap) for t in T]
         P = [min(p, t) for p, t in zip(P, T)]
         fuels = [r["kuras"] for r in rs]
-        key = "hidroakumuliacinės" if max(set(fuels), key=fuels.count) == PUMPED else zone
-        out[key][0] += sum(T) / n
-        out[key][1] += sum(P) / n
+        psr = max(sorted(set(fuels)), key=fuels.count)
+        if sum(T) > 0:
+            out.append((zone, GROUP.get(psr, "kitos"), FUEL.get(psr, "kita"), sum(T) / n, sum(P) / n))
     return out
 
 
-def record(d: date, v: dict) -> dict:
-    tot, pln = sum(v[z][0] for z in EIC), sum(v[z][1] for z in EIC)
-    return {"data": d.isoformat(), "lt": v["LT"][0], "lv": v["LV"][0], "ee": v["EE"][0], "baltijos": tot, "planuota": pln,
-            "neplanuota": tot - pln, "hidroakumuliacinės": v["hidroakumuliacinės"][0]}
+def total(v, zone: str | None = None, kind: str | None = None, planned: bool = False) -> float:
+    return sum(x[4 if planned else 3] for x in v if (zone is None or x[0] == zone) and (kind is None or x[1] == kind))
+
+
+def record(d: date, v) -> dict:
+    t, p = total(v), total(v, planned=True)
+    return {"data": d.isoformat(), "iš_viso": t, "lt": total(v, "LT"), "lv": total(v, "LV"), "ee": total(v, "EE"), "planuota": p, "neplanuota": t - p,
+            **{k: total(v, kind=k) for k in KINDS}}
 
 
 # ─── istorija ir įprastas lygis ──────────────────────────────────────────────
@@ -288,7 +295,7 @@ def percentile(v: list[float], p: float) -> float:
     return s[lo] + (s[hi] - s[lo]) * (i - lo)
 
 
-def normal(d: date, hist: dict[str, dict], col: str = "baltijos") -> list[float]:
+def normal(d: date, hist: dict[str, dict], col: str = "iš_viso") -> list[float]:
     """Tų pačių kalendorinių dienų ±15 d. reikšmės nuo 2022 m. iki praėjusių metų."""
     out = []
     for y in range(FIRST_YEAR, d.year):
@@ -300,19 +307,25 @@ def normal(d: date, hist: dict[str, dict], col: str = "baltijos") -> list[float]
     return out
 
 
-def summary(d: date, v: dict, hist: dict[str, dict]) -> dict:
-    r = record(d, v)
-    ref = normal(d, hist)
-    b = {"mw": round(r["baltijos"]), "planuota": round(r["planuota"]), "neplanuota": round(r["neplanuota"])}
+def summary(d: date, v, hist: dict[str, dict]) -> dict:
+    ref, x = normal(d, hist), total(v)
+    mw = lambda **k: {"mw": round(total(v, **k)), "planuota": round(total(v, planned=True, **k)), "neplanuota": round(total(v, **k) - total(v, planned=True, **k))}
+    b = mw()
     if len(ref) >= 60:
         p10, p33, p67, p90 = (percentile(ref, p) for p in (10, 33.3, 66.7, 90))
         lo, hi = int(math.floor(p33 / 10) * 10), int(math.ceil(p67 / 10) * 10)      # rodomos ribos; būsena – pagal jas, kad neprieštarautų skaičiams
-        x = r["baltijos"]
         b |= {"norma": round(statistics.median(ref)), "intervalas": [lo, hi], "norma_dienų": len(ref),
               "būsena": WORDS[2 if lo <= x <= hi else 0 if x < min(p10, lo) else 1 if x < lo else 4 if x > max(p90, hi) else 3]}
-    return {"baltijos": b,
-            "šalys": {z: {"mw": round(v[z][0]), "planuota": round(v[z][1]), "neplanuota": round(v[z][0] - v[z][1])} for z in EIC},
-            "hidroakumuliacinės": {"mw": round(v["hidroakumuliacinės"][0]), "planuota": round(v["hidroakumuliacinės"][1])}}
+    types = {}
+    for k in KINDS:
+        t = mw(kind=k)
+        if t["mw"] >= 1:
+            fuels: dict = {}
+            for _, kind, fuel, m, _p in v:
+                if kind == k:
+                    fuels[fuel] = fuels.get(fuel, 0.0) + m
+            types[k] = t | ({"kuras": {f: round(m) for f, m in sorted(fuels.items(), key=lambda q: -q[1]) if round(m) >= 1}} if k in ("kitos", "kaupikliai") else {})
+    return {"iš_viso": b, "šalys": {z: mw(zone=z) for z in EIC}, "tipai": types}
 
 
 # ─── kas paskelbta po aukciono ───────────────────────────────────────────────
@@ -354,8 +367,8 @@ def after_auction(rows: list[dict], d: date, token: str, started: float) -> floa
     now = latest(pool)
     known = [r for r in latest(pool, cutoff) if key(r) not in unclear] + [r for r in now if key(r) in unclear]
     a, b = day_values(now, t0, t1), day_values(known, t0, t1)
-    log(f"Po aukciono keistų pranešimų {len(late)}, iš jų neaiškių {len(unclear)}; žinota iki aukciono {sum(b[z][0] for z in EIC):.0f} MW, dabar {sum(a[z][0] for z in EIC):.0f} MW")
-    return sum(max(0.0, a[z][0] - b[z][0]) for z in EIC)
+    log(f"Po aukciono keistų pranešimų {len(late)}, iš jų neaiškių {len(unclear)}; žinota iki aukciono {total(b):.0f} MW, dabar {total(a):.0f} MW")
+    return sum(max(0.0, total(a, z, k) - total(b, z, k)) for z in EIC for k in KINDS)
 
 
 # ─── pagrindinis ─────────────────────────────────────────────────────────────

@@ -403,28 +403,6 @@ def _balanced(st, up, dn) -> bool:
             and min(up[1], -dn[1]) >= 0.6 * max(up[1], -dn[1]))
 
 
-def outage_text(inp) -> str:
-    """Elektrinių neprieinamumai Baltijos šalyse – tie patys skaičiai ir ribos kaip lietuviškame ataskaita.outage_text."""
-    x, num = A.outage_parts(inp), A.num
-    mw, on, un, rng = x["mw"], x["šalys"], x["neplanuota"], x["įprasta"]
-    if mw < 1 or not on:
-        P = ["No unavailability of 100 MW or more is announced for power plants in the Baltic states today" + (f" ({rng}{NB}MW is normal for the time of year)." if rng else ".")]
-    else:
-        level = A.outage_state(inp)
-        P = [f"Power plants in the Baltic states have {num(mw, 0)}{NB}MW unavailable today" + (f", which is {level} for the time of year ({rng}{NB}MW)." if level and rng else ".")]
-        kind = ("planned maintenance" if un < A.OUT_MIN else "unplanned outages" if mw - un < A.OUT_MIN
-                else f"{num(un, 0)}{NB}MW of this is unplanned, the rest is planned maintenance")
-        if len(on) == 1:
-            P.append(f"All of it is in {A.OUT_LV[on[0][0]][2]}: {kind}.")
-        else:
-            P.append(", ".join(f"{A.OUT_LV[z][2]} – {num(v, 0)}{NB}MW" for z, v in on) + f"; {kind}.")
-        if x["po_aukciono"] >= A.OUT_LATE_MIN:
-            P.append(f"About {num(x['po_aukciono'], 0)}{NB}MW was announced after yesterday's day-ahead auction, so today's prices do not reflect it.")
-    if x["ha"] >= A.OUT_MIN:
-        P.append(f"{'Another ' if on else ''}{num(x['ha'], 0)}{NB}MW is unavailable at the Lithuanian pumped-storage plant.")
-    return " ".join(P)
-
-
 def energy_paragraphs(inp) -> list[str]:
     num, sgn, cap = A.num, A.sgn, A.cap
     if not inp.sit:
