@@ -1,49 +1,25 @@
 name: Modelio korekcijų bandymas
-# Tik šakoje „modelio-korekcijos“ – į main nekeliama. Visa grandinė su tikrais duomenimis; laiškai nesiunčiami, vieši puslapiai nekeičiami.
+# Tik šakoje „modelio-korekcijos“ – į main nekeliama. Šios dienos neprieinamumai puslapio atnaujinimui; laiškai nesiunčiami.
 on:
   push:
     branches: [modelio-korekcijos]
-    paths: ["data/bandymai/paleisti-grandine.txt"]
+    paths: ["data/bandymai/paleisti-npr.txt"]
 permissions:
   contents: write
 jobs:
-  grandine:
+  npr:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
-    env:
-      DATE: "2026-12-30"
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: pip
-      - run: pip install -q -r requirements.txt
-      - name: Duomenys
+      - run: pip install -q requests
+      - name: Neprieinamumai
         env:
           ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}
         run: |
-          mkdir -p data/bandymai/grandine
-          time timeout 600 python "scripts/istorijos papildymas.py" "$DATE" 2> data/bandymai/grandine/papildymas.txt || true
-          tail -n 14 data/bandymai/grandine/papildymas.txt
-          time timeout 240 python scripts/neprieinamumai.py "$DATE" 2> data/bandymai/grandine/neprieinamumai.txt || true
-          cat data/bandymai/grandine/neprieinamumai.txt
-      - name: Modelis
-        run: |
-          python "scripts/rinkos situacija.py" "$DATE" --json > data/bandymai/grandine/elektros-rinka.json
-          python - <<'P'
-          import json
-          a, b = json.load(open("data/elektros-rinka.json", encoding="utf-8")), json.load(open("data/bandymai/grandine/elektros-rinka.json", encoding="utf-8"))
-          print("skiriasi nuo rytinės gamybos:", {k: (str(a.get(k))[:200], str(b.get(k))[:200]) for k in set(a) | set(b) if a.get(k) != b.get(k)})
-          P
-          mkdir -p /tmp/md/modelis && ln -s "$PWD/data/archyvas" /tmp/md/archyvas
-          time timeout 1200 python "scripts/modelio peržiūra.py" 2026-12-28 --modelis /tmp/md/modelis
-          cp /tmp/md/modelis/*.json* data/bandymai/grandine/
-      - name: Ataskaita
-        run: |
-          for L in lt en; do python scripts/ataskaita.py "$DATE" --out "data/bandymai/grandine/$L" --kalba $L; done
-          python scripts/būsena.py "$DATE" | head -12
-      - name: Rezultatas
-        run: |
+          timeout 300 python scripts/neprieinamumai.py 2026-12-30
           git config user.name "Morning Report Bot"; git config user.email "bot@enerconsult.lt"
-          git add data/bandymai data/neprieinamumai.json data/istorija && git commit -q -m "Grandinės bandymo rezultatas" && git push -q origin HEAD:modelio-korekcijos
+          git add data/neprieinamumai.json data/istorija/neprieinamumai.csv && git commit -q -m "Neprieinamumai 2026-12-30 puslapio atnaujinimui" && git push -q origin HEAD:modelio-korekcijos
