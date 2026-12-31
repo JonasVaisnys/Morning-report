@@ -1866,7 +1866,7 @@ def today_entries(inp: Inputs) -> list[dict]:
     for a in acts_known(base):
         if not act_relevant(a):
             continue
-        it = {"rūšis": "aktas", "pavadinimas": (a.get("pavadinimas") or "").rstrip("."), "institucija": "", "eilė": 5 + _ACT_ORDER.get(a.get("sritis") or "", 0.5),
+        it = {"rūšis": "aktas", "kodas": a.get("tar_kodas"), "pavadinimas": (a.get("pavadinimas") or "").rstrip("."), "institucija": "", "eilė": 5 + _ACT_ORDER.get(a.get("sritis") or "", 0.5),
               "nuoroda": a.get("nuoroda") if https(a.get("nuoroda")) else None}
         if act_effective(a, base) == iso:
             out.append(dict(it, įvadas="Šiandien įsigalioja", apie=act_about(a, base)))       # viena eilutė, apie ką aktas – vietoje ilgo pavadinimo
@@ -1879,6 +1879,29 @@ def today_entries(inp: Inputs) -> list[dict]:
     out.sort(key=lambda x: x.get("eilė", 5))
     inp._today = out
     return out
+
+
+def extended_day(inp: Inputs) -> dict | None:
+    """Diena, kai įsigalioja daug aktų (pvz. sausio 1 d.): sąrašas rodomas grupėmis (būsimi-aktai.json, „išplėstiniai“; Jono
+    pasiūlymas 2026-12-31). Grąžina santrauką, paantraštę ir grupes su tos dienos įrašais; grupėse nesantys aktai – grupėje „Kita“."""
+    cfg = ((load(os.path.join(HERE, "ištekliai", "būsimi-aktai.json")) or {}).get("išplėstiniai") or {}).get(inp.day.isoformat())
+    if not isinstance(cfg, dict):
+        return None
+    acts = [x for x in today_entries(inp) if x["rūšis"] == "aktas"]
+    left, groups = list(acts), []
+    f = "_en" if LANG == "en" else ""
+    for g in cfg.get("grupės") or []:
+        rows = [x for c in g.get("kodai") or [] for x in acts if x.get("kodas") == c]
+        left = [x for x in left if x not in rows]
+        if rows:
+            groups.append((g.get("pavadinimas" + f) or "", rows))
+    if len(groups) < 2:
+        return None
+    if left:
+        groups.append((tr("Kita", "Other"), left))
+    n = len(acts)
+    word = tr(f"{n} {plural(n, 'pakeitimas', 'pakeitimai', 'pakeitimų')}", f"{n} changes")
+    return {"santrauka": (cfg.get("santrauka" + f) or "").replace("{n}", word), "paantraštė": cfg.get("paantraštė" + f) or "", "grupės": groups}
 
 
 def today_name(x: dict) -> str:
@@ -1900,7 +1923,7 @@ def shorten(text: str, limit: int) -> str:
     return cut + "…"
 
 
-def today_html(x: dict, link_style: str = "", limit: int | None = None) -> str:
+def today_html(x: dict, link_style: str = "", limit: int | None = None, lead: bool = True) -> str:
     """Kaip today_text, bet pavadinimas – nuoroda į kvietimą ar e-TAR (jei ji žinoma); limit – ilgiausias rodomas pavadinimas."""
     full = today_name(x)
     name = e(shorten(full, limit) if limit else full)
@@ -1908,7 +1931,7 @@ def today_html(x: dict, link_style: str = "", limit: int | None = None) -> str:
         name = f'<a href="{ea(clean_url(x["nuoroda"]))}"' + (f' style="{link_style}"' if link_style else "") + f">{name}</a>"
     inst = f" ({e(x['institucija'])})" if x.get("institucija") else ""
     cut = (bool(limit) and len(full) > limit and not inst) or (full.endswith(".") and not inst)       # po daugtaškio ar santrumpos taško nebereikia
-    return f"{e(x['įvadas'])}: {name}{inst}" + ("" if cut else ".")
+    return (f"{e(x['įvadas'])}: " if lead or x["įvadas"] in ("Šiandien įsigalioja dalis nuostatų", "Partly taking effect today") else "") + f"{name}{inst}" + ("" if cut else ".")
 
 
 def today_items(inp: Inputs) -> list[str]:
@@ -1916,6 +1939,9 @@ def today_items(inp: Inputs) -> list[str]:
 
 
 def today_overview(inp: Inputs) -> str:
+    x = extended_day(inp)
+    if x and today_entries(inp)[0]["rūšis"] == "aktas":
+        return x["santrauka"] + "."
     if LANG == "en":
         return en().today_overview(inp)
     it = today_items(inp)
@@ -1931,7 +1957,14 @@ def block_today(inp: Inputs) -> str:
     # paprastos pastraipos (kaip „Ką stebėti“): mr-sip – apžvalgos dviejų stulpelių išdėstymas,
     # be temos stulpelio tekstas svetainėje suspaudžiamas į siaurą pirmą stulpelį (2026-11-23)
     # kvietimo ar teisės akto pavadinimas – nuoroda į šaltinį (Jono užduotis 2026-12-20)
-    li = "\n".join(f'<p class="mr-text">{"– " if len(it) > 1 else ""}{today_html(x)}</p>' for x in it)
+    ext = extended_day(inp)
+    if ext:
+        it = [x for x in it if x["rūšis"] != "aktas"]
+    li = "\n".join(f'<p class="mr-text">{"– " if len(it) > 1 or ext else ""}{today_html(x)}</p>' for x in it)
+    if ext:
+        li += f'\n<p class="mr-text"><strong>{e(ext["paantraštė"])}:</strong></p>'
+        for name, rows in ext["grupės"]:
+            li += f'\n<h3 class="mr-h3">{e(name)}</h3>\n' + "\n".join(f'<p class="mr-text">– {today_html(x, lead=False)}</p>' for x in rows)
     return (f'<section class="mr-block" id="mr-siandien">\n<h2 class="mr-h">{tr("Šiandien", "Today")}</h2>\n<p class="mr-sub">'
             + tr("Paramų terminai, nauji kvietimai ir teisės aktų įsigaliojimas", "Grant deadlines, new calls and legislation taking effect")
             + f'</p>\n{li}\n</section>')
@@ -2318,6 +2351,13 @@ def brief_rows(inp: Inputs) -> list[tuple[str, str]]:
             rows.append((lab, e(txt) + " " + m_go(mr_day_url(d, "mr-elektra"), tr("Kodėl?", "Why?"))))
     # šiandienos terminai ir įsigaliojimai: iki dviejų (pirmiausia paramos), visas sąrašas – svetainėje
     td = sorted(today_entries(inp), key=lambda x: x["rūšis"] != "parama")
+    ext = extended_day(inp)
+    if ext:                                             # sausio 1 d. ir pan.: viena eilutė apie aktus, visas sąrašas – svetainėje
+        grants = [x for x in td if x["rūšis"] == "parama"]
+        for x in grants[:2]:
+            rows.append((tr("Parama", "Grant"), today_html(x, f"color:{INK}; text-decoration:underline;", limit=130)))
+        rows.append((tr("Teisės aktai", "Legislation"), e(ext["santrauka"]) + ". " + m_go(mr_day_url(d, "mr-siandien"), tr("Visas sąrašas", "Full list"))))
+        td = []
     for x in td[:2]:
         lab = tr("Parama", "Grant") if x["rūšis"] == "parama" else tr("Teisės aktas", "Legislation")
         rows.append((lab, today_html(x, f"color:{INK}; text-decoration:underline;", limit=130)))
