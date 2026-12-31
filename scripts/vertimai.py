@@ -186,6 +186,14 @@ def cache_candidates(day: date) -> list[str]:
         x = ap.get(a.get("tar_kodas") or "")
         if isinstance(x, dict) and x.get("apie"):
             out.append(re.sub(r"\s+", " ", str(x["apie"])).strip())
+    # anksčiau paskelbti aktai, kurie įsigalioja per artimiausias 8 dienas („Šiandien“, „Savaitė prieš akis“; ataskaita.py, acts_known)
+    lo, hi = day.isoformat(), (day + timedelta(days=8)).isoformat()
+    arch = os.path.join(DATA, "archyvas")
+    for f in sorted(os.listdir(arch), reverse=True)[:400] if os.path.isdir(arch) else []:
+        for a in ((load(os.path.join(arch, f)) or {}).get("teisės_aktai") or []) if f.endswith(".json") else []:
+            if isinstance(a, dict) and lo <= str(a.get("įsigalioja_tikra") or a.get("isigalioja") or "")[:10] <= hi:
+                x = ap.get(a.get("tar_kodas") or "")
+                out += [(a.get("pavadinimas") or "").strip().rstrip("."), str((x or {}).get("apie") or a.get("apie") or "").strip()]
     # savaitės apžvalgai: papildomos naujienos ir praėjusių dienų naujienos be angliškų laukų
     pn = load(os.path.join(DATA, "savaitė", "papildomos-naujienos.json")) or {}
     for n in pn.get("naujienos") or []:

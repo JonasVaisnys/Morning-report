@@ -324,7 +324,7 @@ def act_about(a: dict, data_dir: str | None = None) -> str:
         d = load(os.path.join(base, "šaltiniai", "aktų-aprašai.json")) or {}
         _ACT_ABOUT[base] = d.get("aprašai") if isinstance(d, dict) and isinstance(d.get("aprašai"), dict) else {}
     x = _ACT_ABOUT[base].get(a.get("tar_kodas") or "")
-    return re.sub(r"\s+", " ", str(x.get("apie") or "")).strip() if isinstance(x, dict) else ""
+    return re.sub(r"\s+", " ", str((x.get("apie") if isinstance(x, dict) else "") or a.get("apie") or "")).strip()
 
 
 _ACT_TEXT: dict = {}
@@ -338,7 +338,10 @@ def _iso_dates(text: str) -> list[str]:
 
 def act_effective(a: dict, data_dir: str | None = None) -> str:
     """Įsigaliojimo data (ISO) arba tuščia. Registre vietoje jos kartais įrašoma galiojimo pabaiga (pvz. energetikos ministro
-    2026-12-30 įsakymas Nr. 1-319: „šis įsakymas galioja iki 2027 m. spalio 31 d.“) – tada aktas įsigalioja kitą dieną po paskelbimo."""
+    2026-12-30 įsakymas Nr. 1-319: „šis įsakymas galioja iki 2027 m. spalio 31 d.“) – tada aktas įsigalioja kitą dieną po paskelbimo.
+    Archyve tokia pataisyta data įrašyta lauke „įsigalioja_tikra“ (vėliau teksto ištraukos nebelieka)."""
+    if a.get("įsigalioja_tikra"):
+        return a["įsigalioja_tikra"][:10]
     d = (a.get("isigalioja") or "")[:10]
     pub = (a.get("paskelbta_tar") or "")[:10]
     if not d or not pub or d <= pub:
@@ -375,12 +378,50 @@ def act_law_name(a: dict) -> str:
     return m[1] if m else ""
 
 
+_ACT_KNOWN: dict = {}
+_ACT_ORDER = {"AEI ir kaupimas": 0.1, "Elektra": 0.2}               # sąraše „Šiandien“ pirmiausia – šių sričių aktai
+
+
+def acts_known(data_dir: str | None = None) -> list[dict]:
+    """Aktai, kurių įsigaliojimą seka „Šiandien“ ir „Savaitė prieš akis“: rytinio surinkimo langas (tar.json – paskutinės
+    7 dienos) ir anksčiau paskelbti – iš scripts/ištekliai/būsimi-aktai.json bei dienų archyvo (data/archyvas, „teisės_aktai“).
+    Vien lango neužtenka: sausio 1 d. įsigaliojantys aktai paskelbiami spalį–gruodį."""
+    base = data_dir or DATA_DIR
+    if base in _ACT_KNOWN:
+        return _ACT_KNOWN[base]
+    fut = load(os.path.join(HERE, "ištekliai", "būsimi-aktai.json")) or {}
+    skip = set(fut.get("nerodyti") or {}) if isinstance(fut, dict) else set()
+    tar = load(os.path.join(base, "šaltiniai", "tar.json")) or {}
+    own = {a["tar_kodas"]: a for a in (fut.get("aktai") or [] if isinstance(fut, dict) else []) if isinstance(a, dict) and a.get("tar_kodas")}
+    out, seen = [], set()
+
+    def add(a, extra=None):
+        c = a.get("tar_kodas") if isinstance(a, dict) else None
+        if isinstance(a, dict) and a.get("pavadinimas") and c not in skip and (not c or c not in seen):
+            seen.add(c)
+            out.append(dict(a, **(extra or {}), **{k: own[c][k] for k in ("apie", "apie_en") if c in own and own[c].get(k)}))
+
+    for a in tar.get("aktai") or []:
+        add(a)
+    for a in own.values():
+        add(a)
+    arch = os.path.join(base, "archyvas")
+    for f in sorted((f for f in os.listdir(arch) if re.fullmatch(r"\d{4}-\d{2}-\d{2}\.json", f)), reverse=True)[:400] if os.path.isdir(arch) else []:
+        for a in (load(os.path.join(arch, f)) or {}).get("teisės_aktai") or []:
+            if isinstance(a, dict):
+                add(a, {"nuoroda": a.get("nuoroda") or a.get("url")})
+    _ACT_KNOWN[base] = out
+    return out
+
+
 def act_about_lang(a: dict, data_dir: str | None = None) -> str:
     """Eilutė „apie ką“ ataskaitos kalba. Angliškai – iš vertimų talpyklos; jei vertimo dar nėra, o akto pavadinimas išverstas,
     grąžinama tuščia – tada rodomas išverstas pavadinimas, ne lietuviška eilutė."""
     t = act_about(a, data_dir)
     if not t or LANG != "en":
         return t
+    if a.get("apie_en"):
+        return a["apie_en"]
     v = vertimas(t)
     if v != t:
         return v
@@ -1805,7 +1846,6 @@ def today_entries(inp: Inputs) -> list[dict]:
     iso, tom = d.isoformat(), date.fromordinal(d.toordinal() + 1).isoformat()
     base = getattr(inp, "data_dir", None) or os.path.join(ROOT, "data")
     g = load(os.path.join(base, "šaltiniai", "paramos-būsena.json")) or {}
-    t = load(os.path.join(base, "šaltiniai", "tar.json")) or {}
     out = []
     announce = new_calls_ok(g, iso)
     for x in g.get("kvietimai") or []:
@@ -1822,10 +1862,10 @@ def today_entries(inp: Inputs) -> list[dict]:
             out.append(dict(it, įvadas="Šiandien prasideda paraiškų priėmimas", eilė=2))
         elif announce and new_call(x, iso) and end not in (iso, tom):
             out.append(dict(it, įvadas="Naujas kvietimas" if x.get("būklė") == "paskelbtas" else "Naujas planuojamas kvietimas", eilė=1))
-    for a in t.get("aktai") or []:
+    for a in acts_known(base):
         if not act_relevant(a):
             continue
-        it = {"rūšis": "aktas", "pavadinimas": (a.get("pavadinimas") or "").rstrip("."), "institucija": "",
+        it = {"rūšis": "aktas", "pavadinimas": (a.get("pavadinimas") or "").rstrip("."), "institucija": "", "eilė": 5 + _ACT_ORDER.get(a.get("sritis") or "", 0.5),
               "nuoroda": a.get("nuoroda") if https(a.get("nuoroda")) else None}
         if act_effective(a, base) == iso:
             out.append(dict(it, įvadas="Šiandien įsigalioja", apie=act_about(a, base)))       # viena eilutė, apie ką aktas – vietoje ilgo pavadinimo
@@ -2686,6 +2726,18 @@ def email(inp: Inputs, alerts: list[str], weekly: bool = False) -> str:
 
 # ─── dienos duomenų archyvas savaitės apžvalgai ─────────────────────────────
 
+def archive_act(a: dict, data_dir: str | None = None) -> dict:
+    """Aktas archyvui: pridedama eilutė „apie ką“ ir tikroji įsigaliojimo data, jei ji skiriasi nuo registro – sąrašui „Šiandien“,
+    kai aktas įsigalios vėliau (acts_known)."""
+    about, eff = act_about(a, data_dir), act_effective(a, data_dir)
+    out = dict(a)
+    if about:
+        out["apie"] = about
+    if eff and eff != (a.get("isigalioja") or "")[:10]:
+        out["įsigalioja_tikra"] = eff
+    return out
+
+
 def archive_record(inp: Inputs) -> dict:
     """Glaustas dienos įrašas data/archyvas/MMMM-MM-DD.json: iš jų savaitės apžvalga (žr. „savaitės ataskaita.py“)."""
     pr = inp.world
@@ -2696,7 +2748,7 @@ def archive_record(inp: Inputs) -> dict:
                                for l, v, u, d1, d7, d30 in world_kpis(pr)]}
     return {"data": inp.day.isoformat(), "elektros_rinka": inp.sit, "valandos": inp.hours, "neprieinamumai": inp.outages,
             "naujienos": inp.news, "pasaulio_rinkos": world,
-            "teisės_aktai": (inp.legal or {}).get("energy_relevant") if inp.legal else None,
+            "teisės_aktai": [archive_act(a, inp.data_dir) for a in inp.legal.get("energy_relevant") or [] if isinstance(a, dict)] if inp.legal else None,
             "paramos": (inp.grants or {}).get("kvietimai") if inp.grants else None}
 
 

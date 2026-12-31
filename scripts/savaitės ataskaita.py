@@ -557,10 +557,11 @@ def ahead_items(w: Week, gr, acts) -> list[dict]:
         if (d := d_iso(x.get("pradžia"))) and today <= d <= today + timedelta(days=7):
             items.append({"d": d, "įvadas": f"{md(x['pradžia'])} – " + tr("prasideda paraiškų priėmimas", "applications open"),
                           "pavadinimas": short_grant(x), "pabaiga": f" ({vert(x.get('institucija') or '') or '–'}).", "nuoroda": x.get("nuoroda")})
-    for a in acts:
-        if (d := d_iso(eff := A.act_effective(a, w.data_dir))) and today <= d <= today + timedelta(days=7):
+    # ne tik praėjusią savaitę paskelbti aktai: sausio ar liepos 1 d. įsigaliojantys paskelbiami prieš mėnesį ir anksčiau
+    for a in A.acts_known(w.data_dir):
+        if A.act_relevant(a) and (d := d_iso(eff := A.act_effective(a, w.data_dir))) and today <= d <= today + timedelta(days=7):
             items.append({"d": d, "įvadas": f"{md(eff)} – " + tr("įsigalioja", "taking effect"),
-                          "pavadinimas": vert(a.get("pavadinimas", "").rstrip(".")), "pabaiga": ".", "nuoroda": a.get("nuoroda")})
+                          "pavadinimas": (act_about(w, a) or vert(a.get("pavadinimas", ""))).rstrip("."), "pabaiga": ".", "nuoroda": a.get("nuoroda")})
     items.sort(key=lambda t: t["d"])
     return items
 
