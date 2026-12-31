@@ -1383,7 +1383,8 @@ def outage_names(inp: Inputs, link) -> str:
         except (AttributeError, KeyError, TypeError, ValueError):
             continue
         if name and why and mw >= 1 and https(x.get("nuoroda")):
-            bits.append(f"{num(mw, 0)}{NB}MW " + tr("–", "is") + f" {e(name)}: {e(' '.join(y for y in (why, end) if y))} ({link(x['nuoroda'], e(src))})")
+            shown = re.sub(r"\b(\d+-\w+)", r'<span style="white-space:nowrap;">\1</span>', e(name))          # „4-asis“ eilutės gale neskaidomas
+            bits.append(f"{num(mw, 0)}{NB}MW " + tr("–", "is") + f" {shown}: {e(' '.join(y for y in (why, end) if y))} ({link(x['nuoroda'], e(src))})")
     if not bits:
         return ""
     t = num(inp.outages["iš_viso"]["mw"], 0)
