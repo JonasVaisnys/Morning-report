@@ -800,8 +800,9 @@ def build_prompt(ctx: dict, news: list[dict]) -> str:
 skyrių „Pasaulio energetikos rinkos" Lietuvos atsinaujinančios energetikos ir kaupiklių (BESS)
 projektų vystytojams, investuotojams ir savininkams.
 
-Šiandien {ctx['data']} ({ctx['savaitės_diena']}). Užduotis – paaiškinti grandinę
-nafta → dujos → elektros kaina Lietuvoje, remiantis DUOMENIMIS ir NAUJIENOMIS žemiau.
+Šiandien {ctx['data']} ({ctx['savaitės_diena']}). Užduotis – trumpai pasakyti, kas pajudino
+naftos ir dujų kainas ir ar tai šiandien veikia elektros kainą Lietuvoje, remiantis DUOMENIMIS ir
+NAUJIENOMIS žemiau. Skaitytojui rūpi vėjo, saulės ir kaupiklių verslas, ne naftos ir SGD rinka.
 
 Griežtos taisyklės:
 1. Skaičius imk tik iš DUOMENŲ arba tiesiogiai iš naujienų teksto. Savų skaičių ir prognozių neišgalvok.
@@ -812,27 +813,17 @@ Griežtos taisyklės:
 6. Lietuvos kontekstą (Klaipėdos SGD terminalas, GIPL, Inčukalnio saugykla, Elektrėnų kombinuoto ciklo blokas, NordBalt ir LitPol jungtys) minėk tik tada, kai tai pagrįsta duomenimis arba naujienomis.
 7. Rinkos kainos gali būti ne šiandienos: savaitgalį ir pirmadienio rytą tai paskutinės prekybos dienos (dažniausiai penktadienio) uždarymas – rašyk tiksliai, kada kaina pasikeitė.
 7a. Skirtumą tarp dviejų dydžių rašyk taip, kad jo nebūtų galima palaikyti pačiu dydžiu: nurodyk abu dydžius ir skirtumą, pvz. „vakaro piko kaina – 46,6 €/MWh, 147 €/MWh mažesnė už CCGT SRMC (193,9 €/MWh)“, o ne „vakaro pikas 147 €/MWh žemesnis už SRMC“.
-8. Stilius: lietuvių kalba, glaustai, dalykiškai; visa analizė – iki 400 žodžių; dešimtainis kablelis; nerašyk didžiosiomis raidėmis; nevartok žodžių „mielai" ir „padarysiu"; jei sakinyje jungtukas „ir" vienas, kableliu jo neskirk. Terminai: Hormuzo sąsiauris, SGD, TTF, SRMC.
+8. Stilius: lietuvių kalba, glaustai, dalykiškai; visas atsakymas – iki 60 žodžių; dešimtainis kablelis; nerašyk didžiosiomis raidėmis; nevartok žodžių „mielai" ir „padarysiu"; jei sakinyje jungtukas „ir" vienas, kableliu jo neskirk. Terminai: Hormuzo sąsiauris, SGD, TTF, SRMC.
 
-Atsakyk Markdown formatu, tik šiomis antraštėmis:
+Atsakyk Markdown formatu, tik šia antrašte:
 
 ### Santrauka
-2–3 sakiniai: kas šiandien svarbiausia grandinėje nafta → dujos → LT elektra.
-
-### 🛢️ Nafta
-3–5 sakiniai: kainos judėjimas ir jo priežastys. Jei fizinės Brent premija ateities sandoriui
-didelė, trumpai paaiškink, ką ji rodo.
-
-### 🔥 Dujos ir SGD
-3–5 sakiniai: TTF, saugyklos, SGD tiekimas; Lietuvos ir Baltijos kontekstas, jei yra.
-
-### ⚡ Poveikis Lietuvai
-3–5 sakiniai: ką tai reiškia LT elektros kainai. Remkis SRMC, dujų zonos laiko dalimi, jautrumu
-ir šiandienos vakaro piko skirtumu. Jei aktualu, paaiškink poveikį BESS kainų skirtumams
-(vakaro pikas ir vidurdienis) bei saulės elektrinių užfiksuotai kainai.
-
-### 👀 Ką stebėti
-2–4 punktai: artimiausi įvykiai ir rizikos iš naujienų.
+Lygiai trys sakiniai, iš viso iki 60 žodžių:
+1) nafta – į kurią pusę juda ir svarbiausia priežastis;
+2) dujos – į kurią pusę juda ir svarbiausia priežastis;
+3) ar dujos šiandien lemia Lietuvos elektros kainą (vakaro piko ir CCGT SRMC palyginimas).
+Kainų, procentų ir kitų skaičių nerašyk: jie rodomi kortelėse ir grafike šalia teksto.
+Santrumpos SRMC tekste nevartok – rašyk „dujinės elektrinės savikaina“.
 
 DUOMENYS:
 {data_block(ctx)}

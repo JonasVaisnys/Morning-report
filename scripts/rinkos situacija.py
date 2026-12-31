@@ -512,6 +512,8 @@ class Situation:
                         "min_val": int(T.hour[T.p.idxmin()]), "max_val": int(T.hour[T.p.idxmax()]), "modelis": round(p_model, 1),
                         "modelis_su_jungtimis": round(p_c, 1), "modelis_su_kilme": round(p_s, 1)}
         out["indėliai"] = {k_: round(v_, 1) for k_, v_ in contrib.items()}
+        # kiek šiandien vidutiniškai gauna vėjo ir saulės parkai: valandinė kaina, pasverta pagal gamybos prognozę
+        out["gamintojų_kaina"] = {nm: round(float((T.p * T[c_]).sum() / T[c_].sum()), 1) for nm, c_ in (("vėjas", "wind_f"), ("saulė", "sol_f")) if T[c_].sum() > 0}
         out["dujų_metodas"] = GAS_METHOD
         out["modelio_nustatymai"] = self.nust
         out["kaimynų_detalės"] = {"kainos": round(kain, 1), "jungčių_apkrova": round(apkrova, 1), "kainų_sutapimas": round(sutapimas, 1)}
