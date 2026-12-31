@@ -327,6 +327,54 @@ def act_about(a: dict, data_dir: str | None = None) -> str:
     return re.sub(r"\s+", " ", str(x.get("apie") or "")).strip() if isinstance(x, dict) else ""
 
 
+_ACT_TEXT: dict = {}
+_LT_DATE = re.compile(r"(\d{4})\s*m\.\s*(" + "|".join(MONTHS) + r")\s*(\d{1,2})\s*d|(\d{4})-(\d{2})-(\d{2})")
+
+
+def _iso_dates(text: str) -> list[str]:
+    """Datos tekste („2026 m. gruodžio 31 d.“ arba „2026-12-31“) → ISO."""
+    return [f"{m[1]}-{MONTHS.index(m[2]) + 1:02d}-{int(m[3]):02d}" if m[1] else f"{m[4]}-{m[5]}-{m[6]}" for m in _LT_DATE.finditer(text or "")]
+
+
+def act_effective(a: dict, data_dir: str | None = None) -> str:
+    """Įsigaliojimo data (ISO) arba tuščia. Registre vietoje jos kartais įrašoma galiojimo pabaiga (pvz. energetikos ministro
+    2026-12-30 įsakymas Nr. 1-319: „šis įsakymas galioja iki 2027 m. spalio 31 d.“) – tada aktas įsigalioja kitą dieną po paskelbimo."""
+    d = (a.get("isigalioja") or "")[:10]
+    pub = (a.get("paskelbta_tar") or "")[:10]
+    if not d or not pub or d <= pub:
+        return d
+    base = data_dir or DATA_DIR
+    if base not in _ACT_TEXT:
+        x = load(os.path.join(base, "šaltiniai", "tar-tekstai.json")) or {}
+        _ACT_TEXT[base] = x.get("tekstai") if isinstance(x, dict) and isinstance(x.get("tekstai"), dict) else {}
+    t = str(_ACT_TEXT[base].get(a.get("tar_kodas") or "") or "")
+    if any(d in _iso_dates(m[0]) for m in re.finditer(r"galioja\s+iki\s+[^.;]{0,12}\.?[^.;]{0,25}", t)):
+        try:
+            return date.fromordinal(date.fromisoformat(pub).toordinal() + 1).isoformat()
+        except ValueError:
+            return d
+    return d
+
+
+def act_partly(a: dict, iso: str) -> bool:
+    """Ar tą dieną įsigalioja dalis akto nuostatų. Registro lauke po pagrindinės datos surašytos išimtys („3 straipsnio 6 dalis,
+    6, 7 straipsniai įsigalioja 2026 m. gruodžio 31 d.; …“). Vienas straipsnis nesiskaito – tai pavedimai priimti įgyvendinamuosius aktus."""
+    for seg in (a.get("isigalioja") or "")[10:].split(";"):
+        i = seg.find("įsigalioja")
+        if i < 0 or iso not in _iso_dates(seg[i:]):
+            continue
+        nums = {n for m in re.finditer(r"((?:\d+(?:-\d+)?(?:\s*,\s*|\s+ir\s+))*\d+(?:-\d+)?)\s*straipsn", seg[:i]) for n in re.findall(r"\d+(?:-\d+)?", m[1])}
+        if len(nums) >= 2:
+            return True
+    return False
+
+
+def act_law_name(a: dict) -> str:
+    """„Lietuvos Respublikos elektros energetikos įstatymo Nr. … pakeitimo įstatymas“ → „elektros energetikos įstatymo“; kitiems aktams tuščia."""
+    m = re.match(r"Lietuvos Respublikos (.{3,80}? įstatymo) Nr\. .*pakeitimo", a.get("pavadinimas") or "")
+    return m[1] if m else ""
+
+
 def act_about_lang(a: dict, data_dir: str | None = None) -> str:
     """Eilutė „apie ką“ ataskaitos kalba. Angliškai – iš vertimų talpyklos; jei vertimo dar nėra, o akto pavadinimas išverstas,
     grąžinama tuščia – tada rodomas išverstas pavadinimas, ne lietuviška eilutė."""
@@ -646,6 +694,31 @@ def origin_sentences(inp: Inputs) -> list[str]:
     return [t + "."]
 
 
+def neighbours_by_lines(inp: Inputs, v: float) -> bool:
+    """Ar kaimynų rinkų įtaką labiausiai lemia pilnai apkrautos jungtys (ta pati taisyklė kaip neighbours_reason), o ne kaimynų kainos."""
+    return neighbours_reason(inp, 1 if v > 0 else -1) != REASON[("kaimynai", 1 if v > 0 else -1)]
+
+
+def neighbour_unusual(inp: Inputs, v: float) -> tuple[str, float] | None:
+    """Kaimynė, kurios kaina įtakos kryptimi labiausiai skiriasi nuo įprastos šiuo metų laiku: (zona, įprasta kaina)."""
+    det = {k: float(x) for k, x in ((inp.sit or {}).get("kaimynų_detalės") or {}).items() if float(x or 0) * v > 0}
+    if not det or max(det, key=lambda k: abs(det[k])) != "kainos":          # įtaką lemia jungtys ar kainų sutapimas – kainų priežastimi nevadinti
+        return None
+    word = "didesnė" if v > 0 else "mažesnė"
+    x = {z: b for z, b in ((inp.sit or {}).get("kaimynų_būsena") or {}).items() if z in ZN and word in (b.get("būsena") or "")}
+    if not x:
+        return None
+    z = max(x, key=lambda z: abs(float(x[z]["kaina"]) - float(x[z]["norma_su_šiandienos_dujomis"])))
+    return z, float(x[z]["norma_su_šiandienos_dujomis"])
+
+
+def neighbours_effect(inp: Inputs, v: float) -> str:
+    """„Kaimynų rinkos kainą mažina (−18 €/MWh), nes Lenkijoje elektra pigesnė nei įprastai šiuo metų laiku (apie 134 €/MWh).“"""
+    u = neighbour_unusual(inp, v)
+    return (f"Kaimynų rinkos kainą {'kelia' if v > 0 else 'mažina'} ({sgn(v)}{NB}€/MWh)"
+            + (f", nes {ZN[u[0]][3]} elektra {'brangesnė' if v > 0 else 'pigesnė'} nei įprastai šiuo metų laiku (apie {num(u[1], 0)}{NB}€/MWh)" if u else "") + ".")
+
+
 def trade_sentences(inp: Inputs, with_number: bool) -> list[str]:
     """Jungtys ir kaimynai: kur eksportuojama ar importuojama visa jungties galia, kiek tai lemia kainą."""
     s = inp.sit
@@ -653,7 +726,7 @@ def trade_sentences(inp: Inputs, with_number: bool) -> list[str]:
     lt_p = float(s["kaina"]["lt"])
     v = contributions(inp).get("kaimynai", 0.0)
     exp, imp = trade_lines(inp)
-    out = []
+    out, effect, told = [], "", False
 
     def flows(zones, side):
         parts, ratios = [], []
@@ -675,8 +748,12 @@ def trade_sentences(inp: Inputs, with_number: bool) -> list[str]:
             sent += ": " + prices_text(inp, dear)
             sent += ". " + one(dear, "Pilnai apkrauta jungtis šios kainos", "Pilnai apkrautos jungtys šių kainų") + " į Lietuvą neperduoda"
             if with_number and abs(v) >= 5:
-                sent += (f", todėl kaimynų rinkos kainą mažina ({sgn(v)}{NB}€/MWh)" if v < 0
-                         else f"; kaimynų rinkos kainą kelia ({sgn(v)}{NB}€/MWh)")
+                # „todėl“ – tik kai įtaką tikrai lemia pilnos jungtys; kitaip priežastis yra kaimynų kainos (2026-12-31 pataisa)
+                if v < 0 and neighbours_by_lines(inp, v):
+                    sent += f", todėl kaimynų rinkos kainą mažina ({sgn(v)}{NB}€/MWh)"
+                    told = True
+                else:
+                    effect = neighbours_effect(inp, v)
         out.append(sent + ".")
     if imp:
         how, fl = flows(imp, "importas")
@@ -686,9 +763,14 @@ def trade_sentences(inp: Inputs, with_number: bool) -> list[str]:
             sent += ": " + prices_text(inp, cheap)
             sent += ". Daugiau pigesnės elektros " + one(cheap, "jungtis nepraleidžia", "jungtys nepraleidžia")
             if with_number and abs(v) >= 5:
-                sent += (f", todėl kaimynų rinkos kainą kelia ({sgn(v)}{NB}€/MWh)" if v > 0
-                         else f"; kaimynų rinkos kainą mažina ({sgn(v)}{NB}€/MWh)")
+                if v > 0 and neighbours_by_lines(inp, v):
+                    sent += f", todėl kaimynų rinkos kainą kelia ({sgn(v)}{NB}€/MWh)"
+                    told = True
+                else:
+                    effect = neighbours_effect(inp, v)
         out.append(sent + ".")
+    if effect and not told:
+        out.append(effect)
     out += adverse_sentences(inp)
     ll = s.get("lt_lv") or {}
     n_hi, n_lo, dlt = int(ll.get("brangiau_val") or 0), int(ll.get("pigiau_val") or 0), float(ll.get("skirtumas") or 0)
@@ -1596,7 +1678,7 @@ def block_legal(inp: Inputs) -> str:
         if https(a.get("url")):
             title = f'<a href="{ea(a["url"])}">{title}</a>'
         pub = a.get("paskelbta_tar") or a.get("priimtas") or ""
-        eff = a.get("isigalioja") or ""
+        eff = act_effective(a, inp.data_dir)
         o.append(f'<tr><td><span class="mr-status mr-sev-medium">{e(a.get("sritis") or "Paskelbta")}</span></td><td>{e(act_about(a, inp.data_dir) or "–")}</td><td>{title}</td>'
                  f'<td>{e(inst_short(a.get("priemusi_inst")))}{", " if pub else ""}{f"<time datetime={chr(34)}{ea(pub[:10])}{chr(34)}>{e(pub[:10])}</time>" if pub else ""}</td>'
                  f'<td>{f"<time datetime={chr(34)}{ea(eff[:10])}{chr(34)}>{e(eff[:10])}</time>" if eff else "–"}</td></tr>')
@@ -1682,10 +1764,17 @@ def today_entries(inp: Inputs) -> list[dict]:
         elif announce and new_call(x, iso) and end not in (iso, tom):
             out.append(dict(it, įvadas="Naujas kvietimas" if x.get("būklė") == "paskelbtas" else "Naujas planuojamas kvietimas", eilė=1))
     for a in t.get("aktai") or []:
-        if (a.get("isigalioja") or "")[:10] == iso and act_relevant(a):
-            out.append({"rūšis": "aktas", "įvadas": "Šiandien įsigalioja", "pavadinimas": (a.get("pavadinimas") or "").rstrip("."),
-                        "apie": act_about(a, base),          # viena eilutė, apie ką aktas – rodoma vietoje ilgo pavadinimo
-                        "institucija": "", "nuoroda": a.get("nuoroda") if https(a.get("nuoroda")) else None})
+        if not act_relevant(a):
+            continue
+        it = {"rūšis": "aktas", "pavadinimas": (a.get("pavadinimas") or "").rstrip("."), "institucija": "",
+              "nuoroda": a.get("nuoroda") if https(a.get("nuoroda")) else None}
+        if act_effective(a, base) == iso:
+            out.append(dict(it, įvadas="Šiandien įsigalioja", apie=act_about(a, base)))       # viena eilutė, apie ką aktas – vietoje ilgo pavadinimo
+        elif act_partly(a, iso):
+            # eilutė „apie ką“ aprašo visą aktą, o šiandien galioja tik dalis – todėl rašomas įstatymas ir pagrindinės dalies data
+            law = act_law_name(a)
+            out.append(dict(it, įvadas="Šiandien įsigalioja dalis nuostatų",
+                            apie=(cap(law) + " pakeitimai" if law else act_about(a, base) or it["pavadinimas"]) + f", pagrindinė dalis – nuo {a['isigalioja'][:10]}"))
     # tvarka: šiandien besibaigiantys kvietimai, nauji kvietimai, šiandien prasidedantys, rytoj besibaigiantys, teisės aktai
     out.sort(key=lambda x: x.get("eilė", 5))
     inp._today = out

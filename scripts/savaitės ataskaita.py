@@ -558,8 +558,8 @@ def ahead_items(w: Week, gr, acts) -> list[dict]:
             items.append({"d": d, "įvadas": f"{md(x['pradžia'])} – " + tr("prasideda paraiškų priėmimas", "applications open"),
                           "pavadinimas": short_grant(x), "pabaiga": f" ({vert(x.get('institucija') or '') or '–'}).", "nuoroda": x.get("nuoroda")})
     for a in acts:
-        if (d := d_iso(a.get("isigalioja"))) and today <= d <= today + timedelta(days=7):
-            items.append({"d": d, "įvadas": f"{md(a['isigalioja'])} – " + tr("įsigalioja", "taking effect"),
+        if (d := d_iso(eff := A.act_effective(a, w.data_dir))) and today <= d <= today + timedelta(days=7):
+            items.append({"d": d, "įvadas": f"{md(eff)} – " + tr("įsigalioja", "taking effect"),
                           "pavadinimas": vert(a.get("pavadinimas", "").rstrip(".")), "pabaiga": ".", "nuoroda": a.get("nuoroda")})
     items.sort(key=lambda t: t["d"])
     return items
@@ -995,7 +995,7 @@ def w_legal(w: Week, acts, note) -> str:
             title = w_link(a.get("url") or a.get("nuoroda"), e(vert((a.get("pavadinimas") or "").strip())))
             area = vert(a.get("sritis") or "")
             pub = (a.get("paskelbta_tar") or "")[:10]
-            rows.append([e(act_about(w, a) or "–"), title + (f"<br>{e(area)}" if area else ""), e(f"{act_inst(a)}, {pub}".strip(", ")), e((a.get("isigalioja") or "–")[:10])])
+            rows.append([e(act_about(w, a) or "–"), title + (f"<br>{e(area)}" if area else ""), e(f"{act_inst(a)}, {pub}".strip(", ")), e(A.act_effective(a, w.data_dir) or "–")])
         body = [w_table([tr("Apie ką", "What it is about"), tr("Aktas", "Act"), tr("Institucija, paskelbta", "Institution, published"), tr("Įsigalioja", "In force from")], rows)]
     else:
         body = [f'<p class="mr-text">{e(tr("Šią savaitę energetikai aktualių teisės aktų Teisės aktų registre nepaskelbta.", "No energy-related legal acts were published in the Register of Legal Acts this week.") if not note else tr("Energetikai aktualių teisės aktų nerasta.", "No energy-related legal acts were found."))}</p>']

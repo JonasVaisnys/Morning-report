@@ -222,13 +222,20 @@ def origin_sentences(inp) -> list[str]:
     return [t + "."]
 
 
+def neighbours_effect(inp, v: float) -> str:
+    """Kaip ataskaita.neighbours_effect: “… because electricity in Poland is cheaper than normal for the time of year (about 134 €/MWh).”"""
+    u = A.neighbour_unusual(inp, v)
+    return (f"Neighbouring markets {'raise' if v > 0 else 'lower'} the price ({A.sgn(v)}{NB}€/MWh)"
+            + (f" because electricity in {ZONE[u[0]]} is {'more expensive' if v > 0 else 'cheaper'} than normal for the time of year (about {A.num(u[1], 0)}{NB}€/MWh)" if u else "") + ".")
+
+
 def trade_sentences(inp, with_number: bool) -> list[str]:
     s, num, sgn = inp.sit, A.num, A.sgn
     m, kn, caps = s.get("mainai") or {}, s.get("kaimynai") or {}, s.get("pralaidumai") or {}
     lt_p = float(s["kaina"]["lt"])
     v = A.contributions(inp).get("kaimynai", 0.0)
     exp, imp = A.trade_lines(inp)
-    out = []
+    out, effect, told = [], "", False
 
     def flows(zones, side):
         parts, ratios = [], []
@@ -252,8 +259,11 @@ def trade_sentences(inp, with_number: bool) -> list[str]:
             sent += ". " + ("The fully loaded interconnector does not pass this price on to Lithuania" if len(dear) == 1
                             else "The fully loaded interconnectors do not pass these prices on to Lithuania")
             if with_number and abs(v) >= 5:
-                sent += (f", so neighbouring markets lower the price ({sgn(v)}{NB}€/MWh)" if v < 0
-                         else f"; neighbouring markets raise the price ({sgn(v)}{NB}€/MWh)")
+                if v < 0 and A.neighbours_by_lines(inp, v):          # kaip lietuviškai: „so“ – tik kai įtaką lemia pilnos jungtys
+                    sent += f", so neighbouring markets lower the price ({sgn(v)}{NB}€/MWh)"
+                    told = True
+                else:
+                    effect = neighbours_effect(inp, v)
         out.append(sent + ".")
     if imp:
         how, fl = flows(imp, "importas")
@@ -263,9 +273,14 @@ def trade_sentences(inp, with_number: bool) -> list[str]:
             sent += ": " + prices_text(inp, cheap)
             sent += ". " + ("The interconnector does" if len(cheap) == 1 else "The interconnectors do") + " not let more of the cheaper electricity through"
             if with_number and abs(v) >= 5:
-                sent += (f", so neighbouring markets raise the price ({sgn(v)}{NB}€/MWh)" if v > 0
-                         else f"; neighbouring markets lower the price ({sgn(v)}{NB}€/MWh)")
+                if v > 0 and A.neighbours_by_lines(inp, v):
+                    sent += f", so neighbouring markets raise the price ({sgn(v)}{NB}€/MWh)"
+                    told = True
+                else:
+                    effect = neighbours_effect(inp, v)
         out.append(sent + ".")
+    if effect and not told:
+        out.append(effect)
     out += adverse_sentences(inp)
     ll = s.get("lt_lv") or {}
     n_hi, n_lo, dlt = int(ll.get("brangiau_val") or 0), int(ll.get("pigiau_val") or 0), float(ll.get("skirtumas") or 0)
@@ -520,6 +535,10 @@ def energy_overview(inp) -> str:
 
 # ─── šiandien, naujienos ─────────────────────────────────────────────────────
 
+LAW_EN = {"elektros energetikos įstatymo": "Law on Electricity", "energetikos įstatymo": "Law on Energy",
+          "atsinaujinančių išteklių energetikos įstatymo": "Law on Energy from Renewable Sources"}
+
+
 def today_entries(inp) -> list[dict]:
     """Kaip ataskaita.today_entries, angliškai; pavadinimai – iš vertimų talpyklos (data/vertimai.json).
     Paramos – tik elektros energetikos (ataskaita.grant_relevant, kaip lietuviškai)."""
@@ -545,10 +564,16 @@ def today_entries(inp) -> list[dict]:
         elif announce and A.new_call(x, iso) and end not in (iso, tom):
             out.append(dict(it, įvadas="New call" if x.get("būklė") == "paskelbtas" else "New planned call", eilė=1))
     for a in t.get("aktai") or []:
-        if (a.get("isigalioja") or "")[:10] == iso and A.act_relevant(a):
-            out.append({"rūšis": "aktas", "įvadas": "Taking effect today", "pavadinimas": A.vertimas((a.get("pavadinimas") or "").rstrip(".")),
-                        "apie": A.act_about_lang(a, base),
-                        "institucija": "", "nuoroda": a.get("nuoroda") if A.https(a.get("nuoroda")) else None})
+        if not A.act_relevant(a):
+            continue
+        it = {"rūšis": "aktas", "pavadinimas": A.vertimas((a.get("pavadinimas") or "").rstrip(".")), "institucija": "",
+              "nuoroda": a.get("nuoroda") if A.https(a.get("nuoroda")) else None}
+        if A.act_effective(a, base) == iso:
+            out.append(dict(it, įvadas="Taking effect today", apie=A.act_about_lang(a, base)))
+        elif A.act_partly(a, iso):
+            law = LAW_EN.get(A.act_law_name(a))
+            out.append(dict(it, įvadas="Partly taking effect today",
+                            apie=(f"amendments to the {law}" if law else A.act_about_lang(a, base) or it["pavadinimas"]) + f", main part from {a['isigalioja'][:10]}"))
     out.sort(key=lambda x: x.get("eilė", 5))          # ta pati tvarka kaip lietuviškai
     return out
 
