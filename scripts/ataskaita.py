@@ -1246,6 +1246,9 @@ def block_energy(inp: Inputs) -> str:
             o.append(f'<h3 class="mr-h3">{tr("Elektrinių neprieinamumai", "Power plant unavailability")}</h3>')
             o.append(f'<p class="mr-sub">{tr("Baltijos šalys, paros vidurkis", "Baltic states, daily average")} · {e(outage_countries(inp))}{NB}MW</p>')
             o.append('<div class="mr-kpis">\n' + "\n".join(_kpi(l, num(v, 0), "MW", e(n)) for l, v, n in outage_cards(inp)) + "\n</div>")
+            named = outage_names(inp, lambda u, t: f'<a href="{ea(clean_url(u))}">{t}</a>')
+            if named:
+                o.append(f'<p class="mr-text">{named}</p>')
     if inp.hours:
         h = inp.hours
         band = s["kaina"]["intervalas"] if s else None
@@ -1366,6 +1369,25 @@ def outage_caption(inp: Inputs) -> str:
     x = inp.outages["iš_viso"]
     mw, lv = num(x["mw"], 0), outage_level(x)
     return tr(f"Baltijos šalys, iš viso {mw}{NB}MW", f"Baltic states, {mw}{NB}MW in total") + (f": {lv}" if lv else "")
+
+
+def outage_names(inp: Inputs, link) -> str:
+    """Agregatai, apie kurių neprieinamumą yra vieša žinia (HTML): „Iš 970 MW neprieinamos galios 225 MW – Kruonio HAE 4-asis agregatas:
+    planinis remontas iki 2027 m. pavasario (LRT, gruodžio 23 d.).“ Kitų pavadinimų duomenyse nėra (neprieinamumai.py). link(adresas, tekstas)."""
+    bits = []
+    for x in inp.outages.get("agregatai") or []:
+        try:
+            name, why, end = (str(x.get(k + tr("", "_en")) or "") for k in ("pavadinimas", "priežastis", "pabaiga"))
+            src = f"{x['šaltinis']}, {day_short(date.fromisoformat(x['žinios_data']))}"
+            mw = round(float(x["mw"]))
+        except (AttributeError, KeyError, TypeError, ValueError):
+            continue
+        if name and why and mw >= 1 and https(x.get("nuoroda")):
+            bits.append(f"{num(mw, 0)}{NB}MW " + tr("–", "is") + f" {e(name)}: {e(' '.join(y for y in (why, end) if y))} ({link(x['nuoroda'], e(src))})")
+    if not bits:
+        return ""
+    t = num(inp.outages["iš_viso"]["mw"], 0)
+    return tr(f"Iš {t}{NB}MW neprieinamos galios ", f"Of the {t}{NB}MW unavailable, ") + "; ".join(bits) + "."
 
 
 def outage_note(inp: Inputs) -> str:
@@ -2300,6 +2322,9 @@ def mail_causes(inp: Inputs) -> tuple[str, str] | None:
             inner += m_sub(tr("Elektrinių neprieinamumai", "Power plant unavailability"), outage_caption(inp))
             for i in range(0, len(tiles), 2):                  # po du eilutėje: tipai, tada priežastys; telefone palyginimas telpa
                 inner += ('<div style="height:3px; line-height:3px; font-size:0;">&nbsp;</div>' if i else "") + m_tiles(tiles[i:i + 2])
+            named = outage_names(inp, lambda u, t: m_src(u, t, INK2))
+            if named:
+                inner += m_p(named, 12, 18, INK2, " padding-top:8px;")
     inner += m_more(mr_day_url(d, "mr-elektra"), tr("Visa analizė: kaimynų kainos, jungčių apkrova ir sąlygos – svetainėje",
                                                      "The full analysis: neighbouring prices, interconnector loading and conditions – on the website"))
     return tr("Kas kelia ir kas mažina kainą: nuokrypis nuo kainos įprastomis sąlygomis, €/MWh",

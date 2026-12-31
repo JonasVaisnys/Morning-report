@@ -1,0 +1,25 @@
+name: Neprieinamumų pavadinimų bandymas
+# Tik šakoje „neprieinamumu-pavadinimai“ – į main nekeliama. Surenkami šios dienos neprieinamumai; ataskaita nerengiama, laiškai nesiunčiami.
+on:
+  push:
+    branches: [neprieinamumu-pavadinimai]
+    paths: ["data/bandymai/paleisti-pavadinimai.txt"]
+permissions:
+  contents: write
+jobs:
+  npr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - name: Neprieinamumai
+        env:
+          ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}
+        run: |
+          timeout 300 python scripts/neprieinamumai.py 2026-12-31
+          git config user.name "Morning Report Bot"; git config user.email "bot@enerconsult.lt"
+          git add data/neprieinamumai.json data/istorija/neprieinamumai.csv && git commit -q -m "Bandymas: neprieinamumai 2026-12-31" && git push -q origin HEAD:neprieinamumu-pavadinimai

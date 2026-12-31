@@ -10,7 +10,9 @@ nenaudoja (2026-12-29 vertinimas parodė, kad jo tikslumo jie nepagerina – pro
 Šaltinis – ENTSO-E Transparency Platform: A80 (generavimo blokai) ir A77 (visa elektrinė). Ten skelbiami 100 MW ir didesni
 pokyčiai; vėjo ir saulės parkų pranešimų Baltijos šalims 2022–2026 m. nebuvo nė vieno. Nord Pool UMM juos turi, bet jo sąlygos
 (REMIT UMM Services General Terms, 11 sk.; API General Terms, 9.2 p.) be raštiško sutikimo duomenų viešinti neleidžia.
-Į saugyklą rašomos TIK suvestinės – MW pagal šalį ir tipą. Elektrinių pavadinimų nėra nei failuose, nei žurnale (Jono nurodymas).
+Į saugyklą rašomos suvestinės – MW pagal šalį ir tipą. Pavadinimai (Jono sprendimas 2026-12-31) – tik agregatų iš sąrašo
+„ištekliai/patvirtinti-neprieinamumai.json“: juos tvirtina Jonas, kai apie tą patį neprieinamumą yra vieša žinia. Kitų agregatų
+ar elektrinių pavadinimų ir kodų nėra nei failuose, nei žurnale.
 
 Skaičiavimas (toks pat kaip vertinime):
   1. imama paskutinė kiekvieno pranešimo versija; atšaukti (A09) ir atsiimti (A13) pranešimai išmetami;
@@ -27,7 +29,8 @@ Skaičiavimas (toks pat kaip vertinime):
 „Po aukciono“ – kiek neplanuotų MW paskelbta po D−1 12:00 CET: kitos paros aukciono dalyviai šių pranešimų dar negalėjo matyti.
 
 Išvestis:
-  data/neprieinamumai.json            šios dienos suvestinė; nepavykus – „klaida“, ataskaitoje jos tada nėra
+  data/neprieinamumai.json            šios dienos suvestinė; nepavykus – „klaida“, ataskaitoje jos tada nėra. „agregatai“ –
+                                      šiandien neprieinami patvirtinti agregatai (pavadinimas, MW, nuoroda į žinią)
   data/istorija/neprieinamumai.csv    paros reikšmės nuo 2022-01-01; kas rytą perrašomos paskutinės 7 dienos ir šiandiena
 
 Naudojimas:
@@ -67,6 +70,9 @@ TOLERANCE, FAR = 25, 100                    # MW – mažesnis skirtumas nuo įp
 WORDS = ("gerokai mažesnė nei įprasta", "mažesnė nei įprasta", "įprasta", "didesnė nei įprasta", "gerokai didesnė nei įprasta")
 HEAD = ["data", "iš_viso", "lt", "lv", "ee", "planuota", "neplanuota", "kitos", "kaupikliai", "vėjas", "saulė"]
 BUDGET = 170                                # s – po tiek laiko versijų istorijos nebeklausiama
+APPROVED = os.path.join(HERE, "ištekliai", "patvirtinti-neprieinamumai.json")
+NEEDED = ("kodas", "pavadinimas", "pavadinimas_en", "priežastis", "priežastis_en", "šaltinis", "nuoroda", "žinios_data", "įvykio_pradžia", "galioja_iki", "patvirtinta")
+SHOWN = ("pavadinimas", "pavadinimas_en", "priežastis", "priežastis_en", "pabaiga", "pabaiga_en", "šaltinis", "nuoroda", "žinios_data")
 
 
 def log(msg: str) -> None:
@@ -348,6 +354,53 @@ def summary(d: date, v, hist: dict[str, dict]) -> dict:
             "norma_metai": [FIRST_YEAR, d.year - 1]}
 
 
+# ─── patvirtinti agregatai: pavadinimas rodomas, kai apie tą patį įvykį yra vieša žinia ──
+
+def read_approved(path: str | None = None) -> list[dict]:
+    """Patvirtintų agregatų sąrašas. Netinkami įrašai praleidžiami (žurnale – tik jų numeris), sugadintas failas – klaida."""
+    with open(path or APPROVED, encoding="utf-8") as f:
+        items = json.load(f)["agregatai"]
+    good = []
+    for i, e in enumerate(items, 1):
+        try:
+            if any(not isinstance(e.get(k), str) or not e[k].strip() for k in NEEDED) or not isinstance(e.get("planuota"), bool) or not e["nuoroda"].startswith("https://"):
+                raise ValueError
+            days = {k: date.fromisoformat(e[k]) for k in ("įvykio_pradžia", "galioja_iki", "žinios_data", "patvirtinta")}
+        except (AttributeError, TypeError, ValueError):
+            log(f"Patvirtintų agregatų sąrašo įrašas Nr. {i} netinkamas – praleistas")
+            continue
+        good.append(e | {k: days[k] for k in ("įvykio_pradžia", "galioja_iki")})
+    return good
+
+
+def approved_units(live: list[dict], d: date, items: list[dict]) -> tuple[list[dict], list[str]]:
+    """Patvirtinti agregatai, neprieinami tą parą: (rodomi, tikrintini). live – paskutinės galiojančios pranešimų versijos.
+    Rodomas tik tas pats įvykis – sutampa pradžia (±1 d.) ir tai, ar planuotas – ir tik iki įrašo galiojimo ribos. Visos elektrinės
+    pranešimas (A77) agregato nepatvirtina. Tikrintini – patvirtinto agregato neprieinamumas kitas arba įrašas nebegalioja."""
+    t0, t1 = day_bounds(d)
+    shown, check = [], []
+    for e in items:
+        msgs: dict = {}
+        for r in live:
+            if r["tipas"] == "A80" and r["vienetas"] == e["kodas"] and r["trūksta"] is not None:
+                msgs.setdefault(r["mrid"], []).append(r)
+        same, other = [], False
+        for rs in msgs.values():
+            if not any(r["trūksta"] > 0 and r["iki"] > t0 and r["nuo"] < t1 for r in rs):
+                continue
+            start = min(r["nuo"] for r in rs if r["trūksta"] > 0).astimezone(VLN).date()
+            if abs((start - e["įvykio_pradžia"]).days) <= 1 and rs[0]["planuota"] == e["planuota"] and d <= e["galioja_iki"]:
+                same += rs
+            else:
+                other = True
+        v = day_values(same, t0, t1) if same else []
+        if v and round(v[0][3]) >= 1:
+            shown.append({"mw": round(v[0][3]), "tipas": v[0][1]} | {k: e[k] for k in SHOWN if e.get(k)})
+        elif other:
+            check.append(e["pavadinimas"])
+    return sorted(shown, key=lambda x: -x["mw"]), check
+
+
 # ─── kas paskelbta po aukciono ───────────────────────────────────────────────
 
 def after_auction(rows: list[dict], d: date, token: str, started: float) -> float | None:
@@ -426,6 +479,15 @@ def main() -> None:
         if late is not None:
             out["po_aukciono"] = round(late)
         write_history(path, hist)
+        try:                                                  # sąrašo klaida bloko nestabdo – jis rodomas be pavadinimų
+            names, check = approved_units(live, d, read_approved())
+            if names:
+                out["agregatai"] = names
+            if check:
+                out["agregatai_tikrintini"] = check
+        except Exception as exc:
+            out["agregatai_klaida"] = type(exc).__name__
+            log(f"Patvirtintų agregatų sąrašo perskaityti nepavyko: {type(exc).__name__}")
     except Exception as exc:                                  # bet kokia klaida – eilutės ataskaitoje nėra, kita eiga nesustoja
         out["klaida"] = clean(exc)[:200]
         log(f"NEPAVYKO: {type(exc).__name__}: {out['klaida']}")
