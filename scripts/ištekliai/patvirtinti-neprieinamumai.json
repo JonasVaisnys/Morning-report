@@ -1,0 +1,21 @@
+{
+ "aprašas": "Agregatai, kurių pavadinimas rodomas Morning Report neprieinamumų bloke. Rodoma tik tada, kai tą dieną sutampa abi sąlygos: ENTSO-E registruotas šio agregato (A80) neprieinamumas ir tai tas pats įvykis, apie kurį yra vieša žinia (sutampa pradžia ir tai, ar planuotas). Naują įrašą tvirtina Jonas; automatiškai pagal naujienas nepridedama. Priežastis ir pabaiga – tik iš viešos žinios; data, žinoma tik iš ENTSO-E, čia nerašoma. Kitų agregatų pavadinimų ir kodų į saugyklą nerašyti (ji vieša). Skaito scripts/neprieinamumai.py; klaidingas ar tuščias sąrašas eigos nestabdo.",
+ "agregatai": [
+  {
+   "kodas": "41WKHAE-----HA4K",
+   "pavadinimas": "Kruonio HAE 4-asis agregatas",
+   "pavadinimas_en": "unit 4 of the Kruonis pumped storage plant",
+   "planuota": true,
+   "įvykio_pradžia": "2026-05-26",
+   "priežastis": "planinis remontas",
+   "priežastis_en": "planned maintenance",
+   "pabaiga": "iki 2027 m. pavasario",
+   "pabaiga_en": "until spring 2027",
+   "šaltinis": "LRT",
+   "nuoroda": "https://www.lrt.lt/naujienos/verslas/4/3153031/baigiamas-irengti-kruonio-hae-5-asis-agregatas",
+   "žinios_data": "2026-12-23",
+   "galioja_iki": "2027-05-31",
+   "patvirtinta": "2026-12-31"
+  }
+ ]
+}

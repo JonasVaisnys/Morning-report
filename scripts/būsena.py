@@ -120,7 +120,11 @@ def build(day: str, data: str, public: str) -> dict:
         iv = ou["iš_viso"].get("intervalas") or []
         usual = f", įprasta {iv[0]}–{iv[1]}" if len(iv) == 2 else ""
         add("Elektrinių neprieinamumai", OK, f"Baltijos šalyse {mw(ou['iš_viso'])} MW{usual} (Lietuva {mw(c.get('LT'))}, Latvija {mw(c.get('LV'))}, Estija {mw(c.get('EE'))})"
-            + (f": {kinds}; neplanuota {mw(ou['iš_viso'], 'neplanuota')}" if kinds else ""))
+            + (f": {kinds}; neplanuota {mw(ou['iš_viso'], 'neplanuota')}" if kinds else "")
+            + (f"; su pavadinimu – {len(ou['agregatai'])}" if ou.get("agregatai") else ""))
+        if ou.get("agregatai_tikrintini") or ou.get("agregatai_klaida"):
+            add("Agregatų pavadinimai", WARN, f"patikrinti įrašą: {', '.join(ou['agregatai_tikrintini'])} – neprieinamumas kitas arba įrašas nebegalioja, todėl pavadinimas nerodomas"
+                if ou.get("agregatai_tikrintini") else f"patvirtintų sąrašo perskaityti nepavyko ({ou['agregatai_klaida']}), blokas rodomas be pavadinimų")
     else:
         why = short(ou.get("klaida"), 140) if ou.get("data") == day and ou.get("klaida") else f"šios dienos duomenų nėra (faile – {ou.get('data') or 'nieko'})"
         add("Elektrinių neprieinamumai", WARN, f"nesurinkta, todėl ataskaitoje eilutės nėra: {why}")
