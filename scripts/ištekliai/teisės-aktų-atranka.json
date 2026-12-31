@@ -6,7 +6,7 @@
   "visada_institucijos": ["energetikos ministerija", "valstybinė energetikos reguliavimo taryba", "energetikos agentūra"],
   "nerodyti_sričių_aprašas": "Aktai, kurie ataskaitose nerodomi (Jono sprendimai 2026-12-29): šilumos ūkis ir šiluma be elektros; branduolinės ir radiacinės saugos aktai (VATESI, Radiacinės saugos centras); 2026-12-30 – dujos (gamtinės, SGD, naftos dujos: tarifai, skirstymo kainos, taisyklės). Aktas, kuriame minima ir elektra, priskiriamas sričiai „Elektra“ (ji tikrinama anksčiau) ir rodomas. Vandenilis, biometanas ir biodujos – atskira rodoma sritis. Tikrinama sritis („nerodyti_sričių“), pavadinimo žodžiai („nerodyti_pavadinime“) ir priėmusi institucija („nerodyti_institucijų“). Surinkimas per Chrome lieka platus – atranka taikoma tik ataskaitose (ataskaita.py, funkcija act_relevant; tą pačią taisyklę naudoja „teisės aktų aprašai.py“ ir „būsena.py“).",
   "nerodyti_sričių": ["Šiluma", "Dujos", "Branduolinė ir radiacinė sauga"],
-  "nerodyti_pavadinime": ["branduolinės saugos", "radiacinės saugos", "radiacinę saugą", "radioaktyv"],
+  "nerodyti_pavadinime": ["branduolinės saugos", "radiacinės saugos", "radiacinę saugą", "radioaktyv", "naftos dujų", "degalinių įrengimo", "slėginių vamzdynų", "vandens vamzdynų"],
   "nerodyti_institucijų": ["atominės energetikos saugos inspekcij", "radiacinės saugos centr"],
   "sritys": [
     ["AEI ir kaupimas", ["atsinaujinan", "vėjo", "saulės", "geoterm", "hidroelektr", "kaupikl", "energijos kaupim", "kaupimo įrengin", "gaminančių vartotojų"]],

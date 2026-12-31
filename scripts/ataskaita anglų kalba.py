@@ -546,7 +546,6 @@ def today_entries(inp) -> list[dict]:
     iso, tom = d.isoformat(), date.fromordinal(d.toordinal() + 1).isoformat()
     base = getattr(inp, "data_dir", None) or os.path.join(A.ROOT, "data")
     g = A.load(os.path.join(base, "šaltiniai", "paramos-būsena.json")) or {}
-    t = A.load(os.path.join(base, "šaltiniai", "tar.json")) or {}
     out = []
     announce = A.new_calls_ok(g, iso)
     for x in g.get("kvietimai") or []:
@@ -563,10 +562,10 @@ def today_entries(inp) -> list[dict]:
             out.append(dict(it, įvadas="Applications open today", eilė=2))
         elif announce and A.new_call(x, iso) and end not in (iso, tom):
             out.append(dict(it, įvadas="New call" if x.get("būklė") == "paskelbtas" else "New planned call", eilė=1))
-    for a in t.get("aktai") or []:
+    for a in A.acts_known(base):
         if not A.act_relevant(a):
             continue
-        it = {"rūšis": "aktas", "pavadinimas": A.vertimas((a.get("pavadinimas") or "").rstrip(".")), "institucija": "",
+        it = {"rūšis": "aktas", "pavadinimas": A.vertimas((a.get("pavadinimas") or "").rstrip(".")), "institucija": "", "eilė": 5 + A._ACT_ORDER.get(a.get("sritis") or "", 0.5),
               "nuoroda": a.get("nuoroda") if A.https(a.get("nuoroda")) else None}
         if A.act_effective(a, base) == iso:
             out.append(dict(it, įvadas="Taking effect today", apie=A.act_about_lang(a, base)))
