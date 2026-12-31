@@ -1,5 +1,52 @@
 {
- "aprašas": "Teisės aktai, kurių įsigaliojimą seka sąrašai „Šiandien“ ir „Savaitė prieš akis“, nors rytiniame surinkime (paskutinės 7 dienos) jų nebėra. „aktai“ – iki dienų archyvo pradžios (2026-11-25) paskelbti aktai arba archyvo aktai, kuriems reikia eilutės „apie ką“; duomenys iš Teisės aktų registro (get.data.gov.lt, 2026-12-31), eilutės – pagal akto tekstą. „nerodyti“ – kodai aktų, kurių šiuose sąrašuose nereikia. Vėlesni aktai iš archyvo paimami savaime (ataskaita.py, acts_known).",
+ "aprašas": "Teisės aktai, kurių įsigaliojimą seka sąrašai „Šiandien“ ir „Savaitė prieš akis“, nors rytiniame surinkime (paskutinės 7 dienos) jų nebėra. „aktai“ – iki dienų archyvo pradžios (2026-11-25) paskelbti aktai arba archyvo aktai, kuriems reikia eilutės „apie ką“; duomenys iš Teisės aktų registro (get.data.gov.lt, 2026-12-31), eilutės – pagal akto tekstą. „nerodyti“ – kodai aktų, kurių šiuose sąrašuose nereikia. Vėlesni aktai iš archyvo paimami savaime (ataskaita.py, acts_known). „išplėstiniai“ – dienos, kai sąrašas rodomas grupėmis (Jono pasiūlymas 2026-12-31): „{n}“ keičiama pakeitimų skaičiumi; grupėse nesantys tos dienos aktai rodomi grupėje „Kita“.",
+ "išplėstiniai": {
+  "2027-01-01": {
+   "santrauka": "Nuo sausio 1 d. įsigalioja {n}: prijungimo prie tinklų tvarka, perdavimo, persiuntimo ir VIAP kainos, valstybinės žemės nuoma",
+   "santrauka_en": "{n} take effect on 1 January: grid connection rules, transmission, distribution and PSO prices, leasing of state land",
+   "paantraštė": "Nuo sausio 1 d. įsigalioja ar pradedama taikyti",
+   "paantraštė_en": "Taking effect or applied from 1 January",
+   "grupės": [
+    {
+     "pavadinimas": "Elektrinėms ir kaupikliams",
+     "pavadinimas_en": "Power plants and storage",
+     "kodai": [
+      "2026-20037",
+      "2026-16786",
+      "XV-1206"
+     ]
+    },
+    {
+     "pavadinimas": "Elektros kainos 2027 m.",
+     "pavadinimas_en": "Electricity prices in 2027",
+     "kodai": [
+      "2026-17279",
+      "2026-18110",
+      "2026-17311",
+      "O3-1450-gv",
+      "2026-19011",
+      "2026-18877"
+     ]
+    },
+    {
+     "pavadinimas": "Žemė ir registravimas",
+     "pavadinimas_en": "Land and registration",
+     "kodai": [
+      "zeme-savivaldybems",
+      "2026-11525"
+     ]
+    },
+    {
+     "pavadinimas": "Vartotojams",
+     "pavadinimas_en": "Consumers",
+     "kodai": [
+      "XIV-1667",
+      "2026-20943"
+     ]
+    }
+   ]
+  }
+ },
  "aktai": [
   {
    "tar_kodas": "2026-20037",
@@ -26,6 +73,30 @@
    "apie_en": "Rules for connecting power plants and consumers to the grid amended: time limits for connection conditions, designs, contracts"
   },
   {
+   "tar_kodas": "XV-1206",
+   "atv_dok_nr": "XV-1206",
+   "pavadinimas": "Lietuvos Respublikos atsinaujinančių išteklių energetikos įstatymo Nr. XI-1375 13-1 ir 20-2 straipsnių pakeitimo įstatymas",
+   "sritis": "AEI ir kaupimas",
+   "priemusi_inst": "Lietuvos Respublikos Seimas",
+   "isigalioja": "2027-01-01",
+   "nuoroda": "https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/TAIS.398874/asr",
+   "apie": "Gamybos įmoka: 15 proc. tenka asmenims, gyvenantiems iki 1,5 km nuo elektrinės, 85 proc. – bendruomenių projektams",
+   "apie_en": "Production levy: 15% goes to people living within 1.5 km of the plant, 85% to community projects",
+   "priimtas": "2026-09-24"
+  },
+  {
+   "tar_kodas": "2026-17279",
+   "atv_dok_nr": "O3-1447",
+   "pavadinimas": "Dėl elektros energijos perdavimo paslaugų kainų 2027 m. ir jų taikymo tvarkos paskelbimo",
+   "sritis": "Elektra",
+   "priemusi_inst": "Valstybinė energetikos reguliavimo taryba",
+   "paskelbta_tar": "2026-10-30",
+   "isigalioja": "2027-01-01",
+   "nuoroda": "https://vert.lt/Docs/D%C4%96L%20ELEKTROS%20ENERGIJOS%20PERDAVIMO%20PASLAUG%C5%B2%20KAIN%C5%B2%202027%20M.%20IR%20J%C5%B2%20TAIKYMO%20TVARKOS%20PASKELBIMO.pdf",
+   "apie": "Litgrid perdavimo paslauga – 1,311 ct/kWh be PVM, gamintojams už patiektą elektrą – 0; vartotojai gali rinktis dinaminį tarifą",
+   "apie_en": "Litgrid transmission service: 1.311 ct/kWh excluding VAT, 0 for producers feeding in; consumers may choose a dynamic tariff"
+  },
+  {
    "tar_kodas": "2026-18110",
    "atv_dok_nr": "O3-1510",
    "pavadinimas": "Dėl AB „Energijos skirstymo operatorius“ elektros energijos persiuntimo paslaugos kainų ir jų taikymo tvarkos 2027 metams paskelbimo ir persiuntimo paslaugos kainų diferencijavimo metodikos derinimo",
@@ -38,6 +109,42 @@
    "apie_en": "ESO electricity network service prices for 2027"
   },
   {
+   "tar_kodas": "2026-17311",
+   "atv_dok_nr": "O3-1450",
+   "pavadinimas": "Dėl viešuosius interesus atitinkančių paslaugų lėšų ir kainų 2027 metams nustatymo",
+   "sritis": "Elektra",
+   "priemusi_inst": "Valstybinė energetikos reguliavimo taryba",
+   "paskelbta_tar": "2026-10-30",
+   "isigalioja": "2027-01-01",
+   "nuoroda": "https://www.vert.lt/Docs/D%C4%96L%20VIE%C5%A0UOSIUS%20INTERESUS%20ATITINKAN%C4%8CI%C5%B2%20PASLAUG%C5%B2%20L%C4%96%C5%A0%C5%B2%20IR%20KAIN%C5%B2%202027%20METAMS%20NUSTATYMO.pdf",
+   "apie": "VIAP kaina vartotojams – 0,257 ct/kWh be PVM",
+   "apie_en": "Public service obligation (PSO) charge for consumers: 0.257 ct/kWh excluding VAT"
+  },
+  {
+   "tar_kodas": "O3-1450-gv",
+   "atv_dok_nr": "O3-1450",
+   "pavadinimas": "VIAP kaina gaminantiems vartotojams 2027 metais",
+   "sritis": "Elektra",
+   "priemusi_inst": "Valstybinė energetikos reguliavimo taryba",
+   "paskelbta_tar": "2026-10-30",
+   "isigalioja": "2027-01-01",
+   "nuoroda": "https://www.eso.lt/namams/elektra/tarifu-planai-kainos-atsiskaitymas/tarifu-planai-ir-kainos-2027-metais/5167",
+   "apie": "Gaminantys vartotojai su dvipuse apskaita už kiekvieną į tinklą patiektą kWh pradeda mokėti VIAP – 1,005 ct be PVM",
+   "apie_en": "Net-metered prosumers start paying the PSO charge on every kWh fed into the grid: 1.005 ct excluding VAT"
+  },
+  {
+   "tar_kodas": "2026-19011",
+   "atv_dok_nr": "O3-1598",
+   "pavadinimas": "Dėl AB „Energijos skirstymo operatorius“ elektros energiją gaminančių buitinių vartotojų naudojimosi elektros tinklais paslaugų kainų nustatymo 2027 metams",
+   "sritis": "Elektra",
+   "priemusi_inst": "Valstybinė energetikos reguliavimo taryba",
+   "paskelbta_tar": "2026-11-30",
+   "isigalioja": "2027-01-01",
+   "nuoroda": "https://e-tar.lt/portal/lt/legalAct/cce705b0ecc911f1a00ce3714d8fe201",
+   "apie": "Gaminantiems buitiniams vartotojams atgauta kWh iš ESO žemosios įtampos tinklų – 6,7 ct be PVM (2026 m. – 6,0 ct)",
+   "apie_en": "Household prosumers pay 6.7 ct excluding VAT per kWh taken back from the ESO low-voltage grid (6.0 ct in 2026)"
+  },
+  {
    "tar_kodas": "2026-18877",
    "atv_dok_nr": "O3-1589",
    "pavadinimas": "Dėl elektros vartotojų įrenginių prijungimo prie AB „Energijos skirstymo operatorius“ elektros skirstomųjų tinklų 2027 metų įkainių patvirtinimo",
@@ -48,6 +155,42 @@
    "nuoroda": "https://e-tar.lt/portal/lt/legalAct/c1edd250ea5e11f1ab45d33e859b1b3f",
    "apie": "Vartotojų prijungimo prie ESO tinklų įkainiai 2027 metams",
    "apie_en": "ESO charges for connecting consumers to the grid in 2027"
+  },
+  {
+   "tar_kodas": "zeme-savivaldybems",
+   "atv_dok_nr": "",
+   "pavadinimas": "Savivaldybėms perduodama valstybinė žemė kaimų teritorijose",
+   "sritis": "Kita",
+   "priemusi_inst": "Lietuvos Respublikos aplinkos ministerija",
+   "paskelbta_tar": "2026-12-31",
+   "isigalioja": "2027-01-01",
+   "nuoroda": "https://am.lrv.lt/lt/naujienos/nuo-2027-m-sausio-1-d-svarbus-aplinkosaugos-statybu-ir-zemetvarkos-pokyciai-vW7R/",
+   "apie": "Savivaldybėms perduodama apie 652 tūkst. ha valstybinės žemės kaimuose – nuomos aukcionus rengs jos",
+   "apie_en": "Municipalities take over about 652,000 ha of state land in rural areas and will run the lease auctions"
+  },
+  {
+   "tar_kodas": "2026-11525",
+   "atv_dok_nr": "XV-1072",
+   "pavadinimas": "Lietuvos Respublikos nekilnojamojo turto registravimo įstatymas",
+   "sritis": "Kita",
+   "priemusi_inst": "Lietuvos Respublikos Seimas",
+   "paskelbta_tar": "2026-07-03",
+   "isigalioja": "2027-01-01",
+   "nuoroda": "https://www.e-tar.lt/portal/lt/legalAct/44930aa276c811f1b53dfa020e517810",
+   "apie": "Naujas Nekilnojamojo turto registravimo įstatymas: prašymą įregistruoti daiktą Registrų centrui teikia matininkas",
+   "apie_en": "New Real Estate Registration Law: the surveyor files the application to register a property with the Centre of Registers"
+  },
+  {
+   "tar_kodas": "XIV-1667",
+   "atv_dok_nr": "XIV-1667",
+   "pavadinimas": "Lietuvos Respublikos elektros energetikos įstatymo Nr. VIII-1881 pakeitimo įstatymas (17 straipsnis)",
+   "sritis": "Elektra",
+   "priemusi_inst": "Lietuvos Respublikos Seimas",
+   "isigalioja": "2027-01-01",
+   "nuoroda": "https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/TAIS.106350/asr",
+   "apie": "Jei po gamtos reiškinių sukeltos avarijos elektra neatkurta per 48 val., tinklų operatorius vartotojo prašymu moka kompensaciją",
+   "apie_en": "If supply is not restored within 48 hours after a weather-related failure, the grid operator pays compensation at the consumer's request",
+   "priimtas": "2022-12-13"
   }
  ],
  "nerodyti": {

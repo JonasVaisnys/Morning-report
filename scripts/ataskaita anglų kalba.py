@@ -565,7 +565,7 @@ def today_entries(inp) -> list[dict]:
     for a in A.acts_known(base):
         if not A.act_relevant(a):
             continue
-        it = {"rūšis": "aktas", "pavadinimas": A.vertimas((a.get("pavadinimas") or "").rstrip(".")), "institucija": "", "eilė": 5 + A._ACT_ORDER.get(a.get("sritis") or "", 0.5),
+        it = {"rūšis": "aktas", "kodas": a.get("tar_kodas"), "pavadinimas": A.vertimas((a.get("pavadinimas") or "").rstrip(".")), "institucija": "", "eilė": 5 + A._ACT_ORDER.get(a.get("sritis") or "", 0.5),
               "nuoroda": a.get("nuoroda") if A.https(a.get("nuoroda")) else None}
         if A.act_effective(a, base) == iso:
             out.append(dict(it, įvadas="Taking effect today", apie=A.act_about_lang(a, base)))
