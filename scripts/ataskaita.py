@@ -1244,6 +1244,8 @@ def block_energy(inp: Inputs) -> str:
     own = owner_cards(inp)
     if own:
         o.append(f'<h3 class="mr-h3">{tr("Gamintojams ir kaupikliams", "For producers and storage")}</h3>')
+        if any(l == tr("Vėjo parkams", "Wind farms") for l, *_ in own):
+            o.append(f'<p class="mr-sub">{tr("parkams – vidutinė kaina pagal gamybos prognozę, kaupikliams – vieno ciklo kainų skirtumas", "farms – average price weighted by forecast output, storage – price spread of one cycle")}</p>')
         o.append('<div class="mr-kpis">\n' + "\n".join(_kpi(l, v, u, e(n)) for l, v, u, n in own) + "\n</div>")
     s = inp.sit
     if s:
