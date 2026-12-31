@@ -1197,12 +1197,54 @@ def block_overview(inp: Inputs) -> str:
     return f'<section class="mr-block mr-lead">\n<h2 class="mr-h">{tr("Apžvalga", "Overview")}</h2>\n<ul class="mr-sip">\n{li}\n</ul>\n</section>'
 
 
+BESS_VAL = 2              # kaupiklio trukmė, val.: vienas įkrovimo ir iškrovimo ciklas per parą
+
+
+def bess_cycle(h: list[float], n: int = BESS_VAL) -> tuple[float, int, int, float, float] | None:
+    """Pelningiausias vienas ciklas per parą (pirma įkraunama, paskui iškraunama): (skirtumas, įkrovimo ir iškrovimo pradžios val.,
+    pirkimo ir pardavimo kaina). Nuostoliai neįskaičiuoti."""
+    m = [sum(h[i:i + n]) / n for i in range(len(h) - n + 1)]
+    pairs = [(m[j] - m[i], i, j, m[i], m[j]) for i in range(len(m)) for j in range(i + n, len(m))]
+    return max(pairs, default=None)
+
+
+def owner_cards(inp: Inputs) -> list[tuple[str, str, str, str]]:
+    """Kortelės gamintojams ir kaupikliams (pavadinimas, reikšmė, vienetai, pastaba) – skyriaus pradžioje (Jono pastaba 2026-12-31:
+    perkelta iš „Pasaulio rinkų“ pabaigos). Skaičiuojama iš tų pačių valandinių kainų, kurios rodomos grafike."""
+    if not inp.hours:
+        return []
+    h, avg = inp.hours, sum(inp.hours) / len(inp.hours)
+    out = []
+    lt = ((inp.world or {}).get("rodikliai") or {}).get("lt_elektra") or {}
+    wk = lt.get("vidurkis_7d") if lt.get("data") == inp.day.isoformat() else None
+    if wk is not None:
+        dlt = avg - float(wk)
+        out.append((tr("7 dienų vidurkis", "7-day average"), num(float(wk)), "€/MWh",
+                    tr(f"šiandien {num(abs(dlt))}{NB}€/MWh {'daugiau' if dlt >= 0 else 'mažiau'}", f"today {num(abs(dlt))}{NB}€/MWh {'higher' if dlt >= 0 else 'lower'}")))
+    got = (inp.sit or {}).get("gamintojų_kaina") or {}
+    for key, name in (("vėjas", tr("Vėjo parkams", "Wind farms")), ("saulė", tr("Saulės parkams", "Solar farms"))):
+        if got.get(key) is not None and avg > 0:
+            out.append((name, num(float(got[key])), "€/MWh", tr(f"{num(100 * float(got[key]) / avg, 0)}{NB}% paros vidurkio", f"{num(100 * float(got[key]) / avg, 0)}% of the daily average")))
+    c = bess_cycle(h)
+    if c:
+        gain, i, j, buy, sell = c
+        span = lambda k: tr(f"{k}–{k + BESS_VAL}{NB}val.", f"{k:02d}:00–{k + BESS_VAL:02d}:00")
+        note = (tr(f"įkrauti {span(i)} ({num(buy)}), iškrauti {span(j)} ({num(sell)})", f"charge {span(i)} ({num(buy)}), discharge {span(j)} ({num(sell)})")
+                if gain >= 1 else tr("vienas ciklas šiandien neapsimoka", "one cycle does not pay off today"))
+        out.append((tr(f"Kaupikliams ({BESS_VAL}{NB}val.)", f"Storage ({BESS_VAL}{NB}h)"), num(max(gain, 0.0)), "€/MWh", note))
+    return out
+
+
 def block_energy(inp: Inputs) -> str:
     d = inp.day
     o = ['<section class="mr-block" id="mr-elektra">', f'<h2 class="mr-h">{tr("Elektros rinka", "Electricity market")}</h2>',
          f'<p class="mr-sub">{weekday_name(d)}, {day_short(d)} · ' + tr("Lietuvos prekybos zona · kitos paros rinka",
                                                                         "Lithuanian bidding zone · day-ahead market") + '</p>',
          f'<p class="mr-headline">{e(energy_headline(inp))}</p>'] + [f'<p class="mr-text">{e(t)}</p>' for t in energy_paragraphs(inp)]
+    own = owner_cards(inp)
+    if own:
+        o.append(f'<h3 class="mr-h3">{tr("Gamintojams ir kaupikliams", "For producers and storage")}</h3>')
+        o.append('<div class="mr-kpis">\n' + "\n".join(_kpi(l, v, u, e(n)) for l, v, u, n in own) + "\n</div>")
     s = inp.sit
     if s:
         o.append('<div class="mr-pair">')
@@ -1557,16 +1599,8 @@ def block_world(inp: Inputs) -> str:
         o.append("</figure>")
         o.append('<p class="mr-note">' + tr("Šviesi juostos dalis – kuras (TTF kaina, padalyta iš naudingumo), pilka – CO2 (ATL kaina pagal išmetimus), tamsi – kiti kintamieji kaštai.",
                                            "Light part of the bar – fuel (TTF price divided by efficiency), grey – CO2 (EUA price by emissions), dark – other variable costs.") + '</p>')
-    for name in tr(("Nafta", "Dujos ir SGD", "Poveikis Lietuvai"), ("Oil", "Gas and LNG", "Impact on Lithuania")):
-        key = next((k for k in sec if k.startswith(name)), None)
-        if key and sec[key]:
-            o.append(f'<h3 class="mr-h3">{e(name)}</h3>\n<p class="mr-text">{_md_inline(" ".join(sec[key]))}</p>')
-    watch = tr("Ką stebėti", "What to watch")
-    watch_key = next((k for k in sec if k.startswith(watch)), None)
-    if watch_key:
-        items = [re.sub(r"^[-•]\s*", "", x) for x in sec[watch_key] if x.startswith(("-", "•"))]
-        if items:
-            o.append(f'<h3 class="mr-h3">{watch}</h3>\n' + "\n".join(f'<p class="mr-text">– {_md_inline(x)}</p>' for x in items))
+    # Atskirų pastraipų apie naftą, dujas ir SGD, poveikį Lietuvai ir „ką stebėti“ nebėra (Jono pastaba 2026-12-31: per daug teksto,
+    # nekartoti): skaičiai – kortelėse ir grafike, išvada – santraukoje, kas svarbu gamintojams ir kaupikliams – elektros skyriaus pradžioje.
     o.append("</section>")
     return "\n".join(o)
 

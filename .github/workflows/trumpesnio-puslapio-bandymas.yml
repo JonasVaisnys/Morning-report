@@ -1,0 +1,27 @@
+name: Trumpesnio puslapio bandymas
+# Tik šakoje „trumpesnis-puslapis“ – į main nekeliama. Tikrinamas trumpesnis pasaulio rinkų tekstas; ataskaita nesiunčiama.
+on:
+  push:
+    branches: [trumpesnis-puslapis]
+    paths: ["data/bandymai/paleisti-rinkas.txt"]
+permissions:
+  contents: write
+jobs:
+  rinkos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt || pip install -q anthropic requests pandas numpy
+      - name: Pasaulio rinkos ir vertimas
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          AGSI_KEY: ${{ secrets.AGSI_KEY }}
+        run: |
+          timeout 480 python "scripts/pasaulio rinkos.py" 2026-12-31 > /dev/null
+          timeout 200 python scripts/vertimai.py 2026-12-31 || true
+          git config user.name "Morning Report Bot"; git config user.email "bot@enerconsult.lt"
+          git add data/pasaulio-rinkos.json && git commit -q -m "Bandymas: trumpesnis pasaulio rinkų tekstas" && git push -q origin HEAD:trumpesnis-puslapis
