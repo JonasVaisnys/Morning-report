@@ -1,7 +1,7 @@
 {
- "data": "2026-12-30",
- "kandidatų": 40,
- "atrinkta": 8,
+ "data": "2026-12-31",
+ "kandidatų": 23,
+ "atrinkta": 4,
  "klaida": null,
  "šaltiniai": [
   {
@@ -26,19 +26,19 @@
    "šaltinis": "15min verslas",
    "rasta": 20,
    "klaida": null,
-   "atrinkta": 1
+   "atrinkta": 0
   },
   {
    "šaltinis": "Verslo žinios",
    "rasta": 50,
    "klaida": null,
-   "atrinkta": 1
+   "atrinkta": 2
   },
   {
    "šaltinis": "LRT verslas",
-   "rasta": 100,
-   "klaida": null,
-   "atrinkta": 1
+   "rasta": 0,
+   "klaida": "HTTPError: HTTP Error 403: Forbidden",
+   "atrinkta": 0
   },
   {
    "šaltinis": "Baltpool",
@@ -50,33 +50,33 @@
    "šaltinis": "Litgrid",
    "rasta": 10,
    "šviežių": 1,
-   "naujausias": "2026-12-28",
+   "naujausias": "2026-12-30",
    "klaida": null,
    "atrinkta": 1
   },
   {
    "šaltinis": "EPSO-G",
    "rasta": 12,
-   "šviežių": 1,
+   "šviežių": 0,
    "naujausias": "2026-12-28",
    "klaida": null,
-   "atrinkta": 1
+   "atrinkta": 0
   },
   {
    "šaltinis": "ILTE",
    "rasta": 15,
-   "šviežių": 1,
-   "naujausias": "2026-12-29",
+   "šviežių": 2,
+   "naujausias": "2026-12-30",
    "klaida": null,
    "atrinkta": 0
   },
   {
    "šaltinis": "ESO",
    "rasta": 12,
-   "šviežių": 1,
-   "naujausias": "2026-12-29",
+   "šviežių": 2,
+   "naujausias": "2026-12-30",
    "klaida": null,
-   "atrinkta": 1
+   "atrinkta": 0
   },
   {
    "šaltinis": "VERT",
@@ -84,20 +84,20 @@
    "šviežių": 5,
    "naujausias": "2026-12-29",
    "klaida": null,
-   "atrinkta": 2
+   "atrinkta": 0
   },
   {
    "šaltinis": "Energetikos ministerija",
    "rasta": 30,
    "šviežių": 2,
-   "naujausias": "2026-12-29",
+   "naujausias": "2026-12-30",
    "klaida": null,
-   "atrinkta": 0
+   "atrinkta": 1
   },
   {
    "šaltinis": "APVA",
    "rasta": 30,
-   "šviežių": 2,
+   "šviežių": 1,
    "naujausias": "2026-12-29",
    "klaida": null,
    "atrinkta": 0

@@ -1,23 +1,23 @@
 {
- "data": "2026-12-30",
- "surinkta": "2026-12-30T13:28:51+02:00",
+ "data": "2026-12-31",
+ "surinkta": "2026-12-31T05:39:47+02:00",
  "šaltinis": "ENTSO-E (A80, A77)",
  "iš_viso": {
-  "mw": 777,
+  "mw": 970,
   "planuota": 525,
-  "neplanuota": 252,
-  "norma": 411,
+  "neplanuota": 445,
+  "norma": 387,
   "intervalas": [
    300,
-   720
+   690
   ],
   "būsena": "didesnė nei įprasta"
  },
  "šalys": {
   "LT": {
-   "mw": 777,
+   "mw": 970,
    "planuota": 525,
-   "neplanuota": 252
+   "neplanuota": 445
   },
   "LV": {
    "mw": 0,
@@ -32,18 +32,18 @@
  },
  "tipai": {
   "kitos": {
-   "mw": 552,
+   "mw": 745,
    "planuota": 300,
-   "neplanuota": 252,
+   "neplanuota": 445,
    "kuras": {
-    "dujos": 552
+    "dujos": 745
    },
-   "norma": 411,
+   "norma": 386,
    "intervalas": [
-    290,
-    650
+    280,
+    630
    ],
-   "būsena": "įprasta"
+   "būsena": "didesnė nei įprasta"
   },
   "kaupikliai": {
    "mw": 225,
@@ -66,23 +66,23 @@
    "norma": 299,
    "intervalas": [
     140,
-    340
+    320
    ],
    "būsena": "didesnė nei įprasta"
   },
   "neplanuoti": {
-   "mw": 252,
+   "mw": 445,
    "norma": 127,
    "intervalas": [
-    100,
-    200
+    70,
+    180
    ],
-   "būsena": "didesnė nei įprasta"
+   "būsena": "gerokai didesnė nei įprasta"
   }
  },
  "norma_metai": [
   2022,
   2025
  ],
- "po_aukciono": 252
+ "po_aukciono": 0
 }
