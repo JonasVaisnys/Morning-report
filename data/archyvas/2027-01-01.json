@@ -1,0 +1,668 @@
+{
+ "data": "2027-01-01",
+ "elektros_rinka": {
+  "data": "2027-01-01",
+  "ref_dienų": 99,
+  "galia": {
+   "vėjas": 2507,
+   "saulė": 3018
+  },
+  "vartojimas": {
+   "mw": 1388,
+   "norma": 1662,
+   "intervalas": [
+    1630,
+    1710
+   ],
+   "būsena": "gerokai mažesnis nei įprasta",
+   "nuokrypis_proc": -16.5,
+   "procentilis": null
+  },
+  "vėjas": {
+   "mw": 1345,
+   "norma": 940,
+   "intervalas": [
+    793,
+    1188
+   ],
+   "būsena": "didesnė nei įprasta",
+   "procentilis": 80
+  },
+  "saulė": {
+   "mw": 58,
+   "norma": 18,
+   "intervalas": [
+    10,
+    23
+   ],
+   "būsena": "gerokai didesnė nei įprasta",
+   "procentilis": 91
+  },
+  "kita_gamyba": {
+   "mw": 231,
+   "norma": 201,
+   "būsena": "įprasta",
+   "valandos": "00–06",
+   "vėjas_faktas": 963,
+   "saulė_faktas": 0,
+   "vartojimas_faktas": 1173
+  },
+  "dujos": {
+   "ttf": 66.6,
+   "norma_12mėn": 57.9,
+   "santykis": 1.15,
+   "būsena": "brangesnės nei įprasta",
+   "prieš_metus": 28.2
+  },
+  "kaina": {
+   "lt": 65.4,
+   "norma": 122.0,
+   "intervalas": [
+    84,
+    148
+   ],
+   "norma_su_šiandienos_dujomis": 136.5,
+   "būsena": "mažesnė nei įprasta",
+   "min": 43.8,
+   "max": 91.7,
+   "min_val": 0,
+   "max_val": 23,
+   "modelis": 64.4,
+   "modelis_su_jungtimis": 61.4,
+   "modelis_su_kilme": 66.4
+  },
+  "indėliai": {
+   "dujos": 6.9,
+   "vartojimas": -9.9,
+   "vėjas": -21.1,
+   "saulė": -1.2,
+   "pralaidumai": 0.0,
+   "kaimynai": -30.4,
+   "kita": -0.9
+  },
+  "gamintojų_kaina": {
+   "vėjas": 67.7,
+   "saulė": 66.1
+  },
+  "dujų_metodas": "šiandienos sąlygomis",
+  "modelio_nustatymai": {
+   "pusamžis_d": null,
+   "estijos_jungtys": false,
+   "medžių": 300,
+   "lapų": 15
+  },
+  "kaimynų_detalės": {
+   "kainos": -32.2,
+   "jungčių_apkrova": -2.7,
+   "kainų_sutapimas": 4.5
+  },
+  "kaimynai": {
+   "LV": 61.3,
+   "SE4": 71.8,
+   "PL": 58.9,
+   "EE": 61.2,
+   "FI": 61.0
+  },
+  "lt_lv_skiriasi_val": 8,
+  "kaimynų_būsena": {
+   "SE4": {
+    "kaina": 71.8,
+    "norma_su_šiandienos_dujomis": 91.8,
+    "būsena": "įprasta",
+    "procentilis": 40
+   },
+   "PL": {
+    "kaina": 58.9,
+    "norma_su_šiandienos_dujomis": 137.8,
+    "būsena": "gerokai mažesnė nei įprasta",
+    "procentilis": 5
+   },
+   "FI": {
+    "kaina": 61.0,
+    "norma_su_šiandienos_dujomis": 81.6,
+    "būsena": "mažesnė nei įprasta",
+    "procentilis": 32
+   }
+  },
+  "mainai": {
+   "SE4": {
+    "mw": -298,
+    "proc_vartojimo": -21
+   },
+   "PL": {
+    "mw": -31,
+    "proc_vartojimo": -2
+   },
+   "LV": {
+    "mw": 461,
+    "proc_vartojimo": 33
+   },
+   "iš_viso": {
+    "mw": 132,
+    "proc_vartojimo": 10
+   },
+   "maks": {
+    "SE4_imp": 544,
+    "SE4_eksp": 700,
+    "PL_imp": 182,
+    "PL_eksp": 247,
+    "LV_imp": 816,
+    "LV_eksp": 358
+   }
+  },
+  "nordpool": {},
+  "pralaidumai": {
+   "LT–SE4 (NordBalt)": {
+    "importas": {
+     "mw": 700,
+     "min": 700,
+     "nominalas": 700,
+     "pask_data": "2027-01-02"
+    },
+    "eksportas": {
+     "mw": 700,
+     "min": 700,
+     "nominalas": 700,
+     "pask_data": "2027-01-02"
+    }
+   },
+   "LT–PL (LitPol)": {
+    "importas": {
+     "mw": 179,
+     "min": 176,
+     "nominalas": 165,
+     "pask_data": "2027-01-02"
+    },
+    "eksportas": {
+     "mw": 235,
+     "min": 217,
+     "nominalas": 197,
+     "pask_data": "2027-01-02"
+    }
+   },
+   "LT–LV": {
+    "importas": {
+     "mw": 708,
+     "min": 560,
+     "nominalas": 836,
+     "pask_data": "2027-01-02"
+    },
+    "eksportas": {
+     "mw": 997,
+     "min": 942,
+     "nominalas": 946,
+     "pask_data": "2027-01-02"
+    }
+   }
+  },
+  "sąlygos": {
+   "srmc": 153.8,
+   "srmc_norma": 137.6,
+   "cap_def": 0
+  },
+  "kainos_kilmė": {
+   "paros_val": 24,
+   "sutampa_val": 19,
+   "atskira_val": 5,
+   "zonos": {
+    "SE4": {
+     "val": 17,
+     "kaina": 60.1,
+     "lt": 60.3
+    },
+    "FI": {
+     "val": 13,
+     "kaina": 58.7,
+     "lt": 58.9
+    }
+   },
+   "sutampa_kaina": 61.0,
+   "atskira_kaina": 82.2,
+   "atskira_modelis": 87.6,
+   "atskira_lygu_lv_val": 0
+  },
+  "jungtys_būsena": {
+   "SE4": {
+    "eksportas_pilnas_val": 8,
+    "importas_pilnas_val": 0
+   },
+   "PL": {
+    "eksportas_pilnas_val": 9,
+    "importas_pilnas_val": 11
+   },
+   "LV": {
+    "eksportas_pilnas_val": 0,
+    "importas_pilnas_val": 7
+   }
+  },
+  "lt_lv": {
+   "brangiau_val": 8,
+   "pigiau_val": 0,
+   "skirtumas": 4.2
+  },
+  "kaimynų_valandos": {
+   "SE4": {
+    "min": 43.1,
+    "max": 121.3,
+    "max_val": 17
+   },
+   "PL": {
+    "min": -10.0,
+    "max": 130.3,
+    "max_val": 17
+   },
+   "LV": {
+    "min": 43.8,
+    "max": 81.7,
+    "max_val": 16
+   },
+   "FI": {
+    "min": 42.2,
+    "max": 81.7,
+    "max_val": 16
+   }
+  }
+ },
+ "valandos": [
+  43.8,
+  52.06,
+  47.95,
+  48.48,
+  47.92,
+  47.52,
+  46.77,
+  48.36,
+  54.09,
+  59.36,
+  63.51,
+  64.88,
+  67.82,
+  66.45,
+  64.83,
+  80.04,
+  81.75,
+  86.99,
+  86.87,
+  80.09,
+  74.91,
+  82.07,
+  82.41,
+  91.69
+ ],
+ "neprieinamumai": {
+  "data": "2027-01-01",
+  "surinkta": "2027-01-01T05:39:51+02:00",
+  "šaltinis": "ENTSO-E (A80, A77)",
+  "iš_viso": {
+   "mw": 970,
+   "planuota": 525,
+   "neplanuota": 445,
+   "norma": 342,
+   "intervalas": [
+    260,
+    550
+   ],
+   "būsena": "didesnė nei įprasta"
+  },
+  "šalys": {
+   "LT": {
+    "mw": 970,
+    "planuota": 525,
+    "neplanuota": 445
+   },
+   "LV": {
+    "mw": 0,
+    "planuota": 0,
+    "neplanuota": 0
+   },
+   "EE": {
+    "mw": 0,
+    "planuota": 0,
+    "neplanuota": 0
+   }
+  },
+  "tipai": {
+   "kitos": {
+    "mw": 745,
+    "planuota": 300,
+    "neplanuota": 445,
+    "kuras": {
+     "dujos": 745
+    },
+    "norma": 307,
+    "intervalas": [
+     260,
+     540
+    ],
+    "būsena": "didesnė nei įprasta"
+   },
+   "kaupikliai": {
+    "mw": 225,
+    "planuota": 225,
+    "neplanuota": 0,
+    "kuras": {
+     "hidroakumuliacinės": 225
+    },
+    "norma": 0,
+    "intervalas": [
+     0,
+     0
+    ],
+    "būsena": "didesnė nei įprasta"
+   }
+  },
+  "priežastys": {
+   "remontai": {
+    "mw": 525,
+    "norma": 272,
+    "intervalas": [
+     140,
+     300
+    ],
+    "būsena": "didesnė nei įprasta"
+   },
+   "neplanuoti": {
+    "mw": 445,
+    "norma": 122,
+    "intervalas": [
+     60,
+     170
+    ],
+    "būsena": "gerokai didesnė nei įprasta"
+   }
+  },
+  "norma_metai": [
+   2022,
+   2026
+  ],
+  "po_aukciono": 0,
+  "agregatai": [
+   {
+    "mw": 225,
+    "tipas": "kaupikliai",
+    "pavadinimas": "Kruonio HAE 4-asis agregatas",
+    "pavadinimas_en": "unit 4 of the Kruonis pumped storage plant",
+    "priežastis": "planinis remontas",
+    "priežastis_en": "planned maintenance",
+    "pabaiga": "iki 2027 m. pavasario",
+    "pabaiga_en": "until spring 2027",
+    "šaltinis": "LRT",
+    "nuoroda": "https://www.lrt.lt/naujienos/verslas/4/3153031/baigiamas-irengti-kruonio-hae-5-asis-agregatas",
+    "žinios_data": "2026-12-23"
+   }
+  ]
+ },
+ "naujienos": {
+  "data": "2027-01-01",
+  "sugeneruota": "2027-01-01T05:40:28+02:00",
+  "svarbiausia": 0,
+  "naujienos": [
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "Energy cells kaupikliai aFRR rinkoje iki 2027 m. pabaigos",
+    "santrauka": "VERT sprendimu Energy cells elektros energijos kaupimo įrenginių dalyvavimas aFRR balansavimo paslaugų rinkoje pratęsiamas iki 2027 m. gruodžio 31 d., leidžiant naudoti iki 20 MW suminės galios įrenginių. Atsižvelgiant į trijų 2027 m. suplanuotų vertinimų rezultatus, paslaugos apimtys gali būti mažinamos.",
+    "svarba": "didelė",
+    "šaltinis": "Litgrid",
+    "nuoroda": "https://www.litgrid.eu/naujienos/vert-prieme-sprendima-del-balansavimo-paslaugu-pirkimo-is-energy-cells-2027-metams",
+    "paskelbta": "2026-12-30 13:30",
+    "pavadinimas_en": "Energy cells energy storage (batteries) in the aFRR market until the end of 2027",
+    "santrauka_en": "By decision of VERT, the participation of Energy cells electricity storage facilities in the aFRR balancing services market is extended until 31 December 2027, allowing the use of facilities with a total capacity of up to 20 MW. Taking into account the results of three assessments planned for 2027, the volume of the service may be reduced."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "Mažesni prijungimo prie elektros tinklo įkainiai nuo vasario",
+    "santrauka": "ESO numato nuo 2027 m. vasario 1 d. taikyti mažesnius naujų vartotojų prijungimo prie elektros tinklo įkainius. Planuojantiems naują prijungimą ar galios didinimą rekomenduojama paraiškas teikti vasarį, o ne sausį.",
+    "svarba": "vidutinė",
+    "šaltinis": "ESO",
+    "nuoroda": "https://www.eso.lt/nuo-sausio-1-d.-isigaliosiantys-prijungimo-ikainiai-mazes-jau-vasari-klientams-rekomenduojame-neskubeti-teikti-paraisku-sausi/5302",
+    "paskelbta": "2026-12-31",
+    "pavadinimas_en": "Lower electricity grid connection tariffs from February",
+    "santrauka_en": "From 1 February 2027, ESO plans to apply lower tariffs for connecting new consumers to the electricity grid. Those planning a new connection or a capacity increase are recommended to submit applications in February rather than January."
+   },
+   {
+    "regionas": "Lietuva",
+    "pavadinimas": "Energetikos sektoriaus 2026 m. rezultatai",
+    "santrauka": "Energetikos ministerija apibendrino 2026 m.: didėjo vietinė elektros gamyba, gerėjo elektros tiekimo patikimumas, o dalis tikslų pasiekta 4 metais anksčiau.",
+    "svarba": "vidutinė",
+    "šaltinis": "Energetikos ministerija",
+    "nuoroda": "https://enmin.lrv.lt/lt/naujienos/energetika-2026-m-skaiciais-4-metais-anksciau-pasiekti-tikslai-nuo-elektros-sutrikimu-apsaugoti-vartotojai-ir-daugiau-pasirinkimo-laisves-M9fy/",
+    "paskelbta": "2026-12-31",
+    "pavadinimas_en": "Energy sector results for 2026",
+    "santrauka_en": "The Ministry of Energy has summed up 2026: domestic electricity generation increased, the reliability of electricity supply improved, and some targets were achieved 4 years early."
+   }
+  ],
+  "kandidatų": 25
+ },
+ "pasaulio_rinkos": {
+  "kotiruotės_laikas": "2026-12-31T23:59+02:00",
+  "rodikliai": [
+   {
+    "pavadinimas": "Nafta (Brent)",
+    "reikšmė": 90.26,
+    "vienetai": "USD/bbl",
+    "per_dieną": 3.71,
+    "per_7d": -0.59,
+    "per_30d": -4.78
+   },
+   {
+    "pavadinimas": "Dujos (TTF)",
+    "reikšmė": 66.625,
+    "vienetai": "€/MWh",
+    "per_dieną": 4.25,
+    "per_7d": 4.36,
+    "per_30d": -20.44
+   },
+   {
+    "pavadinimas": "Taršos leidimai (ATL)",
+    "reikšmė": 80.86,
+    "vienetai": "€/t",
+    "per_dieną": -0.22,
+    "per_7d": -3.96,
+    "per_30d": -9.56
+   }
+  ]
+ },
+ "teisės_aktai": [
+  {
+   "pavadinimas": "Dėl techninės klaidos ištaisymo Pasvalio rajono savivaldybės tarybos 2022 m. gruodžio 21 d. sprendime Nr. T1-256 „Dėl Pasvalio rajono savivaldybės dalies teritorijos (Pušaloto miestelio, Šedeikonių, Kauklių, Valmonių, Kidžionių kaimų, Kruopinės viensėdžio, Buojaragio, Pabuojų, Matkūnų, Jaciūnų kaimų, Daukučių viensėdžio pagal parengtą schemą) atsinaujinančių išteklių energetikos – vėjo energetikos inžinerinės infrastruktūros plėtros specialaus plano patvirtinimo“",
+   "sritis": "AEI ir kaupimas",
+   "rusis": "Sprendimas",
+   "priimtas": "2026-12-23",
+   "paskelbta_tar": "2026-12-28",
+   "isigalioja": "2026-12-29",
+   "galioj_busena": null,
+   "priemusi_inst": "Pasvalio rajono savivaldybės taryba",
+   "tar_kodas": "2026-20995",
+   "atv_dok_nr": "T1-213",
+   "url": "https://e-tar.lt/portal/lt/legalAct/49b4c2f102c611f29a72d689fff05cbf"
+  },
+  {
+   "pavadinimas": "Dėl elektromobilių įkrovimo paslaugos kainos dydžio patvirtinimo",
+   "sritis": "Transportas",
+   "rusis": "Sprendimas",
+   "priimtas": "2026-12-28",
+   "paskelbta_tar": "2026-12-28",
+   "isigalioja": "2027-01-01",
+   "galioj_busena": null,
+   "priemusi_inst": "Panevėžio miesto savivaldybės taryba",
+   "tar_kodas": "2026-20943",
+   "atv_dok_nr": "1-392",
+   "url": "https://e-tar.lt/portal/lt/legalAct/8a8b10b2029c11f29a72d689fff05cbf"
+  },
+  {
+   "pavadinimas": "Dėl energetikos ministro 2018 m. gegužės 17 d. įsakymo Nr. 1-148 „Dėl Slėginių vamzdynų naudojimo taisyklių patvirtinimo“ pakeitimo",
+   "sritis": "Kita energetika",
+   "rusis": "Įsakymas",
+   "priimtas": "2026-12-28",
+   "paskelbta_tar": "2026-12-28",
+   "isigalioja": "2027-01-01",
+   "galioj_busena": null,
+   "priemusi_inst": "Lietuvos Respublikos energetikos ministerija",
+   "tar_kodas": "2026-20997",
+   "atv_dok_nr": "1-309",
+   "url": "https://e-tar.lt/portal/lt/legalAct/1d401e1102c911f29a72d689fff05cbf"
+  },
+  {
+   "pavadinimas": "Lietuvos Respublikos energetikos įstatymo Nr. IX-884 19-3 straipsnio pakeitimo įstatymas",
+   "sritis": "Kita energetika",
+   "rusis": "Įstatymas",
+   "priimtas": "2026-12-17",
+   "paskelbta_tar": "2026-12-28",
+   "isigalioja": "2027-03-01 Įstatymo 2 straipsnis įsigalioja 2028 m. kovo 1 d., jeigu Europos Komisijos pritarimas pagal Sutarties dėl Europos Sąjungos veikimo 108 straipsnio 3 dalies nuostatas dėl šio įstatymo 2 straipsnyje išdėstytame Lietuvos Respublikos energetikos įstatymo 193 straipsnyje nustatytos finansinės paramos gaunamas iki 2028 m. vasario 29 d., arba praėjus 2 mėnesiams po Europos Komisijos pritarimo gavimo dienos, jeigu Europos Komisijos pritarimas gaunamas 2028 m. kovo 1 d. ar vėliau. Įstatymo 3 straipsnis įsigalioja 2032 m. sausio 1 d.",
+   "galioj_busena": null,
+   "priemusi_inst": "Lietuvos Respublikos Seimas",
+   "tar_kodas": "2026-20884",
+   "atv_dok_nr": "XV-1359",
+   "url": "https://e-tar.lt/portal/lt/legalAct/26025994028911f29a72d689fff05cbf"
+  },
+  {
+   "pavadinimas": "Lietuvos Respublikos elektros energetikos įstatymo Nr. VIII-1881 67 straipsnio pakeitimo įstatymas",
+   "sritis": "Elektra",
+   "rusis": "Įstatymas",
+   "priimtas": "2026-12-22",
+   "paskelbta_tar": "2026-12-29",
+   "isigalioja": "2027-01-13 Įstatymo 2straipsnio 2, 3 ir 4 dalys įsigalioja 2026-12-30",
+   "galioj_busena": null,
+   "priemusi_inst": "Lietuvos Respublikos Seimas",
+   "tar_kodas": "2026-21138",
+   "atv_dok_nr": "XV-1406",
+   "url": "https://e-tar.lt/portal/lt/legalAct/00b1fd80039211f29a72d689fff05cbf"
+  },
+  {
+   "pavadinimas": "Dėl Pasinaudojimo elektros perdavimo tinklais tvarkos aprašo patvirtinimo",
+   "sritis": "Elektra",
+   "rusis": "Nutarimas",
+   "priimtas": "2026-12-29",
+   "paskelbta_tar": "2026-12-29",
+   "isigalioja": "2026-12-30",
+   "galioj_busena": null,
+   "priemusi_inst": "Valstybinė energetikos reguliavimo taryba",
+   "tar_kodas": "2026-21104",
+   "atv_dok_nr": "O3-1759",
+   "url": "https://e-tar.lt/portal/lt/legalAct/ab60b421038211f29a72d689fff05cbf"
+  },
+  {
+   "pavadinimas": "Dėl piko mažinimo produktų įsigijimo tvarkos aprašo tvirtinimo",
+   "sritis": "Kita energetika",
+   "rusis": "Nutarimas",
+   "priimtas": "2026-12-29",
+   "paskelbta_tar": "2026-12-29",
+   "isigalioja": "2026-12-30",
+   "galioj_busena": null,
+   "priemusi_inst": "Valstybinė energetikos reguliavimo taryba",
+   "tar_kodas": "2026-21105",
+   "atv_dok_nr": "O3-1760",
+   "url": "https://e-tar.lt/portal/lt/legalAct/d7bd83e0038211f29a72d689fff05cbf"
+  },
+  {
+   "pavadinimas": "Dėl AB „Energijos skirstymo operatorius“ 2027‒2029 m. investicijų derinimo",
+   "sritis": "Kita energetika",
+   "rusis": "Nutarimas",
+   "priimtas": "2026-12-29",
+   "paskelbta_tar": "2026-12-29",
+   "isigalioja": "2026-12-30",
+   "galioj_busena": null,
+   "priemusi_inst": "Valstybinė energetikos reguliavimo taryba",
+   "tar_kodas": "2026-21103",
+   "atv_dok_nr": "O3-1757",
+   "url": "https://e-tar.lt/portal/lt/legalAct/6160eac1038211f29a72d689fff05cbf"
+  },
+  {
+   "pavadinimas": "Dėl AB „Energijos skirstymo operatorius“ investicijų projekto „110/35/10 kV Krekenavos transformatorių pastotės rekonstravimas“ derinimo",
+   "sritis": "Kita energetika",
+   "rusis": "Nutarimas",
+   "priimtas": "2026-12-29",
+   "paskelbta_tar": "2026-12-29",
+   "isigalioja": "2026-12-30",
+   "galioj_busena": null,
+   "priemusi_inst": "Valstybinė energetikos reguliavimo taryba",
+   "tar_kodas": "2026-21102",
+   "atv_dok_nr": "O3-1756",
+   "url": "https://e-tar.lt/portal/lt/legalAct/340ac6e1038211f29a72d689fff05cbf"
+  },
+  {
+   "pavadinimas": "Dėl energetikos ministro 2009 m. balandžio 16 d. įsakymo Nr. 1-37 „Dėl Degalinių įrengimo ir eksploatavimo taisyklių patvirtinimo“ pakeitimo",
+   "sritis": "Kita energetika",
+   "rusis": "Įsakymas",
+   "priimtas": "2026-12-29",
+   "paskelbta_tar": "2026-12-29",
+   "isigalioja": "2027-01-01",
+   "galioj_busena": null,
+   "priemusi_inst": "Lietuvos Respublikos energetikos ministerija",
+   "tar_kodas": "2026-21055",
+   "atv_dok_nr": "1-316",
+   "url": "https://e-tar.lt/portal/lt/legalAct/956cd550036311f29a72d689fff05cbf"
+  },
+  {
+   "pavadinimas": "Dėl Elektros energijos gamintojų ir energijos kaupimo įrenginį planuojančių statyti asmenų vystomų projektų pakeitimo kitais tapačiais elektros energijos gamybos, kaupimo ar vartojimo projektais tvarkos aprašo patvirtinimo",
+   "sritis": "AEI ir kaupimas",
+   "rusis": "Įsakymas",
+   "priimtas": "2026-12-30",
+   "paskelbta_tar": "2026-12-30",
+   "isigalioja": "2027-10-31",
+   "galioj_busena": null,
+   "priemusi_inst": "Lietuvos Respublikos energetikos ministerija",
+   "tar_kodas": "2026-21239",
+   "atv_dok_nr": "1-319",
+   "url": "https://e-tar.lt/portal/lt/legalAct/5d926011045211f29a72d689fff05cbf"
+  },
+  {
+   "pavadinimas": "Lietuvos Respublikos elektros energetikos įstatymo Nr. VIII-1881 2, 31 ir 67 straipsnių pakeitimo įstatymas",
+   "sritis": "Elektra",
+   "rusis": "Įstatymas",
+   "priimtas": "2026-12-22",
+   "paskelbta_tar": "2026-12-30",
+   "isigalioja": "2027-11-01 Įstatymo 4 straipsnio 2 dalis įsigalioja 2026-12-31",
+   "galioj_busena": null,
+   "priemusi_inst": "Lietuvos Respublikos Seimas",
+   "tar_kodas": "2026-21178",
+   "atv_dok_nr": "XV-1419",
+   "url": "https://e-tar.lt/portal/lt/legalAct/5b77def3041a11f29a72d689fff05cbf"
+  },
+  {
+   "pavadinimas": "Lietuvos Respublikos elektros energetikos įstatymo Nr. VIII-1881 2, 9, 22-1, 39, 40, 44, 46, 47, 49, 51, 52, 58, 61, 61-1, 67, 75 straipsnių pakeitimo ir Įstatymo papildymo 22-3 ir 46-4 straipsniais įstatymas",
+   "sritis": "Elektra",
+   "rusis": "Įstatymas",
+   "priimtas": "2026-12-22",
+   "paskelbta_tar": "2026-12-30",
+   "isigalioja": "2027-07-01 3 straipsnio 6 dalis, 5 straipsnio 1 dalis, 6, 7 straipsniai, 8 straipsnio 2 dalis, 17, 19 straipsniai įsigalioja 2026 m. gruodžio 31 d.; 16 straipsnio 2 dalis įsigalioja 2027 m. sausio 2 d.; 5 straipsnio 2 dalis, 8 straipsnio 3 dalis ir 13 straipsnis įsigalioja 2027 m. balandžio 1 d.; 1 straipsnis, 2 straipsnio 2 dalis, 3 straipsnio 1, 2, 3, 4, 5, 7 dalys, 4 straipsnis įsigalioja 2028 m. balandžio 1 d.; 9 straipsnis įsigalioja 2029 m. sausio 1 d.",
+   "galioj_busena": null,
+   "priemusi_inst": "Lietuvos Respublikos Seimas",
+   "tar_kodas": "2026-21177",
+   "atv_dok_nr": "XV-1418",
+   "url": "https://e-tar.lt/portal/lt/legalAct/20cb6c92041a11f29a72d689fff05cbf"
+  }
+ ],
+ "paramos": [
+  {
+   "pavadinimas": "Skirstomųjų tinklų skaitmeninio valdymo sistemos AEI plėtrai Vidurio ir Vakarų Lietuvoje (Nr. 03-015-T)",
+   "institucija": "ES investicijos",
+   "būsena": "pasibaigė",
+   "svarba": "didelė",
+   "pabaiga": "2026-12-31",
+   "pokytis": "Paraiškų terminas baigėsi 2026-12-31; kvietimo tarp paskelbtų nebėra",
+   "esmė": "Pažangiųjų energetikos sistemų skaitmeninio valdymo diegimas skirstomuosiuose tinkluose, 58,5 mln. Eur",
+   "nuoroda": "https://esinvesticijos.lt/kvietimai/pazangiuju-energetikos-sistemu-skaitmeninio-valdymo-sistemu-diegimas-pritaikant-elektros-energijos-skirstomuosius-tinklus-aei-pletrai-vidurio-ir-vakaru-lietuvoje"
+  },
+  {
+   "pavadinimas": "Skirstomųjų tinklų skaitmeninio valdymo sistemos AEI plėtrai visoje Lietuvoje (Nr. 03-024-T)",
+   "institucija": "ES investicijos",
+   "būsena": "pasibaigė",
+   "svarba": "didelė",
+   "pabaiga": "2026-12-31",
+   "pokytis": "Paraiškų terminas baigėsi 2026-12-31; kvietimo tarp paskelbtų nebėra",
+   "esmė": "Pažangiųjų energetikos sistemų skaitmeninio valdymo diegimas skirstomuosiuose tinkluose, 24 mln. Eur",
+   "nuoroda": "https://esinvesticijos.lt/kvietimai/pazangiuju-energetikos-sistemu-skaitmeninio-valdymo-sistemu-diegimas-pritaikant-elektros-energijos-skirstomuosius-tinklus-aei-pletrai-visoje-lietuvoje"
+  },
+  {
+   "pavadinimas": "ILTE Infra Funds I – infrastruktūros fondų valdytojų atranka",
+   "institucija": "ILTE",
+   "būsena": "laukiama",
+   "svarba": "didelė",
+   "pabaiga": "",
+   "pokytis": "",
+   "esmė": "Nepriklausomiems fondų valdytojams – infrastruktūros fondai (prioritetai: švari energetika, tvarus transportas ir kt.); paraiškos nuo 2027 m. vasario 1 d.",
+   "nuoroda": "https://ilte.lt/naujienos/47/ilte-ruosiasi-infrastrukturos-fondu-valdytoju-atrankai-skelbiamos-salygos:2202"
+  }
+ ]
+}

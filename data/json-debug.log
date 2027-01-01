@@ -1,18 +1,22 @@
-Renku duomenis: 2026-12-31 (ketvirtadienis)...
+Renku duomenis: 2027-01-01 (penktadienis)...
   → Kainos...
-    LT (ENTSO-E)... 24 val.
+    LT (ENTSO-E)...   ⚠ A44 10YLT-1001A0: HTTP 599
+    Atsakymas: {"uuAppErrorMap":{"uu-gateway-router/connectTimeout":{"id":"0a442197f9acb0c0032a88403cdfb11b","timestamp":"2027-01-01T03:30:33.035Z","type":"error","message":"Unable to access service within time limit."}}}
+1 val.
     LV (ENTSO-E)... 24 val.
     PL (ENTSO-E)... 24 val.
     SE4 (ENTSO-E)... 24 val.
-    LT/LV kainos vienodos → sujungta
+    Elering fallback... LT→24 val., LV→24 val.
+    LT ≠ LV → rodoma atskirai
   → Tarpsisteminiai srautai...
     LT→SE4... 6 val.
-    SE4→LT... 6 val.
+    SE4→LT...   ⚠ Klaida (A11 10YLT-1001A0): HTTPSConnectionPool(host='web-api.tp.entsoe.eu', port=443): Read timed out. (read timeout=30)
+1 val.
     LT→PL... 6 val.
     PL→LT... 6 val.
     LT→LV... 5 val.
     LV→LT... 6 val.
   → LT vartojimas/gamyba...
-    Vartojimas... 5 val.
+    Vartojimas... 6 val.
     Gamyba pagal tipą... 6 val.
   → Analizė...

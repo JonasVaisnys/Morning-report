@@ -1,7 +1,7 @@
 {
- "data": "2026-12-31",
- "kandidatų": 23,
- "atrinkta": 4,
+ "data": "2027-01-01",
+ "kandidatų": 25,
+ "atrinkta": 3,
  "klaida": null,
  "šaltiniai": [
   {
@@ -32,12 +32,12 @@
    "šaltinis": "Verslo žinios",
    "rasta": 50,
    "klaida": null,
-   "atrinkta": 2
+   "atrinkta": 0
   },
   {
    "šaltinis": "LRT verslas",
-   "rasta": 0,
-   "klaida": "HTTPError: HTTP Error 403: Forbidden",
+   "rasta": 100,
+   "klaida": null,
    "atrinkta": 0
   },
   {
@@ -49,7 +49,7 @@
   {
    "šaltinis": "Litgrid",
    "rasta": 10,
-   "šviežių": 1,
+   "šviežių": 2,
    "naujausias": "2026-12-30",
    "klaida": null,
    "atrinkta": 1
@@ -65,7 +65,7 @@
   {
    "šaltinis": "ILTE",
    "rasta": 15,
-   "šviežių": 2,
+   "šviežių": 1,
    "naujausias": "2026-12-30",
    "klaida": null,
    "atrinkta": 0
@@ -74,31 +74,29 @@
    "šaltinis": "ESO",
    "rasta": 12,
    "šviežių": 2,
-   "naujausias": "2026-12-30",
+   "naujausias": "2026-12-31",
    "klaida": null,
-   "atrinkta": 0
+   "atrinkta": 1
   },
   {
    "šaltinis": "VERT",
-   "rasta": 30,
-   "šviežių": 5,
-   "naujausias": "2026-12-29",
-   "klaida": null,
+   "rasta": 0,
+   "klaida": "VERT svetainė rodo „Atliekami svetainės atnaujinimo darbai, puslapis laikinai nepasiekiamas“, naujienų sąrašo nėra",
    "atrinkta": 0
   },
   {
    "šaltinis": "Energetikos ministerija",
    "rasta": 30,
-   "šviežių": 2,
-   "naujausias": "2026-12-30",
+   "šviežių": 3,
+   "naujausias": "2026-12-31",
    "klaida": null,
    "atrinkta": 1
   },
   {
    "šaltinis": "APVA",
    "rasta": 30,
-   "šviežių": 1,
-   "naujausias": "2026-12-29",
+   "šviežių": 0,
+   "naujausias": null,
    "klaida": null,
    "atrinkta": 0
   }
