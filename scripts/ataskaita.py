@@ -1938,7 +1938,8 @@ def recap(inp: Inputs) -> dict | None:
                         continue
                     seen.add(key)
                     partly = x["įvadas"] in ("Šiandien įsigalioja dalis nuostatų", "Partly taking effect today")
-                    acts.append(dict(x, apie=(tr("dalis nuostatų – ", "part of the provisions – ") if partly else "") + today_name(x),
+                    name = today_name(x).replace(tr(f" nuo {iso}", f" from {day_short(d0)} {d0.year}"), "")        # šią datą sako antraštė
+                    acts.append(dict(x, apie=(tr("dalis nuostatų – ", "part of the provisions – ") if partly else "") + name,
                                      kada=tr(f"nuo {day_short(d)}", f"from {day_short(d)}") if d != d0 else None))
             groups, f = _act_groups(cfg, acts), "_en" if LANG == "en" else ""
             if groups:
@@ -1947,8 +1948,12 @@ def recap(inp: Inputs) -> dict | None:
     return inp._recap or None
 
 
+_UNIT_SPACE = re.compile(r"(?<=\d) (?=(?:MWh?|kWh|ct|Eur|km|ha|val|proc|tūkst|hours?)\b)")
+
+
 def recap_html(x: dict, link_style: str = "") -> str:
     name, when = today_name(x), f" ({e(x['kada'])})" if x.get("kada") else ""
+    name = _UNIT_SPACE.sub(NB, name).replace(" – ", f"{NB}– ")          # „484 MW“ ir brūkšnys nelieka eilutės pradžioje
     t = e(name)
     if x.get("nuoroda"):
         t = f'<a href="{ea(clean_url(x["nuoroda"]))}"' + (f' style="{link_style}"' if link_style else "") + f">{t}</a>"
