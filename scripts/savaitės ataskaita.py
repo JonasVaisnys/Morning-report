@@ -34,6 +34,7 @@ import os
 import re
 import sys
 from datetime import date, datetime, timedelta
+from types import SimpleNamespace
 from zoneinfo import ZoneInfo
 
 import numpy as np
@@ -672,7 +673,8 @@ def mail_today_overview(w: Week, inp) -> str:
     rows = A.overview_rows(inp)
     if not rows:
         return ""
-    anchor = {tr("Elektra", "Electricity"): "mr-elektra", tr("Šiandien", "Today"): "mr-siandien", tr("Naujienos", "News"): "mr-naujienos"}
+    anchor = {tr("Elektra", "Electricity"): "mr-elektra", tr("Šiandien", "Today"): "mr-siandien", tr("Naujienos", "News"): "mr-naujienos",
+              e((A.recap(inp) or {}).get("tema") or ""): "mr-isigaliojo"}
     url = A.mr_day_url(w.monday)
     inner = topic_rows([(t, x, anchor.get(t)) for t, x in rows], url) + more_link(url, tr("Visa šiandienos ataskaita su žemėlapiu ir grafikais – svetainėje",
                                                                                      "Today's full report with the map and charts – on the website"))
@@ -802,6 +804,11 @@ def email(w: Week, parts: dict) -> tuple[str, str]:
     today = mail_today_overview(w, parts["today"]) if parts.get("today") is not None else ""
     if today:
         rows.append(today)
+    # pirmą darbo dieną po šventės – kas įsigaliojo nuo sausio 1 d. (Jono prašymas 2027-01-01); svetainėje šį skyrių įdeda ataskaita.py
+    ri = parts.get("today") or SimpleNamespace(day=w.monday, data_dir=w.data_dir)
+    rc = A.mail_recap(ri)
+    if rc:
+        rows.append(m_section(e(A.recap(ri)["antraštė"]), rc[0], rc[1], first=not today))
     rows.append(mail_band(w))
     rows.append(mail_essence(w, parts["essence"]))
     if ks:

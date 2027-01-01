@@ -1,5 +1,5 @@
 {
- "aprašas": "Teisės aktai, kurių įsigaliojimą seka sąrašai „Šiandien“ ir „Savaitė prieš akis“, nors rytiniame surinkime (paskutinės 7 dienos) jų nebėra. „aktai“ – iki dienų archyvo pradžios (2026-11-25) paskelbti aktai arba archyvo aktai, kuriems reikia eilutės „apie ką“; duomenys iš Teisės aktų registro (get.data.gov.lt, 2026-12-31), eilutės – pagal akto tekstą. „nerodyti“ – kodai aktų, kurių šiuose sąrašuose nereikia. Vėlesni aktai iš archyvo paimami savaime (ataskaita.py, acts_known). „išplėstiniai“ – dienos, kai sąrašas rodomas grupėmis (Jono pasiūlymas 2026-12-31): „{n}“ keičiama pakeitimų skaičiumi; grupėse nesantys tos dienos aktai rodomi grupėje „Kita“.",
+ "aprašas": "Teisės aktai, kurių įsigaliojimą seka sąrašai „Šiandien“ ir „Savaitė prieš akis“, nors rytiniame surinkime (paskutinės 7 dienos) jų nebėra. „aktai“ – iki dienų archyvo pradžios (2026-11-25) paskelbti aktai arba archyvo aktai, kuriems reikia eilutės „apie ką“; duomenys iš Teisės aktų registro (get.data.gov.lt, 2026-12-31), eilutės – pagal akto tekstą. „nerodyti“ – kodai aktų, kurių šiuose sąrašuose nereikia. Vėlesni aktai iš archyvo paimami savaime (ataskaita.py, acts_known). „išplėstiniai“ – dienos, kai sąrašas rodomas grupėmis (Jono pasiūlymas 2026-12-31): „{n}“ keičiama pakeitimų skaičiumi; grupėse nesantys tos dienos aktai rodomi grupėje „Kita“. „priminimas“ – ataskaitos diena, kai tas pats sąrašas pakartojamas būtuoju laiku (pirma darbo diena po šventės; Jono prašymas 2027-01-01).",
  "išplėstiniai": {
   "2027-01-01": {
    "santrauka": "Nuo sausio 1 d. įsigalioja {n}: prijungimo prie tinklų tvarka, perdavimo, persiuntimo ir VIAP kainos, valstybinės žemės nuoma",
@@ -44,7 +44,16 @@
       "2026-20943"
      ]
     }
-   ]
+   ],
+   "priminimas": {
+    "diena": "2027-01-04",
+    "antraštė": "Kas įsigaliojo nuo sausio 1 d.",
+    "antraštė_en": "What took effect on 1 January",
+    "tema": "Nuo sausio 1 d.",
+    "tema_en": "Since 1 January",
+    "santrauka": "Įsigaliojo {n}: prijungimo prie tinklų tvarka, perdavimo, persiuntimo ir VIAP kainos, valstybinės žemės nuoma",
+    "santrauka_en": "{n} took effect: grid connection rules, transmission, distribution and PSO prices, leasing of state land"
+   }
   }
  },
  "aktai": [

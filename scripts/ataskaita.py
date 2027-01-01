@@ -47,6 +47,7 @@ import re
 import sys
 import urllib.parse
 from datetime import date, datetime
+from types import SimpleNamespace
 from zoneinfo import ZoneInfo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -1304,6 +1305,8 @@ def overview_rows(inp: Inputs) -> list[tuple[str, str]]:
         rows.append((tr("Elektra", "Electricity"), energy_overview(inp)))
     if today_items(inp):
         rows.append((tr("Šiandien", "Today"), e(today_overview(inp))))
+    if recap(inp):
+        rows.append((e(recap(inp)["tema"]), e(recap(inp)["santrauka"] + ".")))
     if inp.grants and DAILY_SLOW:
         rows.append(("Paramos", e(grants_overview(inp))))
     if inp.legal and DAILY_SLOW:
@@ -1884,24 +1887,84 @@ def today_entries(inp: Inputs) -> list[dict]:
 def extended_day(inp: Inputs) -> dict | None:
     """Diena, kai įsigalioja daug aktų (pvz. sausio 1 d.): sąrašas rodomas grupėmis (būsimi-aktai.json, „išplėstiniai“; Jono
     pasiūlymas 2026-12-31). Grąžina santrauką, paantraštę ir grupes su tos dienos įrašais; grupėse nesantys aktai – grupėje „Kita“."""
-    cfg = ((load(os.path.join(HERE, "ištekliai", "būsimi-aktai.json")) or {}).get("išplėstiniai") or {}).get(inp.day.isoformat())
+    cfg = _extended_cfg().get(inp.day.isoformat())
     if not isinstance(cfg, dict):
         return None
     acts = [x for x in today_entries(inp) if x["rūšis"] == "aktas"]
-    left, groups = list(acts), []
+    groups = _act_groups(cfg, acts)
     f = "_en" if LANG == "en" else ""
+    return {"santrauka": (cfg.get("santrauka" + f) or "").replace("{n}", _changes(len(acts))), "paantraštė": cfg.get("paantraštė" + f) or "",
+            "grupės": groups} if groups else None
+
+
+def _extended_cfg() -> dict:
+    x = (load(os.path.join(HERE, "ištekliai", "būsimi-aktai.json")) or {}).get("išplėstiniai")
+    return x if isinstance(x, dict) else {}
+
+
+def _changes(n: int) -> str:
+    return tr(f"{n} {plural(n, 'pakeitimas', 'pakeitimai', 'pakeitimų')}", f"{n} {'change' if n == 1 else 'changes'}")
+
+
+def _act_groups(cfg: dict, acts: list[dict]) -> list[tuple[str, list[dict]]]:
+    """Aktai pagal „išplėstinių“ grupes; grupėse nesantys – grupėje „Kita“. Jei grupių mažiau nei dvi – tuščia (rodoma įprastai)."""
+    left, groups = list(acts), []
     for g in cfg.get("grupės") or []:
         rows = [x for c in g.get("kodai") or [] for x in acts if x.get("kodas") == c]
         left = [x for x in left if x not in rows]
         if rows:
-            groups.append((g.get("pavadinimas" + f) or "", rows))
+            groups.append((g.get("pavadinimas" + ("_en" if LANG == "en" else "")) or "", rows))
     if len(groups) < 2:
-        return None
-    if left:
-        groups.append((tr("Kita", "Other"), left))
-    n = len(acts)
-    word = tr(f"{n} {plural(n, 'pakeitimas', 'pakeitimai', 'pakeitimų')}", f"{n} changes")
-    return {"santrauka": (cfg.get("santrauka" + f) or "").replace("{n}", word), "paantraštė": cfg.get("paantraštė" + f) or "", "grupės": groups}
+        return []
+    return groups + ([(tr("Kita", "Other"), left)] if left else [])
+
+
+def recap(inp: Inputs) -> dict | None:
+    """Pirmą darbo dieną po šventės – kas įsigaliojo nuo išplėstinės dienos, pvz. nuo sausio 1 d. (būsimi-aktai.json, „priminimas“;
+    Jono prašymas 2027-01-01: šventinės dienos sąrašą pakartoti pirmadienį kartu su savaitės apžvalga). Įrašai renkami iš naujo, todėl
+    patenka ir vėliau paskelbti aktai bei įsigalioję kitomis dienomis iki šios ataskaitos (prie jų nurodoma data)."""
+    if getattr(inp, "_recap", None) is None:
+        inp._recap = {}
+        for iso, cfg in _extended_cfg().items():
+            p = cfg.get("priminimas") if isinstance(cfg, dict) else None
+            if not isinstance(p, dict) or p.get("diena") != inp.day.isoformat():
+                continue
+            acts, seen, d0 = [], set(), date.fromisoformat(iso)
+            for o in range(d0.toordinal(), inp.day.toordinal()):
+                d = date.fromordinal(o)
+                for x in today_entries(SimpleNamespace(day=d, data_dir=getattr(inp, "data_dir", None))):
+                    key = x.get("kodas") or x["pavadinimas"]
+                    if x["rūšis"] != "aktas" or key in seen:
+                        continue
+                    seen.add(key)
+                    partly = x["įvadas"] in ("Šiandien įsigalioja dalis nuostatų", "Partly taking effect today")
+                    acts.append(dict(x, apie=(tr("dalis nuostatų – ", "part of the provisions – ") if partly else "") + today_name(x),
+                                     kada=tr(f"nuo {day_short(d)}", f"from {day_short(d)}") if d != d0 else None))
+            groups, f = _act_groups(cfg, acts), "_en" if LANG == "en" else ""
+            if groups:
+                inp._recap = {"antraštė": p.get("antraštė" + f) or "", "tema": p.get("tema" + f) or "", "grupės": groups, "n": len(acts),
+                              "santrauka": (p.get("santrauka" + f) or "").replace("{n}", _changes(len(acts)))}
+    return inp._recap or None
+
+
+def recap_html(x: dict, link_style: str = "") -> str:
+    name, when = today_name(x), f" ({e(x['kada'])})" if x.get("kada") else ""
+    t = e(name)
+    if x.get("nuoroda"):
+        t = f'<a href="{ea(clean_url(x["nuoroda"]))}"' + (f' style="{link_style}"' if link_style else "") + f">{t}</a>"
+    return t + when + ("" if name.endswith(".") and not when else ".")
+
+
+def recap_caption() -> str:
+    return tr("Energetikai aktualūs teisės aktai ir kainos · eilutė atveria šaltinį", "Energy-related legislation and prices · each line opens the source")
+
+
+def block_recap(inp: Inputs) -> str:
+    r = recap(inp)
+    if not r:
+        return ""
+    body = "".join(f'\n<h3 class="mr-h3">{e(name)}</h3>\n' + "\n".join(f'<p class="mr-text">– {recap_html(x)}</p>' for x in rows) for name, rows in r["grupės"])
+    return f'<section class="mr-block" id="mr-isigaliojo">\n<h2 class="mr-h">{e(r["antraštė"])}</h2>\n<p class="mr-sub">{e(recap_caption())}</p>{body}\n</section>'
 
 
 def today_name(x: dict) -> str:
@@ -1990,6 +2053,7 @@ def fragment(inp: Inputs, alerts: list[str], weekly: str = "") -> str:
         parts.append(f'<p class="mr-alert">{e(a)}</p>')
     for b in (block_overview(inp),
               block_today(inp),
+              block_recap(inp),
               weekly,
               block_energy(inp) if inp.price is not None else "",
               block_grants(inp) if inp.grants and DAILY_SLOW else "",
@@ -2363,6 +2427,8 @@ def brief_rows(inp: Inputs) -> list[tuple[str, str]]:
         rows.append((lab, today_html(x, f"color:{INK}; text-decoration:underline;", limit=130)))
     if len(td) > 2:
         rows.append(("", m_go(mr_day_url(d, "mr-siandien"), tr(f"Visas šiandienos sąrašas ({len(td)}) – svetainėje", f"Today's full list ({len(td)}) on the website"))))
+    if recap(inp):
+        rows.append((recap(inp)["tema"], e(recap(inp)["santrauka"] + tr(". Sąrašas – žemiau.", ". The list is below."))))
     if inp.news:
         items = news_sorted(inp)
         top = items[0]
@@ -2618,6 +2684,19 @@ def mail_grants(inp: Inputs) -> str:
     return m_section("Paramos", "Kvietimai ir jų pokyčiai · pavadinimas atveria kvietimą", m_table(rows))
 
 
+def mail_recap(inp: Inputs) -> tuple[str, str] | None:
+    """Kas įsigaliojo nuo šventinės dienos – visas sąrašas grupėmis (dienos ir savaitės laiškuose). Grąžina (paantraštė, turinys)."""
+    r = recap(inp)
+    if not r:
+        return None
+    body, font = "", f"font-family:{FONT}; font-size:13px; line-height:19px;"
+    for i, (name, rows) in enumerate(r["grupės"]):
+        body += m_p(e(name), 13, 18, INK, f" font-weight:bold;{' padding-top:16px;' if i else ''} padding-bottom:3px; border-bottom:1px solid {LINE};") + m_gap(4)
+        body += m_table("".join(f'<tr><td width="14" valign="top" style="padding:4px 0; {font} color:{INK};">–</td>'
+                                f'<td style="padding:4px 0; {font} color:{INK2};">{recap_html(x, f"color:{INK}; text-decoration:underline;")}</td></tr>' for x in rows))
+    return recap_caption(), body
+
+
 def mail_week_teaser(d: date) -> str:
     """Pirmadienį kasdienio laiško skaitytojams: savaitės apžvalga – svetainėje (jos laiško jie negauna)."""
     return m_tr(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr>'
@@ -2751,8 +2830,10 @@ def email(inp: Inputs, alerts: list[str], weekly: bool = False) -> str:
         rows.append(br)
     if weekly:
         rows.append(mail_week_teaser(d))
-    # trys numeruoti skyriai – kaip Jonas apibrėžė ataskaitos tikslą: kainos, priežastys, aktualijos
-    parts = [(tr("Kainos", "Prices"), mail_prices(inp)), (tr("Priežastys", "Drivers"), mail_causes(inp)), (tr("Aktualijos", "News"), mail_news(inp))]
+    # trys numeruoti skyriai – kaip Jonas apibrėžė ataskaitos tikslą: kainos, priežastys, aktualijos; pirmą darbo dieną po šventės prieš
+    # aktualijas – kas įsigaliojo (recap)
+    parts = [(tr("Kainos", "Prices"), mail_prices(inp)), (tr("Priežastys", "Drivers"), mail_causes(inp)),
+             (e((recap(inp) or {}).get("antraštė") or ""), mail_recap(inp)), (tr("Aktualijos", "News"), mail_news(inp))]
     for i, (title, part) in enumerate([p for p in parts if p[1]], 1):
         rows.append(m_section(f"{i}. {title}", part[0], part[1], strong=True))
     if inp.grants and DAILY_SLOW:
