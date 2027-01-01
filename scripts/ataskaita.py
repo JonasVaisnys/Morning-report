@@ -70,13 +70,14 @@ SEV = {"kritinė": "critical", "didelė": "high", "vidutinė": "medium", "maža"
 D_BG, D_INK, D_MUTED = "#0B1B34", "#EAF0F8", "#A9B8CF"
 # laiškas (brandbook, šviesus)
 INK, INK2, INK3, LINE = "#16264C", "#3B4A68", "#56627A", "#D5D9DE"
-RAISE_BAR, LOWER_BAR, OTHER_BAR = "#C55A11", "#2B5797", "#808080"
+RAISE_BAR, LOWER_BAR, OTHER_BAR = "#C55A11", "#3A6DB8", "#808080"     # ne mažiau kaip 3,5 : 1 ir su baltu, ir su juodu fonu
 RAISE_TXT, LOWER_TXT = "#A84A0C", "#2B5797"
 SEV_COLOR = {"kritinė": "#C00000", "didelė": "#C55A11", "vidutinė": "#BF8F00", "maža": "#808080"}
 FONT = "'Segoe UI', Arial, Helvetica, sans-serif"
 MONO = "'IBM Plex Mono', Consolas, Menlo, Monaco, 'Courier New', monospace"     # antraštėlės ir ašių skaičiai, kaip svetainėje
 # svetainės (enerconsult.lt/morning-report) spalvos ir fonai – laiškas turi atrodyti kaip to puslapio dalis
-PAPER, ACCENT, GREEN, STEEL, D_TEXT2, D_AXIS = "#F4F5F2", "#F2A93B", "#4CC38A", "#8FA3C0", "#C5D1E3", "#41557A"
+PAPER, ACCENT, GREEN, STEEL, D_TEXT2, D_AXIS = "#F4F5F2", "#F2A93B", "#4CC38A", "#9DB2D2", "#C5D1E3", "#7F92B3"
+D_RAISE, D_NEG, WEEK_BAR, WEEK_NOW = "#F0833A", "#7BA7E6", "#9AA8BF", "#E08600"      # tamsioje figūroje: virš įprastos, neigiama kaina; savaitės stulpeliai ir šiandiena
 GRID_LIGHT = (" background-image:linear-gradient(rgba(22,38,76,.086) 1px, transparent 1px), linear-gradient(90deg, rgba(22,38,76,.086) 1px, transparent 1px),"
               " linear-gradient(rgba(22,38,76,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(22,38,76,.04) 1px, transparent 1px);"
               " background-size:40px 40px, 40px 40px, 8px 8px, 8px 8px;")       # milimetrinis popierius, kaip svetainės fone
@@ -2035,10 +2036,20 @@ def m_td(content: str, align="left", bold=False, color=INK2, extra="") -> str:
             f'line-height:19px; color:{color}; text-align:{align};{" font-weight:bold;" if bold else ""}{extra}">{content}</td>')
 
 
+def m_solid(px: int, color: str) -> str:
+    """Spalvoto grafiko langelio turinys: tas pats plotas užpildomas dar ir rėmeliu. Tamsiuoju režimu Outlook telefone visus
+    langelių fonus perdažo į vienodą ryškumą (L* ≈ 30) ir pašalina foninius perėjimus, todėl stulpeliai susiliejo su fonu
+    (Jono pastabos 2026-12-24 ir 2027-01-01; jo nuotraukoje kontrastas 1,0). Rėmelių spalvų ta programa nekeičia.
+    Outlook kompiuteryje (Word) rėmelis paslėptas (mso-hide), nes storesnio kaip 8 px Word nenupiešia, o Gmail jis
+    panaikinamas stiliumi .mr-f: abiem atvejais lieka langelio fonas, kaip ir buvo. Sąlyginiu komentaru „[if !mso]“
+    nesiremiama: Outlook.com tokius blokus yra šalinęs su visu turiniu."""
+    return (f'<!--[if mso]>&nbsp;<![endif]--><div class="mr-f" style="mso-hide:all;border-top:{px}px solid {color};font-size:0;line-height:0">&nbsp;</div>')
+
+
 def m_bar(width_pct: float, color: str, align="left") -> str:
     w = max(1, min(100, round(width_pct)))
     return (f'<table role="presentation" align="{align}" width="{w}%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">'
-            f'<tr><td height="12" bgcolor="{color}" style="height:12px; background:{color}; font-size:0; line-height:0;">&nbsp;</td></tr></table>')
+            f'<tr><td height="12" bgcolor="{color}" style="height:12px; background:{color}; font-size:0; line-height:0;">{m_solid(12, color)}</td></tr></table>')
 
 
 # ─── laiškas: pirmasis ekranas, kainos, priežastys, aktualijos (Jono užduotis 2026-12-20) ──
@@ -2074,7 +2085,9 @@ def m_tiles(cells: list[tuple[str, str, str, str]]) -> str:
     tds = ""
     for i, (label, value, unit, note) in enumerate(cells):
         u = f'<span style="font-size:11px; line-height:14px; font-weight:normal; color:{INK3};">{NB}{e(unit)}</span>' if unit else ""
-        tds += (f'<td width="{w}%" valign="top" bgcolor="{PAPER}" style="padding:9px 8px 10px 10px; background:{PAPER}; border-left:{"0" if i == 0 else "3px solid #FFFFFF"};">'
+        if i:
+            tds += '<td width="3" bgcolor="#FFFFFF" style="width:3px; background:#FFFFFF; font-size:0; line-height:0;">&nbsp;</td>'
+        tds += (f'<td width="{w}%" valign="top" bgcolor="{PAPER}" style="padding:9px 8px 10px 10px; background:{PAPER};">'
                 + m_p(e(label), 11, 15, INK3, " font-weight:bold;")
                 + f'<p style="margin:0; padding-top:3px; font-family:{FONT}; font-size:18px; line-height:24px; font-weight:bold; color:{INK}; white-space:nowrap;">{value}{u}</p>'
                 + (m_p(note, 11, 15, INK3, " padding-top:2px;") if note else "") + "</td>")
@@ -2084,7 +2097,7 @@ def m_tiles(cells: list[tuple[str, str, str, str]]) -> str:
 def _px_bar(px: int, color: str) -> str:
     """Vienas grafiko stulpelis: lentelės langelis nurodyto aukščio (veikia ir Outlook kompiuteryje)."""
     return (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
-            f'<td height="{px}" bgcolor="{color}" style="font-size:1px;line-height:1px;mso-line-height-rule:exactly">&nbsp;</td></tr></table>')
+            f'<td height="{px}" bgcolor="{color}" style="font-size:1px;line-height:1px;mso-line-height-rule:exactly">{m_solid(px, color)}</td></tr></table>')
 
 
 def hero_parts(inp: Inputs) -> tuple[str, str]:
@@ -2146,16 +2159,15 @@ def hooks(inp: Inputs) -> list[tuple[str, str]]:
 def _px_stack(segs: list[tuple[int, str]]) -> str:
     """Stulpelis iš kelių dalių (iš viršaus žemyn): lentelė su po vieną nurodyto aukščio langelį kiekvienai daliai;
     dalis be spalvos – tarpas (matosi figūros fonas)."""
-    rows = "".join(f'<tr><td height="{px}"' + (f' bgcolor="{col}"' if col else "") + ' style="font-size:1px;line-height:1px;mso-line-height-rule:exactly">&nbsp;</td></tr>'
+    rows = "".join(f'<tr><td height="{px}"' + (f' bgcolor="{col}"' if col else "") + f' style="font-size:1px;line-height:1px;mso-line-height-rule:exactly">{m_solid(px, col) if col else "&nbsp;"}</td></tr>'
                    for px, col in segs if px > 0)
     return f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">{rows}</table>' if rows else "&nbsp;"
 
 
 def m_hours_chart(h: list[float], norma: float | None = None, height: int = 72) -> str:
     """Valandinių kainų stulpeliai tamsioje figūroje. Ašis nuo nulio (kaip svetainės grafike); neigiamos kainos – stulpeliai žemyn.
-    Jei žinoma kaina įprastomis sąlygomis (norma), per visą grafiką eina jos lygio linija, o stulpelio dalis virš jos – oranžinė
-    (ta pati spalva kaip „kelia kainą“). Po ašimi – žymos ties pigiausia (žalia) ir brangiausia (gintarinė) valanda;
-    po grafiku – jų laikas, kaina ir skirtumas."""
+    Jei žinoma kaina įprastomis sąlygomis (norma), per visą grafiką eina jos lygio linija, o stulpelio dalis virš jos – oranžinė.
+    Pigiausios valandos stulpelis ir žyma po ašimi – žali, brangiausios – gintariniai; po grafiku – jų laikas, kaina ir skirtumas."""
     n, hi, lo = len(h), max(h), min(h)
     ref = float(norma) if isinstance(norma, (int, float)) and norma > 0 else None
     top, neg = max(hi, ref or 0.0, 0.0), max(-lo, 0.0)
@@ -2169,31 +2181,32 @@ def m_hours_chart(h: list[float], norma: float | None = None, height: int = 72) 
     above = False
     r = px(ref) if ref else 0                      # įprastos kainos lygis taškais nuo ašies
     cols = ""
-    for v in h:
+    for i, v in enumerate(h):
+        col = (GREEN if i == i_lo else ACCENT if i == i_hi else STEEL) if hi > lo else STEEL
         if not ref or r < 3:
-            segs = [(max(2, px(v)), STEEL)] if v > 0 else []
+            segs = [(max(2, px(v)), col)] if v > 0 else []
         elif v >= ref:                             # virš įprastos: oranžinė dalis, lygio linija, stulpelis iki įprastos kainos
-            segs = [(px(v) - r, RAISE_BAR), (1, D_INK), (r - 1, STEEL)]
+            segs = [(px(v) - r, D_RAISE), (1, D_INK), (r - 1, col)]
             above = above or px(v) - r > 0
         else:                                      # žemiau įprastos: lygio linija, tarpas, stulpelis
             base = min(max(2, px(v)), r - 1) if v > 0 else 0
-            segs = [(1, D_INK), (r - 1 - base, None), (base, STEEL)]
+            segs = [(1, D_INK), (r - 1 - base, None), (base, col)]
         cols += f'<td width="{w}" height="{hp}" valign="bottom" style="padding:0 1px;font-size:1px;line-height:1px">{_px_stack(segs)}</td>'
     line = 'style="font-size:1px;line-height:1px;mso-line-height-rule:exactly"'
-    rows = (f"<tr>{cols}</tr>" if hp else "") + f'<tr><td colspan="{n}" height="1" bgcolor="{D_AXIS}" {line}>&nbsp;</td></tr>'
+    rows = (f"<tr>{cols}</tr>" if hp else "") + f'<tr><td colspan="{n}" height="1" bgcolor="{D_AXIS}" {line}>{m_solid(1, D_AXIS)}</td></tr>'
     if hn:
         rows += "<tr>" + "".join(
             f'<td width="{w}" height="{hn}" valign="top" style="padding:0 1px;font-size:1px;line-height:1px">'
-            + _px_stack([(max(2, round(hn * -v / neg)), "#5E8FD6")] if v < 0 else []) + "</td>" for v in h) + "</tr>"
+            + _px_stack([(max(2, round(hn * -v / neg)), GREEN if i == i_lo else D_NEG)] if v < 0 else []) + "</td>" for i, v in enumerate(h)) + "</tr>"
     if hi > lo:                                   # žymos po ašimi: pigiausia ir brangiausia valanda
         marks, at = "", 0
         for i, col in sorted(((i_lo, GREEN), (i_hi, ACCENT))):
             if i > at:
-                marks += f'<td colspan="{i - at}" height="4" {line}>&nbsp;</td>'
-            marks += f'<td height="4" style="padding:1px 1px 0;font-size:1px;line-height:1px">{_px_stack([(3, col)])}</td>'
+                marks += f'<td colspan="{i - at}" height="6" {line}>&nbsp;</td>'
+            marks += f'<td height="6" style="padding:2px 1px 0;font-size:1px;line-height:1px">{_px_stack([(4, col)])}</td>'
             at = i + 1
         if at < n:
-            marks += f'<td colspan="{n - at}" height="4" {line}>&nbsp;</td>'
+            marks += f'<td colspan="{n - at}" height="6" {line}>&nbsp;</td>'
         rows += f"<tr>{marks}</tr>"
     ticks = ""
     for t in range(0, n, 6):
@@ -2204,7 +2217,7 @@ def m_hours_chart(h: list[float], norma: float | None = None, height: int = 72) 
     key = ""
     if ref and r >= 3:
         bits = [f'<span style="color:{D_INK};">–{NB}–</span>{NB}' + tr("įprasta", "normal") + f"{NB}({num(ref, 0)})"] \
-            + ([f'<span style="color:{RAISE_BAR};">■</span>{NB}' + tr(f"virš{NB}jos", f"above{NB}it")] if above else [])
+            + ([f'<span style="color:{D_RAISE};">■</span>{NB}' + tr(f"virš{NB}jos", f"above{NB}it")] if above else [])
         key = (f'<td align="right" valign="bottom" style="padding:0 0 0 8px; font-family:{FONT}; font-size:11px; line-height:15px; color:{D_MUTED}; text-align:right;">'
                + f"{NB}{NB} ".join(bits) + "</td>")
     head = m_table(f'<tr><td valign="bottom" style="padding:0; font-family:{MONO}; font-size:11px; line-height:15px; color:{D_MUTED}; white-space:nowrap;">'
@@ -2321,7 +2334,7 @@ def recent_prices(inp: Inputs, n: int = 6) -> list[tuple[date, float]]:
 
 
 def m_week_bars(inp: Inputs, rp: list[tuple[date, float]], height: int = 44) -> str:
-    """Paskutinių dienų paros kainos stulpeliais (šiandien – tamsus stulpelis): ar šiandienos kaina išskirtinė savaitės fone.
+    """Paskutinių dienų paros kainos stulpeliais (šiandien – gintarinis stulpelis): ar šiandienos kaina išskirtinė savaitės fone.
     Vienas langelis vienai dienai: reikšmė virš stulpelio, po juo – savaitės diena."""
     days = rp + [(inp.day, float(inp.price))]
     top = max(max(p for _, p in days), 1.0)
@@ -2333,7 +2346,7 @@ def m_week_bars(inp: Inputs, rp: list[tuple[date, float]], height: int = 44) -> 
         lab = tr("šiandien", "today") if now else (WD_SHORT_EN if LANG == "en" else WD_SHORT)[dd.weekday()]
         tds += (f'<td width="{w}" align="center" valign="bottom" style="padding:0 8px; font-family:{FONT}; font-size:11px; line-height:16px; '
                 f'font-weight:{"bold" if now else "normal"}; color:{INK if now else INK3}; text-align:center; white-space:nowrap;">'
-                f'{num(p, 0)}{_px_bar(px, INK if now else "#AEB9CB")}{lab}</td>')
+                f'{num(p, 0)}{_px_bar(px, WEEK_NOW if now else WEEK_BAR)}{lab}</td>')
     chart = (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse; table-layout:fixed;">'
              f'<tr>{tds}</tr></table>')
     return m_table(f'<tr><td bgcolor="{PAPER}" style="padding:10px 8px 8px; background:{PAPER};">{chart}</td></tr>')
@@ -2422,15 +2435,13 @@ def mail_causes(inp: Inputs) -> tuple[str, str] | None:
         pos = m_bar(abs(v) * unit / 40 * 100, col, "left") if r > 0 else "&nbsp;"
         bars += (f'<tr><td width="34%" style="padding:4px 8px 4px 0; font-family:{FONT}; font-size:13px; line-height:18px; color:{INK};">{name}</td>'
                  f'<td width="20%" valign="middle" style="padding:4px 0;">{neg}</td>'
-                 f'<td width="1" bgcolor="{INK}" style="width:1px; background:{INK}; font-size:0; line-height:0;">&nbsp;</td>'
-                 f'<td width="40%" valign="middle" style="padding:4px 0;">{pos}</td>'
+                 f'<td width="40%" valign="middle" style="padding:4px 0; border-left:1px solid {INK3};">{pos}</td>'
                  f'<td align="right" style="padding:4px 0; font-family:{FONT}; font-size:14px; line-height:18px; font-weight:bold; color:{INK}; text-align:right;">{sgn(r)}</td></tr>')
     k = s["kaina"]
-    bars += (f'<tr><td colspan="4" style="padding:8px 0 0; border-top:1px solid {INK}; font-family:{FONT}; font-size:13px; line-height:20px; color:{INK2};">'
+    bars += (f'<tr><td colspan="3" style="padding:8px 0 0; border-top:1px solid {INK3}; font-family:{FONT}; font-size:13px; line-height:20px; color:{INK2};">'
              f'{tr("įprastomis sąlygomis", "normal conditions")} <b style="color:{INK};">{num(k["norma"], 0)}</b> → {tr("šiandien", "today")} <b style="color:{INK};">{num(k["lt"])}</b></td>'
-             f'<td align="right" style="padding:8px 0 0; border-top:1px solid {INK}; font-family:{FONT}; font-size:16px; line-height:20px; font-weight:bold; color:{INK}; text-align:right;">{sgn(float(k["lt"]) - float(k["norma"]))}</td></tr>')
-    legend = "".join(f'<td width="10" height="10" bgcolor="{col}" style="width:10px; height:10px; background:{col}; font-size:0; line-height:0;">&nbsp;</td>'
-                     f'<td style="padding:0 14px 0 6px; font-family:{FONT}; font-size:11px; line-height:16px; color:{INK3};">{t}</td>'
+             f'<td align="right" style="padding:8px 0 0; border-top:1px solid {INK3}; font-family:{FONT}; font-size:16px; line-height:20px; font-weight:bold; color:{INK}; text-align:right;">{sgn(float(k["lt"]) - float(k["norma"]))}</td></tr>')
+    legend = "".join(f'<td style="padding:0 14px 0 0; font-family:{FONT}; font-size:11px; line-height:16px; color:{INK3};"><span style="color:{col}; font-size:13px;">■</span>{NB}{t}</td>'
                      for col, t in ((RAISE_BAR, tr("kelia kainą", "raises the price")), (LOWER_BAR, tr("mažina kainą", "lowers the price")),
                                     (OTHER_BAR, tr("kita – veiksniai jos nepaaiškina", "other – not explained by the drivers"))))
     inner = (m_table(bars)
@@ -2625,10 +2636,11 @@ def mail_document(title: str, pre: str, body: str) -> str:
   .mr-px {{ padding-left: 16px !important; padding-right: 16px !important; }}
   .mr-outer {{ padding: 8px 0 !important; }}
 }}
+u + .body .mr-f {{ border-top-width: 0 !important; }}
 </style>
 <title>{e(title)}</title>
 </head>
-<body style="margin:0; padding:0; background-color:{PAPER};">
+<body class="body" style="margin:0; padding:0; background-color:{PAPER};">
 <div style="display:none; max-height:0; overflow:hidden; mso-hide:all;">{e(pre)}{spacer}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{PAPER}" style="background-color:{PAPER};">
 <tr><td bgcolor="{PAPER}" style="background-color:{PAPER};{GRID_LIGHT}">
