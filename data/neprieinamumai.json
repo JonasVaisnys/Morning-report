@@ -1,23 +1,23 @@
 {
- "data": "2027-01-01",
- "surinkta": "2027-01-01T05:39:51+02:00",
+ "data": "2027-01-02",
+ "surinkta": "2027-01-02T05:39:03+02:00",
  "šaltinis": "ENTSO-E (A80, A77)",
  "iš_viso": {
-  "mw": 970,
+  "mw": 653,
   "planuota": 525,
-  "neplanuota": 445,
-  "norma": 342,
+  "neplanuota": 128,
+  "norma": 333,
   "intervalas": [
    260,
-   550
+   520
   ],
   "būsena": "didesnė nei įprasta"
  },
  "šalys": {
   "LT": {
-   "mw": 970,
+   "mw": 544,
    "planuota": 525,
-   "neplanuota": 445
+   "neplanuota": 19
   },
   "LV": {
    "mw": 0,
@@ -25,25 +25,26 @@
    "neplanuota": 0
   },
   "EE": {
-   "mw": 0,
+   "mw": 109,
    "planuota": 0,
-   "neplanuota": 0
+   "neplanuota": 109
   }
  },
  "tipai": {
   "kitos": {
-   "mw": 745,
+   "mw": 428,
    "planuota": 300,
-   "neplanuota": 445,
+   "neplanuota": 128,
    "kuras": {
-    "dujos": 745
+    "dujos": 319,
+    "skalūnai": 109
    },
-   "norma": 307,
+   "norma": 300,
    "intervalas": [
     260,
-    540
+    500
    ],
-   "būsena": "didesnė nei įprasta"
+   "būsena": "įprasta"
   },
   "kaupikliai": {
    "mw": 225,
@@ -63,7 +64,7 @@
  "priežastys": {
   "remontai": {
    "mw": 525,
-   "norma": 272,
+   "norma": 269,
    "intervalas": [
     140,
     300
@@ -71,20 +72,20 @@
    "būsena": "didesnė nei įprasta"
   },
   "neplanuoti": {
-   "mw": 445,
+   "mw": 128,
    "norma": 122,
    "intervalas": [
     60,
-    170
+    160
    ],
-   "būsena": "gerokai didesnė nei įprasta"
+   "būsena": "įprasta"
   }
  },
  "norma_metai": [
   2022,
   2026
  ],
- "po_aukciono": 0,
+ "po_aukciono": 109,
  "agregatai": [
   {
    "mw": 225,

@@ -1,15 +1,14 @@
-# Naujienų brifingas — 2027-01-01
+# Naujienų brifingas — 2027-01-02
 
 ## Lietuva
 
-[**Energy cells kaupikliai aFRR rinkoje iki 2027 m. pabaigos**](https://www.litgrid.eu/naujienos/vert-prieme-sprendima-del-balansavimo-paslaugu-pirkimo-is-energy-cells-2027-metams)
-VERT sprendimu Energy cells elektros energijos kaupimo įrenginių dalyvavimas aFRR balansavimo paslaugų rinkoje pratęsiamas iki 2027 m. gruodžio 31 d., leidžiant naudoti iki 20 MW suminės galios įrenginių. Atsižvelgiant į trijų 2027 m. suplanuotų vertinimų rezultatus, paslaugos apimtys gali būti mažinamos. _Litgrid, 2026-12-30 13:30_
+[**Ignitis grupės vadovo pasikeitimas**](https://www.lrt.lt/naujienos/verslas/4/3162027/po-beveik-desimtmecio-vadovavimo-ignitis-grupei-maikstena-pareigose-keicia-koryzna)
+Ignitis grupei nuo šiol vadovauja Vytenis Koryzna, pareigose pakeitęs Darių Maikštėną. Maikštėnas grupės generaliniu direktoriumi dirbo beveik dešimtmetį ir baigė dvi kadencijas. _LRT verslas, 2027-01-01 10:15_
 
-[**Mažesni prijungimo prie elektros tinklo įkainiai nuo vasario**](https://www.eso.lt/nuo-sausio-1-d.-isigaliosiantys-prijungimo-ikainiai-mazes-jau-vasari-klientams-rekomenduojame-neskubeti-teikti-paraisku-sausi/5302)
-ESO numato nuo 2027 m. vasario 1 d. taikyti mažesnius naujų vartotojų prijungimo prie elektros tinklo įkainius. Planuojantiems naują prijungimą ar galios didinimą rekomenduojama paraiškas teikti vasarį, o ne sausį. _ESO, 2026-12-31_
+## Europa
 
-[**Energetikos sektoriaus 2026 m. rezultatai**](https://enmin.lrv.lt/lt/naujienos/energetika-2026-m-skaiciais-4-metais-anksciau-pasiekti-tikslai-nuo-elektros-sutrikimu-apsaugoti-vartotojai-ir-daugiau-pasirinkimo-laisves-M9fy/)
-Energetikos ministerija apibendrino 2026 m.: didėjo vietinė elektros gamyba, gerėjo elektros tiekimo patikimumas, o dalis tikslų pasiekta 4 metais anksčiau. _Energetikos ministerija, 2026-12-31_
+[**Europos energetikos metų išbandymai**](https://www.vz.lt/energetika/2027/01/01/energetikos-paveikslas-10-isbandymu-tekusiu-europai-594795)
+Uždarytas Hormuzo sąsiauris sukėlė didžiausią energijos išteklių tiekimo krizę pasaulio istorijoje, o nusekusios upės privertė stabdyti atomines elektrines. Elektros kainos Europoje svyravo nuo neigiamų reikšmių iki daugiau kaip 550 Eur/MWh. _Verslo žinios, 2027-01-01 19:59_
 
 ---
-_Generuota automatiškai 2027-01-01 · MB Enerconsult_
+_Generuota automatiškai 2027-01-02 · MB Enerconsult_

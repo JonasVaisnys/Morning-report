@@ -1,7 +1,7 @@
-Renku duomenis: 2027-01-01 (penktadienis)...
+Renku duomenis: 2027-01-02 (šeštadienis)...
   → Kainos...
     LT (ENTSO-E)...   ⚠ A44 10YLT-1001A0: HTTP 599
-    Atsakymas: {"uuAppErrorMap":{"uu-gateway-router/connectTimeout":{"id":"0a442197f9acb0c0032a88403cdfb11b","timestamp":"2027-01-01T03:30:33.035Z","type":"error","message":"Unable to access service within time limit."}}}
+    Atsakymas: {"uuAppErrorMap":{"uu-gateway-router/connectTimeout":{"id":"d272e8e31c66cbb799e7541e07367f2c","timestamp":"2027-01-02T03:30:32.865Z","type":"error","message":"Unable to access service within time limit."}}}
 1 val.
     LV (ENTSO-E)... 24 val.
     PL (ENTSO-E)... 24 val.
@@ -10,8 +10,7 @@ Renku duomenis: 2027-01-01 (penktadienis)...
     LT ≠ LV → rodoma atskirai
   → Tarpsisteminiai srautai...
     LT→SE4... 6 val.
-    SE4→LT...   ⚠ Klaida (A11 10YLT-1001A0): HTTPSConnectionPool(host='web-api.tp.entsoe.eu', port=443): Read timed out. (read timeout=30)
-1 val.
+    SE4→LT... 6 val.
     LT→PL... 6 val.
     PL→LT... 6 val.
     LT→LV... 5 val.
